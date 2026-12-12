@@ -2,9 +2,13 @@
 {
     shader "shaders/complex.shader"
     F_SPECULAR "1"
+    TextureColor "models/maps/derelict/window_film.png"
+    TextureRoughness "[0.71 0.71 0.71 1]"
+    g_vTexCoordScale "[0.20000000298023224 0.20000000298023224]"
+    F_SELF_ILLUM "1"
+    TextureSelfIllumMask "models/maps/derelict/slat_luminance.png"
+    g_flSelfIllumBrightness "1.68"
+    g_flSelfIllumAlbedoFactor "1"
     F_RENDER_BACKFACES "1"
-    TextureRoughness "models/maps/derelict/glass_rough.png"
-    TextureColor "[0.08 0.095 0.09 1]"
-    g_vColorTint "[1 1 1 1]"
-    g_vTexCoordScale "[1 1]"
+    g_vSelfIllumTint "[1 0.97 0.91 0]"
 }

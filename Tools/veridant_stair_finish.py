@@ -262,66 +262,65 @@ def rail_hardware(m,start,end,d,side):
     axis = unit(end-start)
     for centre,normal in ((start,-axis),(end,axis)):
         cap = centre+UP*41.4
-        rod(m,cap-normal*2.1,cap+normal*.12,1.075,METAL,12,True)
+        rod(m,cap-normal*2.1,cap+normal*.12,1.075,"vr_steel",12,True)
         rod(m,cap+normal*.1,cap+normal*.2,.84,"vr_steel",12,True)
-        rod(m,cap+normal*.18,cap+normal*.23,.55,METAL,12,True)
+        rod(m,cap+normal*.18,cap+normal*.23,.55,"vr_steel",12,True)
     # The plate sits flush on the vertical cut of the dark shoe.
     p = start+UP*2
-    for r,h,t,mat in [(1.57,1.94,.055,METAL),(1.27,1.64,.09,"vr_steel")]:
-        card(m,mat,[p+side*x+UP*z-d*t for x,z in [(-r,-h),(r,-h),(r,h),(-r,h)]],-d)
-    def inset(centre,normal,r,mat):
+    for r,h,t in [(1.57,1.94,.055),(1.27,1.64,.09)]:
+        card(m,"vr_steel",[p+side*x+UP*z-d*t for x,z in [(-r,-h),(r,-h),(r,h),(-r,h)]],-d)
+    def inset(centre,normal,r):
         # Flush screw heads need only their exposed face.
         u = np.cross(UP,normal)
-        card(m,mat,[centre+r*(u*np.cos(t)+UP*np.sin(t))
+        card(m,"vr_steel",[centre+r*(u*np.cos(t)+UP*np.sin(t))
                     for t in np.arange(6)*np.pi/3],normal)
 
     for h in (-1.03,1.03):
-        inset(p+UP*h-d*.135,-d,.225,METAL)
+        inset(p+UP*h-d*.135,-d,.225)
     length = np.linalg.norm(end-start)
     for sign in (-1,1):
         out = side*sign
         # Narrow folded lip along the top edge of the steel channel.
         a,b = [c+UP*4.065+out*1.285 for c in (start,end)]
-        card(m,METAL,[a-out*.37,b-out*.37,b+out*.37,a+out*.37],UP)
-        card(m,METAL,[a+out*.39-UP*.27,b+out*.39-UP*.27,b+out*.37,a+out*.37],out)
+        card(m,"vr_steel",[a-out*.37,b-out*.37,b+out*.37,a+out*.37],UP)
+        card(m,"vr_steel",[a+out*.39-UP*.27,b+out*.39-UP*.27,b+out*.37,a+out*.37],out)
         for k in np.linspace(5,length-5,round(length/36)+1):
             pt = p+axis*k+out*1.645
-            inset(pt,out,.45,METAL)
-            inset(pt+out*.04,out,.21,"vr_steel")
+            inset(pt,out,.45)
+            inset(pt+out*.04,out,.21)
 
 
 def grand_rail(m,a,d,side,half,go,rise,steps):
-    """Returned bronze handrails with level feet on the two outer margins."""
+    """Returned black steel handrails with level feet on the two outer margins."""
     for sign in (-1,1):
         start = a+side*sign*(half-3.05)+UP*rise+d*4
         end = start+(d*go+UP*rise)*(steps-1)
-        tube(m,[start,start+UP*35,end+UP*35,end],.93,METAL,12,bend_radius=3.1,caps=False)
+        tube(m,[start,start+UP*35,end+UP*35,end],.93,"vr_steel",12,bend_radius=3.1,caps=False)
         for k in (0,5,11,steps-1):
             foot = start+(d*go+UP*rise)*k
-            for z,hi,r,mat in [(0,.28,2.27,"vr_steel"),(.28,.53,2.14,METAL),
-                               (.53,1.12,1.32,METAL),(1.12,1.24,1.16,"vr_brass")]:
-                rod(m,foot+UP*z,foot+UP*hi,r,mat,12,caps=True)
+            for z,hi,r in [(0,.28,2.27),(.28,.53,2.14),(.53,1.12,1.32),(1.12,1.24,1.16)]:
+                rod(m,foot+UP*z,foot+UP*hi,r,"vr_steel",12,caps=True)
             if 0<k<steps-1:
                 rod(m,foot+UP,foot+UP*35,.66,"vr_steel",10)
-                rod(m,foot+UP*32.5,foot+UP*33.65,.83,METAL,10,True)
+                rod(m,foot+UP*32.5,foot+UP*33.65,.83,"vr_steel",10,True)
 
 
 def rail_feet(m):
-    # Recessed bronze sockets on the exposed tiles. Stay behind the inside
+    # Recessed black steel sockets on the exposed tiles. Stay behind the inside
     # face of both rail clips. The end posts already share corner fittings.
     for x,ys in [(-290,np.linspace(-380,200,12)),(-322,np.linspace(-650,-473,5))]:
         for y in ys[1:-1]:
             p = v(-y,x,128)
             rod(m,p,p+UP*.22,1.57,"vr_steel",10,True)
-            rod(m,p+UP*.2,p+UP*.48,1.46,METAL,10,True)
-            rod(m,p+UP*.45,p+UP*1.28,.91,METAL,10,True)
+            rod(m,p+UP*.2,p+UP*.48,1.46,"vr_steel",10,True)
+            rod(m,p+UP*.45,p+UP*1.28,.91,"vr_steel",10,True)
 
 
 def repack(dest, source, flights):
     src = ROOT / MODEL / (source+".obj")
     out = dest / OUT / src.name
     extra = kit.Model()
-    extra.tile_overrides.update({STONE:128,METAL:32,"vr_led_soft":16,"vr_steel":48,"vr_brass":32,"vr_stone_light":96})
+    extra.tile_overrides.update({STONE:128,METAL:32,"vr_led_soft":16,"vr_steel":48,"vr_stone_light":96})
     remove = Counter()
     for flight in flights:
         finish(extra,remove,*flight)
