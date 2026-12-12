@@ -9,16 +9,46 @@ public sealed class OperationsSlidingDoors : Component
 
 	[Sync( SyncFlags.FromHost )] public float OpenFraction { get; set; }
 
+	protected override void OnStart()
+	{
+		// The route refresh must ignore the four moving colliders, even when shut.
+		if ( LeftOuter.IsValid() ) LeftOuter.Tags.Add( "door" );
+		if ( LeftInner.IsValid() ) LeftInner.Tags.Add( "door" );
+		if ( RightOuter.IsValid() ) RightOuter.Tags.Add( "door" );
+		if ( RightInner.IsValid() ) RightInner.Tags.Add( "door" );
+		Scene.NavMesh.ExcludedBodies.Add( "door" );
+	}
+
+	private bool InApproach( Vector3 position )
+	{
+		var offset = position - WorldPosition;
+		return MathF.Abs( offset.x ) < 150 && MathF.Abs( offset.y ) < 92
+			&& offset.z > -24 && offset.z < 96;
+	}
+
+	private bool HasNearbyActor()
+	{
+		var actors = Scene.GetSystem<BotSystem>();
+		foreach ( var pawn in actors?.AlivePawns ?? Scene.GetAllComponents<PlayerPawn>() )
+		{
+			if ( pawn.IsValid() && pawn.HealthComponent is { State: LifeState.Alive } && InApproach( pawn.WorldPosition ) )
+				return true;
+		}
+
+		foreach ( var bot in actors?.AliveBots ?? Scene.GetAllComponents<LightweightCombatBot>() )
+		{
+			if ( bot.IsValid() && bot.IsAlive && InApproach( bot.WorldPosition ) )
+				return true;
+		}
+
+		return false;
+	}
+
 	protected override void OnFixedUpdate()
 	{
 		if ( Networking.IsHost )
 		{
-			var occupied = Scene.GetAllComponents<PlayerPawn>().Any( player =>
-			{
-				var offset = player.WorldPosition - WorldPosition;
-				return MathF.Abs( offset.x ) < 150 && MathF.Abs( offset.y ) < 92
-					&& offset.z > -24 && offset.z < 96;
-			} );
+			var occupied = HasNearbyActor();
 			var step = Time.Delta / 0.55f;
 			OpenFraction = occupied ? Math.Min( 1f, OpenFraction + step ) : Math.Max( 0f, OpenFraction - step );
 		}
