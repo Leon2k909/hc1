@@ -13,6 +13,19 @@
 						_class = "DefaultMaterialGroup"
 						remaps =
 						[
+{ from = "vr_backbar_ph_glass_orange.vmat" to = "materials/veridant/photoreal-bottles/glass_orange.vmat" },
+{ from = "vr_backbar_ph_seal_cork.vmat" to = "materials/veridant/photoreal-bottles/seal_cork.vmat" },
+{ from = "vr_backbar_ph_wine_red.vmat" to = "materials/veridant/photoreal-bottles/wine_red.vmat" },
+{ from = "vr_backbar_ph_ftero_vinea_02.vmat" to = "materials/veridant/photoreal-bottles/ftero_vinea_02.vmat" },
+{ from = "vr_backbar_ph_glass_yellow.vmat" to = "materials/veridant/photoreal-bottles/glass_yellow.vmat" },
+{ from = "vr_backbar_ph_wine_clear.vmat" to = "materials/veridant/photoreal-bottles/wine_clear.vmat" },
+{ from = "vr_backbar_ph_clearwater.vmat" to = "materials/veridant/photoreal-bottles/clearwater.vmat" },
+{ from = "vr_backbar_ph_glass_clear.vmat" to = "materials/veridant/photoreal-bottles/glass_clear.vmat" },
+{ from = "vr_backbar_ph_wine_light_red.vmat" to = "materials/veridant/photoreal-bottles/wine_light_red.vmat" },
+{ from = "vr_backbar_ph_intertwine.vmat" to = "materials/veridant/photoreal-bottles/intertwine.vmat" },
+{ from = "vr_backbar_ph_glass_green.vmat" to = "materials/veridant/photoreal-bottles/glass_green.vmat" },
+{ from = "vr_backbar_ph_ftero_vinea_01.vmat" to = "materials/veridant/photoreal-bottles/ftero_vinea_01.vmat" },
+{ from = "vr_chair_authored.vmat" to = "materials/veridant/chair-v5/leather.vmat" },
 { from = "vr_backbar_walnut.vmat" to = "materials/veridant/backbar-v2/walnut.vmat" },
 { from = "vr_backbar_walnut_dark.vmat" to = "materials/veridant/backbar-v2/walnut_dark.vmat" },
 { from = "vr_backbar_brass.vmat" to = "materials/veridant/backbar-v2/brass.vmat" },
@@ -116,7 +129,85 @@
 					{
 						_class = "RenderMeshFile"
 						name = "veridant_buildings"
-						filename = "models/maps/veridant/low-corner-wear/corners.obj"
+						filename = "models/maps/veridant/cafe-chair-fix/lobby-full.obj"
+						import_translation = [ 0.0, 0.0, 0.0 ]
+						import_rotation = [ 0.0, 0.0, 0.0 ]
+						import_scale = 1.0
+						align_origin_x_type = "None"
+						align_origin_y_type = "None"
+						align_origin_z_type = "None"
+						parent_bone = ""
+						import_filter = { exclude_by_default = false exception_list = [ ] }
+					},
+					{
+						_class = "RenderMeshFile"
+						name = "cafe_authored_chairs_0"
+						filename = "models/maps/veridant/cafe-chair-fix/chairs-0.obj"
+						import_translation = [ 0.0, 0.0, 0.0 ]
+						import_rotation = [ 0.0, 0.0, 0.0 ]
+						import_scale = 1.0
+						align_origin_x_type = "None"
+						align_origin_y_type = "None"
+						align_origin_z_type = "None"
+						parent_bone = ""
+						import_filter = { exclude_by_default = false exception_list = [ ] }
+					},
+					{
+						_class = "RenderMeshFile"
+						name = "cafe_authored_chairs_1"
+						filename = "models/maps/veridant/cafe-chair-fix/chairs-1.obj"
+						import_translation = [ 0.0, 0.0, 0.0 ]
+						import_rotation = [ 0.0, 0.0, 0.0 ]
+						import_scale = 1.0
+						align_origin_x_type = "None"
+						align_origin_y_type = "None"
+						align_origin_z_type = "None"
+						parent_bone = ""
+						import_filter = { exclude_by_default = false exception_list = [ ] }
+					},
+					{
+						_class = "RenderMeshFile"
+						name = "cafe_authored_chairs_2"
+						filename = "models/maps/veridant/cafe-chair-fix/chairs-2.obj"
+						import_translation = [ 0.0, 0.0, 0.0 ]
+						import_rotation = [ 0.0, 0.0, 0.0 ]
+						import_scale = 1.0
+						align_origin_x_type = "None"
+						align_origin_y_type = "None"
+						align_origin_z_type = "None"
+						parent_bone = ""
+						import_filter = { exclude_by_default = false exception_list = [ ] }
+					},
+					{
+						_class = "RenderMeshFile"
+						name = "cafe_authored_chairs_3"
+						filename = "models/maps/veridant/cafe-chair-fix/chairs-3.obj"
+						import_translation = [ 0.0, 0.0, 0.0 ]
+						import_rotation = [ 0.0, 0.0, 0.0 ]
+						import_scale = 1.0
+						align_origin_x_type = "None"
+						align_origin_y_type = "None"
+						align_origin_z_type = "None"
+						parent_bone = ""
+						import_filter = { exclude_by_default = false exception_list = [ ] }
+					},
+					{
+						_class = "RenderMeshFile"
+						name = "cafe_authored_chairs_4"
+						filename = "models/maps/veridant/cafe-chair-fix/chairs-4.obj"
+						import_translation = [ 0.0, 0.0, 0.0 ]
+						import_rotation = [ 0.0, 0.0, 0.0 ]
+						import_scale = 1.0
+						align_origin_x_type = "None"
+						align_origin_y_type = "None"
+						align_origin_z_type = "None"
+						parent_bone = ""
+						import_filter = { exclude_by_default = false exception_list = [ ] }
+					},
+					{
+						_class = "RenderMeshFile"
+						name = "cafe_authored_chairs_5"
+						filename = "models/maps/veridant/cafe-chair-fix/chairs-5.obj"
 						import_translation = [ 0.0, 0.0, 0.0 ]
 						import_rotation = [ 0.0, 0.0, 0.0 ]
 						import_scale = 1.0
@@ -997,9 +1088,9 @@
 						parent_bone = ""
 						surface_prop = "default"
 						collision_tags = "solid"
-						origin = [ 160.0000, 210.0000, 56.0000 ]
+						origin = [ 199.0000, 209.0000, 56.0000 ]
 						angles = [ -0.0000, -90.0000, 0.0000 ]
-						dimensions = [ 16.0000, 18.0000, 112.0000 ]
+						dimensions = [ 18.0000, 34.0000, 112.0000 ]
 					},
 					{
 						_class = "PhysicsShapeBox"
@@ -1108,9 +1199,9 @@
 						parent_bone = ""
 						surface_prop = "default"
 						collision_tags = "solid"
-						origin = [ -328.0000, -200.0000, 56.0000 ]
+						origin = [ -328.0000, -190.0000, 56.0000 ]
 						angles = [ -0.0000, -90.0000, 0.0000 ]
-						dimensions = [ 160.0000, 16.0000, 112.0000 ]
+						dimensions = [ 140.0000, 16.0000, 112.0000 ]
 					},
 					{
 						_class = "PhysicsShapeBox"
@@ -1119,16 +1210,16 @@
 						collision_tags = "solid"
 						origin = [ -328.0000, -320.0000, 106.0000 ]
 						angles = [ -0.0000, -90.0000, 0.0000 ]
-						dimensions = [ 80.0000, 16.0000, 12.0000 ]
+						dimensions = [ 120.0000, 16.0000, 12.0000 ]
 					},
 					{
 						_class = "PhysicsShapeBox"
 						parent_bone = ""
 						surface_prop = "default"
 						collision_tags = "solid"
-						origin = [ -328.0000, -465.0000, 56.0000 ]
+						origin = [ -328.0000, -475.0000, 56.0000 ]
 						angles = [ -0.0000, -90.0000, 0.0000 ]
-						dimensions = [ 210.0000, 16.0000, 112.0000 ]
+						dimensions = [ 190.0000, 16.0000, 112.0000 ]
 					},
 					{
 						_class = "PhysicsShapeBox"
@@ -1738,7 +1829,7 @@
 						parent_bone = ""
 						surface_prop = "default"
 						collision_tags = "solid"
-						origin = [ -560.0000, -132.0000, 184.0000 ]
+						origin = [ -560.0000, 191.8750, 184.0000 ]
 						angles = [ -0.0000, -90.0000, 0.0000 ]
 						dimensions = [ 16.0000, 248.0000, 112.0000 ]
 					},
@@ -1771,15 +1862,7 @@
 					},
 					
 					
-					{
-						_class = "PhysicsShapeBox"
-						parent_bone = ""
-						surface_prop = "default"
-						collision_tags = "solid"
-						origin = [ -545.0000, -20.0000, 20.0000 ]
-						angles = [ -0.0000, -90.0000, 0.0000 ]
-						dimensions = [ 160.0000, 30.0000, 40.0000 ]
-					},
+					
 					
 					
 					
@@ -1941,15 +2024,7 @@
 						angles = [ -0.0000, -90.0000, 0.0000 ]
 						dimensions = [ 200.0000, 28.0000, 40.0000 ]
 					},
-					{
-						_class = "PhysicsShapeBox"
-						parent_bone = ""
-						surface_prop = "metal"
-						collision_tags = "solid"
-						origin = [ 470.0000, -30.0000, 129.5000 ]
-						angles = [ -0.0000, -90.0000, 0.0000 ]
-						dimensions = [ 18.0000, 18.0000, 3.0000 ]
-					},
+					
 					{
 						_class = "PhysicsShapeBox"
 						parent_bone = ""

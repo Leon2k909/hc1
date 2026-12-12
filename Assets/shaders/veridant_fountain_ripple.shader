@@ -1,19 +1,13 @@
-HEADER
-{
-    Description = "Expanding fountain impact ripples";
-}
-FEATURES
-{
+// veridant_fountain_ripple: a standalone module, the whole shader for Borealis.Vulkan (docs/reference/borealis-standalone-modules.md).
+// HEADER: Description = "Expanding fountain impact ripples";
+
+#include "sbox/pass.slangh"
+
+Mode( Forward );
     #include "common/features.hlsl"
-}
-MODES
-{
-    Forward();
-}
-COMMON
-{
+
     #include "common/shared.hlsl"
-}
+
 struct VertexInput
 {
     #include "common/vertexinput.hlsl"
@@ -22,16 +16,16 @@ struct PixelInput
 {
     #include "common/pixelinput.hlsl"
 };
-VS
-{
+#if ( PROGRAM == VFX_PROGRAM_VS )
     #include "common/vertex.hlsl"
-    PixelInput MainVs( VertexInput i )
+    [shader( "vertex" )] PixelInput MainVs( VertexInput i )
     {
         return FinalizeVertex( ProcessVertex( i ) );
     }
-}
-PS
-{
+
+#endif // VS
+
+#if ( PROGRAM == VFX_PROGRAM_PS )
     #define S_TRANSLUCENT 1
     #define BLEND_MODE_ALREADY_SET 1
     RenderState( BlendEnable, true );
@@ -40,7 +34,7 @@ PS
     RenderState( DepthWriteEnable, false );
     #include "common/pixel.hlsl"
 
-    float4 MainPs( PixelInput i ) : SV_Target0
+    [shader( "pixel" )] float4 MainPs( PixelInput i ) : SV_Target0
     {
         float2 p = i.vTextureCoords.xy * 2 - 1;
         float r = length(p);
@@ -51,4 +45,6 @@ PS
         float broken = .55 + .45 * sin(p.x * 15 - p.y * 12 + g_flTime * 1.7);
         return float4(.46, .59, .55, crest * envelope * broken * .13);
     }
-}
+
+#endif // PS
+

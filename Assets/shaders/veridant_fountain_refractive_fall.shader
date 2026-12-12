@@ -1,21 +1,15 @@
-HEADER
-{
-    Description = "Veridant spillway with advected surface waves and screen-space refraction";
-}
-FEATURES
-{
+// veridant_fountain_refractive_fall: a standalone module, the whole shader for Borealis.Vulkan (docs/reference/borealis-standalone-modules.md).
+// HEADER: Description = "Veridant spillway with advected surface waves and screen-space refraction";
+
+#include "sbox/pass.slangh"
+
+Mode( Forward );
     #include "common/features.hlsl"
-}
-MODES
-{
-    Forward();
-}
-COMMON
-{
+
     #define S_SPECULAR 1
     #define S_TRANSLUCENT 1
     #include "common/shared.hlsl"
-}
+
 struct VertexInput
 {
     #include "common/vertexinput.hlsl"
@@ -24,10 +18,9 @@ struct PixelInput
 {
     #include "common/pixelinput.hlsl"
 };
-VS
-{
+#if ( PROGRAM == VFX_PROGRAM_VS )
     #include "common/vertex.hlsl"
-    PixelInput MainVs( VertexInput i )
+    [shader( "vertex" )] PixelInput MainVs( VertexInput i )
     {
         float2 uv = ProcessVertex(i).vTextureCoords.xy;
         float t = uv.y;
@@ -39,9 +32,10 @@ VS
         i.vPositionOs.xy += outward * fold * smoothstep(0, .36, t);
         return FinalizeVertex(ProcessVertex(i));
     }
-}
-PS
-{
+
+#endif // VS
+
+#if ( PROGRAM == VFX_PROGRAM_PS )
     #define BLEND_MODE_ALREADY_SET 1
     #define DEPTH_STATE_ALREADY_SET 1
     #include "common/pixel.hlsl"
@@ -70,7 +64,7 @@ PS
         return lerp(lerp(n.x, n.y, f.x), lerp(n.z, n.w, f.x), f.y);
     }
 
-    float4 MainPs( PixelInput i ) : SV_Target0
+    [shader( "pixel" )] float4 MainPs( PixelInput i ) : SV_Target0
     {
         Material water = Material::Init(i);
         float3 world = water.WorldPosition;
@@ -81,7 +75,7 @@ PS
         float fine = Noise(float2(x * 37.2 + 11, flow * 21.8));
         float strand = ribbon * .68 + fine * .32;
         float edge = smoothstep(.48, 1, abs(x));
-        float tear = smoothstep(.34, .95, t + abs(x) * .23) * edge;
+        float tear = smoothstep(.58, 1, t) * edge;
         float coverage = lerp(1, smoothstep(.29, .60, strand), tear);
         coverage *= 1 - smoothstep(.9, 1, abs(x) + (fine - .5) * .1);
         float bubbles = smoothstep(.48, .84, strand) * smoothstep(.78, 1, t) * .48;
@@ -96,7 +90,7 @@ PS
         float facing = saturate(abs(dot(view, water.Normal)));
         float fresnel = .02037 + .62 * pow(1 - facing, 4);
         float variance = dot(ddx(water.Normal), ddx(water.Normal)) + dot(ddy(water.Normal), ddy(water.Normal));
-        water.Roughness = sqrt(.068 * .068 + min(variance * .21, .055)) + bubbles * .16;
+        water.Roughness = sqrt(.16 * .16 + min(variance * .21, .055)) + bubbles * .16;
         water.Albedo = float3(.44, .51, .49) * bubbles;
         water.Metalness = 0;
         water.AmbientOcclusion = 1;
@@ -118,10 +112,10 @@ PS
         float2 bufferScale = g_vFrameBufferCopyInvSizeAndUvScale.zw;
         float3 refracted = g_tFrameBufferCopyTexture.SampleLevel(RefractionSampler, displaced * bufferScale, 0).rgb;
         float opticalOpacity = .075 + fresnel * .24 + bubbles * .26;
-        float refraction = (.54 + ribbon * .16) * (1 - opticalOpacity);
+        float refraction = (.66 + ribbon * .04) * (1 - opticalOpacity);
         float alpha = (opticalOpacity + refraction) * coverage;
-        float3 specular = light.vSpecular.rgb + reflected;
-        specular /= 1 + dot(specular, float3(.2126, .7152, .0722)) * 2.8;
+        float3 specular = light.vSpecular.rgb * .24 + reflected * .55;
+        specular /= 1 + max(specular.r, max(specular.g, specular.b)) * 5;
         float3 aeration = (light.vDiffuse.rgb + ambient) * ci.vDiffuseColor.rgb;
         float3 lit = (specular + aeration) * coverage;
         float3 fogged = DoAtmospherics(world, i.vPositionSs.xy, float4(lit, alpha)).rgb;
@@ -130,10 +124,12 @@ PS
         // Keep the neutral foam near the impact and avoid hard white streaks.
         float crest = smoothstep(.27, .79, ribbon);
         float rim = smoothstep(.61, .89, abs(x)) * (1 - smoothstep(.90, 1, abs(x)));
-        float sheen = .22 + .43 * crest + .28 * rim
+        float sheen = .22 + .14 * crest + .10 * rim
                     + .28 * (1 - smoothstep(0, .18, t)) + .39 * smoothstep(.45, .94, t);
         float3 scattered = (float3(.037, .062, .067) * sheen
             + float3(.08, .10, .097) * bubbles) * coverage;
         return float4(max(0, fogged - fog * (1 - alpha)) + refracted * refraction * coverage + scattered, alpha);
     }
-}
+
+#endif // PS
+

@@ -1,0 +1,17 @@
+// Tools/veridant_terrace_print.py
+"Layer0"
+{
+    shader "shaders/complex.shader"
+    F_SPECULAR "1"
+    TextureColor "materials/veridant/terrace-v1/sprigs.png"
+    TextureNormal "materials/default/default_normal.tga"
+    TextureRoughness "[0.72 0.72 0.72 0]"
+    TextureAmbientOcclusion "materials/default/default_ao.tga"
+    g_vColorTint "[1 1 1 1]"
+    g_flMetalness "0"
+    g_flModelTintAmount "1"
+    F_ALPHA_TEST "1"
+    TextureTranslucency "materials/veridant/terrace-v1/sprigs_mask.png"
+    g_flAlphaTestReference "0.39"
+    g_flAntiAliasedEdgeStrength "1"
+}

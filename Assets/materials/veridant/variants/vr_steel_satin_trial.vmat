@@ -1,0 +1,16 @@
+// Tools/veridant_materials.py
+"Layer0"
+{
+    shader "shaders/complex.shader"
+    F_SPECULAR "1"
+    F_SCALE_NORMAL_MAP "1"
+    g_flNormalMapScaleFactor "0.22"
+    g_flRoughnessScaleFactor "0.75"
+    g_flMetalness "0.00"
+    TextureColor "materials/veridant/vr_steel_color.jpg"
+    TextureNormal "materials/veridant/vr_steel_normal.jpg"
+    TextureRoughness "materials/veridant/vr_steel_rough.png"
+    TextureAmbientOcclusion "materials/default/default_ao.tga"
+    g_vColorTint "[1.000000 1.000000 1.000000 1.000000]"
+    g_flModelTintAmount "1.0"
+}

@@ -1,0 +1,14 @@
+"Layer0"
+{
+    shader "shaders/hc1_fountain_caustics_v1.shader"
+    NormalA "materials/belltower/fountain_water_normal.png"
+    NormalB "materials/belltower/fountain_water_normal.png"
+    g_vWaterColor "[0.025 0.082 0.073]"
+    g_flAbsorptionDistance "20"
+    g_flWaterRoughness "0.06"
+    g_flReflectionStrength "0.75"
+    FountainCaustics "materials/veridant/fountain-caustics-v1/caustics.png"
+    g_flCausticsStrength "0.35"
+    g_flCausticsBrightness "5"
+    g_flCausticsScale "42"
+}

@@ -1,21 +1,15 @@
-HEADER
-{
-    Description = "Reference-derived limestone and bronze fountain crown";
-}
-FEATURES
-{
+// veridant_fountain_crown_v2: a standalone module, the whole shader for Borealis.Vulkan (docs/reference/borealis-standalone-modules.md).
+// HEADER: Description = "Reference-derived limestone and bronze fountain crown";
+
+#include "sbox/pass.slangh"
+
+Mode( Forward );
+Mode( Depth, S_MODE_DEPTH );
     #include "common/features.hlsl"
-}
-MODES
-{
-    Forward();
-    Depth( S_MODE_DEPTH );
-}
-COMMON
-{
+
     #define S_SPECULAR 1
     #include "common/shared.hlsl"
-}
+
 struct VertexInput
 {
     #include "common/vertexinput.hlsl"
@@ -24,19 +18,19 @@ struct PixelInput
 {
     #include "common/pixelinput.hlsl"
 };
-VS
-{
+#if ( PROGRAM == VFX_PROGRAM_VS )
     #include "common/vertex.hlsl"
-    PixelInput MainVs( VertexInput i ) { return FinalizeVertex( ProcessVertex( i ) ); }
-}
-PS
-{
+    [shader( "vertex" )] PixelInput MainVs( VertexInput i ) { return FinalizeVertex( ProcessVertex( i ) ); }
+
+#endif // VS
+
+#if ( PROGRAM == VFX_PROGRAM_PS )
     CreateInputTexture2D( TextureCrown, Srgb, 8, "", "_color", "Crown", Default3( .5, .5, .5 ) );
     Texture2D g_tCrown < Channel( RGB, Box( TextureCrown ), Srgb ); OutputFormat( BC7 ); SrgbRead( true ); >;
     SamplerState CrownSampler < Filter( ANISOTROPIC ); AddressU( CLAMP ); AddressV( CLAMP ); >;
     float g_flStone < Default( 0 ); Range( 0, 1 ); UiGroup( "Crown" ); >;
     #include "common/pixel.hlsl"
-    float4 MainPs( PixelInput i ) : SV_Target0
+    [shader( "pixel" )] float4 MainPs( PixelInput i ) : SV_Target0
     {
         Material m = Material::Init(i);
         float2 uv = i.vTextureCoords.xy;
@@ -58,4 +52,6 @@ PS
         m.Opacity = 1;
         return ShadingModelStandard::Shade(i, m);
     }
-}
+
+#endif // PS
+

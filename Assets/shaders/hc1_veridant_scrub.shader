@@ -1,21 +1,15 @@
-HEADER
-{
-    Description = "Veridant rolling scrub soil with broad natural variation";
-}
-FEATURES
-{
+// hc1_veridant_scrub: a standalone module, the whole shader for Borealis.Vulkan (docs/reference/borealis-standalone-modules.md).
+// HEADER: Description = "Veridant rolling scrub soil with broad natural variation";
+
+#include "sbox/pass.slangh"
+
+Mode( Forward );
+Mode( Depth, S_MODE_DEPTH );
+Mode( ToolsShadingComplexity, "tools_shading_complexity.shader" );
     #include "common/features.hlsl"
-}
-MODES
-{
-    Forward();
-    Depth( S_MODE_DEPTH );
-    ToolsShadingComplexity( "tools_shading_complexity.shader" );
-}
-COMMON
-{
+
     #include "common/shared.hlsl"
-}
+
 struct VertexInput
 {
     #include "common/vertexinput.hlsl"
@@ -24,13 +18,13 @@ struct PixelInput
 {
     #include "common/pixelinput.hlsl"
 };
-VS
-{
+#if ( PROGRAM == VFX_PROGRAM_VS )
     #include "common/vertex.hlsl"
-    PixelInput MainVs( VertexInput i ) { return FinalizeVertex( ProcessVertex( i ) ); }
-}
-PS
-{
+    [shader( "vertex" )] PixelInput MainVs( VertexInput i ) { return FinalizeVertex( ProcessVertex( i ) ); }
+
+#endif // VS
+
+#if ( PROGRAM == VFX_PROGRAM_PS )
     #include "common/utils/Material.CommonInputs.hlsl"
     CreateInputTexture2D( TextureGrass, Srgb, 8, "", "_color", "Ground", Default4( 1, 1, 1, 1 ) );
     CreateInputTexture2D( TextureSoil, Srgb, 8, "", "_color", "Ground", Default4( 1, 1, 1, 1 ) );
@@ -44,7 +38,7 @@ PS
         float2 a=floor(p), f=frac(p); f=f*f*(3-2*f);
         return lerp( lerp(ScrubHash21(a),ScrubHash21(a+float2(1,0)),f.x), lerp(ScrubHash21(a+float2(0,1)),ScrubHash21(a+float2(1,1)),f.x), f.y );
     }
-    float4 MainPs( PixelInput i ) : SV_Target0
+    [shader( "pixel" )] float4 MainPs( PixelInput i ) : SV_Target0
     {
         Material m = Material::From( i );
         float2 p = m.WorldPosition.xy;
@@ -64,4 +58,6 @@ PS
         if( DepthNormals::WantsDepthNormals() ) return DepthNormals::Output( m.Normal, m.Roughness, 1 );
         return DoAtmospherics( m.WorldPosition, m.ScreenPosition.xy, float4( color, 1 ) );
     }
-}
+
+#endif // PS
+

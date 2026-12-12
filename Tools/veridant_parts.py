@@ -135,8 +135,29 @@ def bent( a, b, bend, steps=4, rng=None, wobble=0.0 ):
 # ---------------------------------------------------------------------------------------------------------------------
 # Stairs, balustrades
 
+def stair_rail_support( m, foot, head, width, z0, z1, sides, thickness ):
+    """Solid stone cheeks carry the sloping glass channels outside the stair width."""
+    foot, head = v( *foot ), v( *head )
+    along = unit( head - foot )
+    across = np.cross( UP, along )
+    for sign, shown in zip( ( -1, 1 ), sides ):
+        if not shown:
+            continue
+        inner_a, inner_b = foot + across * sign * width / 2, head + across * sign * width / 2
+        outer_a, outer_b = inner_a + across * sign * thickness, inner_b + across * sign * thickness
+        a, b, c, d = [ point + UP * z0 for point in ( inner_a, inner_b, outer_b, outer_a ) ]
+        aa, bb = inner_a + UP * ( z0 + 7.0 ), inner_b + UP * z1
+        cc, dd = outer_b + UP * z1, outer_a + UP * ( z0 + 7.0 )
+        card( m, "vr_stone", [ a, b, bb, aa ], -across * sign )
+        card( m, "vr_stone", [ d, dd, cc, c ], across * sign )
+        card( m, "vr_stone", [ a, aa, dd, d ], -along )
+        card( m, "vr_stone", [ b, c, cc, bb ], along )
+        card( m, "vr_stone_light", [ aa, bb, cc, dd ], UP )
+        card( m, "vr_stone", [ a, d, c, b ], -UP )
+
+
 def stone_stair( m, foot, head, width, z0, z1, tread="vr_stone_light", riser="vr_stone", side="vr_stone", led=True,
-                 sides=( True, True ), surface=STONE, going=11.0, name="stair", closed=False ):
+                 sides=( True, True ), surface=STONE, going=11.0, name="stair", closed=False, rail_support=0.0 ):
     """ A straight flight of solid stone steps from foot (plan: the bottom nosing's middle) to head (the top nosing's
     middle), width across. Each tread overhangs its riser by an inch with a warm LED strip under the nosing. One wedge
     hull carries walking. sides: which ends of the steps are drawn (False where they butt a wall).
@@ -178,6 +199,8 @@ def stone_stair( m, foot, head, width, z0, z1, tread="vr_stone_light", riser="vr
     lo = [ foot - s - d * 2 + UP * z0, foot + s - d * 2 + UP * z0, head - s + UP * z0, head + s + UP * z0 ]
     hi = [ head - s + d * 1 + UP * z1, head + s + d * 1 + UP * z1, foot - s - d * 2 + UP * ( z0 + 0.5 ), foot + s - d * 2 + UP * ( z0 + 0.5 ) ]
     m.hull( lo + hi + [ head - s + d + UP * z0, head + s + d + UP * z0 ], surface )
+    if rail_support:
+        stair_rail_support( m, foot, head, width, z0, z1, sides, rail_support )
     return rise
 
 
@@ -206,6 +229,9 @@ def glass_rail( m, pts, z, height=42.0, clip_to=72.0, name="glass rail", panel=4
             card( m, "vr_steel", [ a + o + UP * za, b + o + UP * zb, b + o + UP * ( zb + 4 ), a + o + UP * ( za + 4 ) ], o )
         card( m, "vr_steel", [ a - side * 1.6 + UP * ( za + 4 ), b - side * 1.6 + UP * ( zb + 4 ), b + side * 1.6 + UP * ( zb + 4 ),
                                a + side * 1.6 + UP * ( za + 4 ) ], UP )
+        for end, floor_z, outward in ( ( a, za, -d ), ( b, zb, d ) ):
+            card( m, "vr_steel", [ end - side * 1.6 + UP * floor_z, end + side * 1.6 + UP * floor_z,
+                                   end + side * 1.6 + UP * ( floor_z + 4 ), end - side * 1.6 + UP * ( floor_z + 4 ) ], outward )
         count = max( 1, int( round( L / panel ) ) )
         for i in range( count ):
             f0, f1 = i / count, ( i + 1 ) / count
@@ -218,7 +244,7 @@ def glass_rail( m, pts, z, height=42.0, clip_to=72.0, name="glass rail", panel=4
                 card( m, "vr_glass_clear", [ p0 + o + UP * ( z_0 + 3 ), p1 + o + UP * ( z_1 + 3 ), p1 + o + UP * ( z_1 + height - 1.5 ),
                                              p0 + o + UP * ( z_0 + height - 1.5 ) ], o )
         if cap:
-            rod( m, a + UP * ( za + height - 0.6 ), b + UP * ( zb + height - 0.6 ), 1.0, "vr_steel", 6 )
+            rod( m, a + UP * ( za + height - 0.6 ), b + UP * ( zb + height - 0.6 ), 1.0, "vr_steel", 6, caps=True )
         if clip_to is not None:
             clip( name, a, b, min( za, zb ), max( za, zb ) + clip_to )
 
@@ -289,7 +315,9 @@ def _rail( m, pts, z, height, clip_to, name, slope, style ):
             m.beam( A + UP * ( height - 1.5 ), B + UP * ( height - 1.5 ), ( 3.0, 3.0 ), "vr_steel" )
             m.beam( A + UP * 7, B + UP * 7, ( 2.0, 2.0 ), "vr_steel" )
         else:
-            rod( m, A + UP * ( height - 0.8 ), B + UP * ( height - 0.8 ), 0.85, "vr_steel", 6 )
+            rail_axis = unit( B - A )
+            rod( m, A + UP * ( height - 0.8 ) - rail_axis * 0.95,
+                 B + UP * ( height - 0.8 ) + rail_axis * 0.95, 0.85, "vr_steel", 6, caps=True )
             rod( m, A + UP * ( height * 0.52 ), B + UP * ( height * 0.52 ), 0.45, "vr_steel", 5 )
         posts = max( 1, int( math.ceil( L / spacing ) ) )
         for i in range( posts + 1 ):
@@ -753,19 +781,25 @@ def boulder( m, c, r, seed=0, squash=0.62, paint="vr_rock", surface=STONE, sink=
         m.hull( pts, surface )
 
 
-def umbrella_closed( m, base, h=110.0, paint="vr_umbrella", z0=0.0 ):
+def umbrella_closed( m, base, h=110.0, paint="vr_umbrella", z0=0.0, table_mounted=False ):
     """ A furled market umbrella on its weighted base: the pole, the canopy wrapped round its ribs (widest a third of
     the way down from the top, tapering to the runner), a finial. """
     b = v( base[0], base[1], z0 )
-    P.cylinder( m, ( b[0], b[1] ), 11, z0, z0 + 3, "vr_steel", 14, top="vr_steel", surface=METAL )
-    P.cylinder( m, ( b[0], b[1] ), 1.2, z0 + 3, z0 + h, "vr_steel", 8 )
+    hardware_scale = .5 if table_mounted else 1.0
+    if table_mounted:
+        P.lathe(m,(b[0],b[1]),[(.6,z0+29.5),(.95,z0+29.5),(1,z0+29.65),
+                (.925,z0+29.825),(.6,z0+29.825)],"vr_steel",32)
+    else:
+        P.cylinder( m, ( b[0], b[1] ), 11, z0, z0 + 3, "vr_steel", 14, top="vr_steel", surface=METAL )
+    P.cylinder( m, ( b[0], b[1] ), 1.2*hardware_scale, z0 + (29.5 if table_mounted else 3), z0 + h, "vr_steel", 8 )
     top = z0 + h
-    if tuple(base)==(30,470) and h==182 and z0==128 and paint=="vr_umbrella":
+    if (table_mounted or h==182) and z0==128 and paint=="vr_umbrella":
         from veridant_umbrella_cloth import build_into
-        build_into(m,base,h,z0)
-        P.cylinder(m,(b[0],b[1]),.9,top,top+5,"vr_steel",6,top="vr_steel")
-        P.lathe(m,b,[(1.6,top+5),(1.8,top+7),(0.,top+10)],"vr_steel",8)
-        m.collision_box((b[0]-9,b[1]-9,z0),(b[0]+9,b[1]+9,z0+3),METAL)
+        build_into(m,base,h,z0,scale=hardware_scale)
+        P.cylinder(m,(b[0],b[1]),.9*hardware_scale,top,top+5*hardware_scale,"vr_steel",6,top="vr_steel")
+        P.lathe(m,b,[(1.6*hardware_scale,top+5*hardware_scale),(1.8*hardware_scale,top+7*hardware_scale),(0.,top+10*hardware_scale)],"vr_steel",8)
+        if not table_mounted:
+            m.collision_box((b[0]-9,b[1]-9,z0),(b[0]+9,b[1]+9,z0+3),METAL)
         return
     # The canopy, top to bottom: ( radius, z ). Its eight panels hang in pleats between the ribs, the rib tips poking
     # out at the bottom.

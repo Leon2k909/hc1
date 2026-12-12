@@ -1,21 +1,15 @@
-HEADER
-{
-    Description = "Veridant shallow reflecting water with filtered ripples and depth-correct refraction";
-}
-FEATURES
-{
+// hc1_veridant_pool_v2: a standalone module, the whole shader for Borealis.Vulkan (docs/reference/borealis-standalone-modules.md).
+// HEADER: Description = "Veridant shallow reflecting water with filtered ripples and depth-correct refraction";
+
+#include "sbox/pass.slangh"
+
+Mode( Forward );
     #include "common/features.hlsl"
-}
-MODES
-{
-    Forward();
-}
-COMMON
-{
+
     #define S_SPECULAR 1
     #define S_TRANSLUCENT 1
     #include "common/shared.hlsl"
-}
+
 struct VertexInput
 {
     #include "common/vertexinput.hlsl"
@@ -24,13 +18,13 @@ struct PixelInput
 {
     #include "common/pixelinput.hlsl"
 };
-VS
-{
+#if ( PROGRAM == VFX_PROGRAM_VS )
     #include "common/vertex.hlsl"
-    PixelInput MainVs(VertexInput input) { return FinalizeVertex(ProcessVertex(input)); }
-}
-PS
-{
+    [shader( "vertex" )] PixelInput MainVs(VertexInput input) { return FinalizeVertex(ProcessVertex(input)); }
+
+#endif // VS
+
+#if ( PROGRAM == VFX_PROGRAM_PS )
     #define BLEND_MODE_ALREADY_SET 1
     #define DEPTH_STATE_ALREADY_SET 1
     #include "common/pixel.hlsl"
@@ -56,7 +50,7 @@ PS
     float g_flWaterRoughness < Default(.065); Range(.04,.4); UiGroup("Water"); >;
     float g_flReflectionStrength < Default(.10); Range(0,1); UiGroup("Water"); >;
 
-    float4 MainPs(PixelInput input) : SV_Target0
+    [shader( "pixel" )] float4 MainPs(PixelInput input) : SV_Target0
     {
         Material water = Material::Init(input);
         float3 world = water.WorldPosition;
@@ -115,4 +109,6 @@ PS
         colour.a *= contact;
         return colour;
     }
-}
+
+#endif // PS
+

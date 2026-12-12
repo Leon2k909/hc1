@@ -1,21 +1,15 @@
-HEADER
-{
-    Description = "Veridant rolling scrub soil with broad natural variation";
-}
-FEATURES
-{
+// hc1_veridant_scrub_v3: a standalone module, the whole shader for Borealis.Vulkan (docs/reference/borealis-standalone-modules.md).
+// HEADER: Description = "Veridant rolling scrub soil with broad natural variation";
+
+#include "sbox/pass.slangh"
+
+Mode( Forward );
+Mode( Depth, S_MODE_DEPTH );
+Mode( ToolsShadingComplexity, "tools_shading_complexity.shader" );
     #include "common/features.hlsl"
-}
-MODES
-{
-    Forward();
-    Depth( S_MODE_DEPTH );
-    ToolsShadingComplexity( "tools_shading_complexity.shader" );
-}
-COMMON
-{
+
     #include "common/shared.hlsl"
-}
+
 struct VertexInput
 {
     #include "common/vertexinput.hlsl"
@@ -24,13 +18,13 @@ struct PixelInput
 {
     #include "common/pixelinput.hlsl"
 };
-VS
-{
+#if ( PROGRAM == VFX_PROGRAM_VS )
     #include "common/vertex.hlsl"
-    PixelInput MainVs( VertexInput i ) { return FinalizeVertex( ProcessVertex( i ) ); }
-}
-PS
-{
+    [shader( "vertex" )] PixelInput MainVs( VertexInput i ) { return FinalizeVertex( ProcessVertex( i ) ); }
+
+#endif // VS
+
+#if ( PROGRAM == VFX_PROGRAM_PS )
     #include "common/pixel.hlsl"
     #if ( S_MODE_DEPTH == 0 )
         RenderState( DepthFunc, EQUAL );
@@ -44,7 +38,7 @@ PS
     #if ( S_MODE_DEPTH == 0 )
         [earlydepthstencil]
     #endif
-    float4 MainPs( PixelInput i ) : SV_Target0
+    [shader( "pixel" )] float4 MainPs( PixelInput i ) : SV_Target0
     {
         Material m = Material::Init( i );
         m.Normal = normalize(i.vNormalWs.xyz);
@@ -60,4 +54,6 @@ PS
         m.Metalness = 0;
         return ShadingModelStandard::Shade(i,m);
     }
-}
+
+#endif // PS
+

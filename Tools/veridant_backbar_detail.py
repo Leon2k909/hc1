@@ -13,6 +13,7 @@ from PIL import Image, ImageDraw, ImageFont
 from scipy.ndimage import gaussian_filter
 import map_kit as K
 import riverdale_parts as P
+import veridant_backbar_bottles as PhotorealBottles
 
 ROOT = Path(__file__).resolve().parents[1]
 PREFIX = 'materials/veridant/backbar-v2'
@@ -20,18 +21,19 @@ NAMES = ('walnut', 'walnut_dark', 'brass', 'steel', 'glass_green', 'glass_amber'
          'glass_clear', 'liquid_red', 'liquid_amber', 'foil_dark', 'foil_gold',
          'foil_red', 'labels', 'backing', 'led', 'cork')
 MATERIALS = {f'vr_backbar_{n}': f'{PREFIX}/{n}.vmat' for n in NAMES}
+MATERIALS.update(PhotorealBottles.MATERIALS)
 X = np.array((1., 0., 0.)); Y = np.array((0., 1., 0.)); Z = np.array((0., 0., 1.))
 
 # Height, half-width, rounded-square exponent, glass, cap and label.
 FAMILIES = (
     (12.0, 1.36, 2., 'green', 'dark', 0),    # Bordeaux
     (11.4, 1.48, 2., 'green', 'gold', 1),    # broad Burgundy
-    (9.7, 1.61, 4.6, 'clear', 'dark', 2),   # square botanical gin
-    (9.1, 1.64, 4., 'clear', 'gold', 3),    # bourbon flask
+    (9.7, 1.61, 3.6, 'clear', 'dark', 2),   # rounded-square botanical gin
+    (9.1, 1.64, 3.2, 'clear', 'gold', 3),  # bourbon flask
     (11.6, 1.32, 2., 'amber', 'dark', 4),   # tall rum
     (10.8, 1.42, 2., 'amber', 'red', 5),    # aperitivo
     (8.5, 1.66, 2., 'green', 'gold', 6),    # squat liqueur
-    (8.9, 1.66, 5., 'clear', 'dark', 7),    # cut shoulder decanter
+    (8.9, 1.66, 3.8, 'clear', 'dark', 7),   # cut shoulder decanter
 )
 
 
@@ -138,44 +140,7 @@ def label(m, centre, radius, exponent, yaw, low, high, tile, neck=False):
 
 
 def bottle(m,u,d,z,rng,family,scale=1.,yaw=None):
-    h,r,exponent,glass,cap,tile = FAMILIES[family]
-    h *= scale; r *= scale
-    yaw = rng.uniform(-.27,.27) if yaw is None else yaw
-    shoulder = (.67,.53,.64,.59,.66,.70,.49,.58)[family]
-    neck = (.31,.32,.36,.39,.30,.31,.40,.43)[family]
-    # Curved heels and distinct shoulders, with enough rings to retain a smooth
-    # highlight at close range without over-tessellating hidden liquid surfaces.
-    prof = [(0,r*.83),(.08,r*.94),(.20,r*.995),(.38,r),
-            (h*shoulder-.28,r),(h*shoulder,r*.995),
-            (h*(shoulder+.048),r*.94),(h*(shoulder+.094),r*.78),
-            (h*(shoulder+.134),r*.53),(h*(shoulder+.16),r*neck*1.08),
-            (h-.9,r*neck),(h-.38,r*neck),(h-.30,r*neck*1.15),
-            (h-.19,r*neck*1.15)]
-    assert all(b[0] > a[0] for a,b in zip(prof,prof[1:])),family
-    vessel(m,(u,d,z),prof,'vr_backbar_glass_'+glass,exponent=exponent,yaw=yaw)
-    # Thick optical heel and the shoulder's glass thickness can be read around
-    # the fill. Liquid has a shallow meniscus instead of an opaque painted core.
-    if family not in (2,6):
-        fill = h*rng.uniform(.60,.66)
-        liquid = 'red' if family in (0,1,5) else 'amber'
-        fill_radius=float(np.interp(fill,[p[0] for p in prof],[p[1] for p in prof]))-.09
-        liquid_profile=[(hh,rr-.09) for hh,rr in prof if .20<=hh<fill-.10]
-        liquid_profile += [(fill-.025,fill_radius),(fill,fill_radius-.025)]
-        vessel(m,(u,d,z),liquid_profile,'vr_backbar_liquid_'+liquid,
-               exponent=exponent,sides=24,yaw=yaw)
-    nr = r*neck*1.16
-    foil_bottom = h-(1.27 if family in (0,1) else .69)
-    vessel(m,(u,d,z),[(foil_bottom,nr*.97),(foil_bottom+.07,nr),
-           (h-.05,nr),(h,nr*.92)],'vr_backbar_foil_'+cap,sides=24)
-    # Rolled cap and tamper seal, very small real geometry.
-    vessel(m,(u,d,z),[(h-.21,nr*1.012),(h-.17,nr*1.012)],'vr_backbar_brass',sides=24)
-    if family == 7:
-        vessel(m,(u,d,z),[(h-.02,nr*.87),(h+.15,nr*.80),(h+.39,nr*.90),
-               (h+.47,nr*.82)],'vr_backbar_cork',sides=20)
-    label(m,(u,d,z),r,exponent,yaw,h*.19,h*(.52 if family not in (1,6) else .45),tile)
-    if family in (0,1,4):
-        label(m,(u,d,z),nr*.88,2.,yaw,h-1.7,h-1.30,8+family%4,neck=True)
-    return h
+    return PhotorealBottles.bottle(m,u,d,z,rng,family,FAMILIES[family][0]*scale,yaw)
 
 
 def glass(m,u,d,z,kind='rocks'):
@@ -383,9 +348,9 @@ def label_atlas(out):
     sans=lambda s:ImageFont.truetype('C:/Windows/Fonts/arial.ttf',s)
     titles=('ALTO','COSTA','JUNIPER','AMBRE','SALVO','ROSSO','VERDE','NO. 8',
             'RISERVA','VIGNETO','EST. 1924','BARREL 12','VERIDANT','RIVA','MORA','SOLERA')
-    palettes=[((225,215,187),(62,39,40)),((34,48,62),(217,202,163)),
+    palettes=[((48,25,30),(211,194,153)),((34,48,62),(217,202,163)),
               ((214,221,204),(34,60,48)),((30,39,38),(200,161,91)),
-              ((219,208,176),(65,42,30)),((113,30,34),(226,209,167)),
+              ((61,39,26),(211,187,137)),((113,30,34),(226,209,167)),
               ((226,216,184),(49,74,43)),((26,36,46),(215,180,108))]
     gold=(176,137,66)
     for tile,title in enumerate(titles):
@@ -449,15 +414,15 @@ def write_materials(directory):
     colours={'walnut':(1.,1.,1.),'walnut_dark':(.72,.72,.68),'brass':(1.,1.,1.),
              'steel':(.63,.66,.68),'foil_dark':(.050,.055,.047),'foil_gold':(.66,.47,.20),
              'foil_red':(.28,.035,.032),'backing':(.13,.17,.15),'cork':(.32,.23,.13)}
-    glass={'glass_green':(.61,.74,.42),'glass_amber':(.86,.67,.39),'glass_clear':(.94,.96,.94),
-           'liquid_red':(.54,.23,.16),'liquid_amber':(.82,.57,.25)}
+    glass={'glass_green':(.37,.46,.22),'glass_amber':(.64,.40,.17),'glass_clear':(.88,.93,.90),
+           'liquid_red':(.21,.055,.035),'liquid_amber':(.55,.28,.075)}
     for name in NAMES:
         if name in glass:
             tint=glass[name]
             text=('// Tools/veridant_backbar_detail.py\n"Layer0"\n{\n    shader "shaders/glass.shader"\n'
-                  '    F_GLASS_QUALITY "2"\n    g_bFogEnabled "1"\n    g_flBlurAmount "0.02"\n'
-                  f'    g_flRefractionStrength "{1.012 if name.startswith("glass") else 1.002}"\n'
-                  '    AlbedoAbsorption "0.20"\n    g_flTintColor "[1 1 1 0]"\n'
+                  '    F_GLASS_QUALITY "2"\n    g_bFogEnabled "1"\n    g_flBlurAmount "0.005"\n'
+                  f'    g_flRefractionStrength "{1.025 if name.startswith("glass") else 1.002}"\n'
+                  '    AlbedoAbsorption "0.45"\n    g_flTintColor "[1 1 1 0]"\n'
                   f'    TextureColor "[{tint[0]} {tint[1]} {tint[2]} 0]"\n'
                   f'    TextureNormal "{PREFIX}/flat_normal.png"\n    TextureRoughness "{PREFIX}/glass_rough.png"\n'
                   '    TextureMetalness "[0 0 0 0]"\n    TextureAmbientOcclusion "[1 1 1 0]"\n'
@@ -467,7 +432,7 @@ def write_materials(directory):
             colour=f'{PREFIX}/walnut_color.png' if wood else f'{PREFIX}/labels_color.png' if name=='labels' else f'{PREFIX}/brass_color.png' if name=='brass' else 'materials/default/default_color.tga'
             normal=f'{PREFIX}/walnut_normal.png' if wood else f'{PREFIX}/flat_normal.png'
             rough=f'{PREFIX}/walnut_rough.png' if wood else f'{PREFIX}/labels_rough.png' if name=='labels' else f'{PREFIX}/brass_rough.png' if name=='brass' else f'{PREFIX}/steel_rough.png' if name=='steel' else f'{PREFIX}/foil_rough.png' if name.startswith('foil') else f'{PREFIX}/backing_rough.png'
-            tint=colours.get(name,(1.,1.,1.))
+            tint=colours.get(name,(.90,.88,.84) if name=='labels' else (1.,1.,1.))
             metal=f'{PREFIX}/labels_metal.png' if name=='labels' else '[0.88 0.88 0.88 0]' if name in ('brass','steel') else '[0.4 0.4 0.4 0]' if name.startswith('foil') else '[0 0 0 0]'
             scalar_metal=.88 if name in ('brass','steel') else .4 if name.startswith('foil') else 0
             illum=('    F_SELF_ILLUM "1"\n    TextureSelfIllumMask "[1 1 1 0]"\n'
@@ -479,3 +444,4 @@ def write_materials(directory):
                   '    TextureAmbientOcclusion "materials/default/default_ao.tga"\n'
                   f'    g_vColorTint "[{tint[0]} {tint[1]} {tint[2]} 1]"\n    g_flModelTintAmount "1"\n}}\n')
         (out/f'{name}.vmat').write_text(text)
+    PhotorealBottles.write_materials(out.parent/'photoreal-bottles')

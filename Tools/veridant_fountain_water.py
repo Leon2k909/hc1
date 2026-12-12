@@ -4,7 +4,7 @@ import numpy as np
 
 def ring(m,paint,z):
     for a,b in zip(np.linspace(0,math.tau,129),np.linspace(0,math.tau,129)[1:]):
-        pts=[np.array((1600+r*math.cos(t),150+r*math.sin(t),z)) for r,t in ((10.05,a),(83.65,a),(83.65,b),(10.05,b))]
+        pts=[np.array((1350+r*math.cos(t),140+r*math.sin(t),z)) for r,t in ((10.05,a),(83.65,a),(83.65,b),(10.05,b))]
         m.polygon(paint,pts,normal=np.array((0,0,1.)))
 
 def build_into(liner,water):

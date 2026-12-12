@@ -1,0 +1,15 @@
+// Poly Haven Wine Bottles 01, CC0-1.0
+"Layer0"
+{
+    shader "shaders/complex.shader"
+    F_SPECULAR "1"
+    g_vColorTint "[0.78 0.75 0.68 1]"
+    g_flModelTintAmount "1"
+    F_ALPHA_TEST "1"
+    TextureTranslucency "materials/veridant/photoreal-bottles/wine_bottles_01_label_ftero_vinea_02_alpha_2k.png"
+    TextureColor "materials/veridant/photoreal-bottles/wine_bottles_01_label_ftero_vinea_02_diff_2k.jpg"
+    TextureNormal "materials/veridant/photoreal-bottles/ftero_vinea_01_normal.png"
+    TextureRoughness "materials/veridant/photoreal-bottles/ftero_vinea_01_rough.png"
+    TextureMetalness "materials/veridant/photoreal-bottles/ftero_vinea_01_metal.png"
+    TextureAmbientOcclusion "materials/veridant/photoreal-bottles/ftero_vinea_01_ao.png"
+}

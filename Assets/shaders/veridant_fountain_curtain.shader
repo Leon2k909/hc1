@@ -1,21 +1,15 @@
-HEADER
-{
-    Description = "Thin fountain curtain with accelerating rivulets and perforated edges";
-}
-FEATURES
-{
+// veridant_fountain_curtain: a standalone module, the whole shader for Borealis.Vulkan (docs/reference/borealis-standalone-modules.md).
+// HEADER: Description = "Thin fountain curtain with accelerating rivulets and perforated edges";
+
+#include "sbox/pass.slangh"
+
+Mode( Forward );
     #include "common/features.hlsl"
-}
-MODES
-{
-    Forward();
-}
-COMMON
-{
+
     #define S_SPECULAR 1
     #include "common/shared.hlsl"
     float g_flParcelMotion < Default(0); Range(0, 1); UiGroup("Water"); >;
-}
+
 struct VertexInput
 {
     #include "common/vertexinput.hlsl"
@@ -24,10 +18,9 @@ struct PixelInput
 {
     #include "common/pixelinput.hlsl"
 };
-VS
-{
+#if ( PROGRAM == VFX_PROGRAM_VS )
     #include "common/vertex.hlsl"
-    PixelInput MainVs( VertexInput i )
+    [shader( "vertex" )] PixelInput MainVs( VertexInput i )
     {
         if (g_flParcelMotion > .5)
         {
@@ -43,9 +36,10 @@ VS
         }
         return FinalizeVertex( ProcessVertex( i ) );
     }
-}
-PS
-{
+
+#endif // VS
+
+#if ( PROGRAM == VFX_PROGRAM_PS )
     #define S_TRANSLUCENT 1
     #define BLEND_MODE_ALREADY_SET 1
     RenderState( BlendEnable, true );
@@ -66,7 +60,7 @@ PS
         return lerp(lerp(n.x, n.y, f.x), lerp(n.z, n.w, f.x), f.y);
     }
 
-    float4 MainPs( PixelInput i ) : SV_Target0
+    [shader( "pixel" )] float4 MainPs( PixelInput i ) : SV_Target0
     {
         Material m = Material::Init(i);
         float2 uv = i.vTextureCoords.xy;
@@ -102,4 +96,6 @@ PS
         lit.rgb /= 1 + max(0, luminance - .18) * 2.1 * max(g_flFullSheet, g_flParcelMotion);
         return lit;
     }
-}
+
+#endif // PS
+

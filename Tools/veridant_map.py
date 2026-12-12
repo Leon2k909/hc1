@@ -49,7 +49,17 @@ import veridant_parts as P
 import veridant_planter_bushes as PlanterBushes
 import veridant_courtyard_olive as CourtyardTree
 import veridant_sofas as Sofas
+import veridant_waiting_area as WaitingArea
+import veridant_lobby_bins as LobbyBins
+import veridant_lawn_sprinklers as LawnSprinklers
+import veridant_east_corner_planting as EastCornerPlanting
+import veridant_colonnade_end_closure as ColonnadeEndClosure
+import veridant_gap_closures as GapClosures
 import veridant_reception_doors as ReceptionDoors
+import veridant_promenade_bins as PromenadeBins
+import veridant_fire_points as FirePoints
+import veridant_cafe_service as CafeService
+import veridant_ceiling_details as CeilingDetails
 from riverdale_parts import v, unit, card, box, obox, rod, UP
 
 STONE, METAL, WOOD, PLASTIC, GLASS, FABRIC = "default", "metal", "wood", "plastic", "glass", "fabric"
@@ -110,7 +120,7 @@ POOL_KERB = 18.0
 WATER_Z = 13.0
 DECK = ( -200.0, 560.0, -320.0, -200.0, 16.0 )
 PYLON = ( 110.0, 140.0, 96.0, 196.0, 170.0 )
-PLANTER = ( 220.0, 316.0, 202.0, 276.0 )
+PLANTER = ( 400.0, 496.0, 202.0, 276.0 )
 STAIR = ( 220.0, 380.0, 280.0, 467.0 )   # e0, e1, foot n, head n: the grand stair, up to the north terrace (128)
 EAST_A = ( 760.0, 1200.0, -420.0, 280.0 )
 EAST_B = ( 380.0, 1200.0, 280.0, 760.0 )
@@ -129,6 +139,30 @@ PROM_LANDING = ( -840.0, -720.0, 527.0, 640.0 )
 PROM = ( -1750.0, -720.0, -1350.0, 1000.0 )
 GARDEN_S = ( -720.0, 1900.0, -1350.0, -700.0 )
 
+# Roots sit within lawn strips, clear of hedges and gravel routes.
+GARDEN_OLIVE_ROOTS = {
+    0: (1600, -1295),
+    1: (500, -1025),
+    3: (1780, -1295),
+    4: (1780, -1025),
+    6: (-80, -1295),
+    9: (740, -1025),
+    11: (1140, -1025),
+    12: (1040, -1295),
+    13: (380, -1025),
+    14: (1010, -1025),
+    15: (-360, -1025),
+    18: (-180, -1025),
+    19: (900, -1295),
+    21: (875, -1025),
+    22: (1460, -1025),
+    23: (1600, -1025),
+    24: (1160, -1295),
+    25: (740, -1295),
+    26: (-540, -1025),
+}
+
+
 # The reference picture's camera: on the east terrace behind its glass, looking west over the courtyard.
 HERO = ( ( 801.0, -40.0, 256.0 ), 90.0, -9.6, 74.0 )    # eye (plan), yaw (world: 90 is west), pitch, horizontal fov
 
@@ -143,6 +177,8 @@ UNKNOWN = set()
 
 def configure( model ):
     for paint in list( model.polygons ):
+        if paint.startswith('materials/') and paint in model.material_overrides:
+            continue
         if paint.startswith('rhp_') and paint in model.material_overrides:
             continue
         if paint == 'vr_gallery_art' and paint in model.material_overrides:
@@ -260,7 +296,7 @@ def glazing( m, g, axis, at, r0, r1, z0, z1, out, mullion=46.0, transom=None, fr
         lo, hi = np.minimum( a, b ), np.maximum( a, b )
         box( m, lo[0], hi[0], lo[1], hi[1], lo[2], hi[2], frame )
     for z in ( z0, z1 ) + ( ( transom, ) if transom else () ):
-        a, b = pt( r0, z - 1.0, -1.5 ), pt( r1, z + 1.0, 1.5 )
+        a, b = pt( r0 - 1.0, z - 1.0, -1.5 ), pt( r1 + 1.0, z + 1.0, 1.5 )
         lo, hi = np.minimum( a, b ), np.maximum( a, b )
         box( m, lo[0], hi[0], lo[1], hi[1], lo[2], hi[2], frame )
     for sg in ( -1, 1 ):
@@ -325,15 +361,8 @@ def lounge( m, g ):
     ceiling( m, e0 + T, e1 - T, n0 + T, n1 - T, top - 16.1 )
     # The east face's glazing upstairs (the gallery seen from the courtyard), the fins downstairs.
     glazing( m, g, "n", e1 - T / 2, -316.0, -200.0, 136, 246, 1, mullion=40 )
-    # Keep the timber slats and lit backing entirely outside the courtyard door's clear opening.
-    # Checking slat centres alone leaves the edge slats projecting into the doorway.
-    door_lo, door_hi = -300.0, -200.0
-    for n in np.arange( -316.0, -196.0, 7.0 ):
-        if n + 4.0 > door_lo and n - 4.0 < door_hi:
-            continue
-        obox( m, ( e1 + 4, n, 56 ), ( 0, 1 ), ( 2.2, 8.0, 112 ), "vr_timber" )
-    for a, b in ( ( -320.0, door_lo ), ( door_hi, -196.0 ) ):
-        box( m, e1 + 0.1, e1 + 0.6, a, b, 2, 108, "vr_window_lit" )
+    # Retain the north-jamb lit return after removing the south-jamb timber feature.
+    box( m, e1 + 0.1, e1 + 0.6, -200.0, -196.0, 2, 108, "vr_window_lit" )
     # The other faces' windows glazed.
     for axis, at, r0, r1, z0, z1, out in ( ( "n", e0 - 0.5, -330.0, -210.0, 140, 236, -1 ), ( "n", e0 - 0.5, -530.0, -410.0, 140, 236, -1 ),
                                            ( "e", n0 - 0.5, -400.0, -260.0, 140, 236, -1 ), ( "e", n0 - 0.5, -670.0, -530.0, 140, 236, -1 ),
@@ -390,21 +419,26 @@ def cafe( m, g ):
     ceiling( m, f, e1, n0, n1, 111.9, "vr_soffit" )
     # The colonnade's piers along its edge.
     for n in ( -170.0, -60.0, 50.0, 160.0 ):
-        solid( m, e1 - 18, e1 - 2, n - 9, n + 9, 0, 112, "vr_stone" )
-        P.wall_washer( m, f"Colonnade lamp {n}", ( e1 - 2, n, 80.0 ), ( 1, 0 ), 180, size=( 6.0, 4.0 ), rise=-10 )
+        if n == 160.0:
+            solid( m, e1 - 18, e1, 182, 216, 0, 112, "vr_stone" )
+            lamp_e, lamp_n = e1, 191
+        else:
+            solid( m, e1 - 18, e1 - 2, n - 9, n + 9, 0, 112, "vr_stone" )
+            lamp_e, lamp_n = e1 - 2, n
+        P.wall_washer( m, f"Colonnade lamp {n}", ( lamp_e, lamp_n, 80.0 ), ( 1, 0 ), 180, size=( 6.0, 4.0 ), rise=-10 )
     floor( m, f, e1, n0, n1, L0 + 0.1, "vr_floor" )
     # Inside: the counter and its back bar, tables, pendant lights, the olive in its planter by the glass.
     P.bar_counter( m, ( e0 + 90, -120.0 ), ( e0 + 120, 120.0 ), L0, front="+e" )
     shelves_beside_doors( m, ( e0 + T, -120.0 ), ( e0 + T + 12, 120.0 ), L0, CAFE_WEST_DOORS )
-    for k, ( e, n ) in enumerate( ( ( -520, -100 ), ( -520, 40 ), ( -400, -120 ), ( -400, 20 ), ( -400, 140 ), ( -520, 150 ) ) ):
-        P.cafe_table( m, ( e, n ), L0, 2 + k % 2, seed=k )
+    from veridant_cafe_seating import build_into as cafe_seating
+    cafe_seating(m)
     for k, ( e, n ) in enumerate( ( ( -560, -80 ), ( -560, 80 ), ( -400, -60 ), ( -400, 100 ) ) ):
         P.downlight( m, f"Cafe light {k}", ( e, n, 112 ), 280, shadows=( k == 1 ) )
     # The olive in a bed of black cubes in the colonnade (the picture's, between the doors).
     m.collision_box((-254,-11,0),(-212,36,24),STONE)
     from veridant_colonnade_planter import build_into as colonnade_planter
     colonnade_planter(m,(-225,20))
-    P.olive( m, ( -233, 12.5, 20.5 ), 96, seed=7, spread=0.8 )
+    # Detailed standalone colonnade olive is placed in write_scene.
     P.uplight( m, "Colonnade olive uplight", ( -244, -1, 22.1 ), 200 )
 
 
@@ -413,17 +447,17 @@ def roof_terrace( m, g, foliage ):
     terrace north of it at the same level, on a solid podium, with the flag, olives in planters and the steps up to
     the north terrace. """
     e0, e1, n0, n1 = CAFE
-    # The kiosk: a stone block with two lamps over its door, a dark cabinet beside it.
-    k0, k1, kn0, kn1 = -460.0, -320.0, -90.0, 70.0
-    solid( m, k0, k1, kn0, kn1, L1, L1 + 84, "vr_stone" )
-    solid( m, k0 - 4, k1 + 4, kn0 - 4, kn1 + 4, L1 + 84, L1 + 90, "vr_stone_dark" )
-    for n in ( -50.0, 30.0 ):
-        P.wall_washer( m, f"Kiosk lamp {n}", ( k1, n, L1 + 70 ), ( 1, 0 ), 220, size=( 7.0, 4.0 ), rise=-14 )
+    # Utility building sits on gravel beyond the east combat boundary.
+    k0, k1, kn0, kn1 = 1980.0, 2120.0, -1280.0, -1120.0
+    solid( m, k0, k1, kn0, kn1, 0, 84, "vr_stone" )
+    solid( m, k0 - 4, k1 + 4, kn0 - 4, kn1 + 4, 84, 90, "vr_stone_dark" )
+    for n in ( -1240.0, -1160.0 ):
+        P.wall_washer( m, f"Kiosk lamp {n}", ( k1, n, 70 ), ( 1, 0 ), 220, size=( 7.0, 4.0 ), rise=-14 )
     from veridant_kiosk_service_door import build_into as kiosk_service_door
-    kiosk_service_door(m,(k1+.2,-10),L1)
-    m.collision_box((-300,100,L1),(-270,160,L1+60),METAL)
+    kiosk_service_door(m,(k1+.2,-1200),0)
+    m.collision_box((2020,-1119.5,0),(2080,-1089.5,60),METAL)
     from veridant_kiosk_cabinet import build_into as kiosk_cabinet
-    kiosk_cabinet(m,(-285,130),L1)
+    kiosk_cabinet(m,(2050,-1104.5),0,turned=True)
     for k, n in enumerate( ( -150.0, -110.0 ) ):
         P.lounger( m, ( -560, n ), ( 1, 0 ), L1 )
     # The balustrade along the colonnade's edge and the sea side.
@@ -462,14 +496,15 @@ def ops( m, g, foliage ):
     e0, e1, n0, n1 = OPS
     face = OPS_FACE
     # Ground floor (the hall) 0..112 under the whole footprint, its doors.
-    wall( m, "e", ( e0, e1 ), ( n1 - T, n1 ), ( 0, 112 ), "+n", [ ( 320.0, 80.0, 0, 100 ), ( 60.0, 120.0, 30, 96 ), ( 620.0, 100.0, 30, 96 ) ] )
+    # Courtyard stair backs onto solid masonry, clear of the remaining hall window.
+    wall( m, "e", ( e0, e1 ), ( n1 - T, n1 ), ( 0, 112 ), "+n", [ ( 320.0, 80.0, 0, 100 ), ( 60.0, 120.0, 30, 96 ) ] )
     wall( m, "e", ( e0, e1 ), ( n0, n0 + T ), ( 0, 112 ), "-n", [ ( 100.0, 80.0, 0, 100 ), ( 560.0, 80.0, 0, 100 ), ( 330.0, 120.0, 30, 96 ) ] )
     wall( m, "n", ( n0 + T, n1 - T ), ( e1 - T, e1 ), ( 0, 112 ), "+e", [ ( -600.0, 80.0, 0, 100 ) ] )
     wall( m, "n", ( n0 + T, n1 - T ), ( e0, e0 + T ), ( 0, 112 ), None, [ ( -490.0, 60.0, 0, 96 ) ] )
     floor( m, e0 + T, e1 - T, n0 + T, n1 - T, L0, "vr_floor" )
     # Carry the hall floor through the courtyard doorway's 16-inch wall reveal.
     floor( m, 280.0, 360.0, n1 - T, n1, L0, "vr_floor" )
-    for axis, at, r0, r1, out in ( ( "e", n1 + 0.4, 0.0, 120.0, 1 ), ( "e", n1 + 0.4, 570.0, 670.0, 1 ), ( "e", n0 - 0.4, 270.0, 390.0, -1 ) ):
+    for axis, at, r0, r1, out in ( ( "e", n1 + 0.4, 0.0, 120.0, 1 ), ( "e", n0 - 0.4, 270.0, 390.0, -1 ) ):
         glazing( m, g, axis, at, r0, r1, 30, 96, out )
     # The slab over the hall: the balcony's floor in front of the upper floors, the lobby's floor behind (with the
     # stairwell over the hall's stair).
@@ -531,7 +566,7 @@ def ops( m, g, foliage ):
         collision = K.Model()
         P.cylinder( collision, ( e, -510 ), 14, 0, 112, "vr_stone", 16, surface=STONE )
         m.hulls.extend(collision.hulls)
-    P.bar_counter( m, ( -60.0, -560.0 ), ( 100.0, -530.0 ), L0, front="+n" )
+    # Reading tables are placed by WaitingArea.scene_objects.
     for k, ( e, n ) in enumerate( ( ( 200, -420 ), ( 640, -420 ), ( 0, -640 ), ( 460, -380 ) ) ):
         _omit_transport_cases( m, ( e, n ), ( 1, 0.1 * k ), "vr_case_black" if k % 2 else "vr_case_olive", seed=95 + k )
     for k, ( e, n ) in enumerate( ( ( -100, -420 ), ( 220, -420 ), ( 540, -420 ), ( -100, -620 ), ( 220, -620 ), ( 540, -620 ) ) ):
@@ -542,7 +577,7 @@ def ops( m, g, foliage ):
     P.banner( m, ( 10.0, face + 2, 392.0 ), ( -1, 0, 0 ), 200 )
     for e in ( -150.0, 120.0, 400.0 ):
         P.wall_washer( m, f"Balcony lamp {e}", ( e, face, L1 + 20 ), ( 0, 1 ), 240, rise=20 )
-    for e in ( 70.0, 380.0, 700.0 ):
+    for e in ( 70.0, 700.0 ):
         P.wall_washer( m, f"Podium lamp {e}", ( e, n1, 92.0 ), ( 0, 1 ), 260, size=( 10.0, 5.0 ), rise=-30 )
     # The pergola on the roof: dark timber beams on steel posts reaching out over the balcony, ivy hanging off it.
     pz = OPS_TOP + 30
@@ -569,9 +604,9 @@ def ops( m, g, foliage ):
     P.stone_stair( m, ( a, ( c + d ) / 2 ), ( b, ( c + d ) / 2 ), d - c, L1, L2, sides=( False, True ), name="balcony stair" )
     P.steel_rail( m, [ ( a, d - 1 ), ( b, d - 1 ) ], 0, slope=[ L1 + 7, L2 ], clip_to=48, name="balcony stair rail", style="rails" )
     a, b, c, d = COURT_STAIR
-    P.stone_stair( m, ( a, ( c + d ) / 2 ), ( b, ( c + d ) / 2 ), d - c, L0, L1, sides=( True, False ), name="court stair" )
+    P.stone_stair( m, ( a, ( c + d ) / 2 ), ( b, ( c + d ) / 2 ), d - c, L0, L1, sides=( True, False ), name="court stair", closed=True )
     la, lb, lc, ld = COURT_LANDING
-    solid( m, la, lb, lc, ld, 0, L1, { "default": "vr_stone", "+z": "vr_paving", "-n": None } )
+    solid( m, la, lb, lc, ld, 0, L1, { "default": "vr_stone", "+z": "vr_paving" } )
     P.steel_rail( m, [ ( a, d + 1 ), ( b, d + 1 ) ], 0, slope=[ L0 + 7, L1 ], clip_to=48, name="court stair rail", style="rails" )
     P.steel_rail( m, [ ( lb, ld + 1 ), ( la, ld + 1 ), ( la, lc ) ], L1, name="court landing rail", style="rails" )
 
@@ -610,8 +645,8 @@ def north_block( m, g, foliage ):
     # The reception: a desk, a sofa, the mark on the wall, lamps.
     P.bar_counter( m, ( 30.0, 420.0 ), ( 170.0, 450.0 ), L0, front="-n" )
     P.sofa( m, ( 60, 270 ), ( 0, 1 ), 84 )
-    P.letters( m, "logo", ( 100.0, rn1 - 0.2, 80.0 ), ( -1, 0, 0 ), 30, "dark" )
-    P.letters( m, "reception", ( 100.0, rn1 - 0.2, 58.0 ), ( -1, 0, 0 ), 8, "dark" )
+    P.letters( m, "logo", ( 100.0, rn1 - 0.2, 80.0 ), ( 1, 0, 0 ), 30, "dark" )
+    P.letters( m, "reception", ( 100.0, rn1 - 0.2, 58.0 ), ( 1, 0, 0 ), 8, "dark" )
     for k, ( e, n ) in enumerate( ( ( 0, 300 ), ( 150, 300 ), ( 150, 480 ), ( -40, 500 ) ) ):
         P.downlight( m, f"Reception downlight {k}", ( e, n, ROOM_TOP ), 260, shadows=( k == 1 ) )
     from veridant_downlight_bezels import build_into as reception_light_bezels
@@ -624,7 +659,7 @@ def north_block( m, g, foliage ):
     from veridant_terrace_stools import build_one as terrace_stool
     for k, e in enumerate( ( 90.0, 140.0, 190.0, 240.0 ) ):
         terrace_stool(m,(e,690),L1)
-    P.umbrella_closed( m, ( 30.0, 470.0 ), 182, z0=L1 )
+    P.umbrella_closed( m, ( 110.0, 380.0 ), 105.75, z0=L1, table_mounted=True )
     P.cafe_table( m, ( 110, 380 ), L1, 3, seed=51 )
     P.planter( m, ( -60.0, 610.0 ), ( 60.0, 740.0 ), L1, L1 + 24 )
     P.stone_pine( foliage, ( 0.0, 676.0, L1 + 20 ), 360, crown_r=240, seed=8, lean=( 30.0, -40.0 ) )
@@ -657,12 +692,11 @@ def courtyard( m, foliage ):
     floor( m, de0, de1, dn0, dn1, dz + 0.02, "vr_paving" )
     P.led( m, ( de0, dn1 + 0.5, dz - 2.6 ), ( de1, dn1 + 0.5, dz - 2.6 ), v( 0, 1, 0 ), 1.2 )
     P.led( m, ( de1 + 0.5, dn0, dz - 2.6 ), ( de1 + 0.5, dn1, dz - 2.6 ), v( 1, 0, 0 ), 1.2 )
-    # The pylon.
-    e0, e1, n0, n1, h = PYLON
-    P.pylon( m, ( e0, n0 ), ( e1, n1 ), 0, h, "+e" )
+    # Resort branding is reserved for the entrance before the hallway.
     # The planter at the grand stair's foot with its uplit olive.
     a, b, c, d = PLANTER
-    P.planter( m, ( a, c ), ( b, d ), 0, 46, sides=( "-e", ) )
+    floor( m, 218., 318., 200., 281., .03, "vr_paving" )
+    P.planter( m, ( a, c ), ( b, d ), 0, 46 )
     CourtyardTree.build_planting( foliage, PLANTER, 42, seed=12 )
     P.uplight( m, "Planter olive uplight", ( ( a + b ) / 2 + 10, ( c + d ) / 2 - 10, 42.2 ), 190 )
     for k, n in enumerate( ( 220.0, 258.0 ) ):
@@ -770,8 +804,9 @@ def east_terrace( m, g, foliage ):
                ( ( a0, b1, bn0, bn1 ), ( "+e", ), ( "+e", ) ) ]
     for ( e0, e1, n0, n1 ), fill_faces, slab_faces in blocks:
         solid( m, e0, e1, n0, n1, 0, L2 - SLAB, faces( "vr_stone", fill_faces ) )
-        solid( m, e0, e1, n0, n1, L2 - SLAB, L2, faces( "vr_stone_dark", slab_faces, top=None ) )
-        floor( m, e0, e1, n0, n1, L2, "vr_paving" )
+        slab_e0 = e0 - 0.6 if ( e0, e1, n0, n1 ) == ( b0, a0, bn0, bn1 ) else e0
+        solid( m, slab_e0, e1, n0, n1, L2 - SLAB, L2, faces( "vr_stone_dark", slab_faces, top=None ) )
+        floor( m, slab_e0, e1, n0, n1, L2, "vr_paving" )
     solid( m, a0, a1, tn0, tn1, L2 - SLAB, L2, faces( "vr_stone_dark", ( "-e", "+e" ), top=None ) )
     floor( m, a0, a1, tn0, tn1, L2, "vr_paving" )
     ceiling( m, t0, t1, tn0, tn1, TUNNEL_TOP - 0.1, "vr_concrete" )
@@ -806,7 +841,7 @@ def east_terrace( m, g, foliage ):
         P.lantern_post( m, f"East terrace lantern {k}", ( e, n, L2 ), 96, radius=380 )
     P.lantern_post( m, "East terrace lantern near", ( 930.0, -150.0, L2 ), 96, radius=300 )
     # The forecourt stair up from the east.
-    P.stone_stair( m, ( fe, ( fn0 + fn1 ) / 2 ), ( fh, ( fn0 + fn1 ) / 2 ), fn1 - fn0, L0, L2, sides=( True, True ), name="forecourt stair" )
+    P.stone_stair( m, ( fe, ( fn0 + fn1 ) / 2 ), ( fh, ( fn0 + fn1 ) / 2 ), fn1 - fn0, L0, L2, sides=( True, True ), name="forecourt stair", rail_support=3.6 )
     P.glass_rail( m, [ ( fe, fn0 - 2 ), ( fh, fn0 - 2 ) ], 0, slope=[ L0 + 7, L2 ], clip_to=48, name="forecourt stair rail s" )
     P.glass_rail( m, [ ( fe, fn1 + 2 ), ( fh, fn1 + 2 ) ], 0, slope=[ L0 + 7, L2 ], clip_to=48, name="forecourt stair rail n" )
     # Lamps on the east face and the plaza face.
@@ -824,7 +859,7 @@ def spa( m, g ):
     e0, e1, n0, n1 = SPA
     from veridant_spa_windows import build_spa
     build_spa( m, SPA, SPA_TOP )
-    P.letters( m, "spa", ( 700.0, n0, 330.0 ), ( 1, 0, 0 ), 26, "dark" )
+    P.letters( m, "spa", ( 700.0, n0, 374.0 ), ( 1, 0, 0 ), 18, "dark" )
     for e in ( 100.0, 500.0, 900.0 ):
         P.wall_washer( m, f"Spa lamp {e}", ( e, n0, L2 + 48 ), ( 0, -1 ), 240 )
     P.wall_washer( m, "Spa west lamp", ( e0, 880.0, L1 + 54 ), ( -1, 0 ), 240 )
@@ -873,10 +908,10 @@ def promenade( m, foliage, palm_pits=None ):
         P.olive( foliage, ( e, n, 26 ), 130, seed=120 + k )
     # The promenade stair up to the garden terrace, against its west face, and its landing.
     a, b, fn, hn = PROM_STAIR
-    P.stone_stair( m, ( ( a + b ) / 2, fn ), ( ( a + b ) / 2, hn ), b - a, L0, L1, sides=( False, True ), name="promenade stair" )
+    P.stone_stair( m, ( ( a + b ) / 2, fn ), ( ( a + b ) / 2, hn ), b - a, L0, L1, sides=( False, True ), name="promenade stair", rail_support=2.6 )
     P.glass_rail( m, [ ( a - 1, fn ), ( a - 1, hn ) ], 0, slope=[ L0 + 7, L1 ], clip_to=48, name="promenade stair rail" )
     la, lb, ln0, ln1 = PROM_LANDING
-    solid( m, la, lb, ln0, ln1, 0, L1, { "default": "vr_stone", "+z": "vr_paving", "+e": None } )
+    solid( m, la - 2.6, lb, ln0, ln1 + 2.6, 0, L1, { "default": "vr_stone", "+z": "vr_paving", "+e": None } )
     P.glass_rail( m, [ ( la - 1, ln0 ), ( la - 1, ln1 + 1 ), ( lb, ln1 + 1 ) ], L1, name="promenade landing rail" )
     P.wall_washer( m, "Promenade stair lamp", ( GARDEN[0], 470.0, 60.0 ), ( -1, 0 ), 240 )
     P.letters( m, "terrace", ( GARDEN[0], 700.0, 90.0 ), ( 0, -1, 0 ), 16, "light" )
@@ -934,7 +969,9 @@ def gardens( m, foliage ):
             continue
         if any( a - 20 < e < b + 20 and c - 20 < n < d + 20 for a, b, c, d in ( ( -40, 20, n0, n1 ), ( 560, 620, n0, n1 ), ( 1240, 1300, n0, n1 ) ) ):
             continue
-        P.olive( foliage, ( e, n, 0 ), rng.uniform( 150, 230 ), seed=300 + k, spread=1.2 )
+        height = rng.uniform( 150, 230 )
+        e, n = GARDEN_OLIVE_ROOTS.get( k, (e, n) )
+        P.olive( foliage, ( e, n, 0 ), height, seed=300 + k, spread=1.2 )
         m.collision_box( ( e - 7, n - 7, 0 ), ( e + 7, n + 7, 110 ), WOOD )
     # Tall clipped hedges: solid cover.
     for a, b, c, d in ( ( -600, -380, -900, -870 ), ( -260, -60, -900, -870 ), ( 1240, 1300, -1300, -1140 ), ( 1240, 1300, -1000, -840 ),
@@ -976,7 +1013,7 @@ def forecourt( m, foliage ):
                              ( PLAY[1] + 24, n + sn * 100 + 14, 150 ), STONE )
             P.lantern_post( m, f"Gate lamp {n} {sn}", ( PLAY[1] - 6, n + sn * 100, 150 ), 30, radius=360 )
     # The fountain: a round basin with a stone bowl, water in it.
-    c = ( 1600.0, 150.0 )
+    c = ( 1350.0, 140.0 )
     P.cylinder( m, c, 90, 0, 20, "vr_stone_dark", 32, top=None, surface=STONE )
     from veridant_fountain_coping import build_into as fountain_coping
     fountain_coping( m )
@@ -988,8 +1025,12 @@ def forecourt( m, foliage ):
         P.uplight( m, f"Fountain light {k}", ( c[0] + 76 * math.cos( a ), c[1] + 76 * math.sin( a ), 14 ), 160, light=( k % 4 == 0 ) )
     # Palms in square planters, cases, benches.
     for k, ( e, n ) in enumerate( ( ( 1350, -560 ), ( 1350, 820 ), ( 1800, -560 ), ( 1800, 820 ), ( 1350, 140 ) ) ):
+        height = rng.uniform( 300, 380 )
+        lean = ( rng.normal( 0, 30 ), rng.normal( 0, 30 ) )
+        if k == 4:
+            continue
         P.planter( m, ( e - 36, n - 36 ), ( e + 36, n + 36 ), 0, 28 )
-        P.palm( foliage, ( e, n, 24 ), rng.uniform( 300, 380 ), seed=400 + k, lean=( rng.normal( 0, 30 ), rng.normal( 0, 30 ) ) )
+        P.palm( foliage, ( e, n, 24 ), height, seed=400 + k, lean=lean )
     for k, ( e, n ) in enumerate( ( ( 1500, -200 ), ( 1700, 450 ), ( 1450, 650 ), ( 1250, -620 ), ( 1050, -560 ), ( 900, -640 ) ) ):
         _omit_transport_cases( m, ( e, n ), ( 1, rng.normal( 0, 0.2 ) ), "vr_case_black" if k % 2 else "vr_case_olive", seed=420 + k )
     for k, ( e, n ) in enumerate( ( ( 1500, -640 ), ( 1500, 950 ), ( 1820, 150 ) ) ):
@@ -1274,8 +1315,7 @@ def roof_clips():
     return [ ( "Lounge", ( LOUNGE[0] - 24, LOUNGE[1] + 24, LOUNGE[2] - 24, LOUNGE[3] + 24, LOUNGE_TOP - 16, 1500 ) ),
              ( "Ops", ( OPS[0], OPS[1], OPS[2], OPS_FACE, OPS_TOP, 1500 ) ),
              ( "Spa", ( SPA[0], SPA[1], SPA[2], SPA[3], SPA_TOP, 1500 ) ),
-             ( "Kiosk", ( -464.0, -316.0, -94.0, 74.0, L1 + 84, 1500 ) ),
-             ( "Pylon", ( PYLON[0], PYLON[1], PYLON[2], PYLON[3], PYLON[4] - 4, 1500 ) ),
+             ( "Kiosk", ( 1976.0, 2124.0, -1284.0, -1116.0, 84, 1372 ) ),
              ( "Promenade north", ( PROM[0], PROM[1], PROM[3], PROM[3] + 24, 120, 1500 ) ) ] + list( ROOF_EXTRA )
 
 
@@ -1406,6 +1446,73 @@ def write_scene( written, light_list, probe_list, hedge_props=() ):
         *ReceptionDoors.ops_courtyard_scene_objects( ids ),
         *ReceptionDoors.ops_courtyard_scene_objects( ids, garden=True ),
         *ReceptionDoors.ops_east_scene_objects( ids ),
+        *PromenadeBins.scene_objects( ids ),
+        *FirePoints.scene_objects( ids ),
+        *CafeService.scene_objects( ids ),
+        *CeilingDetails.scene_objects( ids ),
+        *WaitingArea.scene_objects( ids ),
+        *LobbyBins.scene_objects( ids ),
+        *LawnSprinklers.scene_objects( ids ),
+        K.game_object( ids, "Reception desk telephone", "reception/desk-telephone",
+                       ( 440, -120, 42.02 ), components=[
+            K.component( ids, "Sandbox.ModelRenderer", "reception/desk-telephone/renderer",
+                         Model="models/props/veridant/reception_phone_v5/phone.vmdl" ),
+        ] ),
+        K.game_object( ids, "Reception entrance scraper mat", "reception/entrance-scraper-mat",
+                       ( 184, -148, .015 ), scale="0.7,1,1", components=[
+            K.component( ids, "Sandbox.ModelRenderer", "reception/entrance-scraper-mat/renderer",
+                         Model="models/props/veridant/entrance_mat_v1/mat.vmdl" ),
+        ] ),
+        K.game_object( ids, "Operations stair base-channel fixing covers", "operations/stair-channel-covers",
+                       ( 0, 0, 0 ), components=[
+            K.component( ids, "Sandbox.ModelRenderer", "operations/stair-channel-covers/renderer",
+                         Model="models/props/veridant/stair_shoe_fixings_v1/covers.vmdl" ),
+        ] ),
+        K.game_object( ids, "Lounge seating double power outlet", "lounge/power-outlet",
+                       ( -543.98, 550, 14 ), components=[
+            K.component( ids, "Sandbox.ModelRenderer", "lounge/power-outlet/renderer",
+                         Model="models/props/veridant/lounge_outlet_v1/outlet.vmdl" ),
+        ] ),
+        *EastCornerPlanting.scene_objects( ids ),
+        *ColonnadeEndClosure.scene_objects( ids ),
+        *GapClosures.scene_objects( ids ),
+        K.game_object( ids, "Cafe colonnade detailed olive", "cafe/colonnade-olive",
+                       ( 12.5, 233, 20.5 ), K.angles_rotation( 0, 25 ), scale="0.66,0.66,0.66",
+                       components=[
+            K.component( ids, "Sandbox.ModelRenderer", "cafe/colonnade-olive/renderer",
+                         Model="models/props/shared/veridant_promenade_olive_v3/olive.vmdl" ),
+        ] ),
+        K.game_object( ids, "Reception guest information directory", "reception/guest-directory",
+                       ( 300, -203.9, 66 ), K.angles_rotation( 0, 90 ), components=[
+            K.component( ids, "Sandbox.ModelRenderer", "reception/guest-directory/renderer",
+                         Model="models/props/shared/veridant_guest_directory_v1/directory.vmdl" ),
+        ] ),
+        K.game_object( ids, "Reception flush stone threshold", "reception/threshold-floor",
+                       components=[
+            K.component( ids, "Sandbox.ModelRenderer", "reception/threshold-floor/renderer",
+                         Model="models/props/shared/veridant_reception_threshold_floor_v1/threshold.vmdl" ),
+            K.component( ids, "Sandbox.ModelCollider", "reception/threshold-floor/collider",
+                         Model="models/props/shared/veridant_reception_threshold_floor_v1/threshold.vmdl", Static=True ),
+        ] ),
+        K.game_object( ids, "Reception staff check-in touchscreen", "reception/touchscreen",
+                       ( 441, -140, 42 ), components=[
+            K.component( ids, "Sandbox.ModelRenderer", "reception/touchscreen/renderer",
+                         Model="models/props/shared/veridant_reception_terminal_v1/terminal.vmdl" ),
+            K.component( ids, "Sandbox.ModelCollider", "reception/touchscreen/collider",
+                         Model="models/props/shared/veridant_reception_terminal_v1/terminal.vmdl", Static=True ),
+        ] ),
+        K.game_object( ids, "Reception service bell", "reception/service-bell",
+                       ( 425, -86, 42 ), components=[
+            K.component( ids, "Sandbox.ModelRenderer", "reception/service-bell/renderer",
+                         Model="models/props/shared/veridant_service_bell_v1/bell.vmdl" ),
+        ] ),
+        K.game_object( ids, "Cafe two-group espresso machine", "cafe/espresso-machine",
+                       ( 40, 615, 42 ), K.angles_rotation( 0, 90 ), components=[
+            K.component( ids, "Sandbox.ModelRenderer", "cafe/espresso-machine/renderer",
+                         Model="models/maps/cerroblanco/espresso_machine_v2/machine.vmdl" ),
+            K.component( ids, "Sandbox.BoxCollider", "cafe/espresso-machine/collider",
+                         Center="0,0,9", Scale="24,28,18", Static=True ),
+        ] ),
         K.game_object( ids, "Lights", "lights", children=light_objects ),
         K.game_object( ids, "Reflection Probes", "probes", children=[ probe_object( *p ) for p in probe_list ] ),
         K.game_object( ids, "Volumetric Fog", "haze", children=[ haze_object( *h ) for h in HAZE ] ),

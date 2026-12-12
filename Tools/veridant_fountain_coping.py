@@ -8,7 +8,7 @@ def build_into(m):
     for sector in range(32):
         a=sector*math.tau/32+.0015
         b=(sector+1)*math.tau/32-.0015
-        def point(r,z,t): return np.array((1600+r*math.cos(t),150+r*math.sin(t),z))
+        def point(r,z,t): return np.array((1350+r*math.cos(t),140+r*math.sin(t),z))
         for (r0,z0),(r1,z1) in zip(profile,profile[1:]):
             for t0,t1 in zip(np.linspace(a,b,5),np.linspace(a,b,5)[1:]):
                 pts=[point(r,z,t) for r,z,t in ((r0,z0,t0),(r0,z0,t1),(r1,z1,t1),(r1,z1,t0))]

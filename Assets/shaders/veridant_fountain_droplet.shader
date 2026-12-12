@@ -1,20 +1,14 @@
-HEADER
-{
-    Description = "Clear fountain beads with a soft grazing highlight";
-}
-FEATURES
-{
+// veridant_fountain_droplet: a standalone module, the whole shader for Borealis.Vulkan (docs/reference/borealis-standalone-modules.md).
+// HEADER: Description = "Clear fountain beads with a soft grazing highlight";
+
+#include "sbox/pass.slangh"
+
+Mode( Forward );
     #include "common/features.hlsl"
-}
-MODES
-{
-    Forward();
-}
-COMMON
-{
+
     #define S_SPECULAR 1
     #include "common/shared.hlsl"
-}
+
 struct VertexInput
 {
     #include "common/vertexinput.hlsl"
@@ -23,13 +17,13 @@ struct PixelInput
 {
     #include "common/pixelinput.hlsl"
 };
-VS
-{
+#if ( PROGRAM == VFX_PROGRAM_VS )
     #include "common/vertex.hlsl"
-    PixelInput MainVs( VertexInput i ) { return FinalizeVertex( ProcessVertex( i ) ); }
-}
-PS
-{
+    [shader( "vertex" )] PixelInput MainVs( VertexInput i ) { return FinalizeVertex( ProcessVertex( i ) ); }
+
+#endif // VS
+
+#if ( PROGRAM == VFX_PROGRAM_PS )
     #define S_TRANSLUCENT 1
     #define BLEND_MODE_ALREADY_SET 1
     RenderState( BlendEnable, true );
@@ -38,7 +32,7 @@ PS
     RenderState( DepthWriteEnable, false );
     #include "common/pixel.hlsl"
 
-    float4 MainPs( PixelInput i ) : SV_Target0
+    [shader( "pixel" )] float4 MainPs( PixelInput i ) : SV_Target0
     {
         Material m = Material::Init(i);
         m.Normal = normalize(i.vNormalWs);
@@ -51,4 +45,6 @@ PS
         m.Opacity = .32 + .48 * rim;
         return ShadingModelStandard::Shade(i, m);
     }
-}
+
+#endif // PS
+

@@ -118,12 +118,8 @@ public sealed class ForecourtFountainFlow : Component, Component.ExecuteInEditor
 					+ direction * (1.3f * t), 0.65f, 0.17f, side, 0.28f ) );
 			}
 			var impact = Overflow( direction, 1, sculptural ).WithZ( PoolWater + 0.22f );
-			impacts.Add( Disc( splash, impact, sculptural ? 8.5f : 5.5f ) );
-			if ( sculptural )
-			{
-				impacts.Add( Disc( splash, impact + side * 4.2f + Vector3.Up * 0.04f, 4.1f ) );
-				impacts.Add( Disc( splash, impact - side * 4.2f + Vector3.Up * 0.04f, 4.1f ) );
-			}
+			if ( !sculptural )
+				impacts.Add( Disc( splash, impact, 5.5f ) );
 			impacts.Add( Disc( ripple, impact.WithZ( PoolWater + 0.12f ), 13.5f ) );
 		}
 
@@ -139,11 +135,18 @@ public sealed class ForecourtFountainFlow : Component, Component.ExecuteInEditor
 			{
 				var side = new Vector3( -direction.y, direction.x, 0 );
 				var lateral = side * mouth.y;
+				var radialMouth = lateral + direction * mouth.x;
+				var jetDirection = radialMouth.Length > 0.001f ? radialMouth.Normal : direction;
+				var jetSide = new Vector3( -jetDirection.y, jetDirection.x, 0 );
+				var reach = landingRadius - radialMouth.Length;
+				var outlet = radialMouth + Vector3.Up * mouth.z;
+				fittings.Add( MouthSpout( brass, outlet,
+					jetDirection * reach + Vector3.Up * lift, jetSide, outletRadius ) );
 				streams.Add( Tube( curtain, t =>
-					lateral + direction * (mouth.x + (landingRadius - mouth.x) * t) +
+					radialMouth + jetDirection * (reach * t) +
 					Vector3.Up * (mouth.z + lift * t + (basinHeight - mouth.z - lift) * t * t),
-					outletRadius, 0.54f, side, 0.83f ) );
-				bowlImpacts.Add( Disc( splash, lateral + direction * landingRadius + Vector3.Up * (basinHeight + 0.12f), 5.5f ) );
+					outletRadius, 0.54f, jetSide, 0.83f ) );
+				bowlImpacts.Add( Disc( ripple, jetDirection * landingRadius + Vector3.Up * (basinHeight + 0.12f), 7f ) );
 				if ( SingleSculpturalJet )
 					break;
 			}
@@ -554,6 +557,23 @@ public sealed class ForecourtFountainFlow : Component, Component.ExecuteInEditor
 			}
 		}
 		return MakeMesh( material, vertices, indices );
+	}
+
+	private static Mesh MouthSpout( Material material, Vector3 outlet, Vector3 axis, Vector3 side, float streamRadius )
+	{
+		axis = axis.Normal;
+		var up = Vector3.Cross( axis, side ).Normal;
+		var bore = streamRadius + 0.08f;
+		var sleeve = bore + 0.22f;
+		var lip = sleeve + 0.14f;
+		var flange = sleeve + 0.45f;
+		(float Radius, float Z)[] profile =
+			[(flange, -3.2f), (flange, -2.85f), (sleeve, -2.65f),
+			 (sleeve, -0.32f), (lip, -0.20f), (lip, 0.10f),
+			 (bore, 0.16f), (bore, -2.7f), (flange, -3.2f)];
+		return Revolve( material, profile, 32, shape: ( ring, angle ) =>
+			outlet + axis * profile[ring].Z +
+			(side * MathF.Cos( angle ) + up * MathF.Sin( angle )) * profile[ring].Radius );
 	}
 
 	private static Mesh Nozzle( Material material, bool plinth )

@@ -1,0 +1,15 @@
+// Poly Haven Wine Bottles 01, CC0-1.0
+"Layer0"
+{
+    shader "shaders/glass.shader"
+    F_GLASS_QUALITY "2"
+    g_flRefractionStrength "1.018"
+    g_flBlurAmount "0.002"
+    AlbedoAbsorption "0.12"
+    g_flTintColor "[1 1 1 0]"
+    TextureColor "materials/veridant/photoreal-bottles/glass_clear_color.png"
+    TextureNormal "materials/veridant/photoreal-bottles/wine_bottles_01_nor_dx_2k.png"
+    TextureRoughness "materials/veridant/photoreal-bottles/glass_clear_rough.png"
+    TextureMetalness "materials/veridant/photoreal-bottles/glass_clear_metal.png"
+    TextureAmbientOcclusion "materials/veridant/photoreal-bottles/glass_clear_ao.png"
+}

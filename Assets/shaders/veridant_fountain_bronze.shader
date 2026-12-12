@@ -1,21 +1,15 @@
-HEADER
-{
-    Description = "Weathered cast bronze with diffuse mineral patina";
-}
-FEATURES
-{
+// veridant_fountain_bronze: a standalone module, the whole shader for Borealis.Vulkan (docs/reference/borealis-standalone-modules.md).
+// HEADER: Description = "Weathered cast bronze with diffuse mineral patina";
+
+#include "sbox/pass.slangh"
+
+Mode( Forward );
+Mode( Depth, S_MODE_DEPTH );
     #include "common/features.hlsl"
-}
-MODES
-{
-    Forward();
-    Depth( S_MODE_DEPTH );
-}
-COMMON
-{
+
     #define S_SPECULAR 1
     #include "common/shared.hlsl"
-}
+
 struct VertexInput
 {
     #include "common/vertexinput.hlsl"
@@ -24,13 +18,13 @@ struct PixelInput
 {
     #include "common/pixelinput.hlsl"
 };
-VS
-{
+#if ( PROGRAM == VFX_PROGRAM_VS )
     #include "common/vertex.hlsl"
-    PixelInput MainVs( VertexInput i ) { return FinalizeVertex( ProcessVertex( i ) ); }
-}
-PS
-{
+    [shader( "vertex" )] PixelInput MainVs( VertexInput i ) { return FinalizeVertex( ProcessVertex( i ) ); }
+
+#endif // VS
+
+#if ( PROGRAM == VFX_PROGRAM_PS )
     #include "common/pixel.hlsl"
 
     float Grain( float3 p )
@@ -40,7 +34,7 @@ PS
              + sin(dot(p, float3(.54, -.92, 2.52))) * .26;
     }
 
-    float4 MainPs( PixelInput i ) : SV_Target0
+    [shader( "pixel" )] float4 MainPs( PixelInput i ) : SV_Target0
     {
         Material m = Material::Init(i);
         float3 p = m.WorldPosition;
@@ -58,4 +52,6 @@ PS
             i.vNormalWs, i.vTangentUWs, i.vTangentVWs);
         return ShadingModelStandard::Shade(i, m);
     }
-}
+
+#endif // PS
+

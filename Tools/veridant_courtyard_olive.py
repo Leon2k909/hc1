@@ -97,7 +97,7 @@ def scene_object(ids):
     import map_kit as K
     key = 'courtyard-authored-tree'
     return K.game_object(ids, 'Courtyard planter tree', key,
-        K.to_world((272., 239., 42.)), K.yaw_rotation(TREE_YAW),
+        K.to_world((452., 239., 42.)), K.yaw_rotation(TREE_YAW),
         scale=K.vec((TREE_SCALE, TREE_SCALE, TREE_SCALE)),
         components=[K.component(ids, 'Sandbox.ModelRenderer', key+'/renderer',
             Model=TREE_MODEL, Tint='1,1,1,1')])
@@ -107,14 +107,14 @@ def build_planting(model, bounds=(220., 316., 202., 276.), z=42., seed=12):
     register(model); rng = np.random.default_rng(seed); a, b, c, d = bounds
     soil = 'vr_courtyard_olive_soil'; mulch = 'vr_courtyard_olive_mulch'
     def height(e, n):
-        return z+.10+.38*math.exp(-((e-272)**2+(n-239)**2)/380)+.06*math.sin(e*.42)*math.cos(n*.49)
+        return z+.10+.38*math.exp(-((e-(a+52))**2+(n-(c+37))**2)/380)+.06*math.sin(e*.42)*math.cos(n*.49)
     for e0, e1 in zip(np.linspace(a+6.05, b-6.05, 19)[:-1], np.linspace(a+6.05, b-6.05, 19)[1:]):
         for n0, n1 in zip(np.linspace(c+6.05, d-6.05, 15)[:-1], np.linspace(c+6.05, d-6.05, 15)[1:]):
             points = [np.array((e, n, height(e, n))) for e, n in ((e0, n0), (e1, n0), (e1, n1), (e0, n1))]
             P.card(model, soil, points, UP, uv=[((p[0]-a)/20, (p[1]-c)/20) for p in points])
     for i in range(75):
         e, n = rng.uniform(a+7.5, b-7.5), rng.uniform(c+7.5, d-7.5)
-        if np.linalg.norm(np.array((e-272, n-239))) < 6: continue
+        if np.linalg.norm(np.array((e-(a+52), n-(c+37)))) < 6: continue
         angle = rng.uniform(0, math.tau); u = np.array((math.cos(angle), math.sin(angle), 0.))
         w = np.cross(UP, u); base = np.array((e, n, height(e, n)+.025))
         length = rng.uniform(.45, 1.25); width = rng.uniform(.12, .35)
@@ -124,6 +124,7 @@ def build_planting(model, bounds=(220., 316., 202., 276.), z=42., seed=12):
     # Three restrained rosemary clumps leave the tree's trunk and roots visible.
     herbs = 0
     for group, (e, n, size) in enumerate(((239., 223., 1.), (295., 220., .85), (295., 258., 1.05))):
+        e += a-220.; n += c-202.
         foot = np.array((e, n, height(e, n)-.25))
         for stem in range(15):
             angle = rng.uniform(0, math.tau); radial = np.array((math.cos(angle), math.sin(angle), 0.))

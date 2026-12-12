@@ -57,13 +57,14 @@ def scene_objects(ids):
     for side, y, yaw in [('left', -140.65, 0), ('right', -199.35, 180)]:
         key = 'reception-door/' + side
         objects.append(K.game_object(ids, 'Reception glazed door ' + side, key,
-            (208, y, 0), rotation=K.yaw_rotation(yaw), components=[
+            (208, y, 0), rotation=K.yaw_rotation(yaw), tags='paired_door', components=[
                 K.component(ids, 'Sandbox.ModelRenderer', key+'/renderer',
                     Model=RESOURCE+'/leaf.vmdl', RenderType='On', Tint='1,1,1,1'),
                 K.component(ids, 'Sandbox.BoxCollider', key+'/collider',
                     Center='0,-14.575,50', Scale='2,29.15,98.8', Static=False, IsTrigger=False),
                 K.component(ids, 'Facepunch.Door', key+'/door',
-                    TargetAngle=90, OpenTime=.55, OpenAwayFromPlayer=True),
+                    TargetAngle=90, OpenTime=.55, OpenAwayFromPlayer=True,
+                    InitialOpenAngle=(90 if side == 'left' else -90)),
             ]))
     return objects
 
@@ -102,13 +103,14 @@ def cafe_scene_objects(ids, north=False):
         key = 'cafe-' + entrance + '-door/' + side
         objects.append(K.game_object(ids, 'Cafe ' + entrance + ' glazed door ' + side, key,
             (x + (180 if north else 0), 268, 0), rotation=K.yaw_rotation(yaw),
-            scale=K.vec((1, 31.15/29.15, .96)), components=[
+            scale=K.vec((1, 31.15/29.15, .96)), tags='paired_door', components=[
                 K.component(ids, 'Sandbox.ModelRenderer', key+'/renderer',
                     Model=RESOURCE+'/leaf.vmdl', RenderType='On', Tint='1,1,1,1'),
                 K.component(ids, 'Sandbox.BoxCollider', key+'/collider',
                     Center='0,-14.575,50', Scale='2,29.15,98.8', Static=False, IsTrigger=False),
                 K.component(ids, 'Facepunch.Door', key+'/door',
-                    TargetAngle=90, OpenTime=.55, OpenAwayFromPlayer=True),
+                    TargetAngle=90, OpenTime=.55, OpenAwayFromPlayer=True,
+                    InitialOpenAngle=(90 if side == 'left' else -90)),
             ]))
     return objects
 
@@ -119,13 +121,14 @@ def ops_lobby_scene_objects(ids):
         key = 'ops-lobby-door/' + side
         objects.append(K.game_object(ids, 'Operations lobby glazed door ' + side, key,
             (-428, y, 128), rotation=K.yaw_rotation(yaw),
-            scale=K.vec((1, 49.15/29.15, 1)), components=[
+            scale=K.vec((1, 49.15/29.15, 1)), tags='paired_door', components=[
                 K.component(ids, 'Sandbox.ModelRenderer', key+'/renderer',
                     Model=RESOURCE+'/leaf.vmdl', RenderType='On', Tint='1,1,1,1'),
                 K.component(ids, 'Sandbox.BoxCollider', key+'/collider',
                     Center='0,-14.575,50', Scale='2,29.15,98.8', Static=False, IsTrigger=False),
                 K.component(ids, 'Facepunch.Door', key+'/door',
-                    TargetAngle=90, OpenTime=.55, OpenAwayFromPlayer=True),
+                    TargetAngle=90, OpenTime=.55, OpenAwayFromPlayer=True,
+                    InitialOpenAngle=(90 if side == 'left' else -90)),
             ]))
     return objects
 
@@ -136,13 +139,14 @@ def lounge_courtyard_scene_objects(ids):
         key = 'lounge-courtyard-door/' + side
         objects.append(K.game_object(ids, 'Lounge courtyard glazed door ' + side, key,
             (x, 208, 0), rotation=K.yaw_rotation(yaw),
-            scale=K.vec((1, 49.15/29.15, .96)), components=[
+            scale=K.vec((1, 49.15/29.15, .96)), tags='paired_door', components=[
                 K.component(ids, 'Sandbox.ModelRenderer', key+'/renderer',
                     Model=RESOURCE+'/leaf.vmdl', RenderType='On', Tint='1,1,1,1'),
                 K.component(ids, 'Sandbox.BoxCollider', key+'/collider',
                     Center='0,-14.575,50', Scale='2,29.15,98.8', Static=False, IsTrigger=False),
                 K.component(ids, 'Facepunch.Door', key+'/door',
-                    TargetAngle=90, OpenTime=.55, OpenAwayFromPlayer=True),
+                    TargetAngle=90, OpenTime=.55, OpenAwayFromPlayer=True,
+                    InitialOpenAngle=(90 if side == 'left' else -90)),
             ]))
     return objects
 
@@ -155,13 +159,14 @@ def gallery_balcony_scene_objects(ids, side_entrance=False):
         key = prefix + '/' + side
         objects.append(K.game_object(ids, title + ' glazed door ' + side, key,
             (x - (120 if side_entrance else 0), 208, 0 if side_entrance else 128), rotation=K.yaw_rotation(yaw),
-            scale='1,1,0.96', components=[
+            scale='1,1,0.96', tags='paired_door', components=[
                 K.component(ids, 'Sandbox.ModelRenderer', key+'/renderer',
                     Model=RESOURCE+'/leaf.vmdl', RenderType='On', Tint='1,1,1,1'),
                 K.component(ids, 'Sandbox.BoxCollider', key+'/collider',
                     Center='0,-14.575,50', Scale='2,29.15,98.8', Static=False, IsTrigger=False),
                 K.component(ids, 'Facepunch.Door', key+'/door',
-                    TargetAngle=90, OpenTime=.55, OpenAwayFromPlayer=True),
+                    TargetAngle=90, OpenTime=.55, OpenAwayFromPlayer=True,
+                    InitialOpenAngle=(90 if side == 'left' else -90) if side_entrance else 0),
             ]))
     return objects
 
@@ -173,13 +178,15 @@ def ops_courtyard_scene_objects(ids, garden=False):
         key = 'ops-' + entrance + '-door/' + side
         objects.append(K.game_object(ids, 'Operations ' + entrance + ' glazed door ' + side, key,
             (-692 if garden else -328, y + (220 if garden else 0), 0), rotation=K.yaw_rotation(yaw),
+            tags='paired_door' if garden else '',
             scale=K.vec((1, 39.15/29.15, 1)), components=[
                 K.component(ids, 'Sandbox.ModelRenderer', key+'/renderer',
                     Model=RESOURCE+'/leaf.vmdl', RenderType='On', Tint='1,1,1,1'),
                 K.component(ids, 'Sandbox.BoxCollider', key+'/collider',
                     Center='0,-14.575,50', Scale='2,29.15,98.8', Static=False, IsTrigger=False),
                 K.component(ids, 'Facepunch.Door', key+'/door',
-                    TargetAngle=90, OpenTime=.55, OpenAwayFromPlayer=True),
+                    TargetAngle=90, OpenTime=.55, OpenAwayFromPlayer=True,
+                    InitialOpenAngle=(90 if side == 'left' else -90) if garden else 0),
             ]))
     return objects
 
@@ -190,13 +197,14 @@ def ops_east_scene_objects(ids):
         key = 'ops-east-door/' + side
         objects.append(K.game_object(ids, 'Operations east glazed door ' + side, key,
             (x, -752, 0), rotation=K.yaw_rotation(yaw),
-            scale=K.vec((1, 39.15/29.15, 1)), components=[
+            scale=K.vec((1, 39.15/29.15, 1)), tags='paired_door', components=[
                 K.component(ids, 'Sandbox.ModelRenderer', key+'/renderer',
                     Model=RESOURCE+'/leaf.vmdl', RenderType='On', Tint='1,1,1,1'),
                 K.component(ids, 'Sandbox.BoxCollider', key+'/collider',
                     Center='0,-14.575,50', Scale='2,29.15,98.8', Static=False, IsTrigger=False),
                 K.component(ids, 'Facepunch.Door', key+'/door',
-                    TargetAngle=90, OpenTime=.55, OpenAwayFromPlayer=True),
+                    TargetAngle=90, OpenTime=.55, OpenAwayFromPlayer=True,
+                    InitialOpenAngle=(90 if side == 'left' else -90)),
             ]))
     return objects
 
@@ -209,13 +217,14 @@ def lounge_garden_scene_objects(ids, terrace=False, cafe_link=False):
         key = prefix + '/' + side
         objects.append(K.game_object(ids, title + ' glazed door ' + side, key,
             (-188 if terrace or cafe_link else -552, y - (40 if cafe_link else 200 if terrace else 0), 128 if terrace else 0), rotation=K.yaw_rotation(yaw),
-            scale='1,1,0.96', components=[
+            scale='1,1,0.96', tags='paired_door', components=[
                 K.component(ids, 'Sandbox.ModelRenderer', key+'/renderer',
                     Model=RESOURCE+'/leaf.vmdl', RenderType='On', Tint='1,1,1,1'),
                 K.component(ids, 'Sandbox.BoxCollider', key+'/collider',
                     Center='0,-14.575,50', Scale='2,29.15,98.8', Static=False, IsTrigger=False),
                 K.component(ids, 'Facepunch.Door', key+'/door',
-                    TargetAngle=90, OpenTime=.55, OpenAwayFromPlayer=True),
+                    TargetAngle=90, OpenTime=.55, OpenAwayFromPlayer=True,
+                    InitialOpenAngle=(90 if side == 'left' else -90)),
             ]))
     return objects
 
@@ -228,13 +237,14 @@ def lounge_west_scene_objects(ids, cafe=False, north=False):
         key = owner + '-' + entrance.replace(' ', '-') + '-door/' + side
         objects.append(K.game_object(ids, owner.title() + ' ' + entrance + ' glazed door ' + side, key,
             (x + ((490 if north else 310) if cafe else 0), 712, 0), rotation=K.yaw_rotation(yaw),
-            scale='1,1,0.96', components=[
+            scale='1,1,0.96', tags='paired_door', components=[
                 K.component(ids, 'Sandbox.ModelRenderer', key+'/renderer',
                     Model=RESOURCE+'/leaf.vmdl', RenderType='On', Tint='1,1,1,1'),
                 K.component(ids, 'Sandbox.BoxCollider', key+'/collider',
                     Center='0,-14.575,50', Scale='2,29.15,98.8', Static=False, IsTrigger=False),
                 K.component(ids, 'Facepunch.Door', key+'/door',
-                    TargetAngle=90, OpenTime=.55, OpenAwayFromPlayer=True),
+                    TargetAngle=90, OpenTime=.55, OpenAwayFromPlayer=True,
+                    InitialOpenAngle=(-90 if side == 'left' else 90)),
             ]))
     return objects
 

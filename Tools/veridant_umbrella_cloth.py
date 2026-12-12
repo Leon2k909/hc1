@@ -4,7 +4,7 @@ import numpy as np
 from scipy.interpolate import PchipInterpolator
 import veridant_parts as P
 
-def build_into(m,base=(30,470),height=182,z0=128):
+def build_into(m,base=(30,470),height=182,z0=128,scale=1.0):
     centre=np.array((base[0],base[1],z0+height),float)
     profile=PchipInterpolator([0,.06,.18,.34,.54,.72,.86,1],[.9,2.3,4.,6.7,9.,10.6,10.,8.])
     def point(a,t,offset=0):
@@ -16,7 +16,7 @@ def build_into(m,base=(30,470),height=182,z0=128):
         z=-83*t-1.8*t**7*(.5+.5*math.cos(8*a))
         # Slight irregularity breaks the turned-object symmetry without changing the footprint.
         radius+=.14*math.sin(3*a+7*t)*math.sin(math.pi*t)
-        return centre+np.array((radius*math.cos(a),radius*math.sin(a),z))
+        return centre+np.array((radius*math.cos(a),radius*math.sin(a),z))*scale
     def normal(a,t):
         d=.0001;da=point(a+d,t)-point(a-d,t);dt=point(a,t+d)-point(a,t-d)
         n=np.cross(dt,da);return n/np.linalg.norm(n)
@@ -42,7 +42,7 @@ def build_into(m,base=(30,470),height=182,z0=128):
     # Retain the original tip locations with smoother steel and small protective caps.
     for k in range(8):
         a=2*math.pi*k/8+math.pi/8;d=np.array((math.cos(a),math.sin(a),0.))
-        start=centre+d*9+np.array((0,0,-79));end=centre+d*10.5+np.array((0,0,-84))
+        start=centre+(d*9+np.array((0,0,-79)))*scale;end=centre+(d*10.5+np.array((0,0,-84)))*scale
         P.tube(m,[start,end],[.35,.35],'vr_steel',sides=12,cap=True)
         end2=end+(end-start)/np.linalg.norm(end-start)*.6
         P.tube(m,[end,end2],[.42,.36],'vr_black',sides=12,cap=True)
