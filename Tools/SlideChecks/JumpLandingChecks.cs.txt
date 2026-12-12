@@ -196,6 +196,130 @@ try {
             Check(!Pending(pawn), "Stopping movement clears a queued slide even before it starts");
             pawn.GameObject.Destroy();
         }
+        foreach (var hz in new[] { 30, 50, 120 }) {
+            var dt = 1f / hz;
+            foreach (var dir in new[] { Vector3.Forward, Vector3.Left, Vector3.Backward })
+            foreach (var delay in new[] { .01d, .219d, .221d }) {
+                using (At(2400d, dt)) {
+                    var pawn = NewPawn();
+                    var cc = pawn.CharacterController;
+                    pawn.IsSprinting = false;
+                    cc.IsOnGround = false;
+                    cc.Velocity = dir * 285f;
+                    Call(pawn, "UpdateSlide", false);
+                    cc.IsOnGround = true;
+                    cc.Velocity = dir * 245f;
+                    Call(pawn, "UpdateSlide", false);
+                    Check(!pawn.IsSliding, "Landing alone never starts a slide");
+                    using (At(2400d + delay, dt)) {
+                        cc.Velocity = dir * 90f;
+                        Buttons("Duck");
+                        Call(pawn, "UpdateSlide", false);
+                        Check(pawn.IsSliding == (delay < .22d), $"Late Duck window at {delay}s, {hz}Hz");
+                        if (pawn.IsSliding) Check(cc.Velocity.Distance(dir * 400f) < .01f, "Preserve landing speed and heading");
+                    }
+                    simulations++;
+                    pawn.GameObject.Destroy();
+                }
+            }
+            foreach (var gap in new[] { .14d, .16d }) {
+                using (At(2500d, dt)) {
+                    var pawn = NewPawn();
+                    Buttons("Duck");
+                    Call(pawn, "UpdateSlide", true);
+                    var cc = pawn.CharacterController;
+                    Check(cc.Velocity.Distance(Vector3.Forward * 400f) < .01f, "HC1 sprint slide speed");
+                    cc.IsOnGround = false;
+                    Buttons();
+                    Call(pawn, "UpdateSlide", false);
+                    using (At(2500d + gap, dt)) {
+                        Call(pawn, "UpdateSlide", false);
+                        Check(pawn.IsSliding == (gap < .15d), "Brief ground loss versus falling off an edge");
+                        cc.IsOnGround = true;
+                        Call(pawn, "UpdateSlide", false);
+                        Check(pawn.IsSliding == (gap < .15d) && !Pending(pawn), "Touchdown does not boost again");
+                    }
+                    simulations++;
+                    pawn.GameObject.Destroy();
+                }
+            }
+            using (At(2600d, dt)) {
+                var pawn = NewPawn();
+                Buttons("Duck");
+                Call(pawn, "UpdateSlide", true);
+                Call(pawn, "StopSlide");
+                Buttons();
+                foreach (var delay in new[] { .14d, .16d }) {
+                    using (At(2600d + delay, dt)) {
+                        Buttons("Duck");
+                        Call(pawn, "UpdateSlide", true);
+                        Check(pawn.IsSliding == (delay > .15d), "Re-entry cooldown");
+                        Check(pawn.CharacterController.Velocity.Length <= 430f, "Repeated slide keeps HC1 speed cap");
+                        Buttons();
+                    }
+                }
+                simulations++;
+                pawn.GameObject.Destroy();
+            }
+            using (At(2700d, dt)) {
+                var pawn = NewPawn();
+                Buttons("Duck");
+                Call(pawn, "UpdateSlide", true);
+                float Eye() => (float)type.GetField("_smoothEyeHeight", flags).GetValue(pawn);
+                void Target(float height) => type.GetProperty("_eyeHeightOffset", flags).SetValue(pawn, height);
+                Target(-24f);
+                for (var i = 0; i < hz / 5; i++) {
+                    var previous = Eye();
+                    Call(pawn, "UpdateStanceHeight");
+                    Check(Eye() <= previous && Eye() >= -24f, "Monotonic drop into the slide");
+                }
+                Check(MathF.Abs(Eye() + 23.266f) < .03f, $"Same eye drop after 200ms at {hz}Hz: {Eye()}");
+                Call(pawn, "StopSlide");
+                Target(0f);
+                Call(pawn, "UpdateStanceHeight");
+                var blocked = Eye();
+                Target(blocked);
+                Call(pawn, "UpdateStanceHeight");
+                Check(Eye() == blocked, "Headroom limit stops the rise immediately");
+                Target(0f);
+                for (var i = 0; i < hz; i++) {
+                    var previous = Eye();
+                    Call(pawn, "UpdateStanceHeight");
+                    Check(Eye() >= previous && Eye() <= 0f, "No upward overshoot");
+                }
+                Check(MathF.Abs(Eye()) < .01f, "Recovery reaches standing height");
+                simulations++;
+                pawn.GameObject.Destroy();
+            }
+        }
+        foreach (var test in new[] { "stop", "turn", "expired" }) {
+            using (At(2800d, .02d)) {
+                var pawn = NewPawn();
+                pawn.IsSprinting = false;
+                var cc = pawn.CharacterController;
+                cc.IsOnGround = false;
+                if (test == "expired") {
+                    Buttons("Duck");
+                    Field(pawn, "_slideCooldown", (TimeUntil).4f);
+                }
+                Call(pawn, "UpdateSlide", false);
+                cc.IsOnGround = true;
+                Buttons();
+                Call(pawn, "UpdateSlide", false);
+                if (test == "stop") {
+                    cc.Velocity = Vector3.Zero;
+                    Call(pawn, "UpdateSlide", false);
+                }
+                using (At(test == "expired" ? 2800.41d : 2800.12d, .02d)) {
+                    cc.Velocity = (test == "turn" ? Vector3.Backward : Vector3.Forward) * 90f;
+                    if (test != "expired") Buttons("Duck");
+                    Call(pawn, "UpdateSlide", false);
+                    Check(!pawn.IsSliding && !Pending(pawn), "Discard stale landing momentum after " + test);
+                }
+                simulations++;
+                pawn.GameObject.Destroy();
+            }
+        }
         using (At(3000d, .02d)) {
             var pawn = NewPawn();
             Buttons("Duck", "Run");

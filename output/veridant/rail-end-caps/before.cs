@@ -1,0 +1,3 @@
+System.IO.File.Copy(@"C:\sbox-projects\hc1\forked-shooter-main\output\veridant\rail-end-caps\0-before.obj", @"C:\sbox-projects\hc1\forked-shooter-main\Assets\models\maps\veridant\cafe-chair-fix\lobby-full.obj", true); Editor.AssetSystem.RegisterFile(@"C:\sbox-projects\hc1\forked-shooter-main\Assets\models\maps\veridant\cafe-chair-fix\lobby-full.obj");
+System.IO.File.Copy(@"C:\sbox-projects\hc1\forked-shooter-main\output\veridant\rail-end-caps\1-before.obj", @"C:\sbox-projects\hc1\forked-shooter-main\Assets\models\maps\veridant\garden-without-pavilion\part_1.obj", true); Editor.AssetSystem.RegisterFile(@"C:\sbox-projects\hc1\forked-shooter-main\Assets\models\maps\veridant\garden-without-pavilion\part_1.obj");
+return "before";

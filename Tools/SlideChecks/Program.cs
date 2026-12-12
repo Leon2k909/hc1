@@ -31,6 +31,7 @@ foreach ( var tucked in new[] { false, true } )
 	var a = upper.Position.Distance( lower.Position );
 	var b = lower.Position.Distance( foot.Position );
 	Vector3? lastFoot = null;
+	Vector3? lastKnee = null;
 	for ( var step = 0; step <= 100; step++ )
 	{
 		var blend = step / 100f;
@@ -43,7 +44,9 @@ foreach ( var tucked in new[] { false, true } )
 		Check( root.PointToLocal( boot.Position ).z >= MathF.Min( stance.Foot.z, 4f ) - .1f, "Boot stays above the floor throughout the transition" );
 		Check( root.PointToLocal( calf.Position ).z >= 0f, "Knee stays above the floor" );
 		if ( lastFoot.HasValue ) Check( lastFoot.Value.Distance( boot.Position ) < 1f * scale, "No discontinuity between blend steps" );
+		if ( lastKnee.HasValue ) Check( lastKnee.Value.Distance( calf.Position ) < .8f * scale, "Knee turns continuously into the slide" );
 		lastFoot = boot.Position;
+		lastKnee = calf.Position;
 		if ( step == 0 )
 		{
 			NearPoint( thigh.Position, upper.Position, "Original hip restored at zero blend" );

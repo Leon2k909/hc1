@@ -141,6 +141,7 @@ public partial class PlayerPawn : IGameEventHandler<WeaponShotEvent>
 	// under the camera, so the legs can be seen (PlayerPawn.Prone.cs).
 	public bool HideFirstPersonBodyForStance => (IsProne || _smoothEyeHeight < -18f) && ProneBlend < FirstPersonLegsBlend;
 	private Vector3 _previousVelocity;
+	private Vector3 _slideFacing;
 	private bool _isTouchingLadder;
 	private Vector3 _ladderNormal;
 
@@ -236,8 +237,13 @@ public partial class PlayerPawn : IGameEventHandler<WeaponShotEvent>
 			var velocityForAnimation = (IsLocallyControlled && cc.IsValid()) ? cc.Velocity : SyncedVelocity;
 			var bodyRotation = IsPipeClimbing ? Rotation.LookAt( (PipeGripPosition - WorldPosition).WithZ( 0f ).Normal ) : Rotation.FromYaw( EyeAngles.yaw );
 			var slideDirection = velocityForAnimation.WithZ( 0f );
-			if ( SlideBlend > 0f && !IsProne && slideDirection.Length > 60f )
-				bodyRotation = Rotation.Lerp( bodyRotation, Rotation.LookAt( slideDirection.Normal ), SlideBlend );
+			// Keep the last travel heading through a wall stop or recovery, even between proxy updates.
+			if ( SlideBlend <= 0f || IsProne || IsPipeClimbing || IsMantling || IsFallKnockedDown )
+				_slideFacing = Vector3.Zero;
+			else if ( IsSliding && slideDirection.Length > 60f )
+				_slideFacing = slideDirection.Normal;
+			if ( !_slideFacing.IsNearZeroLength )
+				bodyRotation = Rotation.Slerp( bodyRotation, Rotation.LookAt( _slideFacing ), SlideBlend );
 			Body.UpdateRotation( bodyRotation );
 
 			// Use synced data for remote players, local data for the owner
@@ -254,7 +260,7 @@ public partial class PlayerPawn : IGameEventHandler<WeaponShotEvent>
 				var still = (1f - slideWeight) * (1f - ProneBlend);
 				helper.WithVelocity( velocityForAnimation * still );
 				helper.WithWishVelocity( WishVelocity * still );
-				helper.IsGrounded = isGroundedForAnimation;
+				helper.IsGrounded = isGroundedForAnimation || (slideWeight > 0f && IsSliding);
 				helper.WithLook( EyeAngles.Forward );
 				helper.MoveStyle = AnimationHelper.MoveStyles.Run;
 					// The procedural slide bends the legs itself. Fading out the crouch clip
@@ -332,6 +338,7 @@ public partial class PlayerPawn : IGameEventHandler<WeaponShotEvent>
 		if ( IsProne ) cc.ApplyFriction( GetFriction(), MathF.Max( GetWishSpeed(), 1f ) );
 		else cc.ApplyFriction( GetFriction() );
 		cc.Move();
+		if ( _slideAirborne || IsSliding || _slideOnLanding ) TrackSlideContact();
 		TrySlideOnLanding();
 	}
 
@@ -592,8 +599,6 @@ public partial class PlayerPawn : IGameEventHandler<WeaponShotEvent>
 	/// </summary>
 	private float StanceChangeRate( bool rising )
 	{
-		if ( IsSliding && !rising ) return SlideDropRate;
-
 		var tired = ((ProneFatigue - ProneFatigueFree) / (1f - ProneFatigueFree)).Clamp( 0f, 1f );
 		return 10f * (1f - tired * (rising ? ProneRiseSlowdown : ProneDropSlowdown));
 	}

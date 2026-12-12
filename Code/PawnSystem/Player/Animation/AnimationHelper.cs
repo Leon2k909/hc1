@@ -37,9 +37,6 @@ public sealed class AnimationHelper : Component
 	{
 		Target.Set( "scale_height", Height );
 
-		// SetIk( "left_hand", ... );
-		// SetIk( "right_hand", ... );
-
 		if ( LeftHandOverride is { } leftHand ) SetIk( "hand_left", leftHand, convertHandAxes: false );
 		else if ( IkLeftHand.IsValid() && IkLeftHand.Active ) SetIk( "hand_left", IkLeftHand.Transform.World );
 		else ClearIk( "hand_left" );
@@ -54,20 +51,31 @@ public sealed class AnimationHelper : Component
 		else ClearIk( "foot_right" );
 	}
 
+	// The four standard chains update every frame. Reuse their parameter names.
+	private static (string Enabled, string Position, string Rotation) IkParameters( string name ) => name switch
+	{
+		"hand_left" => ("ik.hand_left.enabled", "ik.hand_left.position", "ik.hand_left.rotation"),
+		"hand_right" => ("ik.hand_right.enabled", "ik.hand_right.position", "ik.hand_right.rotation"),
+		"foot_left" => ("ik.foot_left.enabled", "ik.foot_left.position", "ik.foot_left.rotation"),
+		"foot_right" => ("ik.foot_right.enabled", "ik.foot_right.position", "ik.foot_right.rotation"),
+		_ => ($"ik.{name}.enabled", $"ik.{name}.position", $"ik.{name}.rotation")
+	};
+
 	public void SetIk( string name, Transform tx, bool convertHandAxes = true )
 	{
 		// convert local to model
 		tx = Target.Transform.World.ToLocal( tx );
 		if ( convertHandAxes ) tx = MilitaryUniform.HandIkTransform( Target.Model, name, tx );
 
-		Target.SetBool( $"ik.{name}.enabled", true );
-		Target.Set( $"ik.{name}.position", tx.Position );
-		Target.Set( $"ik.{name}.rotation", tx.Rotation );
+		var parameters = IkParameters( name );
+		Target.SetBool( parameters.Enabled, true );
+		Target.Set( parameters.Position, tx.Position );
+		Target.Set( parameters.Rotation, tx.Rotation );
 	}
 
 	public void ClearIk( string name )
 	{
-		Target.SetBool( $"ik.{name}.enabled", false );
+		Target.SetBool( IkParameters( name ).Enabled, false );
 	}
 
 	public Transform GetEyeWorldTransform

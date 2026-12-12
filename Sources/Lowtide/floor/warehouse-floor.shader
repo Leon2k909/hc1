@@ -1,21 +1,15 @@
-HEADER
-{
-    Description = "Lowtide warehouse floor: scanned pine boards laid across the existing joists";
-}
-FEATURES
-{
+// warehouse-floor: a standalone module, the whole shader for Borealis.Vulkan (docs/reference/borealis-standalone-modules.md).
+// HEADER: Description = "Lowtide warehouse floor: scanned pine boards laid across the existing joists";
+
+#include "sbox/pass.slangh"
+
+Mode( Forward );
+Mode( Depth, S_MODE_DEPTH );
+Mode( ToolsShadingComplexity, "tools_shading_complexity.shader" );
     #include "common/features.hlsl"
-}
-MODES
-{
-    Forward();
-    Depth( S_MODE_DEPTH );
-    ToolsShadingComplexity( "tools_shading_complexity.shader" );
-}
-COMMON
-{
+
     #include "common/shared.hlsl"
-}
+
 struct VertexInput
 {
     #include "common/vertexinput.hlsl"
@@ -24,13 +18,13 @@ struct PixelInput
 {
     #include "common/pixelinput.hlsl"
 };
-VS
-{
+#if ( PROGRAM == VFX_PROGRAM_VS )
     #include "common/vertex.hlsl"
-    PixelInput MainVs( VertexInput input ) { return FinalizeVertex( ProcessVertex( input ) ); }
-}
-PS
-{
+    [shader( "vertex" )] PixelInput MainVs( VertexInput input ) { return FinalizeVertex( ProcessVertex( input ) ); }
+
+#endif // VS
+
+#if ( PROGRAM == VFX_PROGRAM_PS )
     #define CUSTOM_TEXTURE_FILTERING 1
     SamplerState TextureFiltering < Filter( ANISOTROPIC ); MaxAniso( 8 ); AddressU( CLAMP ); AddressV( CLAMP ); >;
     // This floor is opaque. Ordinary RGB mips also support the source scan's
@@ -66,7 +60,7 @@ PS
         return .0005 * 6 * t * ( 1 - t ) / .00175 * saturate( .00175 / max( footprint, .0001 ) );
     }
 
-    float4 MainPs( PixelInput input ) : SV_Target0
+    [shader( "pixel" )] float4 MainPs( PixelInput input ) : SV_Target0
     {
         Material material = Material::Init( input );
         #if !S_MODE_DEPTH
@@ -136,4 +130,6 @@ PS
         material.Opacity = 1;
         return ShadingModelStandard::Shade( input, material );
     }
-}
+
+#endif // PS
+

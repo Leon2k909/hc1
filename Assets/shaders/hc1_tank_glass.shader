@@ -1,3 +1,4 @@
+// hc1_tank_glass: a standalone module, the whole shader for Borealis.Vulkan (docs/reference/borealis-standalone-modules.md).
 //=========================================================================================================================
 // Reef Hall's tank glass (Tools/reefhall_map.py, materials/reefhall/rh_tank_glass*.vmat).
 //
@@ -17,27 +18,16 @@
 // through a tank (a round one, past its rock), what's behind is the room, so the path is capped at g_flMaxWater, the
 // tank's own depth.
 //=========================================================================================================================
-HEADER
-{
-    Description = "HC1 aquarium tank glass: water depth, absorption, caustics and light shafts behind the pane";
-    Version = 1;
-}
+// HEADER: Description = "HC1 aquarium tank glass: water depth, absorption, caustics and light shafts behind the pane";
+// HEADER: Version = 1;
 
-FEATURES
-{
+#include "sbox/pass.slangh"
+
+Mode( Forward );
     #include "common/features.hlsl"
-}
 
-MODES
-{
-    Forward();
-}
-
-COMMON
-{
     #define BLEND_MODE_ALREADY_SET 1
     #include "common/shared.hlsl"
-}
 
 struct VertexInput
 {
@@ -50,19 +40,18 @@ struct PixelInput
 
 };
 
-VS
-{
+#if ( PROGRAM == VFX_PROGRAM_VS )
     #include "common/vertex.hlsl"
 
-    PixelInput MainVs( VS_INPUT i )
+    [shader( "vertex" )] PixelInput MainVs( VS_INPUT i )
     {
         PixelInput o = ProcessVertex( i );
         return FinalizeVertex( o );
     }
-}
 
-PS
-{
+#endif // VS
+
+#if ( PROGRAM == VFX_PROGRAM_PS )
     #define DEPTH_STATE_ALREADY_SET 1
     #define BLEND_MODE_ALREADY_SET 1
     #define S_TRANSLUCENT 1
@@ -117,7 +106,7 @@ PS
         return pow( saturate( s * 0.7 ), 2.0 ) * exp( -down / ( g_flDeepRange * 1.4 ) );
     }
 
-    float4 MainPs( PixelInput i ) : SV_Target0
+    [shader( "pixel" )] float4 MainPs( PixelInput i ) : SV_Target0
     {
         Material m = Material::From( i );
         float3 vNormal = normalize( i.vNormalWs );
@@ -180,4 +169,6 @@ PS
         output.a = 1.0f;
         return output;
     }
-}
+
+#endif // PS
+

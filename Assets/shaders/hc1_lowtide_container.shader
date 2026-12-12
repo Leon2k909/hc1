@@ -1,21 +1,15 @@
-HEADER
-{
-    Description = "Lowtide painted steel: enamel response, seam runoff and lower-rail weathering";
-}
-FEATURES
-{
+// hc1_lowtide_container: a standalone module, the whole shader for Borealis.Vulkan (docs/reference/borealis-standalone-modules.md).
+// HEADER: Description = "Lowtide painted steel: enamel response, seam runoff and lower-rail weathering";
+
+#include "sbox/pass.slangh"
+
+Mode( Forward );
+Mode( Depth, S_MODE_DEPTH );
+Mode( ToolsShadingComplexity, "tools_shading_complexity.shader" );
     #include "common/features.hlsl"
-}
-MODES
-{
-    Forward();
-    Depth( S_MODE_DEPTH );
-    ToolsShadingComplexity( "tools_shading_complexity.shader" );
-}
-COMMON
-{
+
     #include "common/shared.hlsl"
-}
+
 struct VertexInput
 {
     #include "common/vertexinput.hlsl"
@@ -24,13 +18,13 @@ struct PixelInput
 {
     #include "common/pixelinput.hlsl"
 };
-VS
-{
+#if ( PROGRAM == VFX_PROGRAM_VS )
     #include "common/vertex.hlsl"
-    PixelInput MainVs( VertexInput input ) { return FinalizeVertex( ProcessVertex( input ) ); }
-}
-PS
-{
+    [shader( "vertex" )] PixelInput MainVs( VertexInput input ) { return FinalizeVertex( ProcessVertex( input ) ); }
+
+#endif // VS
+
+#if ( PROGRAM == VFX_PROGRAM_PS )
     #define CUSTOM_TEXTURE_FILTERING 1
     SamplerState TextureFiltering < Filter( ANISOTROPIC ); MaxAniso( 8 ); AddressU( WRAP ); AddressV( WRAP ); >;
     #include "common/utils/Material.CommonInputs.hlsl"
@@ -52,7 +46,7 @@ PS
         return lerp( lerp( h.x, h.y, f.x ), lerp( h.z, h.w, f.x ), f.y );
     }
 
-    float4 MainPs( PixelInput input ) : SV_Target0
+    [shader( "pixel" )] float4 MainPs( PixelInput input ) : SV_Target0
     {
         Material material = Material::From( input );
         #if !S_MODE_DEPTH
@@ -86,4 +80,6 @@ PS
         material.Opacity = 1;
         return ShadingModelStandard::Shade( input, material );
     }
-}
+
+#endif // PS
+

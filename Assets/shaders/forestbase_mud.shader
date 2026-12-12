@@ -1,20 +1,14 @@
-HEADER
-{
-    Description = "Forest Base scanned mud with soft irregular track edges";
-}
-FEATURES
-{
+// forestbase_mud: a standalone module, the whole shader for Borealis.Vulkan (docs/reference/borealis-standalone-modules.md).
+// HEADER: Description = "Forest Base scanned mud with soft irregular track edges";
+
+#include "sbox/pass.slangh"
+
+Mode( Forward );
     #include "common/features.hlsl"
-}
-MODES
-{
-    Forward();
-}
-COMMON
-{
+
     #define S_SPECULAR 1
     #include "common/shared.hlsl"
-}
+
 struct VertexInput
 {
     #include "common/vertexinput.hlsl"
@@ -23,13 +17,13 @@ struct PixelInput
 {
     #include "common/pixelinput.hlsl"
 };
-VS
-{
+#if ( PROGRAM == VFX_PROGRAM_VS )
     #include "common/vertex.hlsl"
-    PixelInput MainVs(VertexInput i) { return FinalizeVertex(ProcessVertex(i)); }
-}
-PS
-{
+    [shader( "vertex" )] PixelInput MainVs(VertexInput i) { return FinalizeVertex(ProcessVertex(i)); }
+
+#endif // VS
+
+#if ( PROGRAM == VFX_PROGRAM_PS )
     #define S_TRANSLUCENT 1
     #define BLEND_MODE_ALREADY_SET 1
     RenderState(BlendEnable, true);
@@ -45,7 +39,7 @@ PS
         return lerp(lerp(MudHash(a),MudHash(a+float2(1,0)),f.x),
                     lerp(MudHash(a+float2(0,1)),MudHash(a+1),f.x),f.y);
     }
-    float4 MainPs(PixelInput i) : SV_Target0
+    [shader( "pixel" )] float4 MainPs(PixelInput i) : SV_Target0
     {
         float across=i.vTextureCoords.x;
         PixelInput tiled=i;
@@ -58,4 +52,6 @@ PS
         m.Metalness=0;
         return ShadingModelStandard::Shade(i,m);
     }
-}
+
+#endif // PS
+

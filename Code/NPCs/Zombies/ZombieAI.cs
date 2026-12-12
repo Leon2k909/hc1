@@ -16,7 +16,7 @@ public sealed class ZombieAI : Component, Component.IDamageable
 	/// <summary>Invisible citizen that plays NMRIH's zombie clips (ZombieClips, Tools/zombie_anims.py) as sequences.</summary>
 	public const string DriverModel = "models/zombie/zombie_driver.vmdl";
 	/// <summary>Stand-in driver if that one's missing: the citizen, walking with its human animgraph.</summary>
-	public const string CitizenModel = "models/citizen_human/citizen_human_male.vmdl";
+	public const string CitizenModel = MilitaryUniform.HumanModelPath;
 
 	/// <summary>The visible zombie mesh (bone-merged onto the hidden animated driver).</summary>
 	private SkinnedModelRenderer Body => Components.GetAll<SkinnedModelRenderer>( FindMode.InDescendants ).FirstOrDefault( r => r != Renderer ) ?? Renderer;

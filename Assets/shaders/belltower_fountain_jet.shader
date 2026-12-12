@@ -1,20 +1,14 @@
-HEADER
-{
-    Description = "Clear accelerating fountain jets with flowing highlights and aerated water";
-}
-FEATURES
-{
+// belltower_fountain_jet: a standalone module, the whole shader for Borealis.Vulkan (docs/reference/borealis-standalone-modules.md).
+// HEADER: Description = "Clear accelerating fountain jets with flowing highlights and aerated water";
+
+#include "sbox/pass.slangh"
+
+Mode( Forward );
     #include "common/features.hlsl"
-}
-MODES
-{
-    Forward();
-}
-COMMON
-{
+
     #define S_SPECULAR 1
     #include "common/shared.hlsl"
-}
+
 struct VertexInput
 {
     #include "common/vertexinput.hlsl"
@@ -23,16 +17,16 @@ struct PixelInput
 {
     #include "common/pixelinput.hlsl"
 };
-VS
-{
+#if ( PROGRAM == VFX_PROGRAM_VS )
     #include "common/vertex.hlsl"
-    PixelInput MainVs( VertexInput i )
+    [shader( "vertex" )] PixelInput MainVs( VertexInput i )
     {
         return FinalizeVertex( ProcessVertex( i ) );
     }
-}
-PS
-{
+
+#endif // VS
+
+#if ( PROGRAM == VFX_PROGRAM_PS )
     #define S_TRANSLUCENT 1
     #define BLEND_MODE_ALREADY_SET 1
     RenderState( BlendEnable, true );
@@ -40,7 +34,7 @@ PS
     RenderState( DstBlend, INV_SRC_ALPHA );
     RenderState( DepthWriteEnable, false );
     #include "common/pixel.hlsl"
-    float4 MainPs( PixelInput i ) : SV_Target0
+    [shader( "pixel" )] float4 MainPs( PixelInput i ) : SV_Target0
     {
         Material m = Material::From( i );
         float3 p = m.WorldPosition;
@@ -59,4 +53,6 @@ PS
         m.Opacity = saturate(.32 + fresnel * .36 + foam * .38);
         return ShadingModelStandard::Shade(i, m);
     }
-}
+
+#endif // PS
+

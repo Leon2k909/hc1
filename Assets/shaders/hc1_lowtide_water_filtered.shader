@@ -1,21 +1,15 @@
-HEADER
-{
-    Description = "Lowtide tidal water: moving ripples, reflected light and shallow-bank transparency";
-}
-FEATURES
-{
+// hc1_lowtide_water_filtered: a standalone module, the whole shader for Borealis.Vulkan (docs/reference/borealis-standalone-modules.md).
+// HEADER: Description = "Lowtide tidal water: moving ripples, reflected light and shallow-bank transparency";
+
+#include "sbox/pass.slangh"
+
+Mode( Forward );
     #include "common/features.hlsl"
-}
-MODES
-{
-    Forward();
-}
-COMMON
-{
+
     #define S_SPECULAR 1
     #define S_TRANSLUCENT 1
     #include "common/shared.hlsl"
-}
+
 struct VertexInput
 {
     #include "common/vertexinput.hlsl"
@@ -24,13 +18,13 @@ struct PixelInput
 {
     #include "common/pixelinput.hlsl"
 };
-VS
-{
+#if ( PROGRAM == VFX_PROGRAM_VS )
     #include "common/vertex.hlsl"
-    PixelInput MainVs( VertexInput input ) { return FinalizeVertex( ProcessVertex( input ) ); }
-}
-PS
-{
+    [shader( "vertex" )] PixelInput MainVs( VertexInput input ) { return FinalizeVertex( ProcessVertex( input ) ); }
+
+#endif // VS
+
+#if ( PROGRAM == VFX_PROGRAM_PS )
     #define BLEND_MODE_ALREADY_SET 1
     #define DEPTH_STATE_ALREADY_SET 1
     #include "common/pixel.hlsl"
@@ -101,7 +95,7 @@ PS
         return g_tWaterReflection.SampleLevel( WaterReflectionSampler, uv, lod ).rgb;
     }
 
-    float4 MainPs( PixelInput input ) : SV_Target0
+    [shader( "pixel" )] float4 MainPs( PixelInput input ) : SV_Target0
     {
         // Explicit water draws also run in child views. The reflected camera is
         // behind this plane, so it must never sample its own render target.
@@ -209,4 +203,6 @@ PS
         color.rgb *= bank;
         return color;
     }
-}
+
+#endif // PS
+

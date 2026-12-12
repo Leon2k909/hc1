@@ -1,38 +1,30 @@
+// cerroblanco_glass: a standalone module, the whole shader for Borealis.Vulkan (docs/reference/borealis-standalone-modules.md).
 // Cerro Blanco coated glass; adapted from the installed engine glass shader.
 //=========================================================================================================================
 // Optional
 //=========================================================================================================================
-HEADER
-{
-    Description = "Glass Shader";
-    Version = 3;
-}
+// HEADER: Description = "Glass Shader";
+// HEADER: Version = 3;
 
 //=========================================================================================================================
 // Optional
 //=========================================================================================================================
-FEATURES
-{
+
+#include "sbox/pass.slangh"
+
+Mode( Forward );
+Mode( Depth, S_MODE_DEPTH );
     #include "common/features.hlsl"
     Feature( F_GLASS_QUALITY, 0..2( 0 ="Default Glass ( Refractive, Tinted )", 1 = "Simple Glass ( Faster To Render )", 2 = "Layered Glass ( Multi-Layer Compositing )" ), "Glass");
     Feature( F_OVERLAY_LAYER, 0..1, "Glass");
-}
 
 //=========================================================================================================================
 // Optional
 //=========================================================================================================================
-MODES
-{
-    Forward(); // Indicates this shader will be used for main rendering
-    Depth( S_MODE_DEPTH );
-}
 
 //=========================================================================================================================
-COMMON
-{
     #define BLEND_MODE_ALREADY_SET 1 // Don't let S_TRANSLUCENT set the blend mode either!!!!
     #include "common/shared.hlsl"
-}
 
 //=========================================================================================================================
 
@@ -54,24 +46,23 @@ struct PixelInput
 
 //=========================================================================================================================
 
-VS
-{
+#if ( PROGRAM == VFX_PROGRAM_VS )
     #include "common/vertex.hlsl"
     //
     // Main
     //
-    PixelInput MainVs(VS_INPUT i)
+    [shader( "vertex" )] PixelInput MainVs(VS_INPUT i)
     {
         PixelInput o = ProcessVertex(i);
         // Add your vertex manipulation functions here
         return FinalizeVertex(o);
     }
-}
+
+#endif // VS
 
 //=========================================================================================================================
 
-PS
-{
+#if ( PROGRAM == VFX_PROGRAM_PS )
     // Combos ----------------------------------------------------------------------------------------------
     #define GLASS_REFRACTIVE 0
     #define GLASS_CHEAP 1
@@ -224,7 +215,7 @@ PS
             return color;
         }
 
-    float4 MainPs(PixelInput i)  : SV_Target0
+    [shader( "pixel" )] float4 MainPs(PixelInput i)  : SV_Target0
     {
         Material m = Material::From( i );
 
@@ -359,4 +350,6 @@ PS
 
         return output;
     }
-}
+
+#endif // PS
+

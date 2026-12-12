@@ -1,21 +1,15 @@
-HEADER
-{
-    Description = "Forest Base: drifting impact froth and local waterfall spray";
-}
-FEATURES
-{
+// forestbase_foam: a standalone module, the whole shader for Borealis.Vulkan (docs/reference/borealis-standalone-modules.md).
+// HEADER: Description = "Forest Base: drifting impact froth and local waterfall spray";
+
+#include "sbox/pass.slangh"
+
+Mode( Forward );
     #include "common/features.hlsl"
-}
-MODES
-{
-    Forward();
-}
-COMMON
-{
+
     #define S_TRANSLUCENT 1
     #define S_SPECULAR 1
     #include "common/shared.hlsl"
-}
+
 struct VertexInput
 {
     #include "common/vertexinput.hlsl"
@@ -24,13 +18,13 @@ struct PixelInput
 {
     #include "common/pixelinput.hlsl"
 };
-VS
-{
+#if ( PROGRAM == VFX_PROGRAM_VS )
     #include "common/vertex.hlsl"
-    PixelInput MainVs(VertexInput i) { return FinalizeVertex(ProcessVertex(i)); }
-}
-PS
-{
+    [shader( "vertex" )] PixelInput MainVs(VertexInput i) { return FinalizeVertex(ProcessVertex(i)); }
+
+#endif // VS
+
+#if ( PROGRAM == VFX_PROGRAM_PS )
     #define BLEND_MODE_ALREADY_SET 1
     RenderState(BlendEnable,true);
     RenderState(SrcBlend,SRC_ALPHA);
@@ -43,7 +37,7 @@ PS
     Texture2D FoamTexture < Channel(R,Box(SplashMask),Linear); OutputFormat(BC7); SrgbRead(false); >;
     float EllipticalFootprint < Default(0); Range(0,1); UiGroup("Water"); >;
     float ConstrainPlungeBasin < Default(0); Range(0,1); UiGroup("Water"); >;
-    float4 MainPs(PixelInput i) : SV_Target0
+    [shader( "pixel" )] float4 MainPs(PixelInput i) : SV_Target0
     {
         Material m=Material::From(i);
         float2 uv=i.vTextureCoords.xy;
@@ -67,4 +61,6 @@ PS
         clip(m.Opacity-.015);
         return ShadingModelStandard::Shade(i,m);
     }
-}
+
+#endif // PS
+

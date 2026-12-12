@@ -1,21 +1,15 @@
-HEADER
-{
-    Description = "Forest Base scanned mineral shore with a waterline wetness band";
-}
-FEATURES
-{
+// forestbase_shore: a standalone module, the whole shader for Borealis.Vulkan (docs/reference/borealis-standalone-modules.md).
+// HEADER: Description = "Forest Base scanned mineral shore with a waterline wetness band";
+
+#include "sbox/pass.slangh"
+
+Mode( Forward );
+Mode( Depth, S_MODE_DEPTH );
     #include "common/features.hlsl"
-}
-MODES
-{
-    Forward();
-    Depth(S_MODE_DEPTH);
-}
-COMMON
-{
+
     #define S_SPECULAR 1
     #include "common/shared.hlsl"
-}
+
 struct VertexInput
 {
     #include "common/vertexinput.hlsl"
@@ -24,17 +18,17 @@ struct PixelInput
 {
     #include "common/pixelinput.hlsl"
 };
-VS
-{
+#if ( PROGRAM == VFX_PROGRAM_VS )
     #include "common/vertex.hlsl"
-    PixelInput MainVs(VertexInput i) { return FinalizeVertex(ProcessVertex(i)); }
-}
-PS
-{
+    [shader( "vertex" )] PixelInput MainVs(VertexInput i) { return FinalizeVertex(ProcessVertex(i)); }
+
+#endif // VS
+
+#if ( PROGRAM == VFX_PROGRAM_PS )
     #include "common/utils/Material.CommonInputs.hlsl"
     #include "common/pixel.hlsl"
     float ShoreSoil < Default(0); Range(0,1); UiGroup("Shore"); >;
-    float4 MainPs(PixelInput i) : SV_Target0
+    [shader( "pixel" )] float4 MainPs(PixelInput i) : SV_Target0
     {
         Material m=Material::From(i);
         float wet=1-smoothstep(-252,-205,m.WorldPosition.z);
@@ -46,4 +40,6 @@ PS
         m.Opacity=1;
         return ShadingModelStandard::Shade(i,m);
     }
-}
+
+#endif // PS
+

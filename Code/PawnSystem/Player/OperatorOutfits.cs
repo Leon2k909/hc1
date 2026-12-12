@@ -2,7 +2,7 @@ namespace Facepunch;
 
 /// <summary>An outfit a team's soldiers can wear.</summary>
 public sealed record OperatorOutfit( string Id, string Name, Team Team, string Description, string ModelPath,
-	MilitaryUniformStyle Style = MilitaryUniformStyle.Standard )
+	MilitaryUniformStyle Style = MilitaryUniformStyle.Standard, string SkinPath = MilitaryUniform.MaleSkinPath )
 {
 	/// <summary>
 	/// The outfit's picture. The Tactical and Desert Operators' are drawn by Tools/operator_portraits.py and couldn't be
@@ -27,6 +27,7 @@ public sealed record OperatorOutfit( string Id, string Name, Team Team, string D
 /// </summary>
 public static class OperatorOutfits
 {
+	[field: SkipHotload]
 	public static IReadOnlyList<OperatorOutfit> All { get; } = new OperatorOutfit[]
 	{
 		new( "military", "Military Operator", Team.CounterTerrorist,
@@ -45,10 +46,10 @@ public static class OperatorOutfits
 			MilitaryUniform.HumanModelPath, MilitaryUniformStyle.Militia ),
 		new( "military_female", "Female Military Operator", Team.CounterTerrorist,
 			"Female operator in camouflage fatigues, a tactical vest, combat helmet and boots.",
-			MilitaryUniform.FemaleHumanModelPath ),
+			MilitaryUniform.HumanModelPath, SkinPath: MilitaryUniform.FemaleSkinPath ),
 		new( "field_female", "Female Field Operator", Team.Terrorist,
 			"Female operator in camouflage fatigues, an olive tactical vest, combat helmet, gloves and boots.",
-			MilitaryUniform.FemaleHumanModelPath, MilitaryUniformStyle.Field )
+			MilitaryUniform.HumanModelPath, MilitaryUniformStyle.Field, MilitaryUniform.FemaleSkinPath )
 	};
 
 	private const string EquippedCookie = "hc1.operator.";

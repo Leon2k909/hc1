@@ -1,19 +1,14 @@
-HEADER
-{
-    Description = "Shallow flowing river with depth-faded banks";
-}
-MODES
-{
-    VrForward();
-}
-FEATURES
-{
+// ridgeback_river: a standalone module, the whole shader for Borealis.Vulkan (docs/reference/borealis-standalone-modules.md).
+// HEADER: Description = "Shallow flowing river with depth-faded banks";
+
+#include "sbox/pass.slangh"
+
+Mode( VrForward );
+
     #include "common/features.hlsl"
-}
-COMMON
-{
+
     #include "common/shared.hlsl"
-}
+
 struct VertexInput
 {
     #include "common/vertexinput.hlsl"
@@ -22,13 +17,13 @@ struct PixelInput
 {
     #include "common/pixelinput.hlsl"
 };
-VS
-{
+#if ( PROGRAM == VFX_PROGRAM_VS )
     #include "common/vertex.hlsl"
-    PixelInput MainVs( VertexInput i ) { return FinalizeVertex( ProcessVertex( i ) ); }
-}
-PS
-{
+    [shader( "vertex" )] PixelInput MainVs( VertexInput i ) { return FinalizeVertex( ProcessVertex( i ) ); }
+
+#endif // VS
+
+#if ( PROGRAM == VFX_PROGRAM_PS )
     #include "common/pixel.hlsl"
     BoolAttribute( translucent, true );
     RenderState( DepthWriteEnable, false );
@@ -45,7 +40,7 @@ PS
     float3 g_vWaterColor < UiType(Color); Default3(.055,.15,.13); UiGroup("Water"); >;
     float g_flFlowSpeed < Default(.12); Range(0,1); UiGroup("Water"); >;
 
-    float4 MainPs( PixelInput i ) : SV_Target0
+    [shader( "pixel" )] float4 MainPs( PixelInput i ) : SV_Target0
     {
         float2 uv = i.vTextureCoords.xy;
         float3 a = DecodeNormal(g_tNormalA.Sample(g_sFlow, uv + float2(.014, -g_flFlowSpeed) * g_flTime).xyz);
@@ -73,4 +68,6 @@ PS
         water = lerp(water, float3(.55,.61,.59), foam);
         return float4(water, shore * opacity);
     }
-}
+
+#endif // PS
+

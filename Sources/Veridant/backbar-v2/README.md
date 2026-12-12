@@ -13,7 +13,7 @@ have oriented grain, eased edges, fine brass reveals, door gaps and mounted
 handles. The active `veridant_backbar.py` delegates to this implementation.
 
 There are 85 bottles, 16 glasses and two serving sets across the three sections.
-Render meshes contain 56,202 / 27,704 / 66,022 triangles (149,928 total).
+Render meshes contain 75,498 / 38,152 / 90,042 triangles (203,692 total).
 No new collision is generated. The source's 22 small shelf lights have a
 34-inch radius and no shadow maps. The two existing cafe and lower-lounge
 reflection probes use freshly baked native cubemaps. No runtime script,
@@ -55,3 +55,13 @@ only a synchronous exposure override, avoiding a shared-scene save during a
 multi-frame exposure trial. The map's original 2.1-2.4 range is restored and
 verified. `installed.json` is written only
 after final verification passes.
+
+The 2026-11-11 bottle pass adds inner glass walls and thick heels, raises stock
+fill levels to 80–85%, softens square bottle sections, lengthens foil closures,
+and varies label proportions. Burgundy and rum labels use dark printed stock.
+Glass transmission colours and label tint are calibrated in the displayed
+viewport. Current scoped inputs, backups, captures and checks are under
+`output/veridant/bottle-realism`. The relocated cafe shelf retains its existing
+rotation and placement. Cabinet, shelf and metalwork geometry and UVs compare
+exactly with their previous versions across all three displays. Eight bottle
+families pass finite-coordinate and nondegenerate-triangle checks.

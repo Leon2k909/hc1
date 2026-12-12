@@ -1,0 +1,96 @@
+{
+  "Window": {
+    "Frames": 181,
+    "Seconds": 2.01
+  },
+  "CpuWork": {
+    "AvgMs": 3.24,
+    "P50Ms": 3.02,
+    "P99Ms": 6.58,
+    "MaxMs": 6.64
+  },
+  "CapWait": {
+    "AvgMs": 7.87,
+    "P50Ms": 8.08,
+    "P99Ms": 8.56,
+    "MaxMs": 8.6
+  },
+  "Frame": {
+    "AvgMs": 11.11,
+    "P50Ms": 11.11,
+    "P99Ms": 11.3,
+    "MaxMs": 11.3
+  },
+  "FrameStdDevMs": 0.03,
+  "Hitches": {
+    "Count": 0,
+    "OverMs": 22.2,
+    "WorstMs": 0
+  },
+  "NotPresentedPercent": 0,
+  "Cap": {
+    "CappedBy": "fps_max_inactive",
+    "CapFps": 90,
+    "Display": "borderless",
+    "VSync": true,
+    "RefreshRate": 239.96,
+    "FpsMax": 0,
+    "FpsMaxMenu": 0,
+    "FpsMaxInactive": 90
+  },
+  "Categories": [
+    {
+      "Name": "Editor",
+      "AvgMs": 1.97,
+      "MaxMs": 3.54
+    },
+    {
+      "Name": "Render",
+      "AvgMs": 1.48,
+      "MaxMs": 2.87
+    },
+    {
+      "Name": "UI",
+      "AvgMs": 0.15,
+      "MaxMs": 0.28
+    },
+    {
+      "Name": "Particles",
+      "AvgMs": 0.1,
+      "MaxMs": 0.44
+    },
+    {
+      "Name": "GcPause",
+      "AvgMs": 0.06,
+      "MaxMs": 2.86
+    },
+    {
+      "Name": "Input",
+      "AvgMs": 0.06,
+      "MaxMs": 0.25
+    },
+    {
+      "Name": "Update",
+      "AvgMs": 0.04,
+      "MaxMs": 0.14
+    },
+    {
+      "Name": "Async",
+      "AvgMs": 0.02,
+      "MaxMs": 0.44
+    }
+  ],
+  "TotalScopes": 12,
+  "Scopes": [
+    {
+      "Name": "Editor",
+      "AvgMs": 1.89,
+      "MaxMs": 3.54
+    },
+    {
+      "Name": "Render",
+      "AvgMs": 1.45,
+      "MaxMs": 2.87
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+"Layer0"
+{
+    shader "shaders/complex.shader"
+    F_SPECULAR "1"
+    F_RENDER_BACKFACES "1"
+    TextureAmbientOcclusion "models/maps/derelict/t_urb_road_sheet_metal_rusty_03_orm_am.png"
+    TextureRoughness "models/maps/derelict/t_urb_road_sheet_metal_rusty_03_orm_ro.png"
+    TextureNormal "models/maps/derelict/t_urb_road_sheet_metal_rusty_03_n.png"
+    TextureColor "models/maps/derelict/t_urb_road_sheet_metal_rusty_03_b.png"
+    g_vColorTint "[1 1 1 1]"
+    g_vTexCoordScale "[1 1]"
+}

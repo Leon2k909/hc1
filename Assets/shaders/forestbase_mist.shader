@@ -1,20 +1,14 @@
-HEADER
-{
-    Description = "Forest Base softly illuminated waterfall impact mist";
-}
-FEATURES
-{
+// forestbase_mist: a standalone module, the whole shader for Borealis.Vulkan (docs/reference/borealis-standalone-modules.md).
+// HEADER: Description = "Forest Base softly illuminated waterfall impact mist";
+
+#include "sbox/pass.slangh"
+
+Mode( Forward );
     #include "common/features.hlsl"
-}
-MODES
-{
-    Forward();
-}
-COMMON
-{
+
     #define S_TRANSLUCENT 1
     #include "common/shared.hlsl"
-}
+
 struct VertexInput
 {
     #include "common/vertexinput.hlsl"
@@ -23,10 +17,9 @@ struct PixelInput
 {
     #include "common/pixelinput.hlsl"
 };
-VS
-{
+#if ( PROGRAM == VFX_PROGRAM_VS )
     #include "common/vertex.hlsl"
-    PixelInput MainVs(VertexInput i)
+    [shader( "vertex" )] PixelInput MainVs(VertexInput i)
     {
         PixelInput o=ProcessVertex(i);
         // Put low spray in front of the water body instead of behind it.
@@ -35,9 +28,10 @@ VS
         o.vPositionPs=Position3WsToPs(o.vPositionWs);
         return FinalizeVertex(o);
     }
-}
-PS
-{
+
+#endif // VS
+
+#if ( PROGRAM == VFX_PROGRAM_PS )
     #define BLEND_MODE_ALREADY_SET 1
     RenderState(BlendEnable,true);
     RenderState(SrcBlend,SRC_ALPHA);
@@ -52,7 +46,7 @@ PS
     Texture2D MistTexture < Channel(R,Box(SplashMask),Linear); OutputFormat(BC7); SrgbRead(false); >;
     float MistDepthFeather < Default(28); Range(0,128); UiGroup("Water"); >;
     #include "common/classes/Depth.hlsl"
-    float4 MainPs(PixelInput i) : SV_Target0
+    [shader( "pixel" )] float4 MainPs(PixelInput i) : SV_Target0
     {
         Material m=Material::From(i);
         float2 uv=i.vTextureCoords.xy;
@@ -79,4 +73,6 @@ PS
         m.Opacity*=saturate(distance(depthPosition,m.WorldPosition)/max(MistDepthFeather,.001));
         return ShadingModelStandard::Shade(i,m);
     }
-}
+
+#endif // PS
+

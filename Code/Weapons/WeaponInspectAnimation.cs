@@ -10,6 +10,9 @@ public sealed class WeaponInspectAnimation
 	public bool IsPlaying { get; private set; }
 	public bool IsActive => IsPlaying || _returning;
 	public Transform Pose { get; private set; } = new();
+	internal float ClipDuration { get; set; } = Duration;
+	internal float Elapsed => _elapsed;
+	internal float Weight => IsPlaying ? 1f : _returning ? 1f - Ease( _returnElapsed / CancelDuration ) : 0f;
 
 	private float _elapsed;
 	private bool _returning;
@@ -30,7 +33,7 @@ public sealed class WeaponInspectAnimation
 		{
 			_elapsed += delta;
 			Pose = Evaluate( _elapsed, poseScale, rotationScale );
-			if ( _elapsed >= Duration ) Reset();
+			if ( _elapsed >= ClipDuration ) Reset();
 		}
 		else if ( _returning )
 		{

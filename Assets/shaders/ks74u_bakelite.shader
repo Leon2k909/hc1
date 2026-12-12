@@ -1,32 +1,28 @@
-HEADER
-{
- Description = "AKS-74U classic Bakelite magazine";
- Version = 1;
-}
-FEATURES {
+// ks74u_bakelite: a standalone module, the whole shader for Borealis.Vulkan (docs/reference/borealis-standalone-modules.md).
+// HEADER: Description = "AKS-74U classic Bakelite magazine";
+// HEADER: Version = 1;
+
+#include "sbox/pass.slangh"
+
+Mode( Forward );
+Mode( Depth );
     #include "common/features.hlsl"
-}
-MODES
-{
- Forward();
- Depth();
-}
-COMMON {
+
     #include "common/shared.hlsl"
-}
+
 struct VertexInput {
     #include "common/vertexinput.hlsl"
 };
 struct PixelInput {
     #include "common/pixelinput.hlsl"
 };
-VS
-{
+#if ( PROGRAM == VFX_PROGRAM_VS )
     #include "common/vertex.hlsl"
-    PixelInput MainVs(VertexInput i) { return FinalizeVertex(ProcessVertex(i)); }
-}
-PS
-{
+    [shader( "vertex" )] PixelInput MainVs(VertexInput i) { return FinalizeVertex(ProcessVertex(i)); }
+
+#endif // VS
+
+#if ( PROGRAM == VFX_PROGRAM_PS )
     #include "common/utils/Material.CommonInputs.hlsl"
     #include "common/pixel.hlsl"
     float g_flUseFactoryFinish < Default(1); Range(0,1); >;
@@ -38,7 +34,7 @@ PS
         float2 a=floor(p), f=frac(p); f=f*f*(3-2*f);
         return lerp(lerp(hash21(a),hash21(a+float2(1,0)),f.x),lerp(hash21(a+float2(0,1)),hash21(a+1),f.x),f.y);
     }
-    float4 MainPs(PixelInput i) : SV_Target0
+    [shader( "pixel" )] float4 MainPs(PixelInput i) : SV_Target0
     {
         Material m=Material::From(i);
         float2 uv=i.vTextureCoords.xy;
@@ -60,4 +56,5 @@ PS
         m.Metalness=lerp(m.Metalness,0,factory);
         return ShadingModelStandard::Shade(i,m);
     }
-}
+
+#endif // PS

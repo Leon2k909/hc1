@@ -1,34 +1,28 @@
-HEADER
-{
-    Description = "Spillway gravity-driven sheets, turbulent whitewater and spray";
-}
-FEATURES
-{
+// hc1_spillway_falls_v4: a standalone module, the whole shader for Borealis.Vulkan (docs/reference/borealis-standalone-modules.md).
+// HEADER: Description = "Spillway gravity-driven sheets, turbulent whitewater and spray";
+
+#include "sbox/pass.slangh"
+
+Mode( Forward );
     #include "common/features.hlsl"
-}
-MODES
-{
-    Forward();
-}
-COMMON
-{
+
     #define S_SPECULAR 1
     #define S_TRANSLUCENT 1
     #include "common/shared.hlsl"
-}
+
 struct VertexInput {
     #include "common/vertexinput.hlsl"
 };
 struct PixelInput {
     #include "common/pixelinput.hlsl"
 };
-VS
-{
+#if ( PROGRAM == VFX_PROGRAM_VS )
     #include "common/vertex.hlsl"
-    PixelInput MainVs(VertexInput i) { return FinalizeVertex(ProcessVertex(i)); }
-}
-PS
-{
+    [shader( "vertex" )] PixelInput MainVs(VertexInput i) { return FinalizeVertex(ProcessVertex(i)); }
+
+#endif // VS
+
+#if ( PROGRAM == VFX_PROGRAM_PS )
     #define BLEND_MODE_ALREADY_SET 1
     #define DEPTH_STATE_ALREADY_SET 1
     #include "common/pixel.hlsl"
@@ -56,7 +50,7 @@ PS
     // Wrap each phase before adding position, preserving fractional precision
     // throughout long editor/game sessions. Integer octaves repeat seamlessly.
     float FallingZ(float z,float scale,float t) { return z/scale+frac(t*(610/scale)/64)*64; }
-    float4 MainPs(PixelInput i):SV_Target0
+    [shader( "pixel" )] float4 MainPs(PixelInput i):SV_Target0
     {
         Material m=Material::Init(i);
         float3 world=m.WorldPosition;
@@ -100,4 +94,6 @@ PS
         }
         return ShadingModelStandard::Shade(i,m);
     }
-}
+
+#endif // PS
+

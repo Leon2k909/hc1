@@ -1,21 +1,15 @@
-HEADER
-{
-    Description = "Spillway alpine backdrop: rock strata, forest floor and snow by height and slope";
-}
-FEATURES
-{
+// hc1_spillway_mountain_v3: a standalone module, the whole shader for Borealis.Vulkan (docs/reference/borealis-standalone-modules.md).
+// HEADER: Description = "Spillway alpine backdrop: rock strata, forest floor and snow by height and slope";
+
+#include "sbox/pass.slangh"
+
+Mode( Forward );
+Mode( Depth, S_MODE_DEPTH );
+Mode( ToolsShadingComplexity, "tools_shading_complexity.shader" );
     #include "common/features.hlsl"
-}
-MODES
-{
-    Forward();
-    Depth( S_MODE_DEPTH );
-    ToolsShadingComplexity( "tools_shading_complexity.shader" );
-}
-COMMON
-{
+
     #include "common/shared.hlsl"
-}
+
 struct VertexInput
 {
     #include "common/vertexinput.hlsl"
@@ -24,13 +18,13 @@ struct PixelInput
 {
     #include "common/pixelinput.hlsl"
 };
-VS
-{
+#if ( PROGRAM == VFX_PROGRAM_VS )
     #include "common/vertex.hlsl"
-    PixelInput MainVs( VertexInput i ) { return FinalizeVertex( ProcessVertex( i ) ); }
-}
-PS
-{
+    [shader( "vertex" )] PixelInput MainVs( VertexInput i ) { return FinalizeVertex( ProcessVertex( i ) ); }
+
+#endif // VS
+
+#if ( PROGRAM == VFX_PROGRAM_PS )
     #define CUSTOM_TEXTURE_FILTERING 1
     SamplerState TextureFiltering < Filter( ANISOTROPIC ); MaxAniso( 8 ); AddressU( WRAP ); AddressV( WRAP ); >;
     #include "common/utils/Material.CommonInputs.hlsl"
@@ -41,7 +35,7 @@ PS
         float4 h=frac(sin(float4(dot(a,float2(127.1,311.7)),dot(a+float2(1,0),float2(127.1,311.7)),dot(a+float2(0,1),float2(127.1,311.7)),dot(a+1,float2(127.1,311.7))))*43758.5453);
         return lerp(lerp(h.x,h.y,f.x),lerp(h.z,h.w,f.x),f.y);
     }
-    float4 MainPs(PixelInput i):SV_Target0
+    [shader( "pixel" )] float4 MainPs(PixelInput i):SV_Target0
     {
         Material m=Material::Init(i);
         float3 p=m.WorldPosition;
@@ -64,4 +58,6 @@ PS
         m.Metalness=0;m.Transmission=0;m.Roughness=.92;
         return ShadingModelStandard::Shade(i,m);
     }
-}
+
+#endif // PS
+

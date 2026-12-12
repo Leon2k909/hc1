@@ -1,17 +1,11 @@
-HEADER
-{
-    Description = "Belltower flowing clear jets, rounded breakup beads and fine impact spray";
-}
-FEATURES
-{
+// belltower_fountain_stream_v3: a standalone module, the whole shader for Borealis.Vulkan (docs/reference/borealis-standalone-modules.md).
+// HEADER: Description = "Belltower flowing clear jets, rounded breakup beads and fine impact spray";
+
+#include "sbox/pass.slangh"
+
+Mode( Forward );
     #include "common/features.hlsl"
-}
-MODES
-{
-    Forward();
-}
-COMMON
-{
+
     #define S_SPECULAR 1
     #define S_TRANSLUCENT 1
     #include "common/shared.hlsl"
@@ -22,7 +16,7 @@ COMMON
     {
         return abs(delta.x)>abs(delta.y) ? float2(sign(delta.x),0) : float2(0,sign(delta.y));
     }
-}
+
 struct VertexInput
 {
     #include "common/vertexinput.hlsl"
@@ -34,10 +28,9 @@ struct PixelInput
         bool bIsFrontface : SV_IsFrontFace;
     #endif
 };
-VS
-{
+#if ( PROGRAM == VFX_PROGRAM_VS )
     #include "common/vertex.hlsl"
-    PixelInput MainVs(VertexInput i)
+    [shader( "vertex" )] PixelInput MainVs(VertexInput i)
     {
         PixelInput o=ProcessVertex(i);
         float2 uv=o.vTextureCoords.xy;
@@ -90,9 +83,10 @@ VS
         o=ProcessVertex(i);
         return FinalizeVertex(o);
     }
-}
-PS
-{
+
+#endif // VS
+
+#if ( PROGRAM == VFX_PROGRAM_PS )
     #define BLEND_MODE_ALREADY_SET 1
     #define DEPTH_STATE_ALREADY_SET 1
     #include "common/pixel.hlsl"
@@ -106,7 +100,7 @@ PS
     SamplerState FlowSampler < Filter(ANISO); AddressU(WRAP); AddressV(WRAP); >;
     CreateInputTexture2D(NormalA,Linear,8,"","_normal","Water",Default3(.5,.5,1));
     Texture2D g_tNormalA < Channel(RGB,Box(NormalA),Linear); OutputFormat(BC7); SrgbRead(false); >;
-    float4 MainPs(PixelInput i) : SV_Target0
+    [shader( "pixel" )] float4 MainPs(PixelInput i) : SV_Target0
     {
         Material water=Material::Init(i);
         float2 uv=i.vTextureCoords.xy;
@@ -166,4 +160,6 @@ PS
         }
         return ShadingModelStandard::Shade(i,water);
     }
-}
+
+#endif // PS
+

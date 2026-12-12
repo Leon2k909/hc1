@@ -1,26 +1,21 @@
+// hc1_teammate_occlusion: a standalone module, the whole shader for Borealis.Vulkan (docs/reference/borealis-standalone-modules.md).
 // Scoped teammate variant of the engine object-highlight shader.
-MODES
-{
-	Forward();
-	Depth(); // It was doing this before, is it correct?
-}
 
-FEATURES
-{
+#include "sbox/pass.slangh"
+
+Mode( Forward );
+Mode( Depth );
+
     #include "common/features.hlsl"
     Feature( F_USE_PATTERN, 0..1, "Rendering" );
-}
 
-COMMON
-{
-	#define USE_CUSTOM_SHADING
-	#include "common/shared.hlsl"
+#define USE_CUSTOM_SHADING
+#include "common/shared.hlsl"
 
-	DynamicCombo( D_OUTLINE_PASS, 0..1, Sys( ALL ) );
-	
-	#define OUTLINE_INSIDE 0
-	#define OUTLINE_OUTSIDE 1
-}
+DynamicCombo( D_OUTLINE_PASS, 0..1, Sys( ALL ) );
+
+#define OUTLINE_INSIDE 0
+#define OUTLINE_OUTSIDE 1
 
 struct VertexInput
 {
@@ -32,82 +27,25 @@ struct PixelInput
 	#include "common/pixelinput.hlsl"
 };
 
-VS
+#if ( PROGRAM == VFX_PROGRAM_VS )
+#include "common/vertex.hlsl"
+//
+// Main
+//
+[shader( "vertex" )] PixelInput MainVs( VertexInput i )
 {
-	#include "common/vertex.hlsl"
-	//
-	// Main
-	//
-	PixelInput MainVs( VertexInput i )
-	{
-		PixelInput o = ProcessVertex( i );
-		return FinalizeVertex( o );
-	}
+	PixelInput o = ProcessVertex( i );
+	return FinalizeVertex( o );
 }
+
+#endif // VS
 
 //
 // Used for outline
 //
-GS
-{
-#if D_OUTLINE_PASS == OUTLINE_OUTSIDE
+// compat: the geometry stage (GS) is dropped: Borealis.Vulkan draws the vertex stage's primitives as they are
 
-	float _LineSize < UiType( Color ); UiGroup( "Color" ); Attribute( "LineWidth" ); Default( 0.2f ); >;
-
-	#include "common/vertex.hlsl"
-
-	void PositionOffset (inout PixelInput input, float2 vOffsetDir, float flOutlineSize)
-	{
-		float2 vAspectRatio = normalize(g_vInvViewportSize);
-		input.vPositionPs.xy += (vOffsetDir * 2.0) * vAspectRatio * input.vPositionPs.w * flOutlineSize;
-
-		// even though we do -f-vk-invert this is the only shader that does not behave with it
-		#if defined( VULKAN )
-			input.vPositionPs.y = -input.vPositionPs.y;
-		#endif
-	}
-
-    //
-    // Main
-    //
-    [maxvertexcount(3*7)]
-    void MainGs(triangle in PixelInput vertices[3], inout TriangleStream<PixelInput> triStream)
-    {
-		const float flOutlineSize = _LineSize / 64.0f;
-        const float fTwoPi = 6.28318f;
-		const int nNumIterations = clamp( _LineSize * 10, 3, 6 ); // Thin lines don't need many iterations 
-
-        PixelInput v[3];
-
-        [unroll]
-        for( float i = 0; i <= nNumIterations; i += 1 )
-		{
-			float fCycle = i / nNumIterations;
-
-			float2 vOffset = float2( 
-				( sin( fCycle * fTwoPi ) ),
-				( cos( fCycle * fTwoPi ) )
-			);
-
-			for ( int i = 0; i < 3; i++ )
-			{
-				v[i] = vertices[i];
-				PositionOffset( v[i], vOffset, flOutlineSize );
-			}
-
-			triStream.Append(v[2]);
-			triStream.Append(v[0]);
-			triStream.Append(v[1]);
-		}
-		
-		// emit the vertices
-		triStream.RestartStrip();
-    }
-#endif
-}
-
-PS
-{
+#if ( PROGRAM == VFX_PROGRAM_PS )
 	#include "common.fxc"
 	#include "common/classes/Depth.hlsl"
 	StaticCombo( S_USE_PATTERN, F_USE_PATTERN, Sys( ALL ) );
@@ -157,7 +95,7 @@ PS
 	//
 	// Main
 	//
-	float4 MainPs( PixelInput i ): SV_Target
+	[shader( "pixel" )] float4 MainPs( PixelInput i ): SV_Target
 	{
         // A pixel is hidden only where cover stands in front of the character across
         // its whole 3x3 neighbourhood. A single depth tap reads the nearer surface
@@ -195,4 +133,5 @@ PS
 
 		return vColor;
 	}
-}
+
+#endif // PS

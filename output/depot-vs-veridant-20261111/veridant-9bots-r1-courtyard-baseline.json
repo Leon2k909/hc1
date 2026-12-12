@@ -1,0 +1,126 @@
+{
+  "label": "veridant-9bots-r1-courtyard-baseline",
+  "map": "veridant",
+  "bots": 9,
+  "repeat": 1,
+  "view": "courtyard",
+  "variant": "baseline",
+  "valid": true,
+  "configured": {
+    "scene": "scenes/maps/veridant/veridant.scene",
+    "targetBots": 9,
+    "Enabled": true
+  },
+  "start": {
+    "Utc": "2026-11-11T19:23:06.5966312Z",
+    "Scene": "scenes/maps/veridant/veridant.scene",
+    "Screen": "1920,1080",
+    "GameAssembly": "package.verarp.razedtest, Version=0.0.116.0, Culture=neutral, PublicKeyToken=null",
+    "CameraPosition": "136.9218,-258.4572,60.0413",
+    "CameraAngles": "Pitch = 4.00, Yaw = -110.00, Roll = 0.00",
+    "Fov": 60,
+    "PlayerPosition": "140,-250,0.0413",
+    "Bots": 9,
+    "NoDamage": true,
+    "Mode": "tdm",
+    "Weather": [
+      "Clear"
+    ]
+  },
+  "summary": {
+    "Utc": "2026-11-11T19:23:17.1381692Z",
+    "Frames": 600,
+    "FrameMs": {
+      "Average": 14.757488,
+      "P50": 13.7732,
+      "P95": 20.2251,
+      "P99": 26.4799,
+      "Max": 41.8422,
+      "Over33Ms": 2,
+      "Over50Ms": 0
+    },
+    "GameAssembly": "package.verarp.razedtest, Version=0.0.116.0, Culture=neutral, PublicKeyToken=null",
+    "BotMs": {
+      "Average": 0.510421,
+      "Max": 26.3637,
+      "Thinking": 0.3630770000000002
+    },
+    "BytesPerFrame": 129510.48,
+    "MinBots": 9,
+    "MaxBots": 9,
+    "Gc": {
+      "Gen0": 10,
+      "Gen1": 1,
+      "Gen2": 0
+    },
+    "Screen": "1920,1080",
+    "CameraPosition": "136.9218,-258.4572,60.0413",
+    "CameraAngles": "Pitch = 4.00, Yaw = -110.00, Roll = 0.00",
+    "PlayerPosition": "140,-250,0.0413"
+  },
+  "source_changes": [],
+  "compile_activity": [],
+  "process_activity": [
+    {
+      "pid": 0,
+      "name": "System Idle Process",
+      "one_core_percent": 1066.14
+    },
+    {
+      "pid": 30632,
+      "name": "sbox-dev.exe",
+      "one_core_percent": 396.51
+    },
+    {
+      "pid": 4,
+      "name": "System",
+      "one_core_percent": 53.95
+    },
+    {
+      "pid": 1900,
+      "name": "dwm.exe",
+      "one_core_percent": 35.91
+    },
+    {
+      "pid": 19016,
+      "name": "Discord.exe",
+      "one_core_percent": 31.36
+    },
+    {
+      "pid": 4272,
+      "name": "Discord.exe",
+      "one_core_percent": 23.26
+    },
+    {
+      "pid": 29900,
+      "name": "Fetflix.exe",
+      "one_core_percent": 15.0
+    },
+    {
+      "pid": 4424,
+      "name": "Corsair.Service.exe",
+      "one_core_percent": 11.46
+    },
+    {
+      "pid": 8024,
+      "name": "CorsairCpuIdService.exe",
+      "one_core_percent": 10.79
+    },
+    {
+      "pid": 21432,
+      "name": "iCUE.exe",
+      "one_core_percent": 8.6
+    },
+    {
+      "pid": 2168,
+      "name": "python.exe",
+      "one_core_percent": 7.75
+    },
+    {
+      "pid": 33948,
+      "name": "Fetflix.exe",
+      "one_core_percent": 4.21
+    }
+  ],
+  "detail_file": "veridant-9bots-r1-courtyard-baseline-details.json"
+}

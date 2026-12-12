@@ -1,23 +1,17 @@
+// hc1_ares_land: a standalone module, the whole shader for Borealis.Vulkan (docs/reference/borealis-standalone-modules.md).
 // Ares' dust-covered sedimentary land. World-space sampling and a continuous slope blend keep the terrain grid
 // out of the image. Bedrock is triplanar, with its layers aligned to world height on the escarpments.
-HEADER
-{
-    Description = "Ares Martian dust and sedimentary bedrock";
-}
-FEATURES
-{
+// HEADER: Description = "Ares Martian dust and sedimentary bedrock";
+
+#include "sbox/pass.slangh"
+
+Mode( Forward );
+Mode( Depth, S_MODE_DEPTH );
+Mode( ToolsShadingComplexity, "tools_shading_complexity.shader" );
     #include "common/features.hlsl"
-}
-MODES
-{
-    Forward();
-    Depth( S_MODE_DEPTH );
-    ToolsShadingComplexity( "tools_shading_complexity.shader" );
-}
-COMMON
-{
+
     #include "common/shared.hlsl"
-}
+
 struct VertexInput
 {
     #include "common/vertexinput.hlsl"
@@ -26,13 +20,13 @@ struct PixelInput
 {
     #include "common/pixelinput.hlsl"
 };
-VS
-{
+#if ( PROGRAM == VFX_PROGRAM_VS )
     #include "common/vertex.hlsl"
-    PixelInput MainVs( VertexInput i ) { return FinalizeVertex( ProcessVertex( i ) ); }
-}
-PS
-{
+    [shader( "vertex" )] PixelInput MainVs( VertexInput i ) { return FinalizeVertex( ProcessVertex( i ) ); }
+
+#endif // VS
+
+#if ( PROGRAM == VFX_PROGRAM_PS )
     #include "common/pixel.hlsl"
     #if ( S_MODE_DEPTH == 0 )
         RenderState( DepthFunc, EQUAL );
@@ -56,7 +50,7 @@ PS
     #if ( S_MODE_DEPTH == 0 )
         [earlydepthstencil]
     #endif
-    float4 MainPs( PixelInput i ) : SV_Target0
+    [shader( "pixel" )] float4 MainPs( PixelInput i ) : SV_Target0
     {
         Material m = Material::Init( i );
         float3 p = m.WorldPosition;
@@ -94,4 +88,6 @@ PS
         m.AmbientOcclusion = 1;
         return ShadingModelStandard::Shade( i, m );
     }
-}
+
+#endif // PS
+

@@ -175,7 +175,7 @@ public sealed partial class LightweightCombatBot : Component, ITeam, IDescriptio
 		if ( entry.Models is { Count: > 0 } )
 		{
 			var model = Outfit is null ? Game.Random.FromList( entry.Models ) : Model.Load( Outfit.ModelPath );
-			MilitaryUniform.SetModel( Renderer, model, style );
+			MilitaryUniform.SetModel( Renderer, model, style, Outfit?.SkinPath );
 		}
 	}
 

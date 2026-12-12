@@ -1,0 +1,80 @@
+[
+  {
+    "Scene": "veridant",
+    "Name": "Courtyard planter tree",
+    "Id": "598fecc8-e643-47eb-bac3-a8b23718de0f",
+    "Enabled": true,
+    "ActiveInHierarchy": true,
+    "Tags": [],
+    "Parent": {
+      "Id": "cbaf0a94-c3f6-5f63-a4ee-0f08f0e60292",
+      "Name": "Veridant"
+    },
+    "WorldPosition": "239,-272,42",
+    "WorldRotation": "-0,23.9999981,0",
+    "WorldScale": "0.449999988,0.449999988,0.449999988",
+    "Components": [
+      {
+        "Type": "ModelRenderer",
+        "Id": "3a7c7f22-ab9d-4423-aeab-dbc0de31275e",
+        "Enabled": true,
+        "Properties": null
+      }
+    ],
+    "Children": []
+  },
+  {
+    "Scene": "veridant",
+    "Name": "Planter olive uplight",
+    "Id": "48e3415c-83ec-57f5-b47a-9f3ca81e504c",
+    "Enabled": true,
+    "ActiveInHierarchy": true,
+    "Tags": [
+      "light_point",
+      "light"
+    ],
+    "Parent": {
+      "Id": "2be60e3e-4dcd-5af6-ba01-2cae263f72e4",
+      "Name": "Lights"
+    },
+    "WorldPosition": "229,-278,66.1999969",
+    "WorldRotation": "-0,0,0",
+    "WorldScale": "1,1,1",
+    "Components": [
+      {
+        "Type": "PointLight",
+        "Id": "96bd7192-7008-5068-b225-8c30076c7b61",
+        "Enabled": true,
+        "Properties": null
+      }
+    ],
+    "Children": []
+  },
+  {
+    "Scene": "veridant",
+    "Name": "Planter step light 0",
+    "Id": "24e3249a-fbb3-514c-94b7-2b72436f5392",
+    "Enabled": true,
+    "ActiveInHierarchy": true,
+    "Tags": [
+      "light_point",
+      "light"
+    ],
+    "Parent": {
+      "Id": "2be60e3e-4dcd-5af6-ba01-2cae263f72e4",
+      "Name": "Lights"
+    },
+    "WorldPosition": "220,-332.25,6",
+    "WorldRotation": "-0,0,0",
+    "WorldScale": "1,1,1",
+    "Components": [
+      {
+        "Type": "PointLight",
+        "Id": "6e76046f-2ac0-5e66-b705-c5fafce18498",
+        "Enabled": true,
+        "Properties": null
+      }
+    ],
+    "Children": []
+  }
+]

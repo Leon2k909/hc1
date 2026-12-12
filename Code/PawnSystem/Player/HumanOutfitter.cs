@@ -50,7 +50,7 @@ public sealed class HumanOutfitter : Component,
 		var model = Model.Load( outfit.ModelPath );
 		if ( model is null || model.IsError ) return;
 
-		MilitaryUniform.SetModel( Renderer, model, outfit.Style );
+		MilitaryUniform.SetModel( Renderer, model, outfit.Style, outfit.SkinPath );
 		// A dead pawn's body has left it as a ragdoll.
 		if ( PlayerPawn.IsValid() && PlayerPawn.Body.IsValid() && PlayerPawn.Body.Player.IsValid() )
 			PlayerPawn.Body.Refresh();

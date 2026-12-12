@@ -1,21 +1,15 @@
-HEADER
-{
-    Description = "Natural roof slate with split-stone relief and broad runoff weathering";
-}
-FEATURES
-{
+// hc1_slate: a standalone module, the whole shader for Borealis.Vulkan (docs/reference/borealis-standalone-modules.md).
+// HEADER: Description = "Natural roof slate with split-stone relief and broad runoff weathering";
+
+#include "sbox/pass.slangh"
+
+Mode( Forward );
+Mode( Depth, S_MODE_DEPTH );
+Mode( ToolsShadingComplexity, "tools_shading_complexity.shader" );
     #include "common/features.hlsl"
-}
-MODES
-{
-    Forward();
-    Depth( S_MODE_DEPTH );
-    ToolsShadingComplexity( "tools_shading_complexity.shader" );
-}
-COMMON
-{
+
     #include "common/shared.hlsl"
-}
+
 struct VertexInput
 {
     #include "common/vertexinput.hlsl"
@@ -24,13 +18,13 @@ struct PixelInput
 {
     #include "common/pixelinput.hlsl"
 };
-VS
-{
+#if ( PROGRAM == VFX_PROGRAM_VS )
     #include "common/vertex.hlsl"
-    PixelInput MainVs( VertexInput input ) { return FinalizeVertex( ProcessVertex( input ) ); }
-}
-PS
-{
+    [shader( "vertex" )] PixelInput MainVs( VertexInput input ) { return FinalizeVertex( ProcessVertex( input ) ); }
+
+#endif // VS
+
+#if ( PROGRAM == VFX_PROGRAM_PS )
     #define CUSTOM_TEXTURE_FILTERING 1
     SamplerState TextureFiltering < Filter( ANISOTROPIC ); MaxAniso( 8 ); AddressU( WRAP ); AddressV( WRAP ); >;
     #include "common/utils/Material.CommonInputs.hlsl"
@@ -52,7 +46,7 @@ PS
         return lerp( lerp( values.x, values.y, blend.x ), lerp( values.z, values.w, blend.x ), blend.y );
     }
 
-    float4 MainPs( PixelInput input ) : SV_Target0
+    [shader( "pixel" )] float4 MainPs( PixelInput input ) : SV_Target0
     {
         input.vTextureCoords.xy *= g_vSlateScale;
         Material material = Material::From( input );
@@ -72,4 +66,6 @@ PS
         material.Roughness = saturate( material.Roughness + ( .5 - weather ) * .16 * g_flSlateWeathering );
         return ShadingModelStandard::Shade( input, material );
     }
-}
+
+#endif // PS
+

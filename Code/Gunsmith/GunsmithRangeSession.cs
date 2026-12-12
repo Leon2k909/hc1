@@ -8,6 +8,14 @@ public static class GunsmithRangeSession
     public const string ScenePath = "scenes/gunsmith_range.scene";
     public static string WeaponPath { get; private set; }
     private static string returnWeaponPath;
+    private static bool returnToKnives;
+
+    public static bool TakeKnifePicker()
+    {
+        var open = returnToKnives;
+        returnToKnives = false;
+        return open;
+    }
     private static bool previousHardcore;
     private static bool entering;
 
@@ -49,7 +57,9 @@ public static class GunsmithRangeSession
     {
         var scene = ResourceLibrary.Get<SceneFile>( "scenes/gunsmith.scene" );
         if ( !scene.IsValid() || !Game.ActiveScene.IsValid() ) return;
-        returnWeaponPath = Client.Local?.PlayerPawn?.CurrentEquipment?.Resource?.ResourcePath ?? WeaponPath;
+        var held = FiringRangeSystem.Current?.Player?.CurrentEquipment?.Resource;
+        returnToKnives = held?.Slot == EquipmentSlot.Melee;
+        returnWeaponPath = returnToKnives ? null : held?.ResourcePath ?? WeaponPath;
         GameMode.SetCurrent( null );
         GameMode.SetHardcore( previousHardcore );
         Game.ActiveScene.Load( scene );

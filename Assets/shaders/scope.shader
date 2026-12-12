@@ -1,24 +1,13 @@
-HEADER
-{
-    Description = "";
-    DevShader = true;
-}
+// scope: a standalone module, the whole shader for Borealis.Vulkan (docs/reference/borealis-standalone-modules.md).
+// HEADER: Description = "";
+// HEADER: DevShader = true;
 
-MODES
-{
-    Default();
-    VrForward();
-}
+#include "sbox/pass.slangh"
 
-FEATURES
-{
-}
+Mode( Default );
+Mode( VrForward );
 
-COMMON
-{
     #include "postprocess/shared.hlsl"
-
-}
 
 struct VertexInput
 {
@@ -43,19 +32,17 @@ struct PixelInput
     float2 vData : TEXCOORD1; 
 };
  
-VS
-{
-
-    PixelInput MainVs( VertexInput i )
+#if ( PROGRAM == VFX_PROGRAM_VS )
+    [shader( "vertex" )] PixelInput MainVs( VertexInput i )
     {
         PixelInput o;
         o.vPositionPs = float4(i.vPositionOs.xyz, 1.0f);
         return o;
     }
-}
 
-PS
-{
+#endif // VS
+
+#if ( PROGRAM == VFX_PROGRAM_PS )
     #include "postprocess/common.hlsl"
 
     RenderState(BlendEnable, true);
@@ -77,7 +64,7 @@ PS
         return length(max(d, 0.0)) + min(max(d.x, d.y), 0.0);
     }
 
-    float4 MainPs( PixelInput i ) : SV_Target0
+    [shader( "pixel" )] float4 MainPs( PixelInput i ) : SV_Target0
     {
         float2 pos = i.vPositionSs.xy;
 
@@ -99,4 +86,6 @@ PS
         d = saturate( d * BlurAmount  );
         return float4( 0,0,0, d );
     }
-}
+
+#endif // PS
+

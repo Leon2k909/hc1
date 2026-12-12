@@ -1,20 +1,14 @@
-HEADER
-{
-    Description = "Soft broken fountain froth with drifting bubbles";
-}
-FEATURES
-{
+// belltower_fountain_splash: a standalone module, the whole shader for Borealis.Vulkan (docs/reference/borealis-standalone-modules.md).
+// HEADER: Description = "Soft broken fountain froth with drifting bubbles";
+
+#include "sbox/pass.slangh"
+
+Mode( Forward );
     #include "common/features.hlsl"
-}
-MODES
-{
-    Forward();
-}
-COMMON
-{
+
     #define S_SPECULAR 1
     #include "common/shared.hlsl"
-}
+
 struct VertexInput
 {
     #include "common/vertexinput.hlsl"
@@ -23,16 +17,16 @@ struct PixelInput
 {
     #include "common/pixelinput.hlsl"
 };
-VS
-{
+#if ( PROGRAM == VFX_PROGRAM_VS )
     #include "common/vertex.hlsl"
-    PixelInput MainVs( VertexInput i )
+    [shader( "vertex" )] PixelInput MainVs( VertexInput i )
     {
         return FinalizeVertex( ProcessVertex( i ) );
     }
-}
-PS
-{
+
+#endif // VS
+
+#if ( PROGRAM == VFX_PROGRAM_PS )
     #define S_TRANSLUCENT 1
     #define BLEND_MODE_ALREADY_SET 1
     RenderState( BlendEnable, true );
@@ -43,7 +37,7 @@ PS
     SamplerState FoamSampler < Filter( ANISO ); AddressU( CLAMP ); AddressV( CLAMP ); >;
     CreateInputTexture2D( SplashMask, Linear, 8, "", "_mask", "Water", Default3( 0, 0, 0 ) );
     Texture2D MaskTexture < Channel( R, Box( SplashMask ), Linear ); OutputFormat( BC7 ); SrgbRead( false ); >;
-    float4 MainPs( PixelInput i ) : SV_Target0
+    [shader( "pixel" )] float4 MainPs( PixelInput i ) : SV_Target0
     {
         Material m = Material::From( i );
         float2 uv = i.vTextureCoords.xy;
@@ -57,4 +51,6 @@ PS
         m.Opacity = mask * (.64+.12*bubbles);
         return ShadingModelStandard::Shade(i, m);
     }
-}
+
+#endif // PS
+

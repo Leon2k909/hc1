@@ -1,0 +1,13 @@
+// Tools/scifi_gun/build_optic.py
+"Layer0"
+{
+	shader "shaders/complex.shader"
+	TextureColor "[0.4500 0.8500 1.0000 0.0000]"
+	g_flMetalness "0"
+	TextureRoughness "[0.5 0.5 0.5 0]"
+	F_SELF_ILLUM "1"
+	TextureSelfIllumMask "[1 1 1 0]"
+	g_flSelfIllumBrightness "3.0"
+	g_flSelfIllumAlbedoFactor "1.0"
+	g_vSelfIllumTint "[1 1 1 0]"
+}

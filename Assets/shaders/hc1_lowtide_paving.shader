@@ -1,21 +1,15 @@
-HEADER
-{
-    Description = "Lowtide granite paving: original scan pixels, shallow relief and consistent filtering";
-}
-FEATURES
-{
+// hc1_lowtide_paving: a standalone module, the whole shader for Borealis.Vulkan (docs/reference/borealis-standalone-modules.md).
+// HEADER: Description = "Lowtide granite paving: original scan pixels, shallow relief and consistent filtering";
+
+#include "sbox/pass.slangh"
+
+Mode( Forward );
+Mode( Depth, S_MODE_DEPTH );
+Mode( ToolsShadingComplexity, "tools_shading_complexity.shader" );
     #include "common/features.hlsl"
-}
-MODES
-{
-    Forward();
-    Depth( S_MODE_DEPTH );
-    ToolsShadingComplexity( "tools_shading_complexity.shader" );
-}
-COMMON
-{
+
     #include "common/shared.hlsl"
-}
+
 struct VertexInput
 {
     #include "common/vertexinput.hlsl"
@@ -24,13 +18,13 @@ struct PixelInput
 {
     #include "common/pixelinput.hlsl"
 };
-VS
-{
+#if ( PROGRAM == VFX_PROGRAM_VS )
     #include "common/vertex.hlsl"
-    PixelInput MainVs( VertexInput input ) { return FinalizeVertex( ProcessVertex( input ) ); }
-}
-PS
-{
+    [shader( "vertex" )] PixelInput MainVs( VertexInput input ) { return FinalizeVertex( ProcessVertex( input ) ); }
+
+#endif // VS
+
+#if ( PROGRAM == VFX_PROGRAM_PS )
     #include "common/utils/Material.CommonInputs.hlsl"
     #include "common/pixel.hlsl"
     float4 g_vPavingRegion < Default4( 0, 0, 1, 1 ); UiGroup( "Paving" ); >;
@@ -61,7 +55,7 @@ PS
         return smoothstep( .31, .73, patches );
     }
 
-    float4 MainPs( PixelInput input ) : SV_Target0
+    [shader( "pixel" )] float4 MainPs( PixelInput input ) : SV_Target0
     {
         float2 repeat = input.vTextureCoords.xy * g_vPavingScale;
         float2 uv = g_vPavingRegion.xy + frac( repeat ) * g_vPavingRegion.zw;
@@ -88,4 +82,6 @@ PS
         material.Opacity = 1.0;
         return ShadingModelStandard::Shade( input, material );
     }
-}
+
+#endif // PS
+

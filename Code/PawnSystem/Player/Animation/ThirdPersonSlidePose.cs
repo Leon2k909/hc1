@@ -10,6 +10,8 @@ public sealed class ThirdPersonSlidePose
 	private Transform[] _pose = Array.Empty<Transform>();
 	private GameObject[] _boneObjects = Array.Empty<GameObject>();
 	private bool[] _head = Array.Empty<bool>();
+	private bool[] _arms = Array.Empty<bool>();
+	private int _clavicleL, _clavicleR;
 	private bool _updateBoneObjects;
 	private Leg _left, _right;
 
@@ -17,16 +19,17 @@ public sealed class ThirdPersonSlidePose
 	{
 		public int Upper, Lower, Foot;
 		public int[] Bones, Segments;
+		public Rotation RestRotation;
 	}
 
 	internal static Transform HipSpace( Transform root, Vector3 hips, float blend )
 	{
 		blend = blend.Clamp( 0f, 1f );
 		var weight = blend * blend * (3f - 2f * blend);
-		// Sit onto the right hip, with the shoulders leaning back over the trailing arm.
-		// The old shallow tilt left the character looking like a crouch hovering above the ground.
+		// Settle onto the hip slightly ahead of the legs. Keep the head close to the slide eye height.
+		weight += .22f * weight * (1f - weight);
 		var position = Vector3.Lerp( root.PointToLocal( hips ), new Vector3( -3f, -4f, 10f ), weight );
-		return root.ToWorld( new Transform( position, Rotation.From( -27f * weight, 0f, -15f * weight ) ) );
+		return root.ToWorld( new Transform( position, Rotation.From( -24f * weight, 0f, -10f * weight ) ) );
 	}
 
 	/// <summary>Solve a knee without changing either segment's length, even when a target is out of reach.</summary>
@@ -59,24 +62,39 @@ public sealed class ThirdPersonSlidePose
 	{
 		blend = blend.Clamp( 0f, 1f );
 		var weight = blend * blend * (3f - 2f * blend);
-		var ankle = root.PointToWorld( tucked ? new Vector3( 11f, 10f, 5f ) : new Vector3( 25f, -7f, 4f ) );
-		var animatedBend = lower.Position - upper.Position;
-		// Spread the tucked knee sideways while the straight leg stays low instead of popping up
-		// between the crouch and the full extension.
-		var pole = Vector3.Lerp( animatedBend, root.Rotation * (tucked ? new Vector3( 2f, 14f, 13f ) : new Vector3( 0f, -6f, 7f )), weight );
-		// Feet keep their rig's own axes; tip the extended boot's toe up and turn the tucked boot out.
-		var rotation = root.Rotation * Rotation.From( tucked ? 0f : -17f * weight, tucked ? 18f * weight : 0f, 0f )
+		var ankle = root.PointToWorld( tucked ? new Vector3( 14f, 9f, 4.75f ) : new Vector3( 27f, -6f, 4f ) );
+		var target = Vector3.Lerp( animatedFoot.Position, ankle, weight );
+		var reach = target - upper.Position;
+		var axis = reach.Normal;
+		// Roll off the last two inches of reach. A hard clamp straightens the knee abruptly on short strides.
+		var length = upper.Position.Distance( lower.Position ) + lower.Position.Distance( foot.Position );
+		var soft = 2f * root.Scale.x * weight;
+		var excess = reach.Length - (length - soft);
+		if ( soft > .001f && excess > 0f )
+			target = upper.Position + axis * (length - soft * MathF.Exp( -excess / soft ));
+		// Transport the animated knee bend with the changing leg axis before turning it out.
+		// A direct lerp of opposing poles can flip the knee halfway through a stride.
+		var original = (foot.Position - upper.Position).Normal;
+		var bend = lower.Position - upper.Position;
+		var start = Rotation.FromToRotation( original, axis ) * (bend - original * bend.Dot( original )).Normal;
+		var end = root.Rotation * (tucked ? new Vector3( 0f, 10f, 11f ) : new Vector3( 0f, -3f, 6f ));
+		end = (end - axis * end.Dot( axis )).Normal;
+		if ( start.IsNearZeroLength ) start = end;
+		var turn = MathF.Atan2( axis.Dot( start.Cross( end ) ), start.Dot( end ) );
+		var pole = Rotation.FromAxis( axis, turn.RadianToDegree() * weight ) * start;
+		var rotation = root.Rotation * Rotation.From( tucked ? -6f * weight : -14f * weight, tucked ? 12f * weight : 0f, 0f )
 			* root.Rotation.Inverse * animatedFoot.Rotation;
 		// Anchor the transition to the animated ankle, rather than the ankle lowered with the torso.
 		// Otherwise the boots pass through the floor halfway into the slide.
-		SolveLeg( upper, lower, foot, Vector3.Lerp( animatedFoot.Position, ankle, weight ), pole, rotation,
+		SolveLeg( upper, lower, foot, target, pole, rotation,
 			out solvedUpper, out solvedLower, out solvedFoot );
 	}
 
 	public void Apply( SkinnedModelRenderer body, float blend, bool updateBoneObjects = true )
 	{
 		if ( blend <= 0f || !body.IsValid() || !body.SceneModel.IsValid() || body.Model is null ) return;
-		if ( _body != body || _model != body.Model || _updateBoneObjects != updateBoneObjects ) Build( body, updateBoneObjects );
+		if ( _body != body || _model != body.Model || _updateBoneObjects != updateBoneObjects
+			|| _arms.Length != body.Model.BoneCount ) Build( body, updateBoneObjects );
 		if ( _pelvis < 0 || _neck < 0 || _left is null || _right is null ) return;
 		blend = blend.Clamp( 0f, 1f );
 
@@ -91,8 +109,18 @@ public sealed class ThirdPersonSlidePose
 		var to = HipSpace( root, from.Position, blend );
 		var neck = to.PointToWorld( from.PointToLocal( _pose[_neck].Position ) );
 		var headLift = from.Rotation * to.Rotation.Inverse;
+		// Move both arms together from the shoulder line, retaining their animated orientation and spacing.
+		var shoulders = _clavicleL >= 0 && _clavicleR >= 0
+			? (_pose[_clavicleL].Position + _pose[_clavicleR].Position) * .5f : _pose[_neck].Position;
+		var shift = to.PointToWorld( from.PointToLocal( shoulders ) ) - shoulders;
 		foreach ( var bone in _bones )
 		{
+			if ( _arms[bone.Index] )
+			{
+				var arm = _pose[bone.Index];
+				_pose[bone.Index] = arm.WithPosition( arm.Position + shift );
+				continue;
+			}
 			var pose = to.ToWorld( from.ToLocal( _pose[bone.Index] ) );
 			// Keep the animated look direction as the torso leans onto the hip.
 			if ( _head[bone.Index] ) pose = pose.WithPosition( neck + headLift * (pose.Position - neck) ).WithRotation( headLift * pose.Rotation );
@@ -116,6 +144,9 @@ public sealed class ThirdPersonSlidePose
 		var upper = _pose[leg.Upper];
 		var lower = _pose[leg.Lower];
 		var foot = _pose[leg.Foot];
+		// Remove the running clip's toe-off as each heel settles into the slide.
+		var weight = blend * blend * (3f - 2f * blend);
+		animatedFoot.Rotation = Rotation.Slerp( animatedFoot.Rotation, root.Rotation * leg.RestRotation, weight );
 		SolveSlideLeg( upper, lower, foot, animatedFoot, root, blend, tucked,
 			out var solvedUpper, out var solvedLower, out var solvedFoot );
 		foreach ( var index in leg.Bones )
@@ -134,13 +165,17 @@ public sealed class ThirdPersonSlidePose
 		_model = body.Model;
 		_pelvis = _model.Bones.GetBone( "pelvis" )?.Index ?? -1;
 		_neck = (_model.Bones.GetBone( "neck_0" ) ?? _model.Bones.GetBone( "neck" ))?.Index ?? -1;
+		_clavicleL = (_model.Bones.GetBone( "clavicle_L" ) ?? _model.Bones.GetBone( "l_clavicle" ))?.Index ?? -1;
+		_clavicleR = (_model.Bones.GetBone( "clavicle_R" ) ?? _model.Bones.GetBone( "r_clavicle" ))?.Index ?? -1;
 		_bones = _model.Bones.AllBones.OrderBy( b => Depth( b.Index ) ).ToArray();
 		_pose = new Transform[_model.BoneCount];
 		_head = new bool[_model.BoneCount];
+		_arms = new bool[_model.BoneCount];
 		_boneObjects = new GameObject[_model.BoneCount];
 		foreach ( var bone in _bones )
 		{
 			_head[bone.Index] = Under( bone.Index, _neck );
+			_arms[bone.Index] = Under( bone.Index, _clavicleL ) || Under( bone.Index, _clavicleR );
 			_boneObjects[bone.Index] = updateBoneObjects ? body.GetBoneObject( bone.Index ) : null;
 		}
 		_left = BuildLeg( "ankle_L", "l_foot" );
@@ -154,6 +189,7 @@ public sealed class ThirdPersonSlidePose
 		var upper = lower < 0 ? -1 : _model.GetBoneParent( lower );
 		if ( upper < 0 ) return null;
 		var leg = new Leg { Upper = upper, Lower = lower, Foot = foot,
+			RestRotation = _model.Bones.AllBones.First( b => b.Index == foot ).LocalTransform.Rotation,
 			Bones = _bones.Where( b => Under( b.Index, upper ) ).Select( b => b.Index ).ToArray(), Segments = new int[_model.BoneCount] };
 		foreach ( var index in leg.Bones ) leg.Segments[index] = Under( index, foot ) ? 2 : Under( index, lower ) ? 1 : 0;
 		return leg;

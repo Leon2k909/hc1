@@ -1,21 +1,15 @@
-HEADER
-{
-    Description = "Sewage outfalls: moving broken water sheets and aerated foam";
-}
-FEATURES
-{
+// sewage_flow: a standalone module, the whole shader for Borealis.Vulkan (docs/reference/borealis-standalone-modules.md).
+// HEADER: Description = "Sewage outfalls: moving broken water sheets and aerated foam";
+
+#include "sbox/pass.slangh"
+
+Mode( Forward );
     #include "common/features.hlsl"
-}
-MODES
-{
-    Forward();
-}
-COMMON
-{
+
     #define S_SPECULAR 1
     #define S_TRANSLUCENT 1
     #include "common/shared.hlsl"
-}
+
 struct VertexInput
 {
     #include "common/vertexinput.hlsl"
@@ -24,13 +18,13 @@ struct PixelInput
 {
     #include "common/pixelinput.hlsl"
 };
-VS
-{
+#if ( PROGRAM == VFX_PROGRAM_VS )
     #include "common/vertex.hlsl"
-    PixelInput MainVs(VertexInput i) { return FinalizeVertex(ProcessVertex(i)); }
-}
-PS
-{
+    [shader( "vertex" )] PixelInput MainVs(VertexInput i) { return FinalizeVertex(ProcessVertex(i)); }
+
+#endif // VS
+
+#if ( PROGRAM == VFX_PROGRAM_PS )
     #define BLEND_MODE_ALREADY_SET 1
     #define DEPTH_STATE_ALREADY_SET 1
     #include "common/pixel.hlsl"
@@ -48,7 +42,7 @@ PS
         float2 ip=floor(p), f=frac(p); f=f*f*(3-2*f);
         return lerp(lerp(hash21(ip),hash21(ip+float2(1,0)),f.x),lerp(hash21(ip+float2(0,1)),hash21(ip+1),f.x),f.y);
     }
-    float4 MainPs(PixelInput i) : SV_Target0
+    [shader( "pixel" )] float4 MainPs(PixelInput i) : SV_Target0
     {
         float2 uv=i.vTextureCoords.xy;
         // Cascade UVs increase from the outfall lip to the bottom of the fall.
@@ -69,4 +63,6 @@ PS
         float3 lit=ShadingModelStandard::Shade(i,m).rgb;
         return float4(lit,edge*lerp(.27,.90,saturate(froth+streak*.4)));
     }
-}
+
+#endif // PS
+

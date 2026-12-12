@@ -1,22 +1,16 @@
-HEADER
-{
-    Description = "Belltower sparse ground pockets: original RGBA albedo";
-}
-FEATURES
-{
+// belltower_ground_edge_trial: a standalone module, the whole shader for Borealis.Vulkan (docs/reference/borealis-standalone-modules.md).
+// HEADER: Description = "Belltower sparse ground pockets: original RGBA albedo";
+
+#include "sbox/pass.slangh"
+
+Mode( Forward );
+Mode( Depth, S_MODE_DEPTH );
+Mode( ToolsShadingComplexity, "tools_shading_complexity.shader" );
     #include "common/features.hlsl"
     Feature( F_ALPHA_TEST, 0..1, "Rendering" );
-}
-MODES
-{
-    Forward();
-    Depth( S_MODE_DEPTH );
-    ToolsShadingComplexity( "tools_shading_complexity.shader" );
-}
-COMMON
-{
+
     #include "common/shared.hlsl"
-}
+
 struct VertexInput
 {
     #include "common/vertexinput.hlsl"
@@ -25,13 +19,13 @@ struct PixelInput
 {
     #include "common/pixelinput.hlsl"
 };
-VS
-{
+#if ( PROGRAM == VFX_PROGRAM_VS )
     #include "common/vertex.hlsl"
-    PixelInput MainVs( VertexInput i ) { return FinalizeVertex( ProcessVertex( i ) ); }
-}
-PS
-{
+    [shader( "vertex" )] PixelInput MainVs( VertexInput i ) { return FinalizeVertex( ProcessVertex( i ) ); }
+
+#endif // VS
+
+#if ( PROGRAM == VFX_PROGRAM_PS )
     #include "common/utils/Material.CommonInputs.hlsl"
     CreateInputTexture2D( TextureDetail, Srgb, 8, "", "_color", "Ground detail", Default4( 1, 1, 1, 1 ) );
     Texture2D g_tDetail < Channel( RGBA, Box( TextureDetail ), Srgb ); OutputFormat( BC7 ); SrgbRead( true ); >;
@@ -43,7 +37,7 @@ PS
     float g_flDetailFadeStart < Default( 900 ); Range( 100, 3000 ); UiGroup( "Ground detail,20/10" ); >;
     float g_flDetailFadeEnd < Default( 1600 ); Range( 101, 4000 ); UiGroup( "Ground detail,20/20" ); >;
 
-    float4 MainPs( PixelInput i ) : SV_Target0
+    [shader( "pixel" )] float4 MainPs( PixelInput i ) : SV_Target0
     {
         Material m = Material::From( i );
         float4 detail = g_tDetail.Sample( DetailSampler, i.vTextureCoords.xy );
@@ -56,4 +50,6 @@ PS
         m.Metalness = 0;
         return ShadingModelStandard::Shade( i, m );
     }
-}
+
+#endif // PS
+

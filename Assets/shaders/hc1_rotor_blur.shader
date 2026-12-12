@@ -1,19 +1,14 @@
-HEADER
-{
-    Description = "A turning two-blade prop as the eye or a camera sees it: each point of its disc covered for the share of the time a blade is over it. A smaller prop of the same shape is drawn scaled (RotorScale)";
-}
-MODES
-{
-    VrForward();
-}
-FEATURES
-{
+// hc1_rotor_blur: a standalone module, the whole shader for Borealis.Vulkan (docs/reference/borealis-standalone-modules.md).
+// HEADER: Description = "A turning two-blade prop as the eye or a camera sees it: each point of its disc covered for the share of the time a blade is over it. A smaller prop of the same shape is drawn scaled (RotorScale)";
+
+#include "sbox/pass.slangh"
+
+Mode( VrForward );
+
     #include "common/features.hlsl"
-}
-COMMON
-{
+
     #include "common/shared.hlsl"
-}
+
 struct VertexInput
 {
     #include "common/vertexinput.hlsl"
@@ -27,10 +22,9 @@ struct PixelInput
     float3 vBladeWs : TEXCOORD9;
     float3 vAxisWs : TEXCOORD10;
 };
-VS
-{
+#if ( PROGRAM == VFX_PROGRAM_VS )
     #include "common/vertex.hlsl"
-    PixelInput MainVs( VertexInput i )
+    [shader( "vertex" )] PixelInput MainVs( VertexInput i )
     {
         PixelInput o = ProcessVertex( i );
         float3x4 m = GetTransformMatrix( i.nInstanceTransformID );
@@ -39,9 +33,10 @@ VS
         o.vAxisWs = float3( m[0][2], m[1][2], m[2][2] );
         return FinalizeVertex( o );
     }
-}
-PS
-{
+
+#endif // VS
+
+#if ( PROGRAM == VFX_PROGRAM_PS )
     #include "common/pixel.hlsl"
     BoolAttribute( translucent, true );
     RenderState( DepthWriteEnable, false );
@@ -101,7 +96,7 @@ PS
         return now + later;
     }
 
-    float4 MainPs( PixelInput i ) : SV_Target0
+    [shader( "pixel" )] float4 MainPs( PixelInput i ) : SV_Target0
     {
         float3 world = i.vPositionWithOffsetWs + g_vCameraPositionWs;
         float3 A = normalize( i.vAxisWs );
@@ -171,4 +166,6 @@ PS
         float3 colour = ShadingModelStandard::Shade( i, m ).rgb;
         return float4( colour, alpha );
     }
-}
+
+#endif // PS
+

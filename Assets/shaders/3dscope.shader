@@ -1,20 +1,14 @@
-FEATURES
-{
-	#include "common/features.hlsl"
-}
+// 3dscope: a standalone module, the whole shader for Borealis.Vulkan (docs/reference/borealis-standalone-modules.md).
 
-MODES
-{
-	Forward();
-	Depth();
-}
+#include "sbox/pass.slangh"
 
-COMMON
-{
-	#define S_SPECULAR 1
-	#define F_DYNAMIC_REFLECTIONS 0
-	#include "common/shared.hlsl"
-}
+Mode( Forward );
+Mode( Depth );
+#include "common/features.hlsl"
+
+#define S_SPECULAR 1
+#define F_DYNAMIC_REFLECTIONS 0
+#include "common/shared.hlsl"
 
 struct VertexInput
 {
@@ -26,22 +20,20 @@ struct PixelInput
 	#include "common/pixelinput.hlsl"
 };
 
-VS
-{
-	#include "common/vertex.hlsl"
+#if ( PROGRAM == VFX_PROGRAM_VS )
+#include "common/vertex.hlsl"
 
-	PixelInput MainVs( VertexInput v )
-	{
-		
-		PixelInput i = ProcessVertex( v );
-		return FinalizeVertex( i );
-	}
+[shader( "vertex" )] PixelInput MainVs( VertexInput v )
+{
+	
+	PixelInput i = ProcessVertex( v );
+	return FinalizeVertex( i );
 }
 
-PS
-{
-	#include "common/pixel.hlsl"
+#endif // VS
 
+#if ( PROGRAM == VFX_PROGRAM_PS )
+	#include "common/pixel.hlsl"
 
     // Good old SDF functions from Inigo Quilez
     float sdCircle(float2 p, float r)
@@ -60,7 +52,7 @@ PS
     float ScopeFOV < Attribute( "ScopeFOV" ); >;
     float2 ScopeEyeOffset < Attribute( "ScopeEyeOffset" ); >;
 
-    float4 MainPs( PixelInput i ) : SV_Target0
+    [shader( "pixel" )] float4 MainPs( PixelInput i ) : SV_Target0
     {
         float2 uv = i.vTextureCoords.xy;
         float dist = distance( uv, float2( 0.5, 0.5 ) );
@@ -151,4 +143,4 @@ PS
         return float4( texColor.rgb, 1 );
     }
 
-}
+#endif // PS

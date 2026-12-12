@@ -1,0 +1,2 @@
+System.IO.File.Copy(@"C:\sbox-projects\hc1\forked-shooter-main\output\veridant\gap-survey-20261110\patch-0-after.obj", @"C:\sbox-projects\hc1\forked-shooter-main\Assets\models\maps\veridant\cafe-chair-fix\lobby-full.obj", true); Editor.AssetSystem.RegisterFile(@"C:\sbox-projects\hc1\forked-shooter-main\Assets\models\maps\veridant\cafe-chair-fix\lobby-full.obj");
+return "East terrace rail joins repaired";

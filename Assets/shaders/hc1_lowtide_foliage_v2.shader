@@ -1,41 +1,33 @@
+// hc1_lowtide_foliage_v2: a standalone module, the whole shader for Borealis.Vulkan (docs/reference/borealis-standalone-modules.md).
 // Based on the installed s&box foliage shader; provenance in Sources/Lowtide/foliage/shader-provenance.json.
 //=========================================================================================================================
 // Optional
 //=========================================================================================================================
-HEADER
-{
-	Description = "Lowtide oak atlas: native foliage lighting and original cutout coverage";
-    DevShader = true;
-    DebugInfo = false;
-}
+// HEADER: Description = "Lowtide oak atlas: native foliage lighting and original cutout coverage";
+// HEADER: DevShader = true;
+// HEADER: DebugInfo = false;
 
 //=========================================================================================================================
 // Optional
 //=========================================================================================================================
-FEATURES
-{
+
+#include "sbox/pass.slangh"
+
+Mode( Forward );
+Mode( Depth, S_MODE_DEPTH );
+Mode( ToolsShadingComplexity, "tools_shading_complexity.shader" );
     #include "common/features.hlsl"
     Feature( F_ALPHA_TEST, 0..1, "Rendering" );
     Feature( F_FOLIAGE_ANIMATION, 0..1( 0 = "None", 1 = "Vertex Color Based" ), "Foliage Animation" );
     Feature( F_TRANSMISSIVE, 0..1, "Rendering" );
     Feature( F_GRAZING_FADE, 0..1, "Rendering" );    
-}
 
 //=========================================================================================================================
 // Optional
 //=========================================================================================================================
-MODES
-{
-    Forward();													    // Indicates this shader will be used for main rendering
-    Depth( S_MODE_DEPTH );
-	ToolsShadingComplexity( "tools_shading_complexity.shader" ); 	// Shows how expensive drawing is in debug view
-}
 
 //=========================================================================================================================
-COMMON
-{
     #include "common/shared.hlsl"
-}
 
 //=========================================================================================================================
 
@@ -57,8 +49,7 @@ struct PixelInput
 
 //=========================================================================================================================
 
-VS
-{
+#if ( PROGRAM == VFX_PROGRAM_VS )
 	#include "common/vertex.hlsl"
 	#include "common/trunk_bending.hlsl"
 
@@ -134,7 +125,7 @@ VS
 	//
 	// Main
 	//
-	PixelInput MainVs( VertexInput i )
+	[shader( "vertex" )] PixelInput MainVs( VertexInput i )
 	{
 		PixelInput o = ProcessVertex( i );
 
@@ -165,12 +156,12 @@ VS
 		// Add your vertex manipulation functions here
 		return FinalizeVertex( o );
 	}
-}
+
+#endif // VS
 
 //=========================================================================================================================
 
-PS
-{
+#if ( PROGRAM == VFX_PROGRAM_PS )
 	// Foliage animation uses the prop origin, so we tag this so we don't combine this with other meshes
 	BoolAttribute( VertexNeedsPropOrigin, true );
 
@@ -261,7 +252,6 @@ PS
 		const float flSSSScale = 1.0;
 		const float flSSSAmbient = 0.1;
 
-
 		float boost = isSun ? flSunlightBoost : 1.0;
 
 		// Sunlight still scatters through leaves that are shadowed by other foliage — let a fraction through.
@@ -300,7 +290,7 @@ PS
 	#if ( S_MODE_DEPTH == 0 )
 		[earlydepthstencil]
 	#endif
-	float4 MainPs( PixelInput i ) : SV_Target0
+	[shader( "pixel" )] float4 MainPs( PixelInput i ) : SV_Target0
 	{
 		// Finish transmission sampling before material and lighting evaluation.
 		#if S_TRANSMISSIVE
@@ -396,4 +386,6 @@ PS
 
 		return output;
 	}
-}
+
+#endif // PS
+

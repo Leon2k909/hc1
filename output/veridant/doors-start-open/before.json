@@ -1,0 +1,4352 @@
+[
+  {
+    "Scene": "veridant",
+    "Name": "Reception glazed door left",
+    "Id": "a01fbcc3-568b-42e6-ab15-c950ab7f8392",
+    "Enabled": true,
+    "ActiveInHierarchy": true,
+    "Tags": [
+      "paired_door"
+    ],
+    "Parent": null,
+    "WorldPosition": "208,-140.649994,0",
+    "WorldRotation": "-0,0,0",
+    "WorldScale": "1,1.00514603,1",
+    "Components": [
+      {
+        "Type": "ModelRenderer",
+        "Id": "cf41f451-3556-461e-bb08-6b145086c2e4",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Sandbox.ModelRenderer",
+          "__guid": "cf41f451-3556-461e-bb08-6b145086c2e4",
+          "__enabled": true,
+          "Flags": 0,
+          "BodyGroups": 18446744073709551615,
+          "CreateAttachments": false,
+          "LodOverride": null,
+          "MaterialGroup": null,
+          "MaterialOverride": null,
+          "Materials": null,
+          "Model": {
+            "Id": "66a99673-26c2-4c7e-b687-6d2915c8ff6b",
+            "Path": "models/props/veridant/reception_doors_v1/leaf.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "RenderOptions": {
+            "GameLayer": true,
+            "OverlayLayer": false,
+            "BloomLayer": false,
+            "AfterUILayer": false
+          },
+          "RenderType": "On",
+          "Tint": "1,1,1,1"
+        }
+      },
+      {
+        "Type": "BoxCollider",
+        "Id": "61c034a3-bd21-48a2-9903-e316cd5affc5",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Sandbox.BoxCollider",
+          "__guid": "61c034a3-bd21-48a2-9903-e316cd5affc5",
+          "__enabled": true,
+          "Flags": 0,
+          "Center": "0,-14.5749998,50",
+          "ColliderFlags": 0,
+          "Elasticity": null,
+          "Friction": null,
+          "IsTrigger": false,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OnObjectTriggerEnter": null,
+          "OnObjectTriggerExit": null,
+          "OnTriggerEnter": null,
+          "OnTriggerExit": null,
+          "RollingResistance": null,
+          "Scale": "2,29.1499996,98.8000031",
+          "Static": false,
+          "Surface": null,
+          "SurfaceVelocity": "0,0,0"
+        }
+      },
+      {
+        "Type": "Door",
+        "Id": "74d08aa8-7c4a-42b1-a82c-0ae32566e79c",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Facepunch.Door",
+          "__guid": "74d08aa8-7c4a-42b1-a82c-0ae32566e79c",
+          "__enabled": true,
+          "Flags": 0,
+          "AnimationCurve": [
+            {
+              "x": 0,
+              "y": 0,
+              "in": 0,
+              "out": 0,
+              "mode": "Mirrored"
+            },
+            {
+              "x": 1,
+              "y": 1,
+              "in": 0,
+              "out": 0,
+              "mode": "Mirrored"
+            }
+          ],
+          "CloseFinishedSound": null,
+          "CloseSound": null,
+          "InitialOpenAngle": 0,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OpenAwayFromPlayer": true,
+          "OpenFinishedSound": null,
+          "OpenSound": null,
+          "OpenTime": 0.55,
+          "Pivot": null,
+          "TargetAngle": 90
+        }
+      }
+    ],
+    "Children": []
+  },
+  {
+    "Scene": "veridant",
+    "Name": "Reception glazed door right",
+    "Id": "af93db93-f7f3-4e12-a239-6a5284661684",
+    "Enabled": true,
+    "ActiveInHierarchy": true,
+    "Tags": [
+      "paired_door"
+    ],
+    "Parent": null,
+    "WorldPosition": "208,-199.350006,0",
+    "WorldRotation": "-0,-180,0",
+    "WorldScale": "1,1.00514603,1",
+    "Components": [
+      {
+        "Type": "ModelRenderer",
+        "Id": "7c4ce62f-5f96-4107-96fc-7c9669b5fb97",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Sandbox.ModelRenderer",
+          "__guid": "7c4ce62f-5f96-4107-96fc-7c9669b5fb97",
+          "__enabled": true,
+          "Flags": 0,
+          "BodyGroups": 18446744073709551615,
+          "CreateAttachments": false,
+          "LodOverride": null,
+          "MaterialGroup": null,
+          "MaterialOverride": null,
+          "Materials": null,
+          "Model": {
+            "Id": "66a99673-26c2-4c7e-b687-6d2915c8ff6b",
+            "Path": "models/props/veridant/reception_doors_v1/leaf.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "RenderOptions": {
+            "GameLayer": true,
+            "OverlayLayer": false,
+            "BloomLayer": false,
+            "AfterUILayer": false
+          },
+          "RenderType": "On",
+          "Tint": "1,1,1,1"
+        }
+      },
+      {
+        "Type": "BoxCollider",
+        "Id": "8ac4e411-2841-4c46-8b2f-3978074ae989",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Sandbox.BoxCollider",
+          "__guid": "8ac4e411-2841-4c46-8b2f-3978074ae989",
+          "__enabled": true,
+          "Flags": 0,
+          "Center": "0,-14.5749998,50",
+          "ColliderFlags": 0,
+          "Elasticity": null,
+          "Friction": null,
+          "IsTrigger": false,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OnObjectTriggerEnter": null,
+          "OnObjectTriggerExit": null,
+          "OnTriggerEnter": null,
+          "OnTriggerExit": null,
+          "RollingResistance": null,
+          "Scale": "2,29.1499996,98.8000031",
+          "Static": false,
+          "Surface": null,
+          "SurfaceVelocity": "0,0,0"
+        }
+      },
+      {
+        "Type": "Door",
+        "Id": "16b8889f-b866-42e6-85bb-b309286f54be",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Facepunch.Door",
+          "__guid": "16b8889f-b866-42e6-85bb-b309286f54be",
+          "__enabled": true,
+          "Flags": 0,
+          "AnimationCurve": [
+            {
+              "x": 0,
+              "y": 0,
+              "in": 0,
+              "out": 0,
+              "mode": "Mirrored"
+            },
+            {
+              "x": 1,
+              "y": 1,
+              "in": 0,
+              "out": 0,
+              "mode": "Mirrored"
+            }
+          ],
+          "CloseFinishedSound": null,
+          "CloseSound": null,
+          "InitialOpenAngle": 0,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OpenAwayFromPlayer": true,
+          "OpenFinishedSound": null,
+          "OpenSound": null,
+          "OpenTime": 0.55,
+          "Pivot": null,
+          "TargetAngle": 90
+        }
+      }
+    ],
+    "Children": []
+  },
+  {
+    "Scene": "veridant",
+    "Name": "Cafe south glazed door left",
+    "Id": "a078061e-1305-4a84-aa75-f3d81264f9f5",
+    "Enabled": true,
+    "ActiveInHierarchy": true,
+    "Tags": [
+      "paired_door"
+    ],
+    "Parent": null,
+    "WorldPosition": "-131.350006,268,0",
+    "WorldRotation": "-0,90,0",
+    "WorldScale": "1,1.07375658,0.959999979",
+    "Components": [
+      {
+        "Type": "ModelRenderer",
+        "Id": "c05027bc-8e25-4934-a74c-4734dc22c714",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Sandbox.ModelRenderer",
+          "__guid": "c05027bc-8e25-4934-a74c-4734dc22c714",
+          "__enabled": true,
+          "Flags": 0,
+          "BodyGroups": 18446744073709551615,
+          "CreateAttachments": false,
+          "LodOverride": null,
+          "MaterialGroup": null,
+          "MaterialOverride": null,
+          "Materials": null,
+          "Model": {
+            "Id": "66a99673-26c2-4c7e-b687-6d2915c8ff6b",
+            "Path": "models/props/veridant/reception_doors_v1/leaf.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "RenderOptions": {
+            "GameLayer": true,
+            "OverlayLayer": false,
+            "BloomLayer": false,
+            "AfterUILayer": false
+          },
+          "RenderType": "On",
+          "Tint": "1,1,1,1"
+        }
+      },
+      {
+        "Type": "BoxCollider",
+        "Id": "d0a9878a-e0e1-4d36-a958-a24f138a13e6",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Sandbox.BoxCollider",
+          "__guid": "d0a9878a-e0e1-4d36-a958-a24f138a13e6",
+          "__enabled": true,
+          "Flags": 0,
+          "Center": "0,-14.5749998,50",
+          "ColliderFlags": 0,
+          "Elasticity": null,
+          "Friction": null,
+          "IsTrigger": false,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OnObjectTriggerEnter": null,
+          "OnObjectTriggerExit": null,
+          "OnTriggerEnter": null,
+          "OnTriggerExit": null,
+          "RollingResistance": null,
+          "Scale": "2,29.1499996,98.8000031",
+          "Static": false,
+          "Surface": null,
+          "SurfaceVelocity": "0,0,0"
+        }
+      },
+      {
+        "Type": "Door",
+        "Id": "b52b2b0a-f143-4c86-b049-7c398f113266",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Facepunch.Door",
+          "__guid": "b52b2b0a-f143-4c86-b049-7c398f113266",
+          "__enabled": true,
+          "Flags": 0,
+          "AnimationCurve": [
+            {
+              "x": 0,
+              "y": 0,
+              "in": 0,
+              "out": 0,
+              "mode": "Mirrored"
+            },
+            {
+              "x": 1,
+              "y": 1,
+              "in": 0,
+              "out": 0,
+              "mode": "Mirrored"
+            }
+          ],
+          "CloseFinishedSound": null,
+          "CloseSound": null,
+          "InitialOpenAngle": 0,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OpenAwayFromPlayer": true,
+          "OpenFinishedSound": null,
+          "OpenSound": null,
+          "OpenTime": 0.55,
+          "Pivot": null,
+          "TargetAngle": 90
+        }
+      }
+    ],
+    "Children": []
+  },
+  {
+    "Scene": "veridant",
+    "Name": "Cafe south glazed door right",
+    "Id": "6ef7009f-c09f-405e-9b88-f651b6355887",
+    "Enabled": true,
+    "ActiveInHierarchy": true,
+    "Tags": [
+      "paired_door"
+    ],
+    "Parent": null,
+    "WorldPosition": "-68.6500015,268,0",
+    "WorldRotation": "0,-90,0",
+    "WorldScale": "1,1.07375658,0.959999979",
+    "Components": [
+      {
+        "Type": "ModelRenderer",
+        "Id": "98974291-5f8b-4c47-a109-c54fa1783e5a",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Sandbox.ModelRenderer",
+          "__guid": "98974291-5f8b-4c47-a109-c54fa1783e5a",
+          "__enabled": true,
+          "Flags": 0,
+          "BodyGroups": 18446744073709551615,
+          "CreateAttachments": false,
+          "LodOverride": null,
+          "MaterialGroup": null,
+          "MaterialOverride": null,
+          "Materials": null,
+          "Model": {
+            "Id": "66a99673-26c2-4c7e-b687-6d2915c8ff6b",
+            "Path": "models/props/veridant/reception_doors_v1/leaf.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "RenderOptions": {
+            "GameLayer": true,
+            "OverlayLayer": false,
+            "BloomLayer": false,
+            "AfterUILayer": false
+          },
+          "RenderType": "On",
+          "Tint": "1,1,1,1"
+        }
+      },
+      {
+        "Type": "BoxCollider",
+        "Id": "0912487e-4ece-4e00-be3a-b432c9c59623",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Sandbox.BoxCollider",
+          "__guid": "0912487e-4ece-4e00-be3a-b432c9c59623",
+          "__enabled": true,
+          "Flags": 0,
+          "Center": "0,-14.5749998,50",
+          "ColliderFlags": 0,
+          "Elasticity": null,
+          "Friction": null,
+          "IsTrigger": false,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OnObjectTriggerEnter": null,
+          "OnObjectTriggerExit": null,
+          "OnTriggerEnter": null,
+          "OnTriggerExit": null,
+          "RollingResistance": null,
+          "Scale": "2,29.1499996,98.8000031",
+          "Static": false,
+          "Surface": null,
+          "SurfaceVelocity": "0,0,0"
+        }
+      },
+      {
+        "Type": "Door",
+        "Id": "a86e8f6c-24af-45d1-87ba-a5e3faafe380",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Facepunch.Door",
+          "__guid": "a86e8f6c-24af-45d1-87ba-a5e3faafe380",
+          "__enabled": true,
+          "Flags": 0,
+          "AnimationCurve": [
+            {
+              "x": 0,
+              "y": 0,
+              "in": 0,
+              "out": 0,
+              "mode": "Mirrored"
+            },
+            {
+              "x": 1,
+              "y": 1,
+              "in": 0,
+              "out": 0,
+              "mode": "Mirrored"
+            }
+          ],
+          "CloseFinishedSound": null,
+          "CloseSound": null,
+          "InitialOpenAngle": 0,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OpenAwayFromPlayer": true,
+          "OpenFinishedSound": null,
+          "OpenSound": null,
+          "OpenTime": 0.55,
+          "Pivot": null,
+          "TargetAngle": 90
+        }
+      }
+    ],
+    "Children": []
+  },
+  {
+    "Scene": "veridant",
+    "Name": "Operations lobby glazed door left",
+    "Id": "16943ea3-5ca1-4ae8-9e6d-4d82dca172a5",
+    "Enabled": true,
+    "ActiveInHierarchy": true,
+    "Tags": [
+      "paired_door"
+    ],
+    "Parent": null,
+    "WorldPosition": "-428,-460.649994,128",
+    "WorldRotation": "-0,0,0",
+    "WorldScale": "1,1.69125187,1",
+    "Components": [
+      {
+        "Type": "ModelRenderer",
+        "Id": "a48e3303-7913-46cb-a86a-ae0d957881f8",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Sandbox.ModelRenderer",
+          "__guid": "a48e3303-7913-46cb-a86a-ae0d957881f8",
+          "__enabled": true,
+          "Flags": 0,
+          "BodyGroups": 18446744073709551615,
+          "CreateAttachments": false,
+          "LodOverride": null,
+          "MaterialGroup": null,
+          "MaterialOverride": null,
+          "Materials": null,
+          "Model": {
+            "Id": "66a99673-26c2-4c7e-b687-6d2915c8ff6b",
+            "Path": "models/props/veridant/reception_doors_v1/leaf.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "RenderOptions": {
+            "GameLayer": true,
+            "OverlayLayer": false,
+            "BloomLayer": false,
+            "AfterUILayer": false
+          },
+          "RenderType": "On",
+          "Tint": "1,1,1,1"
+        }
+      },
+      {
+        "Type": "BoxCollider",
+        "Id": "415c4a47-390e-4ca0-8fc7-9514b835882d",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Sandbox.BoxCollider",
+          "__guid": "415c4a47-390e-4ca0-8fc7-9514b835882d",
+          "__enabled": true,
+          "Flags": 0,
+          "Center": "0,-14.5749998,50",
+          "ColliderFlags": 0,
+          "Elasticity": null,
+          "Friction": null,
+          "IsTrigger": false,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OnObjectTriggerEnter": null,
+          "OnObjectTriggerExit": null,
+          "OnTriggerEnter": null,
+          "OnTriggerExit": null,
+          "RollingResistance": null,
+          "Scale": "2,29.1499996,98.8000031",
+          "Static": false,
+          "Surface": null,
+          "SurfaceVelocity": "0,0,0"
+        }
+      },
+      {
+        "Type": "Door",
+        "Id": "b2343b71-be37-41b0-96db-560d2e9d0058",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Facepunch.Door",
+          "__guid": "b2343b71-be37-41b0-96db-560d2e9d0058",
+          "__enabled": true,
+          "Flags": 0,
+          "AnimationCurve": [
+            {
+              "x": 0,
+              "y": 0,
+              "in": 0,
+              "out": 0,
+              "mode": "Mirrored"
+            },
+            {
+              "x": 1,
+              "y": 1,
+              "in": 0,
+              "out": 0,
+              "mode": "Mirrored"
+            }
+          ],
+          "CloseFinishedSound": null,
+          "CloseSound": null,
+          "InitialOpenAngle": 0,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OpenAwayFromPlayer": true,
+          "OpenFinishedSound": null,
+          "OpenSound": null,
+          "OpenTime": 0.55,
+          "Pivot": null,
+          "TargetAngle": 90
+        }
+      }
+    ],
+    "Children": []
+  },
+  {
+    "Scene": "veridant",
+    "Name": "Operations lobby glazed door right",
+    "Id": "3ecabd4b-b30e-4346-900e-8222146c1b82",
+    "Enabled": true,
+    "ActiveInHierarchy": true,
+    "Tags": [
+      "paired_door"
+    ],
+    "Parent": null,
+    "WorldPosition": "-428,-559.349976,128",
+    "WorldRotation": "-0,-180,0",
+    "WorldScale": "1,1.69125187,1",
+    "Components": [
+      {
+        "Type": "ModelRenderer",
+        "Id": "36303b96-1713-4fd1-bdb5-7c7f72042fdf",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Sandbox.ModelRenderer",
+          "__guid": "36303b96-1713-4fd1-bdb5-7c7f72042fdf",
+          "__enabled": true,
+          "Flags": 0,
+          "BodyGroups": 18446744073709551615,
+          "CreateAttachments": false,
+          "LodOverride": null,
+          "MaterialGroup": null,
+          "MaterialOverride": null,
+          "Materials": null,
+          "Model": {
+            "Id": "66a99673-26c2-4c7e-b687-6d2915c8ff6b",
+            "Path": "models/props/veridant/reception_doors_v1/leaf.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "RenderOptions": {
+            "GameLayer": true,
+            "OverlayLayer": false,
+            "BloomLayer": false,
+            "AfterUILayer": false
+          },
+          "RenderType": "On",
+          "Tint": "1,1,1,1"
+        }
+      },
+      {
+        "Type": "BoxCollider",
+        "Id": "acb3e0aa-22e1-4af2-8b45-2565d0c8de3c",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Sandbox.BoxCollider",
+          "__guid": "acb3e0aa-22e1-4af2-8b45-2565d0c8de3c",
+          "__enabled": true,
+          "Flags": 0,
+          "Center": "0,-14.5749998,50",
+          "ColliderFlags": 0,
+          "Elasticity": null,
+          "Friction": null,
+          "IsTrigger": false,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OnObjectTriggerEnter": null,
+          "OnObjectTriggerExit": null,
+          "OnTriggerEnter": null,
+          "OnTriggerExit": null,
+          "RollingResistance": null,
+          "Scale": "2,29.1499996,98.8000031",
+          "Static": false,
+          "Surface": null,
+          "SurfaceVelocity": "0,0,0"
+        }
+      },
+      {
+        "Type": "Door",
+        "Id": "f38c89a3-31e4-4353-81ce-84e45cafd4c2",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Facepunch.Door",
+          "__guid": "f38c89a3-31e4-4353-81ce-84e45cafd4c2",
+          "__enabled": true,
+          "Flags": 0,
+          "AnimationCurve": [
+            {
+              "x": 0,
+              "y": 0,
+              "in": 0,
+              "out": 0,
+              "mode": "Mirrored"
+            },
+            {
+              "x": 1,
+              "y": 1,
+              "in": 0,
+              "out": 0,
+              "mode": "Mirrored"
+            }
+          ],
+          "CloseFinishedSound": null,
+          "CloseSound": null,
+          "InitialOpenAngle": 0,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OpenAwayFromPlayer": true,
+          "OpenFinishedSound": null,
+          "OpenSound": null,
+          "OpenTime": 0.55,
+          "Pivot": null,
+          "TargetAngle": 90
+        }
+      }
+    ],
+    "Children": []
+  },
+  {
+    "Scene": "veridant",
+    "Name": "Cafe north glazed door left",
+    "Id": "4ba8c7fa-7400-4ac0-bdf6-08c2aae40e91",
+    "Enabled": true,
+    "ActiveInHierarchy": true,
+    "Tags": [
+      "paired_door"
+    ],
+    "Parent": null,
+    "WorldPosition": "48.6500015,268,0",
+    "WorldRotation": "-0,90,0",
+    "WorldScale": "1,1.07375634,0.959999979",
+    "Components": [
+      {
+        "Type": "ModelRenderer",
+        "Id": "a33ef695-4fac-4c22-94c9-0535ab5a02a2",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Sandbox.ModelRenderer",
+          "__guid": "a33ef695-4fac-4c22-94c9-0535ab5a02a2",
+          "__enabled": true,
+          "Flags": 0,
+          "BodyGroups": 18446744073709551615,
+          "CreateAttachments": false,
+          "LodOverride": null,
+          "MaterialGroup": null,
+          "MaterialOverride": null,
+          "Materials": null,
+          "Model": {
+            "Id": "66a99673-26c2-4c7e-b687-6d2915c8ff6b",
+            "Path": "models/props/veridant/reception_doors_v1/leaf.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "RenderOptions": {
+            "GameLayer": true,
+            "OverlayLayer": false,
+            "BloomLayer": false,
+            "AfterUILayer": false
+          },
+          "RenderType": "On",
+          "Tint": "1,1,1,1"
+        }
+      },
+      {
+        "Type": "BoxCollider",
+        "Id": "f1b3e262-8b35-46f1-9c16-c43e00219579",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Sandbox.BoxCollider",
+          "__guid": "f1b3e262-8b35-46f1-9c16-c43e00219579",
+          "__enabled": true,
+          "Flags": 0,
+          "Center": "0,-14.5749998,50",
+          "ColliderFlags": 0,
+          "Elasticity": null,
+          "Friction": null,
+          "IsTrigger": false,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OnObjectTriggerEnter": null,
+          "OnObjectTriggerExit": null,
+          "OnTriggerEnter": null,
+          "OnTriggerExit": null,
+          "RollingResistance": null,
+          "Scale": "2,29.1499996,98.8000031",
+          "Static": false,
+          "Surface": null,
+          "SurfaceVelocity": "0,0,0"
+        }
+      },
+      {
+        "Type": "Door",
+        "Id": "ebfb04bf-2d00-426a-8037-0a4c5ab8e105",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Facepunch.Door",
+          "__guid": "ebfb04bf-2d00-426a-8037-0a4c5ab8e105",
+          "__enabled": true,
+          "Flags": 0,
+          "AnimationCurve": [
+            {
+              "x": 0,
+              "y": 0,
+              "in": 0,
+              "out": 0,
+              "mode": "Mirrored"
+            },
+            {
+              "x": 1,
+              "y": 1,
+              "in": 0,
+              "out": 0,
+              "mode": "Mirrored"
+            }
+          ],
+          "CloseFinishedSound": null,
+          "CloseSound": null,
+          "InitialOpenAngle": 0,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OpenAwayFromPlayer": true,
+          "OpenFinishedSound": null,
+          "OpenSound": null,
+          "OpenTime": 0.55,
+          "Pivot": null,
+          "TargetAngle": 90
+        }
+      }
+    ],
+    "Children": []
+  },
+  {
+    "Scene": "veridant",
+    "Name": "Cafe north glazed door right",
+    "Id": "d48baf1e-7dff-454c-b44b-4b851aab0d48",
+    "Enabled": true,
+    "ActiveInHierarchy": true,
+    "Tags": [
+      "paired_door"
+    ],
+    "Parent": null,
+    "WorldPosition": "111.349998,268,0",
+    "WorldRotation": "0,-90,0",
+    "WorldScale": "1,1.07375634,0.959999979",
+    "Components": [
+      {
+        "Type": "ModelRenderer",
+        "Id": "9c4f1a52-d1ef-4cc9-9a4d-e5b73b34d480",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Sandbox.ModelRenderer",
+          "__guid": "9c4f1a52-d1ef-4cc9-9a4d-e5b73b34d480",
+          "__enabled": true,
+          "Flags": 0,
+          "BodyGroups": 18446744073709551615,
+          "CreateAttachments": false,
+          "LodOverride": null,
+          "MaterialGroup": null,
+          "MaterialOverride": null,
+          "Materials": null,
+          "Model": {
+            "Id": "66a99673-26c2-4c7e-b687-6d2915c8ff6b",
+            "Path": "models/props/veridant/reception_doors_v1/leaf.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "RenderOptions": {
+            "GameLayer": true,
+            "OverlayLayer": false,
+            "BloomLayer": false,
+            "AfterUILayer": false
+          },
+          "RenderType": "On",
+          "Tint": "1,1,1,1"
+        }
+      },
+      {
+        "Type": "BoxCollider",
+        "Id": "f8456f23-558c-487a-a684-617208bed5b7",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Sandbox.BoxCollider",
+          "__guid": "f8456f23-558c-487a-a684-617208bed5b7",
+          "__enabled": true,
+          "Flags": 0,
+          "Center": "0,-14.5749998,50",
+          "ColliderFlags": 0,
+          "Elasticity": null,
+          "Friction": null,
+          "IsTrigger": false,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OnObjectTriggerEnter": null,
+          "OnObjectTriggerExit": null,
+          "OnTriggerEnter": null,
+          "OnTriggerExit": null,
+          "RollingResistance": null,
+          "Scale": "2,29.1499996,98.8000031",
+          "Static": false,
+          "Surface": null,
+          "SurfaceVelocity": "0,0,0"
+        }
+      },
+      {
+        "Type": "Door",
+        "Id": "377415d6-5eef-4cc6-8f97-6dda114b7408",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Facepunch.Door",
+          "__guid": "377415d6-5eef-4cc6-8f97-6dda114b7408",
+          "__enabled": true,
+          "Flags": 0,
+          "AnimationCurve": [
+            {
+              "x": 0,
+              "y": 0,
+              "in": 0,
+              "out": 0,
+              "mode": "Mirrored"
+            },
+            {
+              "x": 1,
+              "y": 1,
+              "in": 0,
+              "out": 0,
+              "mode": "Mirrored"
+            }
+          ],
+          "CloseFinishedSound": null,
+          "CloseSound": null,
+          "InitialOpenAngle": 0,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OpenAwayFromPlayer": true,
+          "OpenFinishedSound": null,
+          "OpenSound": null,
+          "OpenTime": 0.55,
+          "Pivot": null,
+          "TargetAngle": 90
+        }
+      }
+    ],
+    "Children": []
+  },
+  {
+    "Scene": "veridant",
+    "Name": "Lounge courtyard glazed door left",
+    "Id": "906361b7-6ff4-4305-b294-6a00ea7cb6b9",
+    "Enabled": true,
+    "ActiveInHierarchy": true,
+    "Tags": [
+      "paired_door"
+    ],
+    "Parent": null,
+    "WorldPosition": "-299.350006,208,0",
+    "WorldRotation": "-0,90,0",
+    "WorldScale": "1,1.69125235,0.959999979",
+    "Components": [
+      {
+        "Type": "ModelRenderer",
+        "Id": "b8b4ae49-a9b8-4949-8e5c-d40d77015195",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Sandbox.ModelRenderer",
+          "__guid": "b8b4ae49-a9b8-4949-8e5c-d40d77015195",
+          "__enabled": true,
+          "Flags": 0,
+          "BodyGroups": 18446744073709551615,
+          "CreateAttachments": false,
+          "LodOverride": null,
+          "MaterialGroup": null,
+          "MaterialOverride": null,
+          "Materials": null,
+          "Model": {
+            "Id": "66a99673-26c2-4c7e-b687-6d2915c8ff6b",
+            "Path": "models/props/veridant/reception_doors_v1/leaf.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "RenderOptions": {
+            "GameLayer": true,
+            "OverlayLayer": false,
+            "BloomLayer": false,
+            "AfterUILayer": false
+          },
+          "RenderType": "On",
+          "Tint": "1,1,1,1"
+        }
+      },
+      {
+        "Type": "BoxCollider",
+        "Id": "c28b8608-e773-42a2-9e37-c7f87414ffa6",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Sandbox.BoxCollider",
+          "__guid": "c28b8608-e773-42a2-9e37-c7f87414ffa6",
+          "__enabled": true,
+          "Flags": 0,
+          "Center": "0,-14.5749998,50",
+          "ColliderFlags": 0,
+          "Elasticity": null,
+          "Friction": null,
+          "IsTrigger": false,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OnObjectTriggerEnter": null,
+          "OnObjectTriggerExit": null,
+          "OnTriggerEnter": null,
+          "OnTriggerExit": null,
+          "RollingResistance": null,
+          "Scale": "2,29.1499996,98.8000031",
+          "Static": false,
+          "Surface": null,
+          "SurfaceVelocity": "0,0,0"
+        }
+      },
+      {
+        "Type": "Door",
+        "Id": "bd40aa40-6531-4fc9-9724-a2b537393ea2",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Facepunch.Door",
+          "__guid": "bd40aa40-6531-4fc9-9724-a2b537393ea2",
+          "__enabled": true,
+          "Flags": 0,
+          "AnimationCurve": [
+            {
+              "x": 0,
+              "y": 0,
+              "in": 0,
+              "out": 0,
+              "mode": "Mirrored"
+            },
+            {
+              "x": 1,
+              "y": 1,
+              "in": 0,
+              "out": 0,
+              "mode": "Mirrored"
+            }
+          ],
+          "CloseFinishedSound": null,
+          "CloseSound": null,
+          "InitialOpenAngle": 0,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OpenAwayFromPlayer": true,
+          "OpenFinishedSound": null,
+          "OpenSound": null,
+          "OpenTime": 0.55,
+          "Pivot": null,
+          "TargetAngle": 90
+        }
+      }
+    ],
+    "Children": []
+  },
+  {
+    "Scene": "veridant",
+    "Name": "Lounge courtyard glazed door right",
+    "Id": "d2b9ad1c-fe2c-43a8-bdb8-440127a05efc",
+    "Enabled": true,
+    "ActiveInHierarchy": true,
+    "Tags": [
+      "paired_door"
+    ],
+    "Parent": null,
+    "WorldPosition": "-200.649994,208,0",
+    "WorldRotation": "0,-90,0",
+    "WorldScale": "1,1.69125235,0.959999979",
+    "Components": [
+      {
+        "Type": "ModelRenderer",
+        "Id": "b8d91b6c-96fe-4569-a8f9-57069d6d5e87",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Sandbox.ModelRenderer",
+          "__guid": "b8d91b6c-96fe-4569-a8f9-57069d6d5e87",
+          "__enabled": true,
+          "Flags": 0,
+          "BodyGroups": 18446744073709551615,
+          "CreateAttachments": false,
+          "LodOverride": null,
+          "MaterialGroup": null,
+          "MaterialOverride": null,
+          "Materials": null,
+          "Model": {
+            "Id": "66a99673-26c2-4c7e-b687-6d2915c8ff6b",
+            "Path": "models/props/veridant/reception_doors_v1/leaf.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "RenderOptions": {
+            "GameLayer": true,
+            "OverlayLayer": false,
+            "BloomLayer": false,
+            "AfterUILayer": false
+          },
+          "RenderType": "On",
+          "Tint": "1,1,1,1"
+        }
+      },
+      {
+        "Type": "BoxCollider",
+        "Id": "3c836c99-2aa7-419a-bf25-a42394fa6096",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Sandbox.BoxCollider",
+          "__guid": "3c836c99-2aa7-419a-bf25-a42394fa6096",
+          "__enabled": true,
+          "Flags": 0,
+          "Center": "0,-14.5749998,50",
+          "ColliderFlags": 0,
+          "Elasticity": null,
+          "Friction": null,
+          "IsTrigger": false,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OnObjectTriggerEnter": null,
+          "OnObjectTriggerExit": null,
+          "OnTriggerEnter": null,
+          "OnTriggerExit": null,
+          "RollingResistance": null,
+          "Scale": "2,29.1499996,98.8000031",
+          "Static": false,
+          "Surface": null,
+          "SurfaceVelocity": "0,0,0"
+        }
+      },
+      {
+        "Type": "Door",
+        "Id": "9949f10e-5793-4c9a-b8c0-2b70ff0b8624",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Facepunch.Door",
+          "__guid": "9949f10e-5793-4c9a-b8c0-2b70ff0b8624",
+          "__enabled": true,
+          "Flags": 0,
+          "AnimationCurve": [
+            {
+              "x": 0,
+              "y": 0,
+              "in": 0,
+              "out": 0,
+              "mode": "Mirrored"
+            },
+            {
+              "x": 1,
+              "y": 1,
+              "in": 0,
+              "out": 0,
+              "mode": "Mirrored"
+            }
+          ],
+          "CloseFinishedSound": null,
+          "CloseSound": null,
+          "InitialOpenAngle": 0,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OpenAwayFromPlayer": true,
+          "OpenFinishedSound": null,
+          "OpenSound": null,
+          "OpenTime": 0.55,
+          "Pivot": null,
+          "TargetAngle": 90
+        }
+      }
+    ],
+    "Children": []
+  },
+  {
+    "Scene": "veridant",
+    "Name": "Gallery balcony glazed door left",
+    "Id": "40e5493d-9d6d-482b-9dc2-f3eb5816bedc",
+    "Enabled": true,
+    "ActiveInHierarchy": true,
+    "Tags": [
+      "paired_door"
+    ],
+    "Parent": null,
+    "WorldPosition": "-399.350006,208,128",
+    "WorldRotation": "-0,90,0",
+    "WorldScale": "1,1.00514603,0.959999979",
+    "Components": [
+      {
+        "Type": "ModelRenderer",
+        "Id": "396acd57-11b8-4048-9129-31a7aeb63c21",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Sandbox.ModelRenderer",
+          "__guid": "396acd57-11b8-4048-9129-31a7aeb63c21",
+          "__enabled": true,
+          "Flags": 0,
+          "BodyGroups": 18446744073709551615,
+          "CreateAttachments": false,
+          "LodOverride": null,
+          "MaterialGroup": null,
+          "MaterialOverride": null,
+          "Materials": null,
+          "Model": {
+            "Id": "66a99673-26c2-4c7e-b687-6d2915c8ff6b",
+            "Path": "models/props/veridant/reception_doors_v1/leaf.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "RenderOptions": {
+            "GameLayer": true,
+            "OverlayLayer": false,
+            "BloomLayer": false,
+            "AfterUILayer": false
+          },
+          "RenderType": "On",
+          "Tint": "1,1,1,1"
+        }
+      },
+      {
+        "Type": "BoxCollider",
+        "Id": "953b6046-7b39-4268-a354-ada4d4aaad94",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Sandbox.BoxCollider",
+          "__guid": "953b6046-7b39-4268-a354-ada4d4aaad94",
+          "__enabled": true,
+          "Flags": 0,
+          "Center": "0,-14.5749998,50",
+          "ColliderFlags": 0,
+          "Elasticity": null,
+          "Friction": null,
+          "IsTrigger": false,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OnObjectTriggerEnter": null,
+          "OnObjectTriggerExit": null,
+          "OnTriggerEnter": null,
+          "OnTriggerExit": null,
+          "RollingResistance": null,
+          "Scale": "2,29.1499996,98.8000031",
+          "Static": false,
+          "Surface": null,
+          "SurfaceVelocity": "0,0,0"
+        }
+      },
+      {
+        "Type": "Door",
+        "Id": "c2933949-7b74-45dd-bdb7-b5c3671064f6",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Facepunch.Door",
+          "__guid": "c2933949-7b74-45dd-bdb7-b5c3671064f6",
+          "__enabled": true,
+          "Flags": 0,
+          "AnimationCurve": [
+            {
+              "x": 0,
+              "y": 0,
+              "in": 0,
+              "out": 0,
+              "mode": "Mirrored"
+            },
+            {
+              "x": 1,
+              "y": 1,
+              "in": 0,
+              "out": 0,
+              "mode": "Mirrored"
+            }
+          ],
+          "CloseFinishedSound": null,
+          "CloseSound": null,
+          "InitialOpenAngle": 0,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OpenAwayFromPlayer": true,
+          "OpenFinishedSound": null,
+          "OpenSound": null,
+          "OpenTime": 0.55,
+          "Pivot": null,
+          "TargetAngle": 90
+        }
+      }
+    ],
+    "Children": []
+  },
+  {
+    "Scene": "veridant",
+    "Name": "Gallery balcony glazed door right",
+    "Id": "8e5704cf-7ea4-43a9-9220-5a9b53ba5a0c",
+    "Enabled": true,
+    "ActiveInHierarchy": true,
+    "Tags": [
+      "paired_door"
+    ],
+    "Parent": null,
+    "WorldPosition": "-340.649994,208,128",
+    "WorldRotation": "0,-90,0",
+    "WorldScale": "1,1.00514603,0.959999979",
+    "Components": [
+      {
+        "Type": "ModelRenderer",
+        "Id": "c909ca36-5f5e-40ae-b439-0fff356f17cc",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Sandbox.ModelRenderer",
+          "__guid": "c909ca36-5f5e-40ae-b439-0fff356f17cc",
+          "__enabled": true,
+          "Flags": 0,
+          "BodyGroups": 18446744073709551615,
+          "CreateAttachments": false,
+          "LodOverride": null,
+          "MaterialGroup": null,
+          "MaterialOverride": null,
+          "Materials": null,
+          "Model": {
+            "Id": "66a99673-26c2-4c7e-b687-6d2915c8ff6b",
+            "Path": "models/props/veridant/reception_doors_v1/leaf.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "RenderOptions": {
+            "GameLayer": true,
+            "OverlayLayer": false,
+            "BloomLayer": false,
+            "AfterUILayer": false
+          },
+          "RenderType": "On",
+          "Tint": "1,1,1,1"
+        }
+      },
+      {
+        "Type": "BoxCollider",
+        "Id": "0c88f110-5323-405f-bbb7-4466109f4f63",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Sandbox.BoxCollider",
+          "__guid": "0c88f110-5323-405f-bbb7-4466109f4f63",
+          "__enabled": true,
+          "Flags": 0,
+          "Center": "0,-14.5749998,50",
+          "ColliderFlags": 0,
+          "Elasticity": null,
+          "Friction": null,
+          "IsTrigger": false,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OnObjectTriggerEnter": null,
+          "OnObjectTriggerExit": null,
+          "OnTriggerEnter": null,
+          "OnTriggerExit": null,
+          "RollingResistance": null,
+          "Scale": "2,29.1499996,98.8000031",
+          "Static": false,
+          "Surface": null,
+          "SurfaceVelocity": "0,0,0"
+        }
+      },
+      {
+        "Type": "Door",
+        "Id": "9f5065c7-0609-47ad-a059-beb42c0f3523",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Facepunch.Door",
+          "__guid": "9f5065c7-0609-47ad-a059-beb42c0f3523",
+          "__enabled": true,
+          "Flags": 0,
+          "AnimationCurve": [
+            {
+              "x": 0,
+              "y": 0,
+              "in": 0,
+              "out": 0,
+              "mode": "Mirrored"
+            },
+            {
+              "x": 1,
+              "y": 1,
+              "in": 0,
+              "out": 0,
+              "mode": "Mirrored"
+            }
+          ],
+          "CloseFinishedSound": null,
+          "CloseSound": null,
+          "InitialOpenAngle": 0,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OpenAwayFromPlayer": true,
+          "OpenFinishedSound": null,
+          "OpenSound": null,
+          "OpenTime": 0.55,
+          "Pivot": null,
+          "TargetAngle": 90
+        }
+      }
+    ],
+    "Children": []
+  },
+  {
+    "Scene": "veridant",
+    "Name": "Operations courtyard glazed door left",
+    "Id": "2dbd9dce-1c0b-4dca-9002-ba3b6d09cdc5",
+    "Enabled": false,
+    "ActiveInHierarchy": false,
+    "Tags": [
+      "paired_door"
+    ],
+    "Parent": null,
+    "WorldPosition": "-328,-260.649994,0",
+    "WorldRotation": "-0,0,0",
+    "WorldScale": "1,2.02915955,1",
+    "Components": [
+      {
+        "Type": "ModelRenderer",
+        "Id": "5daa5645-96cd-410b-8c69-8ba7fd81fc0a",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Sandbox.ModelRenderer",
+          "__guid": "5daa5645-96cd-410b-8c69-8ba7fd81fc0a",
+          "__enabled": true,
+          "Flags": 0,
+          "BodyGroups": 18446744073709551615,
+          "CreateAttachments": false,
+          "LodOverride": null,
+          "MaterialGroup": null,
+          "MaterialOverride": null,
+          "Materials": null,
+          "Model": {
+            "Id": "66a99673-26c2-4c7e-b687-6d2915c8ff6b",
+            "Path": "models/props/veridant/reception_doors_v1/leaf.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "RenderOptions": {
+            "GameLayer": true,
+            "OverlayLayer": false,
+            "BloomLayer": false,
+            "AfterUILayer": false
+          },
+          "RenderType": "On",
+          "Tint": "1,1,1,1"
+        }
+      },
+      {
+        "Type": "BoxCollider",
+        "Id": "d8a74436-0b86-4b20-a483-1e365d502d17",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Sandbox.BoxCollider",
+          "__guid": "d8a74436-0b86-4b20-a483-1e365d502d17",
+          "__enabled": true,
+          "Flags": 0,
+          "Center": "0,-14.5749998,50",
+          "ColliderFlags": 0,
+          "Elasticity": null,
+          "Friction": null,
+          "IsTrigger": false,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OnObjectTriggerEnter": null,
+          "OnObjectTriggerExit": null,
+          "OnTriggerEnter": null,
+          "OnTriggerExit": null,
+          "RollingResistance": null,
+          "Scale": "2,29.1499996,98.8000031",
+          "Static": false,
+          "Surface": null,
+          "SurfaceVelocity": "0,0,0"
+        }
+      },
+      {
+        "Type": "Door",
+        "Id": "024fd50b-f679-4803-8148-4db055281b50",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Facepunch.Door",
+          "__guid": "024fd50b-f679-4803-8148-4db055281b50",
+          "__enabled": true,
+          "Flags": 0,
+          "AnimationCurve": [
+            {
+              "x": 0,
+              "y": 0,
+              "in": 0,
+              "out": 0,
+              "mode": "Mirrored"
+            },
+            {
+              "x": 1,
+              "y": 1,
+              "in": 0,
+              "out": 0,
+              "mode": "Mirrored"
+            }
+          ],
+          "CloseFinishedSound": null,
+          "CloseSound": null,
+          "InitialOpenAngle": 0,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OpenAwayFromPlayer": true,
+          "OpenFinishedSound": null,
+          "OpenSound": null,
+          "OpenTime": 0.55,
+          "Pivot": null,
+          "TargetAngle": 90
+        }
+      }
+    ],
+    "Children": []
+  },
+  {
+    "Scene": "veridant",
+    "Name": "Operations courtyard glazed door right",
+    "Id": "37f44d43-4a3e-4e1b-a3f6-bd627de34902",
+    "Enabled": false,
+    "ActiveInHierarchy": false,
+    "Tags": [
+      "paired_door"
+    ],
+    "Parent": null,
+    "WorldPosition": "-328,-379.350006,0",
+    "WorldRotation": "-0,-180,0",
+    "WorldScale": "1,2.02915955,1",
+    "Components": [
+      {
+        "Type": "ModelRenderer",
+        "Id": "d03acdad-7ae5-4427-8efb-cf42d4180166",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Sandbox.ModelRenderer",
+          "__guid": "d03acdad-7ae5-4427-8efb-cf42d4180166",
+          "__enabled": true,
+          "Flags": 0,
+          "BodyGroups": 18446744073709551615,
+          "CreateAttachments": false,
+          "LodOverride": null,
+          "MaterialGroup": null,
+          "MaterialOverride": null,
+          "Materials": null,
+          "Model": {
+            "Id": "66a99673-26c2-4c7e-b687-6d2915c8ff6b",
+            "Path": "models/props/veridant/reception_doors_v1/leaf.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "RenderOptions": {
+            "GameLayer": true,
+            "OverlayLayer": false,
+            "BloomLayer": false,
+            "AfterUILayer": false
+          },
+          "RenderType": "On",
+          "Tint": "1,1,1,1"
+        }
+      },
+      {
+        "Type": "BoxCollider",
+        "Id": "fbb4ad46-2022-42a7-b3cf-1818f5f68f94",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Sandbox.BoxCollider",
+          "__guid": "fbb4ad46-2022-42a7-b3cf-1818f5f68f94",
+          "__enabled": true,
+          "Flags": 0,
+          "Center": "0,-14.5749998,50",
+          "ColliderFlags": 0,
+          "Elasticity": null,
+          "Friction": null,
+          "IsTrigger": false,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OnObjectTriggerEnter": null,
+          "OnObjectTriggerExit": null,
+          "OnTriggerEnter": null,
+          "OnTriggerExit": null,
+          "RollingResistance": null,
+          "Scale": "2,29.1499996,98.8000031",
+          "Static": false,
+          "Surface": null,
+          "SurfaceVelocity": "0,0,0"
+        }
+      },
+      {
+        "Type": "Door",
+        "Id": "72c78508-917e-452e-90c2-0d77866f4225",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Facepunch.Door",
+          "__guid": "72c78508-917e-452e-90c2-0d77866f4225",
+          "__enabled": true,
+          "Flags": 0,
+          "AnimationCurve": [
+            {
+              "x": 0,
+              "y": 0,
+              "in": 0,
+              "out": 0,
+              "mode": "Mirrored"
+            },
+            {
+              "x": 1,
+              "y": 1,
+              "in": 0,
+              "out": 0,
+              "mode": "Mirrored"
+            }
+          ],
+          "CloseFinishedSound": null,
+          "CloseSound": null,
+          "InitialOpenAngle": 0,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OpenAwayFromPlayer": true,
+          "OpenFinishedSound": null,
+          "OpenSound": null,
+          "OpenTime": 0.55,
+          "Pivot": null,
+          "TargetAngle": 90
+        }
+      }
+    ],
+    "Children": []
+  },
+  {
+    "Scene": "veridant",
+    "Name": "Operations east glazed door left",
+    "Id": "5be06e46-7a98-4964-802f-827bf94b58e8",
+    "Enabled": true,
+    "ActiveInHierarchy": true,
+    "Tags": [
+      "paired_door"
+    ],
+    "Parent": null,
+    "WorldPosition": "-639.349976,-752,0",
+    "WorldRotation": "-0,90,0",
+    "WorldScale": "1,1.34819818,1",
+    "Components": [
+      {
+        "Type": "ModelRenderer",
+        "Id": "6f9e0e30-2fbf-4f36-b4ae-73497d2c59cd",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Sandbox.ModelRenderer",
+          "__guid": "6f9e0e30-2fbf-4f36-b4ae-73497d2c59cd",
+          "__enabled": true,
+          "Flags": 0,
+          "BodyGroups": 18446744073709551615,
+          "CreateAttachments": false,
+          "LodOverride": null,
+          "MaterialGroup": null,
+          "MaterialOverride": null,
+          "Materials": null,
+          "Model": {
+            "Id": "66a99673-26c2-4c7e-b687-6d2915c8ff6b",
+            "Path": "models/props/veridant/reception_doors_v1/leaf.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "RenderOptions": {
+            "GameLayer": true,
+            "OverlayLayer": false,
+            "BloomLayer": false,
+            "AfterUILayer": false
+          },
+          "RenderType": "On",
+          "Tint": "1,1,1,1"
+        }
+      },
+      {
+        "Type": "BoxCollider",
+        "Id": "fcc6cbb3-9c9e-45fc-9884-218fbccaed2c",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Sandbox.BoxCollider",
+          "__guid": "fcc6cbb3-9c9e-45fc-9884-218fbccaed2c",
+          "__enabled": true,
+          "Flags": 0,
+          "Center": "0,-14.5749998,50",
+          "ColliderFlags": 0,
+          "Elasticity": null,
+          "Friction": null,
+          "IsTrigger": false,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OnObjectTriggerEnter": null,
+          "OnObjectTriggerExit": null,
+          "OnTriggerEnter": null,
+          "OnTriggerExit": null,
+          "RollingResistance": null,
+          "Scale": "2,29.1499996,98.8000031",
+          "Static": false,
+          "Surface": null,
+          "SurfaceVelocity": "0,0,0"
+        }
+      },
+      {
+        "Type": "Door",
+        "Id": "7a759125-7d4a-464d-9ec6-f22e2e9aed6d",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Facepunch.Door",
+          "__guid": "7a759125-7d4a-464d-9ec6-f22e2e9aed6d",
+          "__enabled": true,
+          "Flags": 0,
+          "AnimationCurve": [
+            {
+              "x": 0,
+              "y": 0,
+              "in": 0,
+              "out": 0,
+              "mode": "Mirrored"
+            },
+            {
+              "x": 1,
+              "y": 1,
+              "in": 0,
+              "out": 0,
+              "mode": "Mirrored"
+            }
+          ],
+          "CloseFinishedSound": null,
+          "CloseSound": null,
+          "InitialOpenAngle": 0,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OpenAwayFromPlayer": true,
+          "OpenFinishedSound": null,
+          "OpenSound": null,
+          "OpenTime": 0.55,
+          "Pivot": null,
+          "TargetAngle": 90
+        }
+      }
+    ],
+    "Children": []
+  },
+  {
+    "Scene": "veridant",
+    "Name": "Operations east glazed door right",
+    "Id": "22196668-775e-4b37-b8b6-48f66555eff6",
+    "Enabled": true,
+    "ActiveInHierarchy": true,
+    "Tags": [
+      "paired_door"
+    ],
+    "Parent": null,
+    "WorldPosition": "-560.650024,-752,0",
+    "WorldRotation": "0,-90,0",
+    "WorldScale": "1,1.34819818,1",
+    "Components": [
+      {
+        "Type": "ModelRenderer",
+        "Id": "1e04102b-a511-42ec-b664-d975fc6937cc",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Sandbox.ModelRenderer",
+          "__guid": "1e04102b-a511-42ec-b664-d975fc6937cc",
+          "__enabled": true,
+          "Flags": 0,
+          "BodyGroups": 18446744073709551615,
+          "CreateAttachments": false,
+          "LodOverride": null,
+          "MaterialGroup": null,
+          "MaterialOverride": null,
+          "Materials": null,
+          "Model": {
+            "Id": "66a99673-26c2-4c7e-b687-6d2915c8ff6b",
+            "Path": "models/props/veridant/reception_doors_v1/leaf.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "RenderOptions": {
+            "GameLayer": true,
+            "OverlayLayer": false,
+            "BloomLayer": false,
+            "AfterUILayer": false
+          },
+          "RenderType": "On",
+          "Tint": "1,1,1,1"
+        }
+      },
+      {
+        "Type": "BoxCollider",
+        "Id": "6c04afa9-a1d9-4d1a-bdbb-8e9a4af592a0",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Sandbox.BoxCollider",
+          "__guid": "6c04afa9-a1d9-4d1a-bdbb-8e9a4af592a0",
+          "__enabled": true,
+          "Flags": 0,
+          "Center": "0,-14.5749998,50",
+          "ColliderFlags": 0,
+          "Elasticity": null,
+          "Friction": null,
+          "IsTrigger": false,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OnObjectTriggerEnter": null,
+          "OnObjectTriggerExit": null,
+          "OnTriggerEnter": null,
+          "OnTriggerExit": null,
+          "RollingResistance": null,
+          "Scale": "2,29.1499996,98.8000031",
+          "Static": false,
+          "Surface": null,
+          "SurfaceVelocity": "0,0,0"
+        }
+      },
+      {
+        "Type": "Door",
+        "Id": "22df1400-d564-4253-922d-1d327329de08",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Facepunch.Door",
+          "__guid": "22df1400-d564-4253-922d-1d327329de08",
+          "__enabled": true,
+          "Flags": 0,
+          "AnimationCurve": [
+            {
+              "x": 0,
+              "y": 0,
+              "in": 0,
+              "out": 0,
+              "mode": "Mirrored"
+            },
+            {
+              "x": 1,
+              "y": 1,
+              "in": 0,
+              "out": 0,
+              "mode": "Mirrored"
+            }
+          ],
+          "CloseFinishedSound": null,
+          "CloseSound": null,
+          "InitialOpenAngle": 0,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OpenAwayFromPlayer": true,
+          "OpenFinishedSound": null,
+          "OpenSound": null,
+          "OpenTime": 0.55,
+          "Pivot": null,
+          "TargetAngle": 90
+        }
+      }
+    ],
+    "Children": []
+  },
+  {
+    "Scene": "veridant",
+    "Name": "Operations stair garden door left",
+    "Id": "880729d3-903a-571e-bba3-d62314c575d8",
+    "Enabled": false,
+    "ActiveInHierarchy": false,
+    "Tags": [],
+    "Parent": null,
+    "WorldPosition": "-692,-520.650024,0",
+    "WorldRotation": "-0,0,0",
+    "WorldScale": "1,1,1",
+    "Components": [
+      {
+        "Type": "ModelRenderer",
+        "Id": "ee12d0f6-a10d-5b74-99ff-50d31fc218b5",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Sandbox.ModelRenderer",
+          "__guid": "ee12d0f6-a10d-5b74-99ff-50d31fc218b5",
+          "__enabled": true,
+          "Flags": 0,
+          "BodyGroups": 18446744073709551615,
+          "CreateAttachments": false,
+          "LodOverride": null,
+          "MaterialGroup": null,
+          "MaterialOverride": null,
+          "Materials": null,
+          "Model": {
+            "Id": "029d2a6a-d503-4117-a666-2dbdd9b78d6d",
+            "Path": "models/props/veridant/stair_garden_doors/leaf.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "RenderOptions": {
+            "GameLayer": true,
+            "OverlayLayer": false,
+            "BloomLayer": false,
+            "AfterUILayer": false
+          },
+          "RenderType": "On",
+          "Tint": "1,1,1,1"
+        }
+      },
+      {
+        "Type": "BoxCollider",
+        "Id": "fac354cd-5844-59d5-bd94-67d37b831d37",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Sandbox.BoxCollider",
+          "__guid": "fac354cd-5844-59d5-bd94-67d37b831d37",
+          "__enabled": true,
+          "Flags": 0,
+          "Center": "0,-19.5750008,50",
+          "ColliderFlags": 0,
+          "Elasticity": null,
+          "Friction": null,
+          "IsTrigger": false,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OnObjectTriggerEnter": null,
+          "OnObjectTriggerExit": null,
+          "OnTriggerEnter": null,
+          "OnTriggerExit": null,
+          "RollingResistance": null,
+          "Scale": "2.4000001,39.1500015,98.8000031",
+          "Static": false,
+          "Surface": null,
+          "SurfaceVelocity": "0,0,0"
+        }
+      },
+      {
+        "Type": "Door",
+        "Id": "c31230a9-72af-50fc-b438-1353fb6593d6",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Facepunch.Door",
+          "__guid": "c31230a9-72af-50fc-b438-1353fb6593d6",
+          "__enabled": true,
+          "Flags": 0,
+          "AnimationCurve": [
+            {
+              "x": 0,
+              "y": 0,
+              "in": 0,
+              "out": 0,
+              "mode": "Mirrored"
+            },
+            {
+              "x": 1,
+              "y": 1,
+              "in": 0,
+              "out": 0,
+              "mode": "Mirrored"
+            }
+          ],
+          "CloseFinishedSound": null,
+          "CloseSound": null,
+          "InitialOpenAngle": 0,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OpenAwayFromPlayer": true,
+          "OpenFinishedSound": null,
+          "OpenSound": null,
+          "OpenTime": 0.55,
+          "Pivot": null,
+          "TargetAngle": 90
+        }
+      }
+    ],
+    "Children": []
+  },
+  {
+    "Scene": "veridant",
+    "Name": "Operations stair garden door right",
+    "Id": "dae34353-13b2-5e5d-ad57-bcd89a8bf236",
+    "Enabled": false,
+    "ActiveInHierarchy": false,
+    "Tags": [],
+    "Parent": null,
+    "WorldPosition": "-692,-599.349976,0",
+    "WorldRotation": "-0,180,0",
+    "WorldScale": "1,1,1",
+    "Components": [
+      {
+        "Type": "ModelRenderer",
+        "Id": "3799b5b9-4202-5828-b5c7-7aa456973663",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Sandbox.ModelRenderer",
+          "__guid": "3799b5b9-4202-5828-b5c7-7aa456973663",
+          "__enabled": true,
+          "Flags": 0,
+          "BodyGroups": 18446744073709551615,
+          "CreateAttachments": false,
+          "LodOverride": null,
+          "MaterialGroup": null,
+          "MaterialOverride": null,
+          "Materials": null,
+          "Model": {
+            "Id": "029d2a6a-d503-4117-a666-2dbdd9b78d6d",
+            "Path": "models/props/veridant/stair_garden_doors/leaf.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "RenderOptions": {
+            "GameLayer": true,
+            "OverlayLayer": false,
+            "BloomLayer": false,
+            "AfterUILayer": false
+          },
+          "RenderType": "On",
+          "Tint": "1,1,1,1"
+        }
+      },
+      {
+        "Type": "BoxCollider",
+        "Id": "03bdf433-0ea3-54b1-9ce1-65a700b51dfa",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Sandbox.BoxCollider",
+          "__guid": "03bdf433-0ea3-54b1-9ce1-65a700b51dfa",
+          "__enabled": true,
+          "Flags": 0,
+          "Center": "0,-19.5750008,50",
+          "ColliderFlags": 0,
+          "Elasticity": null,
+          "Friction": null,
+          "IsTrigger": false,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OnObjectTriggerEnter": null,
+          "OnObjectTriggerExit": null,
+          "OnTriggerEnter": null,
+          "OnTriggerExit": null,
+          "RollingResistance": null,
+          "Scale": "2.4000001,39.1500015,98.8000031",
+          "Static": false,
+          "Surface": null,
+          "SurfaceVelocity": "0,0,0"
+        }
+      },
+      {
+        "Type": "Door",
+        "Id": "ab823ee8-724e-549c-8217-59991038d1bd",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Facepunch.Door",
+          "__guid": "ab823ee8-724e-549c-8217-59991038d1bd",
+          "__enabled": true,
+          "Flags": 0,
+          "AnimationCurve": [
+            {
+              "x": 0,
+              "y": 0,
+              "in": 0,
+              "out": 0,
+              "mode": "Mirrored"
+            },
+            {
+              "x": 1,
+              "y": 1,
+              "in": 0,
+              "out": 0,
+              "mode": "Mirrored"
+            }
+          ],
+          "CloseFinishedSound": null,
+          "CloseSound": null,
+          "InitialOpenAngle": 0,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OpenAwayFromPlayer": true,
+          "OpenFinishedSound": null,
+          "OpenSound": null,
+          "OpenTime": 0.55,
+          "Pivot": null,
+          "TargetAngle": 90
+        }
+      }
+    ],
+    "Children": []
+  },
+  {
+    "Scene": "veridant",
+    "Name": "Operations garden glazed door left",
+    "Id": "ccd39b85-0781-4606-95a1-e69af6435f38",
+    "Enabled": true,
+    "ActiveInHierarchy": true,
+    "Tags": [
+      "paired_door"
+    ],
+    "Parent": null,
+    "WorldPosition": "-692,-60.6500015,0",
+    "WorldRotation": "-0,0,0",
+    "WorldScale": "1,1.34819901,1",
+    "Components": [
+      {
+        "Type": "ModelRenderer",
+        "Id": "43299b75-f095-4b92-9d5f-18a0e6632a79",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Sandbox.ModelRenderer",
+          "__guid": "43299b75-f095-4b92-9d5f-18a0e6632a79",
+          "__enabled": true,
+          "Flags": 0,
+          "BodyGroups": 18446744073709551615,
+          "CreateAttachments": false,
+          "LodOverride": null,
+          "MaterialGroup": null,
+          "MaterialOverride": null,
+          "Materials": null,
+          "Model": {
+            "Id": "66a99673-26c2-4c7e-b687-6d2915c8ff6b",
+            "Path": "models/props/veridant/reception_doors_v1/leaf.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "RenderOptions": {
+            "GameLayer": true,
+            "OverlayLayer": false,
+            "BloomLayer": false,
+            "AfterUILayer": false
+          },
+          "RenderType": "On",
+          "Tint": "1,1,1,1"
+        }
+      },
+      {
+        "Type": "BoxCollider",
+        "Id": "b13c7439-8148-4f34-9b58-ecec71c79230",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Sandbox.BoxCollider",
+          "__guid": "b13c7439-8148-4f34-9b58-ecec71c79230",
+          "__enabled": true,
+          "Flags": 0,
+          "Center": "0,-14.5749998,50",
+          "ColliderFlags": 0,
+          "Elasticity": null,
+          "Friction": null,
+          "IsTrigger": false,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OnObjectTriggerEnter": null,
+          "OnObjectTriggerExit": null,
+          "OnTriggerEnter": null,
+          "OnTriggerExit": null,
+          "RollingResistance": null,
+          "Scale": "2,29.1499996,98.8000031",
+          "Static": false,
+          "Surface": null,
+          "SurfaceVelocity": "0,0,0"
+        }
+      },
+      {
+        "Type": "Door",
+        "Id": "f2f67ad3-88e0-4951-87ee-d1bf18fa4b1a",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Facepunch.Door",
+          "__guid": "f2f67ad3-88e0-4951-87ee-d1bf18fa4b1a",
+          "__enabled": true,
+          "Flags": 0,
+          "AnimationCurve": [
+            {
+              "x": 0,
+              "y": 0,
+              "in": 0,
+              "out": 0,
+              "mode": "Mirrored"
+            },
+            {
+              "x": 1,
+              "y": 1,
+              "in": 0,
+              "out": 0,
+              "mode": "Mirrored"
+            }
+          ],
+          "CloseFinishedSound": null,
+          "CloseSound": null,
+          "InitialOpenAngle": 90,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OpenAwayFromPlayer": true,
+          "OpenFinishedSound": null,
+          "OpenSound": null,
+          "OpenTime": 0.55,
+          "Pivot": null,
+          "TargetAngle": 90
+        }
+      }
+    ],
+    "Children": []
+  },
+  {
+    "Scene": "veridant",
+    "Name": "Operations garden glazed door right",
+    "Id": "add27005-5499-4a85-9560-a0aec9e5a0a1",
+    "Enabled": true,
+    "ActiveInHierarchy": true,
+    "Tags": [
+      "paired_door"
+    ],
+    "Parent": null,
+    "WorldPosition": "-692,-139.350006,0",
+    "WorldRotation": "-0,-180,0",
+    "WorldScale": "1,1.34819901,1",
+    "Components": [
+      {
+        "Type": "ModelRenderer",
+        "Id": "2c7c6d20-1aae-46a1-af66-789ef4a509bf",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Sandbox.ModelRenderer",
+          "__guid": "2c7c6d20-1aae-46a1-af66-789ef4a509bf",
+          "__enabled": true,
+          "Flags": 0,
+          "BodyGroups": 18446744073709551615,
+          "CreateAttachments": false,
+          "LodOverride": null,
+          "MaterialGroup": null,
+          "MaterialOverride": null,
+          "Materials": null,
+          "Model": {
+            "Id": "66a99673-26c2-4c7e-b687-6d2915c8ff6b",
+            "Path": "models/props/veridant/reception_doors_v1/leaf.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "RenderOptions": {
+            "GameLayer": true,
+            "OverlayLayer": false,
+            "BloomLayer": false,
+            "AfterUILayer": false
+          },
+          "RenderType": "On",
+          "Tint": "1,1,1,1"
+        }
+      },
+      {
+        "Type": "BoxCollider",
+        "Id": "ee45b31e-82fa-4421-8965-7dfb00cd7fff",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Sandbox.BoxCollider",
+          "__guid": "ee45b31e-82fa-4421-8965-7dfb00cd7fff",
+          "__enabled": true,
+          "Flags": 0,
+          "Center": "0,-14.5749998,50",
+          "ColliderFlags": 0,
+          "Elasticity": null,
+          "Friction": null,
+          "IsTrigger": false,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OnObjectTriggerEnter": null,
+          "OnObjectTriggerExit": null,
+          "OnTriggerEnter": null,
+          "OnTriggerExit": null,
+          "RollingResistance": null,
+          "Scale": "2,29.1499996,98.8000031",
+          "Static": false,
+          "Surface": null,
+          "SurfaceVelocity": "0,0,0"
+        }
+      },
+      {
+        "Type": "Door",
+        "Id": "6506fcbd-e5fa-4135-88b8-f7dc637fb5c4",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Facepunch.Door",
+          "__guid": "6506fcbd-e5fa-4135-88b8-f7dc637fb5c4",
+          "__enabled": true,
+          "Flags": 0,
+          "AnimationCurve": [
+            {
+              "x": 0,
+              "y": 0,
+              "in": 0,
+              "out": 0,
+              "mode": "Mirrored"
+            },
+            {
+              "x": 1,
+              "y": 1,
+              "in": 0,
+              "out": 0,
+              "mode": "Mirrored"
+            }
+          ],
+          "CloseFinishedSound": null,
+          "CloseSound": null,
+          "InitialOpenAngle": -90,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OpenAwayFromPlayer": true,
+          "OpenFinishedSound": null,
+          "OpenSound": null,
+          "OpenTime": 0.55,
+          "Pivot": null,
+          "TargetAngle": 90
+        }
+      }
+    ],
+    "Children": []
+  },
+  {
+    "Scene": "veridant",
+    "Name": "Lounge garden glazed door left",
+    "Id": "9005153c-a67a-4ec2-bd3b-fb1fcac9af30",
+    "Enabled": true,
+    "ActiveInHierarchy": true,
+    "Tags": [
+      "paired_door"
+    ],
+    "Parent": null,
+    "WorldPosition": "-552,499.350006,0",
+    "WorldRotation": "-0,0,0",
+    "WorldScale": "1,1.00514603,0.959999979",
+    "Components": [
+      {
+        "Type": "ModelRenderer",
+        "Id": "4a303ccb-4014-45d7-81fd-92e5c5cd940e",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Sandbox.ModelRenderer",
+          "__guid": "4a303ccb-4014-45d7-81fd-92e5c5cd940e",
+          "__enabled": true,
+          "Flags": 0,
+          "BodyGroups": 18446744073709551615,
+          "CreateAttachments": false,
+          "LodOverride": null,
+          "MaterialGroup": null,
+          "MaterialOverride": null,
+          "Materials": null,
+          "Model": {
+            "Id": "66a99673-26c2-4c7e-b687-6d2915c8ff6b",
+            "Path": "models/props/veridant/reception_doors_v1/leaf.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "RenderOptions": {
+            "GameLayer": true,
+            "OverlayLayer": false,
+            "BloomLayer": false,
+            "AfterUILayer": false
+          },
+          "RenderType": "On",
+          "Tint": "1,1,1,1"
+        }
+      },
+      {
+        "Type": "BoxCollider",
+        "Id": "666480e3-09d3-42ee-bebf-e38e29dc25c1",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Sandbox.BoxCollider",
+          "__guid": "666480e3-09d3-42ee-bebf-e38e29dc25c1",
+          "__enabled": true,
+          "Flags": 0,
+          "Center": "0,-14.5749998,50",
+          "ColliderFlags": 0,
+          "Elasticity": null,
+          "Friction": null,
+          "IsTrigger": false,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OnObjectTriggerEnter": null,
+          "OnObjectTriggerExit": null,
+          "OnTriggerEnter": null,
+          "OnTriggerExit": null,
+          "RollingResistance": null,
+          "Scale": "2,29.1499996,98.8000031",
+          "Static": false,
+          "Surface": null,
+          "SurfaceVelocity": "0,0,0"
+        }
+      },
+      {
+        "Type": "Door",
+        "Id": "89274b91-a54c-48b5-88d5-6f7d14c6eca9",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Facepunch.Door",
+          "__guid": "89274b91-a54c-48b5-88d5-6f7d14c6eca9",
+          "__enabled": true,
+          "Flags": 0,
+          "AnimationCurve": [
+            {
+              "x": 0,
+              "y": 0,
+              "in": 0,
+              "out": 0,
+              "mode": "Mirrored"
+            },
+            {
+              "x": 1,
+              "y": 1,
+              "in": 0,
+              "out": 0,
+              "mode": "Mirrored"
+            }
+          ],
+          "CloseFinishedSound": null,
+          "CloseSound": null,
+          "InitialOpenAngle": 0,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OpenAwayFromPlayer": true,
+          "OpenFinishedSound": null,
+          "OpenSound": null,
+          "OpenTime": 0.55,
+          "Pivot": null,
+          "TargetAngle": 90
+        }
+      }
+    ],
+    "Children": []
+  },
+  {
+    "Scene": "veridant",
+    "Name": "Lounge garden glazed door right",
+    "Id": "f7240a1a-6bb8-4024-adbe-6111b106c616",
+    "Enabled": true,
+    "ActiveInHierarchy": true,
+    "Tags": [
+      "paired_door"
+    ],
+    "Parent": null,
+    "WorldPosition": "-552,440.649994,0",
+    "WorldRotation": "-0,-180,0",
+    "WorldScale": "1,1.00514603,0.959999979",
+    "Components": [
+      {
+        "Type": "ModelRenderer",
+        "Id": "c07a97ba-242b-4448-ad57-b9f6a5aec351",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Sandbox.ModelRenderer",
+          "__guid": "c07a97ba-242b-4448-ad57-b9f6a5aec351",
+          "__enabled": true,
+          "Flags": 0,
+          "BodyGroups": 18446744073709551615,
+          "CreateAttachments": false,
+          "LodOverride": null,
+          "MaterialGroup": null,
+          "MaterialOverride": null,
+          "Materials": null,
+          "Model": {
+            "Id": "66a99673-26c2-4c7e-b687-6d2915c8ff6b",
+            "Path": "models/props/veridant/reception_doors_v1/leaf.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "RenderOptions": {
+            "GameLayer": true,
+            "OverlayLayer": false,
+            "BloomLayer": false,
+            "AfterUILayer": false
+          },
+          "RenderType": "On",
+          "Tint": "1,1,1,1"
+        }
+      },
+      {
+        "Type": "BoxCollider",
+        "Id": "03428c14-0673-4291-adce-189d22bd1da3",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Sandbox.BoxCollider",
+          "__guid": "03428c14-0673-4291-adce-189d22bd1da3",
+          "__enabled": true,
+          "Flags": 0,
+          "Center": "0,-14.5749998,50",
+          "ColliderFlags": 0,
+          "Elasticity": null,
+          "Friction": null,
+          "IsTrigger": false,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OnObjectTriggerEnter": null,
+          "OnObjectTriggerExit": null,
+          "OnTriggerEnter": null,
+          "OnTriggerExit": null,
+          "RollingResistance": null,
+          "Scale": "2,29.1499996,98.8000031",
+          "Static": false,
+          "Surface": null,
+          "SurfaceVelocity": "0,0,0"
+        }
+      },
+      {
+        "Type": "Door",
+        "Id": "8aab099b-9aa5-4c6e-b1f0-958e1e9eb3e5",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Facepunch.Door",
+          "__guid": "8aab099b-9aa5-4c6e-b1f0-958e1e9eb3e5",
+          "__enabled": true,
+          "Flags": 0,
+          "AnimationCurve": [
+            {
+              "x": 0,
+              "y": 0,
+              "in": 0,
+              "out": 0,
+              "mode": "Mirrored"
+            },
+            {
+              "x": 1,
+              "y": 1,
+              "in": 0,
+              "out": 0,
+              "mode": "Mirrored"
+            }
+          ],
+          "CloseFinishedSound": null,
+          "CloseSound": null,
+          "InitialOpenAngle": 0,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OpenAwayFromPlayer": true,
+          "OpenFinishedSound": null,
+          "OpenSound": null,
+          "OpenTime": 0.55,
+          "Pivot": null,
+          "TargetAngle": 90
+        }
+      }
+    ],
+    "Children": []
+  },
+  {
+    "Scene": "veridant",
+    "Name": "Lounge west glazed door left",
+    "Id": "ef9ba7b4-0178-4711-a3d4-aaf239c299e4",
+    "Enabled": true,
+    "ActiveInHierarchy": true,
+    "Tags": [
+      "paired_door"
+    ],
+    "Parent": null,
+    "WorldPosition": "-419.350006,712,0",
+    "WorldRotation": "-0,90,0",
+    "WorldScale": "1,1.00514603,0.959999979",
+    "Components": [
+      {
+        "Type": "ModelRenderer",
+        "Id": "2807a839-0647-403c-a56d-46b2dbdc6711",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Sandbox.ModelRenderer",
+          "__guid": "2807a839-0647-403c-a56d-46b2dbdc6711",
+          "__enabled": true,
+          "Flags": 0,
+          "BodyGroups": 18446744073709551615,
+          "CreateAttachments": false,
+          "LodOverride": null,
+          "MaterialGroup": null,
+          "MaterialOverride": null,
+          "Materials": null,
+          "Model": {
+            "Id": "66a99673-26c2-4c7e-b687-6d2915c8ff6b",
+            "Path": "models/props/veridant/reception_doors_v1/leaf.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "RenderOptions": {
+            "GameLayer": true,
+            "OverlayLayer": false,
+            "BloomLayer": false,
+            "AfterUILayer": false
+          },
+          "RenderType": "On",
+          "Tint": "1,1,1,1"
+        }
+      },
+      {
+        "Type": "BoxCollider",
+        "Id": "8398e00a-50e2-4e15-a1b1-a78c0f3696af",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Sandbox.BoxCollider",
+          "__guid": "8398e00a-50e2-4e15-a1b1-a78c0f3696af",
+          "__enabled": true,
+          "Flags": 0,
+          "Center": "0,-14.5749998,50",
+          "ColliderFlags": 0,
+          "Elasticity": null,
+          "Friction": null,
+          "IsTrigger": false,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OnObjectTriggerEnter": null,
+          "OnObjectTriggerExit": null,
+          "OnTriggerEnter": null,
+          "OnTriggerExit": null,
+          "RollingResistance": null,
+          "Scale": "2,29.1499996,98.8000031",
+          "Static": false,
+          "Surface": null,
+          "SurfaceVelocity": "0,0,0"
+        }
+      },
+      {
+        "Type": "Door",
+        "Id": "aba0d22b-3622-404f-91b9-7d2b61c221ef",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Facepunch.Door",
+          "__guid": "aba0d22b-3622-404f-91b9-7d2b61c221ef",
+          "__enabled": true,
+          "Flags": 0,
+          "AnimationCurve": [
+            {
+              "x": 0,
+              "y": 0,
+              "in": 0,
+              "out": 0,
+              "mode": "Mirrored"
+            },
+            {
+              "x": 1,
+              "y": 1,
+              "in": 0,
+              "out": 0,
+              "mode": "Mirrored"
+            }
+          ],
+          "CloseFinishedSound": null,
+          "CloseSound": null,
+          "InitialOpenAngle": 0,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OpenAwayFromPlayer": true,
+          "OpenFinishedSound": null,
+          "OpenSound": null,
+          "OpenTime": 0.55,
+          "Pivot": null,
+          "TargetAngle": 90
+        }
+      }
+    ],
+    "Children": []
+  },
+  {
+    "Scene": "veridant",
+    "Name": "Lounge west glazed door right",
+    "Id": "8be633a0-7950-4ec6-b4a0-6e36e1360811",
+    "Enabled": true,
+    "ActiveInHierarchy": true,
+    "Tags": [
+      "paired_door"
+    ],
+    "Parent": null,
+    "WorldPosition": "-360.649994,712,0",
+    "WorldRotation": "0,-90,0",
+    "WorldScale": "1,1.00514603,0.959999979",
+    "Components": [
+      {
+        "Type": "ModelRenderer",
+        "Id": "60ec48cc-b0a9-4f5b-bd45-7200367fee64",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Sandbox.ModelRenderer",
+          "__guid": "60ec48cc-b0a9-4f5b-bd45-7200367fee64",
+          "__enabled": true,
+          "Flags": 0,
+          "BodyGroups": 18446744073709551615,
+          "CreateAttachments": false,
+          "LodOverride": null,
+          "MaterialGroup": null,
+          "MaterialOverride": null,
+          "Materials": null,
+          "Model": {
+            "Id": "66a99673-26c2-4c7e-b687-6d2915c8ff6b",
+            "Path": "models/props/veridant/reception_doors_v1/leaf.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "RenderOptions": {
+            "GameLayer": true,
+            "OverlayLayer": false,
+            "BloomLayer": false,
+            "AfterUILayer": false
+          },
+          "RenderType": "On",
+          "Tint": "1,1,1,1"
+        }
+      },
+      {
+        "Type": "BoxCollider",
+        "Id": "802d0bd5-5b62-4789-bdf9-7bcce3559d1b",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Sandbox.BoxCollider",
+          "__guid": "802d0bd5-5b62-4789-bdf9-7bcce3559d1b",
+          "__enabled": true,
+          "Flags": 0,
+          "Center": "0,-14.5749998,50",
+          "ColliderFlags": 0,
+          "Elasticity": null,
+          "Friction": null,
+          "IsTrigger": false,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OnObjectTriggerEnter": null,
+          "OnObjectTriggerExit": null,
+          "OnTriggerEnter": null,
+          "OnTriggerExit": null,
+          "RollingResistance": null,
+          "Scale": "2,29.1499996,98.8000031",
+          "Static": false,
+          "Surface": null,
+          "SurfaceVelocity": "0,0,0"
+        }
+      },
+      {
+        "Type": "Door",
+        "Id": "764774d0-2e0b-4bcf-8a67-4151d768a990",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Facepunch.Door",
+          "__guid": "764774d0-2e0b-4bcf-8a67-4151d768a990",
+          "__enabled": true,
+          "Flags": 0,
+          "AnimationCurve": [
+            {
+              "x": 0,
+              "y": 0,
+              "in": 0,
+              "out": 0,
+              "mode": "Mirrored"
+            },
+            {
+              "x": 1,
+              "y": 1,
+              "in": 0,
+              "out": 0,
+              "mode": "Mirrored"
+            }
+          ],
+          "CloseFinishedSound": null,
+          "CloseSound": null,
+          "InitialOpenAngle": 0,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OpenAwayFromPlayer": true,
+          "OpenFinishedSound": null,
+          "OpenSound": null,
+          "OpenTime": 0.55,
+          "Pivot": null,
+          "TargetAngle": 90
+        }
+      }
+    ],
+    "Children": []
+  },
+  {
+    "Scene": "veridant",
+    "Name": "Cafe west glazed door left",
+    "Id": "47f7f60d-89c1-4cd3-a586-dfaca56e5246",
+    "Enabled": true,
+    "ActiveInHierarchy": true,
+    "Tags": [
+      "paired_door"
+    ],
+    "Parent": null,
+    "WorldPosition": "-109.349998,712,0",
+    "WorldRotation": "-0,90,0",
+    "WorldScale": "1,1.00514579,0.959999979",
+    "Components": [
+      {
+        "Type": "ModelRenderer",
+        "Id": "7bca6cd5-78d0-4c50-a8d5-77352057fa4d",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Sandbox.ModelRenderer",
+          "__guid": "7bca6cd5-78d0-4c50-a8d5-77352057fa4d",
+          "__enabled": true,
+          "Flags": 0,
+          "BodyGroups": 18446744073709551615,
+          "CreateAttachments": false,
+          "LodOverride": null,
+          "MaterialGroup": null,
+          "MaterialOverride": null,
+          "Materials": null,
+          "Model": {
+            "Id": "66a99673-26c2-4c7e-b687-6d2915c8ff6b",
+            "Path": "models/props/veridant/reception_doors_v1/leaf.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "RenderOptions": {
+            "GameLayer": true,
+            "OverlayLayer": false,
+            "BloomLayer": false,
+            "AfterUILayer": false
+          },
+          "RenderType": "On",
+          "Tint": "1,1,1,1"
+        }
+      },
+      {
+        "Type": "BoxCollider",
+        "Id": "3f9b664d-c9cc-4f26-aeef-281bbcaec64f",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Sandbox.BoxCollider",
+          "__guid": "3f9b664d-c9cc-4f26-aeef-281bbcaec64f",
+          "__enabled": true,
+          "Flags": 0,
+          "Center": "0,-14.5749998,50",
+          "ColliderFlags": 0,
+          "Elasticity": null,
+          "Friction": null,
+          "IsTrigger": false,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OnObjectTriggerEnter": null,
+          "OnObjectTriggerExit": null,
+          "OnTriggerEnter": null,
+          "OnTriggerExit": null,
+          "RollingResistance": null,
+          "Scale": "2,29.1499996,98.8000031",
+          "Static": false,
+          "Surface": null,
+          "SurfaceVelocity": "0,0,0"
+        }
+      },
+      {
+        "Type": "Door",
+        "Id": "4a50ccd5-7823-4fb7-a3cf-5ed651e5b622",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Facepunch.Door",
+          "__guid": "4a50ccd5-7823-4fb7-a3cf-5ed651e5b622",
+          "__enabled": true,
+          "Flags": 0,
+          "AnimationCurve": [
+            {
+              "x": 0,
+              "y": 0,
+              "in": 0,
+              "out": 0,
+              "mode": "Mirrored"
+            },
+            {
+              "x": 1,
+              "y": 1,
+              "in": 0,
+              "out": 0,
+              "mode": "Mirrored"
+            }
+          ],
+          "CloseFinishedSound": null,
+          "CloseSound": null,
+          "InitialOpenAngle": 0,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OpenAwayFromPlayer": true,
+          "OpenFinishedSound": null,
+          "OpenSound": null,
+          "OpenTime": 0.55,
+          "Pivot": null,
+          "TargetAngle": 90
+        }
+      }
+    ],
+    "Children": []
+  },
+  {
+    "Scene": "veridant",
+    "Name": "Cafe west glazed door right",
+    "Id": "8d836581-9a37-4a53-877a-fd5ab6f1d054",
+    "Enabled": true,
+    "ActiveInHierarchy": true,
+    "Tags": [
+      "paired_door"
+    ],
+    "Parent": null,
+    "WorldPosition": "-50.6500015,712,0",
+    "WorldRotation": "0,-90,0",
+    "WorldScale": "1,1.00514579,0.959999979",
+    "Components": [
+      {
+        "Type": "ModelRenderer",
+        "Id": "9ad48fb8-24a1-4b51-864c-34cad4c09d51",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Sandbox.ModelRenderer",
+          "__guid": "9ad48fb8-24a1-4b51-864c-34cad4c09d51",
+          "__enabled": true,
+          "Flags": 0,
+          "BodyGroups": 18446744073709551615,
+          "CreateAttachments": false,
+          "LodOverride": null,
+          "MaterialGroup": null,
+          "MaterialOverride": null,
+          "Materials": null,
+          "Model": {
+            "Id": "66a99673-26c2-4c7e-b687-6d2915c8ff6b",
+            "Path": "models/props/veridant/reception_doors_v1/leaf.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "RenderOptions": {
+            "GameLayer": true,
+            "OverlayLayer": false,
+            "BloomLayer": false,
+            "AfterUILayer": false
+          },
+          "RenderType": "On",
+          "Tint": "1,1,1,1"
+        }
+      },
+      {
+        "Type": "BoxCollider",
+        "Id": "3e2f32d2-259e-4dad-9f3f-4db2fad7256d",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Sandbox.BoxCollider",
+          "__guid": "3e2f32d2-259e-4dad-9f3f-4db2fad7256d",
+          "__enabled": true,
+          "Flags": 0,
+          "Center": "0,-14.5749998,50",
+          "ColliderFlags": 0,
+          "Elasticity": null,
+          "Friction": null,
+          "IsTrigger": false,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OnObjectTriggerEnter": null,
+          "OnObjectTriggerExit": null,
+          "OnTriggerEnter": null,
+          "OnTriggerExit": null,
+          "RollingResistance": null,
+          "Scale": "2,29.1499996,98.8000031",
+          "Static": false,
+          "Surface": null,
+          "SurfaceVelocity": "0,0,0"
+        }
+      },
+      {
+        "Type": "Door",
+        "Id": "deb4fc29-f16a-496d-a636-86e6912dacb4",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Facepunch.Door",
+          "__guid": "deb4fc29-f16a-496d-a636-86e6912dacb4",
+          "__enabled": true,
+          "Flags": 0,
+          "AnimationCurve": [
+            {
+              "x": 0,
+              "y": 0,
+              "in": 0,
+              "out": 0,
+              "mode": "Mirrored"
+            },
+            {
+              "x": 1,
+              "y": 1,
+              "in": 0,
+              "out": 0,
+              "mode": "Mirrored"
+            }
+          ],
+          "CloseFinishedSound": null,
+          "CloseSound": null,
+          "InitialOpenAngle": 0,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OpenAwayFromPlayer": true,
+          "OpenFinishedSound": null,
+          "OpenSound": null,
+          "OpenTime": 0.55,
+          "Pivot": null,
+          "TargetAngle": 90
+        }
+      }
+    ],
+    "Children": []
+  },
+  {
+    "Scene": "veridant",
+    "Name": "Cafe west north glazed door left",
+    "Id": "f0a719e3-4101-4590-9413-f0d1debecbb8",
+    "Enabled": true,
+    "ActiveInHierarchy": true,
+    "Tags": [
+      "paired_door"
+    ],
+    "Parent": null,
+    "WorldPosition": "70.6500015,712,0",
+    "WorldRotation": "-0,90,0",
+    "WorldScale": "1,1.00514591,0.959999979",
+    "Components": [
+      {
+        "Type": "ModelRenderer",
+        "Id": "f62415cc-95f4-43c7-aa3a-f87a3e1c24c1",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Sandbox.ModelRenderer",
+          "__guid": "f62415cc-95f4-43c7-aa3a-f87a3e1c24c1",
+          "__enabled": true,
+          "Flags": 0,
+          "BodyGroups": 18446744073709551615,
+          "CreateAttachments": false,
+          "LodOverride": null,
+          "MaterialGroup": null,
+          "MaterialOverride": null,
+          "Materials": null,
+          "Model": {
+            "Id": "66a99673-26c2-4c7e-b687-6d2915c8ff6b",
+            "Path": "models/props/veridant/reception_doors_v1/leaf.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "RenderOptions": {
+            "GameLayer": true,
+            "OverlayLayer": false,
+            "BloomLayer": false,
+            "AfterUILayer": false
+          },
+          "RenderType": "On",
+          "Tint": "1,1,1,1"
+        }
+      },
+      {
+        "Type": "BoxCollider",
+        "Id": "10fc0905-3525-40ca-9c00-37e92aa84447",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Sandbox.BoxCollider",
+          "__guid": "10fc0905-3525-40ca-9c00-37e92aa84447",
+          "__enabled": true,
+          "Flags": 0,
+          "Center": "0,-14.5749998,50",
+          "ColliderFlags": 0,
+          "Elasticity": null,
+          "Friction": null,
+          "IsTrigger": false,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OnObjectTriggerEnter": null,
+          "OnObjectTriggerExit": null,
+          "OnTriggerEnter": null,
+          "OnTriggerExit": null,
+          "RollingResistance": null,
+          "Scale": "2,29.1499996,98.8000031",
+          "Static": false,
+          "Surface": null,
+          "SurfaceVelocity": "0,0,0"
+        }
+      },
+      {
+        "Type": "Door",
+        "Id": "b5aca948-ab88-48c7-988c-e099b201ceb0",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Facepunch.Door",
+          "__guid": "b5aca948-ab88-48c7-988c-e099b201ceb0",
+          "__enabled": true,
+          "Flags": 0,
+          "AnimationCurve": [
+            {
+              "x": 0,
+              "y": 0,
+              "in": 0,
+              "out": 0,
+              "mode": "Mirrored"
+            },
+            {
+              "x": 1,
+              "y": 1,
+              "in": 0,
+              "out": 0,
+              "mode": "Mirrored"
+            }
+          ],
+          "CloseFinishedSound": null,
+          "CloseSound": null,
+          "InitialOpenAngle": 0,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OpenAwayFromPlayer": true,
+          "OpenFinishedSound": null,
+          "OpenSound": null,
+          "OpenTime": 0.55,
+          "Pivot": null,
+          "TargetAngle": 90
+        }
+      }
+    ],
+    "Children": []
+  },
+  {
+    "Scene": "veridant",
+    "Name": "Cafe west north glazed door right",
+    "Id": "95899580-a203-41ff-b700-806181e677e2",
+    "Enabled": true,
+    "ActiveInHierarchy": true,
+    "Tags": [
+      "paired_door"
+    ],
+    "Parent": null,
+    "WorldPosition": "129.350006,712,0",
+    "WorldRotation": "0,-90,0",
+    "WorldScale": "1,1.00514591,0.959999979",
+    "Components": [
+      {
+        "Type": "ModelRenderer",
+        "Id": "5f53eef7-a589-47d3-b2bb-a2cb649a227e",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Sandbox.ModelRenderer",
+          "__guid": "5f53eef7-a589-47d3-b2bb-a2cb649a227e",
+          "__enabled": true,
+          "Flags": 0,
+          "BodyGroups": 18446744073709551615,
+          "CreateAttachments": false,
+          "LodOverride": null,
+          "MaterialGroup": null,
+          "MaterialOverride": null,
+          "Materials": null,
+          "Model": {
+            "Id": "66a99673-26c2-4c7e-b687-6d2915c8ff6b",
+            "Path": "models/props/veridant/reception_doors_v1/leaf.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "RenderOptions": {
+            "GameLayer": true,
+            "OverlayLayer": false,
+            "BloomLayer": false,
+            "AfterUILayer": false
+          },
+          "RenderType": "On",
+          "Tint": "1,1,1,1"
+        }
+      },
+      {
+        "Type": "BoxCollider",
+        "Id": "ce2adb1c-ebe4-401f-bf67-d68d8441b701",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Sandbox.BoxCollider",
+          "__guid": "ce2adb1c-ebe4-401f-bf67-d68d8441b701",
+          "__enabled": true,
+          "Flags": 0,
+          "Center": "0,-14.5749998,50",
+          "ColliderFlags": 0,
+          "Elasticity": null,
+          "Friction": null,
+          "IsTrigger": false,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OnObjectTriggerEnter": null,
+          "OnObjectTriggerExit": null,
+          "OnTriggerEnter": null,
+          "OnTriggerExit": null,
+          "RollingResistance": null,
+          "Scale": "2,29.1499996,98.8000031",
+          "Static": false,
+          "Surface": null,
+          "SurfaceVelocity": "0,0,0"
+        }
+      },
+      {
+        "Type": "Door",
+        "Id": "b71f7d2d-2228-4dca-ada7-10c2a51bfedc",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Facepunch.Door",
+          "__guid": "b71f7d2d-2228-4dca-ada7-10c2a51bfedc",
+          "__enabled": true,
+          "Flags": 0,
+          "AnimationCurve": [
+            {
+              "x": 0,
+              "y": 0,
+              "in": 0,
+              "out": 0,
+              "mode": "Mirrored"
+            },
+            {
+              "x": 1,
+              "y": 1,
+              "in": 0,
+              "out": 0,
+              "mode": "Mirrored"
+            }
+          ],
+          "CloseFinishedSound": null,
+          "CloseSound": null,
+          "InitialOpenAngle": 0,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OpenAwayFromPlayer": true,
+          "OpenFinishedSound": null,
+          "OpenSound": null,
+          "OpenTime": 0.55,
+          "Pivot": null,
+          "TargetAngle": 90
+        }
+      }
+    ],
+    "Children": []
+  },
+  {
+    "Scene": "veridant",
+    "Name": "Lounge side glazed door left",
+    "Id": "b5971d65-f74f-4043-aeaf-a7667b23ad4b",
+    "Enabled": true,
+    "ActiveInHierarchy": true,
+    "Tags": [
+      "paired_door"
+    ],
+    "Parent": null,
+    "WorldPosition": "-519.349976,208,0",
+    "WorldRotation": "-0,90,0",
+    "WorldScale": "1,1.00514555,0.959999979",
+    "Components": [
+      {
+        "Type": "ModelRenderer",
+        "Id": "0d4ba62f-7644-4fb9-9df5-e450f60c0b7e",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Sandbox.ModelRenderer",
+          "__guid": "0d4ba62f-7644-4fb9-9df5-e450f60c0b7e",
+          "__enabled": true,
+          "Flags": 0,
+          "BodyGroups": 18446744073709551615,
+          "CreateAttachments": false,
+          "LodOverride": null,
+          "MaterialGroup": null,
+          "MaterialOverride": null,
+          "Materials": null,
+          "Model": {
+            "Id": "66a99673-26c2-4c7e-b687-6d2915c8ff6b",
+            "Path": "models/props/veridant/reception_doors_v1/leaf.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "RenderOptions": {
+            "GameLayer": true,
+            "OverlayLayer": false,
+            "BloomLayer": false,
+            "AfterUILayer": false
+          },
+          "RenderType": "On",
+          "Tint": "1,1,1,1"
+        }
+      },
+      {
+        "Type": "BoxCollider",
+        "Id": "a1e3d28e-1603-4de5-8fdd-7df2aea6c62c",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Sandbox.BoxCollider",
+          "__guid": "a1e3d28e-1603-4de5-8fdd-7df2aea6c62c",
+          "__enabled": true,
+          "Flags": 0,
+          "Center": "0,-14.5749998,50",
+          "ColliderFlags": 0,
+          "Elasticity": null,
+          "Friction": null,
+          "IsTrigger": false,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OnObjectTriggerEnter": null,
+          "OnObjectTriggerExit": null,
+          "OnTriggerEnter": null,
+          "OnTriggerExit": null,
+          "RollingResistance": null,
+          "Scale": "2,29.1499996,98.8000031",
+          "Static": false,
+          "Surface": null,
+          "SurfaceVelocity": "0,0,0"
+        }
+      },
+      {
+        "Type": "Door",
+        "Id": "9633cf0e-c3f1-498a-97dd-9ffc552ad9cf",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Facepunch.Door",
+          "__guid": "9633cf0e-c3f1-498a-97dd-9ffc552ad9cf",
+          "__enabled": true,
+          "Flags": 0,
+          "AnimationCurve": [
+            {
+              "x": 0,
+              "y": 0,
+              "in": 0,
+              "out": 0,
+              "mode": "Mirrored"
+            },
+            {
+              "x": 1,
+              "y": 1,
+              "in": 0,
+              "out": 0,
+              "mode": "Mirrored"
+            }
+          ],
+          "CloseFinishedSound": null,
+          "CloseSound": null,
+          "InitialOpenAngle": 0,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OpenAwayFromPlayer": true,
+          "OpenFinishedSound": null,
+          "OpenSound": null,
+          "OpenTime": 0.55,
+          "Pivot": null,
+          "TargetAngle": 90
+        }
+      }
+    ],
+    "Children": []
+  },
+  {
+    "Scene": "veridant",
+    "Name": "Lounge side glazed door right",
+    "Id": "3ecbfc7f-e0c6-4b76-b2e0-b08fe4baeb5a",
+    "Enabled": true,
+    "ActiveInHierarchy": true,
+    "Tags": [
+      "paired_door"
+    ],
+    "Parent": null,
+    "WorldPosition": "-460.649994,208,0",
+    "WorldRotation": "0,-90,0",
+    "WorldScale": "1,1.00514555,0.959999979",
+    "Components": [
+      {
+        "Type": "ModelRenderer",
+        "Id": "84730808-232d-43f9-a118-27efba4728cc",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Sandbox.ModelRenderer",
+          "__guid": "84730808-232d-43f9-a118-27efba4728cc",
+          "__enabled": true,
+          "Flags": 0,
+          "BodyGroups": 18446744073709551615,
+          "CreateAttachments": false,
+          "LodOverride": null,
+          "MaterialGroup": null,
+          "MaterialOverride": null,
+          "Materials": null,
+          "Model": {
+            "Id": "66a99673-26c2-4c7e-b687-6d2915c8ff6b",
+            "Path": "models/props/veridant/reception_doors_v1/leaf.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "RenderOptions": {
+            "GameLayer": true,
+            "OverlayLayer": false,
+            "BloomLayer": false,
+            "AfterUILayer": false
+          },
+          "RenderType": "On",
+          "Tint": "1,1,1,1"
+        }
+      },
+      {
+        "Type": "BoxCollider",
+        "Id": "aeb13a02-2376-4adc-807b-5a2221f64ba3",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Sandbox.BoxCollider",
+          "__guid": "aeb13a02-2376-4adc-807b-5a2221f64ba3",
+          "__enabled": true,
+          "Flags": 0,
+          "Center": "0,-14.5749998,50",
+          "ColliderFlags": 0,
+          "Elasticity": null,
+          "Friction": null,
+          "IsTrigger": false,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OnObjectTriggerEnter": null,
+          "OnObjectTriggerExit": null,
+          "OnTriggerEnter": null,
+          "OnTriggerExit": null,
+          "RollingResistance": null,
+          "Scale": "2,29.1499996,98.8000031",
+          "Static": false,
+          "Surface": null,
+          "SurfaceVelocity": "0,0,0"
+        }
+      },
+      {
+        "Type": "Door",
+        "Id": "5e6d11ab-20ef-4980-ab4e-ff0633280514",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Facepunch.Door",
+          "__guid": "5e6d11ab-20ef-4980-ab4e-ff0633280514",
+          "__enabled": true,
+          "Flags": 0,
+          "AnimationCurve": [
+            {
+              "x": 0,
+              "y": 0,
+              "in": 0,
+              "out": 0,
+              "mode": "Mirrored"
+            },
+            {
+              "x": 1,
+              "y": 1,
+              "in": 0,
+              "out": 0,
+              "mode": "Mirrored"
+            }
+          ],
+          "CloseFinishedSound": null,
+          "CloseSound": null,
+          "InitialOpenAngle": 0,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OpenAwayFromPlayer": true,
+          "OpenFinishedSound": null,
+          "OpenSound": null,
+          "OpenTime": 0.55,
+          "Pivot": null,
+          "TargetAngle": 90
+        }
+      }
+    ],
+    "Children": []
+  },
+  {
+    "Scene": "veridant",
+    "Name": "Gallery terrace glazed door left",
+    "Id": "0c4d1762-0338-4ae6-8a8f-dcdf418d1147",
+    "Enabled": true,
+    "ActiveInHierarchy": true,
+    "Tags": [
+      "paired_door"
+    ],
+    "Parent": null,
+    "WorldPosition": "-188,299.350006,128",
+    "WorldRotation": "-0,0,0",
+    "WorldScale": "1,1.00514603,0.959999979",
+    "Components": [
+      {
+        "Type": "ModelRenderer",
+        "Id": "d21d975c-2c1f-407f-aaaa-858f6937ce57",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Sandbox.ModelRenderer",
+          "__guid": "d21d975c-2c1f-407f-aaaa-858f6937ce57",
+          "__enabled": true,
+          "Flags": 0,
+          "BodyGroups": 18446744073709551615,
+          "CreateAttachments": false,
+          "LodOverride": null,
+          "MaterialGroup": null,
+          "MaterialOverride": null,
+          "Materials": null,
+          "Model": {
+            "Id": "66a99673-26c2-4c7e-b687-6d2915c8ff6b",
+            "Path": "models/props/veridant/reception_doors_v1/leaf.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "RenderOptions": {
+            "GameLayer": true,
+            "OverlayLayer": false,
+            "BloomLayer": false,
+            "AfterUILayer": false
+          },
+          "RenderType": "On",
+          "Tint": "1,1,1,1"
+        }
+      },
+      {
+        "Type": "BoxCollider",
+        "Id": "87ad9cf6-d698-4984-b59b-ed8acbc15f35",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Sandbox.BoxCollider",
+          "__guid": "87ad9cf6-d698-4984-b59b-ed8acbc15f35",
+          "__enabled": true,
+          "Flags": 0,
+          "Center": "0,-14.5749998,50",
+          "ColliderFlags": 0,
+          "Elasticity": null,
+          "Friction": null,
+          "IsTrigger": false,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OnObjectTriggerEnter": null,
+          "OnObjectTriggerExit": null,
+          "OnTriggerEnter": null,
+          "OnTriggerExit": null,
+          "RollingResistance": null,
+          "Scale": "2,29.1499996,98.8000031",
+          "Static": false,
+          "Surface": null,
+          "SurfaceVelocity": "0,0,0"
+        }
+      },
+      {
+        "Type": "Door",
+        "Id": "7535eaaf-aada-4dcc-98c9-7f94331810d1",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Facepunch.Door",
+          "__guid": "7535eaaf-aada-4dcc-98c9-7f94331810d1",
+          "__enabled": true,
+          "Flags": 0,
+          "AnimationCurve": [
+            {
+              "x": 0,
+              "y": 0,
+              "in": 0,
+              "out": 0,
+              "mode": "Mirrored"
+            },
+            {
+              "x": 1,
+              "y": 1,
+              "in": 0,
+              "out": 0,
+              "mode": "Mirrored"
+            }
+          ],
+          "CloseFinishedSound": null,
+          "CloseSound": null,
+          "InitialOpenAngle": 0,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OpenAwayFromPlayer": true,
+          "OpenFinishedSound": null,
+          "OpenSound": null,
+          "OpenTime": 0.55,
+          "Pivot": null,
+          "TargetAngle": 90
+        }
+      }
+    ],
+    "Children": []
+  },
+  {
+    "Scene": "veridant",
+    "Name": "Gallery terrace glazed door right",
+    "Id": "e3c35c74-4eee-4b38-ba76-f8d28475a636",
+    "Enabled": true,
+    "ActiveInHierarchy": true,
+    "Tags": [
+      "paired_door"
+    ],
+    "Parent": null,
+    "WorldPosition": "-188,240.649994,128",
+    "WorldRotation": "-0,-180,0",
+    "WorldScale": "1,1.00514603,0.959999979",
+    "Components": [
+      {
+        "Type": "ModelRenderer",
+        "Id": "259b2194-17e3-4db5-aabe-ef5a9408c92d",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Sandbox.ModelRenderer",
+          "__guid": "259b2194-17e3-4db5-aabe-ef5a9408c92d",
+          "__enabled": true,
+          "Flags": 0,
+          "BodyGroups": 18446744073709551615,
+          "CreateAttachments": false,
+          "LodOverride": null,
+          "MaterialGroup": null,
+          "MaterialOverride": null,
+          "Materials": null,
+          "Model": {
+            "Id": "66a99673-26c2-4c7e-b687-6d2915c8ff6b",
+            "Path": "models/props/veridant/reception_doors_v1/leaf.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "RenderOptions": {
+            "GameLayer": true,
+            "OverlayLayer": false,
+            "BloomLayer": false,
+            "AfterUILayer": false
+          },
+          "RenderType": "On",
+          "Tint": "1,1,1,1"
+        }
+      },
+      {
+        "Type": "BoxCollider",
+        "Id": "a62ad14f-8131-44e9-bce2-1a23b45f7028",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Sandbox.BoxCollider",
+          "__guid": "a62ad14f-8131-44e9-bce2-1a23b45f7028",
+          "__enabled": true,
+          "Flags": 0,
+          "Center": "0,-14.5749998,50",
+          "ColliderFlags": 0,
+          "Elasticity": null,
+          "Friction": null,
+          "IsTrigger": false,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OnObjectTriggerEnter": null,
+          "OnObjectTriggerExit": null,
+          "OnTriggerEnter": null,
+          "OnTriggerExit": null,
+          "RollingResistance": null,
+          "Scale": "2,29.1499996,98.8000031",
+          "Static": false,
+          "Surface": null,
+          "SurfaceVelocity": "0,0,0"
+        }
+      },
+      {
+        "Type": "Door",
+        "Id": "e3efe33c-cff7-45ce-9629-57ea3a277f71",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Facepunch.Door",
+          "__guid": "e3efe33c-cff7-45ce-9629-57ea3a277f71",
+          "__enabled": true,
+          "Flags": 0,
+          "AnimationCurve": [
+            {
+              "x": 0,
+              "y": 0,
+              "in": 0,
+              "out": 0,
+              "mode": "Mirrored"
+            },
+            {
+              "x": 1,
+              "y": 1,
+              "in": 0,
+              "out": 0,
+              "mode": "Mirrored"
+            }
+          ],
+          "CloseFinishedSound": null,
+          "CloseSound": null,
+          "InitialOpenAngle": 0,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OpenAwayFromPlayer": true,
+          "OpenFinishedSound": null,
+          "OpenSound": null,
+          "OpenTime": 0.55,
+          "Pivot": null,
+          "TargetAngle": 90
+        }
+      }
+    ],
+    "Children": []
+  },
+  {
+    "Scene": "veridant",
+    "Name": "Lounge cafe glazed door left",
+    "Id": "38746bbb-1a0d-4d95-9f9f-58538c8d2ed4",
+    "Enabled": true,
+    "ActiveInHierarchy": true,
+    "Tags": [
+      "paired_door"
+    ],
+    "Parent": null,
+    "WorldPosition": "-188,459.350006,0",
+    "WorldRotation": "-0,0,0",
+    "WorldScale": "1,1.00514603,0.959999979",
+    "Components": [
+      {
+        "Type": "ModelRenderer",
+        "Id": "b083130f-2f2d-406b-bd6a-20d72aa2e4eb",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Sandbox.ModelRenderer",
+          "__guid": "b083130f-2f2d-406b-bd6a-20d72aa2e4eb",
+          "__enabled": true,
+          "Flags": 0,
+          "BodyGroups": 18446744073709551615,
+          "CreateAttachments": false,
+          "LodOverride": null,
+          "MaterialGroup": null,
+          "MaterialOverride": null,
+          "Materials": null,
+          "Model": {
+            "Id": "66a99673-26c2-4c7e-b687-6d2915c8ff6b",
+            "Path": "models/props/veridant/reception_doors_v1/leaf.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "RenderOptions": {
+            "GameLayer": true,
+            "OverlayLayer": false,
+            "BloomLayer": false,
+            "AfterUILayer": false
+          },
+          "RenderType": "On",
+          "Tint": "1,1,1,1"
+        }
+      },
+      {
+        "Type": "BoxCollider",
+        "Id": "2e5b4597-c7ef-430f-89bc-70b170daa3e5",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Sandbox.BoxCollider",
+          "__guid": "2e5b4597-c7ef-430f-89bc-70b170daa3e5",
+          "__enabled": true,
+          "Flags": 0,
+          "Center": "0,-14.5749998,50",
+          "ColliderFlags": 0,
+          "Elasticity": null,
+          "Friction": null,
+          "IsTrigger": false,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OnObjectTriggerEnter": null,
+          "OnObjectTriggerExit": null,
+          "OnTriggerEnter": null,
+          "OnTriggerExit": null,
+          "RollingResistance": null,
+          "Scale": "2,29.1499996,98.8000031",
+          "Static": false,
+          "Surface": null,
+          "SurfaceVelocity": "0,0,0"
+        }
+      },
+      {
+        "Type": "Door",
+        "Id": "22047ec5-4649-4ce0-a35b-7c042af0bc4e",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Facepunch.Door",
+          "__guid": "22047ec5-4649-4ce0-a35b-7c042af0bc4e",
+          "__enabled": true,
+          "Flags": 0,
+          "AnimationCurve": [
+            {
+              "x": 0,
+              "y": 0,
+              "in": 0,
+              "out": 0,
+              "mode": "Mirrored"
+            },
+            {
+              "x": 1,
+              "y": 1,
+              "in": 0,
+              "out": 0,
+              "mode": "Mirrored"
+            }
+          ],
+          "CloseFinishedSound": null,
+          "CloseSound": null,
+          "InitialOpenAngle": 0,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OpenAwayFromPlayer": true,
+          "OpenFinishedSound": null,
+          "OpenSound": null,
+          "OpenTime": 0.55,
+          "Pivot": null,
+          "TargetAngle": 90
+        }
+      }
+    ],
+    "Children": []
+  },
+  {
+    "Scene": "veridant",
+    "Name": "Lounge cafe glazed door right",
+    "Id": "24299b1d-ccc2-451e-ae07-4571b781193e",
+    "Enabled": true,
+    "ActiveInHierarchy": true,
+    "Tags": [
+      "paired_door"
+    ],
+    "Parent": null,
+    "WorldPosition": "-188,400.649994,0",
+    "WorldRotation": "-0,-180,0",
+    "WorldScale": "1,1.00514603,0.959999979",
+    "Components": [
+      {
+        "Type": "ModelRenderer",
+        "Id": "8bd44c8f-68e0-4fce-878e-180192ae87e5",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Sandbox.ModelRenderer",
+          "__guid": "8bd44c8f-68e0-4fce-878e-180192ae87e5",
+          "__enabled": true,
+          "Flags": 0,
+          "BodyGroups": 18446744073709551615,
+          "CreateAttachments": false,
+          "LodOverride": null,
+          "MaterialGroup": null,
+          "MaterialOverride": null,
+          "Materials": null,
+          "Model": {
+            "Id": "66a99673-26c2-4c7e-b687-6d2915c8ff6b",
+            "Path": "models/props/veridant/reception_doors_v1/leaf.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "RenderOptions": {
+            "GameLayer": true,
+            "OverlayLayer": false,
+            "BloomLayer": false,
+            "AfterUILayer": false
+          },
+          "RenderType": "On",
+          "Tint": "1,1,1,1"
+        }
+      },
+      {
+        "Type": "BoxCollider",
+        "Id": "6ac3aa1c-d3ee-495f-a825-f0c27a5aa5b5",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Sandbox.BoxCollider",
+          "__guid": "6ac3aa1c-d3ee-495f-a825-f0c27a5aa5b5",
+          "__enabled": true,
+          "Flags": 0,
+          "Center": "0,-14.5749998,50",
+          "ColliderFlags": 0,
+          "Elasticity": null,
+          "Friction": null,
+          "IsTrigger": false,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OnObjectTriggerEnter": null,
+          "OnObjectTriggerExit": null,
+          "OnTriggerEnter": null,
+          "OnTriggerExit": null,
+          "RollingResistance": null,
+          "Scale": "2,29.1499996,98.8000031",
+          "Static": false,
+          "Surface": null,
+          "SurfaceVelocity": "0,0,0"
+        }
+      },
+      {
+        "Type": "Door",
+        "Id": "64fc7e3b-2074-4444-855f-188759fdab32",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Facepunch.Door",
+          "__guid": "64fc7e3b-2074-4444-855f-188759fdab32",
+          "__enabled": true,
+          "Flags": 0,
+          "AnimationCurve": [
+            {
+              "x": 0,
+              "y": 0,
+              "in": 0,
+              "out": 0,
+              "mode": "Mirrored"
+            },
+            {
+              "x": 1,
+              "y": 1,
+              "in": 0,
+              "out": 0,
+              "mode": "Mirrored"
+            }
+          ],
+          "CloseFinishedSound": null,
+          "CloseSound": null,
+          "InitialOpenAngle": 0,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OpenAwayFromPlayer": true,
+          "OpenFinishedSound": null,
+          "OpenSound": null,
+          "OpenTime": 0.55,
+          "Pivot": null,
+          "TargetAngle": 90
+        }
+      }
+    ],
+    "Children": []
+  },
+  {
+    "Scene": "veridant",
+    "Name": "Operations sliding doors",
+    "Id": "5d0e87c7-0f7c-4afd-af10-4bf450bdd8ba",
+    "Enabled": true,
+    "ActiveInHierarchy": true,
+    "Tags": [],
+    "Parent": null,
+    "WorldPosition": "-316,-320,0",
+    "WorldRotation": "-0,0,0",
+    "WorldScale": "1,1,1",
+    "Components": [
+      {
+        "Type": "ModelRenderer",
+        "Id": "3257f0a7-35fa-42c1-8091-abd6a3b98bd2",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Sandbox.ModelRenderer",
+          "__guid": "3257f0a7-35fa-42c1-8091-abd6a3b98bd2",
+          "__enabled": true,
+          "Flags": 0,
+          "BodyGroups": 18446744073709551615,
+          "CreateAttachments": false,
+          "LodOverride": null,
+          "MaterialGroup": null,
+          "MaterialOverride": null,
+          "Materials": null,
+          "Model": {
+            "Id": "522f5dcb-ce19-49b7-8356-8415d1fa8a6f",
+            "Path": "models/props/shared/veridant_ops_sliders/track.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "RenderOptions": {
+            "GameLayer": true,
+            "OverlayLayer": false,
+            "BloomLayer": false,
+            "AfterUILayer": false
+          },
+          "RenderType": "On",
+          "Tint": "1,1,1,1"
+        }
+      },
+      {
+        "Type": "OperationsSlidingDoors",
+        "Id": "db80b873-472a-45a0-b21d-2c332d1ab754",
+        "Enabled": true,
+        "Properties": {
+          "__type": "Facepunch.OperationsSlidingDoors",
+          "__guid": "db80b873-472a-45a0-b21d-2c332d1ab754",
+          "__enabled": true,
+          "Flags": 0,
+          "LeftInner": {
+            "_type": "gameobject",
+            "go": "96204480-6179-4cd5-b61c-1a9ec845b283"
+          },
+          "LeftOuter": {
+            "_type": "gameobject",
+            "go": "ec47b526-05e0-45b4-9126-72189f44617b"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "RightInner": {
+            "_type": "gameobject",
+            "go": "acd7a5bf-a9aa-427a-aad8-14051147004c"
+          },
+          "RightOuter": {
+            "_type": "gameobject",
+            "go": "d47abc41-ae7e-499a-904e-7366bc84e65b"
+          }
+        }
+      }
+    ],
+    "Children": [
+      {
+        "Id": "ec47b526-05e0-45b4-9126-72189f44617b",
+        "Name": "Left outer",
+        "Enabled": true
+      },
+      {
+        "Id": "96204480-6179-4cd5-b61c-1a9ec845b283",
+        "Name": "Left inner",
+        "Enabled": true
+      },
+      {
+        "Id": "d47abc41-ae7e-499a-904e-7366bc84e65b",
+        "Name": "Right outer",
+        "Enabled": true
+      },
+      {
+        "Id": "acd7a5bf-a9aa-427a-aad8-14051147004c",
+        "Name": "Right inner",
+        "Enabled": true
+      }
+    ]
+  }
+]

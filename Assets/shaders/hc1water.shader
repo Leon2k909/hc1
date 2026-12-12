@@ -1,18 +1,13 @@
-HEADER
-{
-    Description = "Template Shader for S&box";
-    DevShader = true;
-}
+// hc1water: a standalone module, the whole shader for Borealis.Vulkan (docs/reference/borealis-standalone-modules.md).
+// HEADER: Description = "Template Shader for S&box";
+// HEADER: DevShader = true;
 
-FEATURES
-{
+#include "sbox/pass.slangh"
+
+Mode( Default );
     #include "common/features.hlsl"
-}
 
-COMMON
-{
     #include "common/shared.hlsl"
-}
 
 struct VertexInput
 {
@@ -24,15 +19,14 @@ struct PixelInput
     #include "common/pixelinput.hlsl"
 };
 
-VS
-{
+#if ( PROGRAM == VFX_PROGRAM_VS )
     #include "common/vertex.hlsl"
 
     float g_flWaveHeight < UiType( Slider ); Range( 0, 128 ); Default( 16 ); UiGroup( "Vertex Animation,10/10" ); >;
     float g_flWaveFrequency < UiType( Slider ); Range( 0, 10 ); Default( 2.0 ); UiGroup( "Vertex Animation,10/20" ); >;
     float g_flWaveSpeed < UiType( Slider ); Range( 0, 5 ); Default( 1.0 ); UiGroup( "Vertex Animation,10/30" ); >;
 
-    PixelInput MainVs( VertexInput i )
+    [shader( "vertex" )] PixelInput MainVs( VertexInput i )
     {
         PixelInput o = ProcessVertex( i );
 
@@ -45,12 +39,12 @@ VS
 
         return FinalizeVertex( o );
     }
-}
+
+#endif // VS
 
 //=========================================================================================================================
 
-PS
-{
+#if ( PROGRAM == VFX_PROGRAM_PS )
     #include "common/pixel.hlsl"
     #include "procedural.hlsl"
 
@@ -136,7 +130,7 @@ PS
 		return normalize( lerp( vDefault, vNorm, g_flNormalScale * 0.5 ) );
     }
 
-    float4 MainPs( PixelInput i ) : SV_Target0
+    [shader( "pixel" )] float4 MainPs( PixelInput i ) : SV_Target0
     {
         Material m = Material::From( i );
 		i.vTextureCoords *= pow( 2, g_flTilingScale );
@@ -204,4 +198,6 @@ PS
 
 		return float4( vRes, 1.0 );
     }
-}
+
+#endif // PS
+

@@ -132,6 +132,26 @@ def load_vtf(base: str, extracted: Path = EXTRACTED) -> np.ndarray:
     return np.frombuffer(pixels, dtype=np.uint8).reshape(height, width, 4)
 
 
+# Roughness scale and RGB tint under the same in-game lighting. Keep the source wear and metal masks.
+SIGHT_FINISHES = {
+    "ak12_rear_sight": (1.20, 0.93, 0.92, 0.88),
+    "ak12_rear_sight_base": (1.17, 0.96, 0.95, 0.92),
+    "aug_sights": (1.13, 1.36, 1.34, 1.31),
+    "fal_rear_sight": (1.26, 1.04, 0.98, 0.89),
+    "famas_sights": (1.22, 0.94, 0.95, 0.98),
+    "l85a2_sights": (1.13, 1.22, 1.21, 1.19),
+    "m16_carry_handle": (1.19, 1.51, 1.49, 1.45),
+    "mcx_sights": (1.16, 1.45, 1.43, 1.38),
+    "p90_sights": (1.15, 1.32, 1.29, 1.26),
+    "uzi_sight": (1.12, 1.48, 1.46, 1.41),
+}
+
+
+def material_finish(name: str) -> tuple[str, str]:
+    scale, red, green, blue = SIGHT_FINISHES.get(name, (1, 1, 1, 1))
+    return (f'\tg_flRoughnessScaleFactor "{scale:g}"', f'\tg_vColorTint "[{red:g} {green:g} {blue:g} 1]"')
+
+
 def build_material(name: str, base: str, out: Path = DEST / "materials", extracted: Path = EXTRACTED,
                    translucent: bool = False, metalness_scale: float = 1.0) -> Path:
     """A complex.shader material from a pack's _rgb/_n/_e textures (extracted: the gmad-extracted pack; another pack
@@ -163,8 +183,7 @@ def build_material(name: str, base: str, out: Path = DEST / "materials", extract
         '\tshader "shaders/complex.shader"',
         '\tF_SPECULAR "1"',
         alpha[0],
-        '\tg_flRoughnessScaleFactor "1"',
-        '\tg_vColorTint "[1 1 1 1]"',
+        *material_finish(name),
         f'\tTextureColor "{rel("color")}"',
         f'\tTextureNormal "{rel("normal")}"',
         f'\tTextureRoughness "{rel("roughness")}"',

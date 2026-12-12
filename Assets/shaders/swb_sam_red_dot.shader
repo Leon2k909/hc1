@@ -1,26 +1,16 @@
-HEADER
-{
-    Description = "Red Dot Sight Shader";
-    Version = 3;
-}
+// swb_sam_red_dot: a standalone module, the whole shader for Borealis.Vulkan (docs/reference/borealis-standalone-modules.md).
+// HEADER: Description = "Red Dot Sight Shader";
+// HEADER: Version = 3;
 
-FEATURES
-{
+#include "sbox/pass.slangh"
+
+Mode( Forward );
+Mode( Depth, S_MODE_DEPTH );
     #include "common/features.hlsl"
-}
 
-MODES
-{
-    Forward();
-    Depth( S_MODE_DEPTH );
-}
-
-COMMON
-{
     #define BLEND_MODE_ALREADY_SET 1
     #define S_TRANSLUCENT 1
     #include "common/shared.hlsl"
-}
 
 struct VertexInput
 {
@@ -32,19 +22,18 @@ struct PixelInput
     #include "common/pixelinput.hlsl"
 };
 
-VS
-{
+#if ( PROGRAM == VFX_PROGRAM_VS )
     #include "common/vertex.hlsl"
 
-    PixelInput MainVs( VertexInput i )
+    [shader( "vertex" )] PixelInput MainVs( VertexInput i )
     {
         PixelInput o = ProcessVertex( i );
         return FinalizeVertex( o );
     }
-}
 
-PS
-{
+#endif // VS
+
+#if ( PROGRAM == VFX_PROGRAM_PS )
     StaticCombo( S_MODE_DEPTH, 0..1, Sys(ALL) );
     DynamicCombo( D_MULTIVIEW_INSTANCING, 0..1, Sys(PC) );
 
@@ -76,7 +65,7 @@ PS
     CreateInputTexture2D( RedDot, Linear, 8, "", "_color", "Sight Dot,10/30", Default3( 0.0, 0.0, 0.0 ) );
     Texture2D g_tRedDot < Channel( R, Box( RedDot ), Linear ); OutputFormat( BC7 ); SrgbRead( false ); >;
 
-    float4 MainPs( PixelInput i ) : SV_Target0
+    [shader( "pixel" )] float4 MainPs( PixelInput i ) : SV_Target0
     {
         Material m = Material::From( i );
 
@@ -143,4 +132,5 @@ PS
         result.a = flAlpha;
         return result;
     }
-}
+
+#endif // PS

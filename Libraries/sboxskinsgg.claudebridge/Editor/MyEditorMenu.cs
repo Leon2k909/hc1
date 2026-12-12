@@ -21,7 +21,7 @@ public interface IBridgeHandler
 /// <summary>
 /// Claude Bridge — file-based IPC server for MCP integration.
 /// </summary>
-public static partial class ClaudeBridge
+public static class ClaudeBridge
 {
 	private static readonly Dictionary<string, IBridgeHandler> _handlers = new();
 	private static bool _running;
@@ -32,14 +32,44 @@ public static partial class ClaudeBridge
 
 	// Bridge build version — surfaced in status.json + the Status menu so a
 	// marketplace-addon-vs-MCP-server skew is visible at a glance.
-	public const string BridgeVersion = "1.7.0";
+	internal const string BridgeVersion = "2.3.0";
 
 	// status.json doubles as a heartbeat. _startedAtIso is stamped once at start;
 	// the heartbeat timestamp is refreshed from the frame loop at most once per
 	// HeartbeatIntervalMs so a closed/stalled editor reads as disconnected.
 	private static string _startedAtIso;
-	private static DateTime _lastHeartbeatUtc = DateTime.MinValue;
+	private static DateTime _lastStatusWriteUtc = DateTime.MinValue;
 	private const double HeartbeatIntervalMs = 1000;
+
+	// IPC wire-contract version — mirrored by IPC_PROTOCOL_VERSION in the TS client
+	// (sbox-mcp-server/src/transport/bridge-client.ts). Requests newer than this are
+	// refused with a readable error instead of being misparsed (issue #22).
+	internal const int IpcProtocolVersion = 1;
+
+	// Main-thread liveness. OnEditorFrame stamps this every frame (cheap); the poll
+	// TIMER thread publishes it into status.json as `heartbeat`, alongside its own
+	// `processHeartbeat`. If frames stop while the timer keeps ticking, the editor
+	// PROCESS is alive but its main thread is blocked — a modal dialog ("External
+	// Changes Detected", a crash popup) or a very long operation — and status.json
+	// says so via `blockedBy` instead of looking identical to a crash (issue #14).
+	private static long _lastFrameTicksUtc;
+	private const double MainThreadStallMs = 5000;
+
+	// Request-file bookkeeping (issues #19 / #20). When the poller picks a request up it
+	// RENAMES req_<id>.json → req_<id>.json.processing (atomic, same directory) instead
+	// of deleting it; the sentinel is deleted only after the RESPONSE has been written.
+	// So: the poller can't re-read it (pattern no longer matches), the client can see
+	// "picked up, still executing" on a timeout, and a crash mid-handler leaves evidence
+	// that is swept + logged on the next start instead of vanishing. _seenRequestIds
+	// makes a replayed/duplicate request id a no-op for SeenIdRetention (bounded memory:
+	// ids are evicted as they age out).
+	private const string ProcessingSuffix = ".processing";
+	private static readonly Dictionary<string, DateTime> _seenRequestIds = new();
+	private static readonly Dictionary<string, int> _readFailures = new();
+	private static readonly object _seenLock = new();
+	private static readonly TimeSpan SeenIdRetention = TimeSpan.FromMinutes( 5 );
+	private static DateTime _lastEvictUtc = DateTime.MinValue;
+	private static string _lastPollError;
 
 	// Set on the first editor frame after bootstrap, so we don't re-initialize on every frame.
 	private static bool _initialized;
@@ -81,31 +111,61 @@ public static partial class ClaudeBridge
 	}
 
 	/// <summary>
-	/// Write status.json. This doubles as a HEARTBEAT: the `heartbeat` field is
-	/// refreshed from the editor frame loop, so the MCP server can tell a live
-	/// editor from a closed/crashed/frame-stalled one. A write-once status file
-	/// used to leave the bridge reporting "connected" forever after the first run.
+	/// Write status.json. This doubles as a HEARTBEAT. `heartbeat` is the last time the
+	/// editor MAIN THREAD ticked (stamped by OnEditorFrame) so the MCP server can tell a
+	/// live editor from a closed/crashed/frame-stalled one; `processHeartbeat` is the
+	/// time of THIS write, which runs on the poll-timer thread and therefore keeps
+	/// updating while the main thread is blocked. When the two diverge by more than
+	/// MainThreadStallMs, `blockedBy` explains the stall (issue #14). Written atomically
+	/// (temp + rename) so a reader never sees a torn file. A write-once status file used
+	/// to leave the bridge reporting "connected" forever after the first run.
 	/// </summary>
 	static void WriteStatus( bool running )
 	{
 		if ( _ipcDir == null ) return;
 		try
 		{
+			var now = DateTime.UtcNow;
+			var lastFrame = new DateTime( Interlocked.Read( ref _lastFrameTicksUtc ), DateTimeKind.Utc );
+			var stalledMs = (long)(now - lastFrame).TotalMilliseconds;
+			string blockedBy = null;
+			if ( running && stalledMs > MainThreadStallMs )
+				blockedBy = $"main thread stalled for {stalledMs / 1000} s — a modal editor dialog (e.g. \"External Changes Detected\") or a long operation; the process itself is alive";
+
 			var statusPath = Path.Combine( _ipcDir, "status.json" );
-			File.WriteAllText( statusPath, JsonSerializer.Serialize( new
+			var tmpPath = statusPath + ".tmp";
+			File.WriteAllText( tmpPath, JsonSerializer.Serialize( new
 			{
 				running,
 				version = BridgeVersion,
+				protocolVersion = IpcProtocolVersion,
 				startedAt = _startedAtIso,
-				heartbeat = DateTime.UtcNow.ToString( "o" ),
+				heartbeat = lastFrame.ToString( "o" ),
+				processHeartbeat = now.ToString( "o" ),
+				mainThreadStalledMs = stalledMs,
+				blockedBy,
 				handlerCount = _handlers.Count,
 				ipcDir = _ipcDir
 			} ), _utf8NoBom );
+			File.Move( tmpPath, statusPath, true );
 		}
 		catch ( Exception ex )
 		{
-			Log.Warning( $"[SboxBridge] Status write error: {ex.Message}" );
+			LogOnce( ref _lastStatusError, $"[SboxBridge] Status write error: {ex.Message}" );
 		}
+	}
+
+	private static string _lastStatusError;
+
+	/// <summary>
+	/// Log a warning once per distinct message (the previous message for this slot is
+	/// remembered) so a condition that recurs every poll tick can't spam the console.
+	/// </summary>
+	static void LogOnce( ref string slot, string message )
+	{
+		if ( message == slot ) return;
+		slot = message;
+		Log.Warning( message );
 	}
 
 	static void StartBridge()
@@ -118,9 +178,25 @@ public static partial class ClaudeBridge
 			Directory.CreateDirectory( _ipcDir );
 
 			_startedAtIso = DateTime.UtcNow.ToString( "o" );
+			Interlocked.Exchange( ref _lastFrameTicksUtc, DateTime.UtcNow.Ticks );
+
+			// Request files from a previous editor session (crash mid-processing) — their
+			// callers timed out long ago. Log what was lost, then clear them (issue #20).
+			// BEFORE the first status write: a client only sends once status.json is fresh,
+			// so nothing live can be swept.
+			SweepStaleRequestFiles();
+
 			_running = true;
 			WriteStatus( true );
-			_lastHeartbeatUtc = DateTime.UtcNow;
+			_lastStatusWriteUtc = DateTime.UtcNow;
+
+			// execute_csharp writes a temp Editor/__Exec_*.cs, hotloads, runs, then deletes it.
+			// If that snippet fails to COMPILE, the whole editor assembly (local.<project>.editor —
+			// including this bridge) breaks, so the bridge can't service the delete_script cleanup
+			// and the bad file leaks, poisoning every subsequent compile. Sweep any leftovers on
+			// startup (the bridge only reaches here once the assembly compiled clean again) so a
+			// prior failure can't keep the project broken. (Fix 5)
+			SweepStaleExecFiles();
 
 			// Use a Timer only to read request files from disk (IO is thread-safe)
 			// But queue the actual processing for the main thread
@@ -135,15 +211,153 @@ public static partial class ClaudeBridge
 		}
 	}
 
+	/// <summary>
+	/// Delete any leftover execute_csharp temp files (Editor/__Exec_*.cs) from the project's
+	/// Editor folder. These are written by execute_csharp and normally deleted after the run,
+	/// but a compile failure can take the bridge down mid-cleanup and leave the file behind —
+	/// where it breaks local.&lt;project&gt;.editor on every subsequent compile. Best-effort: a
+	/// file we can't delete (locked/perms) is logged once and skipped, never throws. (Fix 5)
+	/// </summary>
+	internal static void SweepStaleExecFiles()
+	{
+		try
+		{
+			var editorDir = Path.Combine( Project.Current.GetRootPath(), "Editor" );
+			if ( !Directory.Exists( editorDir ) ) return;
+
+			foreach ( var f in Directory.GetFiles( editorDir, "__Exec_*.cs" ) )
+			{
+				try { File.Delete( f ); Log.Info( $"[SboxBridge] Swept stale exec temp file: {Path.GetFileName( f )}" ); }
+				catch ( Exception ex ) { Log.Warning( $"[SboxBridge] Could not delete stale exec file '{Path.GetFileName( f )}': {ex.Message}" ); }
+			}
+		}
+		catch ( Exception ex )
+		{
+			Log.Warning( $"[SboxBridge] Exec-temp sweep failed: {ex.Message}" );
+		}
+	}
+
+	/// <summary>
+	/// Delete request files left over from a previous session. A `.processing` sentinel
+	/// means the editor died INSIDE that handler; a bare req file means it was never picked
+	/// up (the client deletes its own file on timeout, so both are rare). Each one is a real
+	/// lost command — log it by name + command rather than dropping it silently. Never throws.
+	/// </summary>
+	internal static void SweepStaleRequestFiles()
+	{
+		try
+		{
+			var leftovers = Directory.GetFiles( _ipcDir, "req_*.json" )
+				.Concat( Directory.GetFiles( _ipcDir, "req_*.json" + ProcessingSuffix ) )
+				.Concat( Directory.GetFiles( _ipcDir, "req_*.json.tmp" ) )
+				.ToArray();
+			foreach ( var f in leftovers )
+			{
+				string command = "?";
+				try
+				{
+					using var doc = JsonDocument.Parse( File.ReadAllText( f, Encoding.UTF8 ) );
+					if ( doc.RootElement.TryGetProperty( "command", out var c ) ) command = c.GetString() ?? "?";
+				}
+				catch ( Exception ) { command = "<unparseable>"; }
+
+				try { File.Delete( f ); }
+				catch ( Exception ex ) { Log.Warning( $"[SboxBridge] Could not delete stale request '{Path.GetFileName( f )}': {ex.Message}" ); continue; }
+
+				var state = f.EndsWith( ProcessingSuffix, StringComparison.Ordinal ) ? "the editor went down while EXECUTING it" : "it was never picked up";
+				Log.Warning( $"[SboxBridge] Discarded request from a previous session: {Path.GetFileName( f )} ({command}) — {state}. Its caller has timed out; re-issue it if it mattered." );
+			}
+		}
+		catch ( Exception ex )
+		{
+			Log.Warning( $"[SboxBridge] Request-file sweep failed: {ex.Message}" );
+		}
+	}
+
 	// Pending requests read from disk, to be processed on main thread
-	static readonly Queue<(string responseId, string json)> _pendingRequests = new();
+	static readonly Queue<(string responseId, string reqFile, string json)> _pendingRequests = new();
 	static readonly object _queueLock = new();
 
 	static void RegisterHandlers()
 	{
 		// ── Batch 1: File / project basics ──────────────────────────────
 		Register( "get_project_info",    () => new GetProjectInfoHandler() );
-		Register( "get_profiler_stats",  () => new GetProfilerStatsHandler() );
+		Register( "get_bridge_status",   () => new GetBridgeStatusHandler() );
+
+		// ── Batch 51: Project audit & batch operations (v2 wave 1) ──────
+		Register( "find_broken_references", () => new FindBrokenReferencesHandler() );
+		Register( "batch_set_property",     () => new BatchSetPropertyHandler() );
+		Register( "describe_project",       () => new DescribeProjectHandler() );
+
+		// ── Batch 52: bridge_batch buildout + playtest_abort (v2 wave 2) ──
+		Register( "batch_delete",           () => new BatchDeleteHandler() );
+		Register( "batch_add_component",    () => new BatchAddComponentHandler() );
+		Register( "batch_reparent",         () => new BatchReparentHandler() );
+		Register( "playtest_abort",         () => new PlaytestAbortHandler() );
+
+		// ── Batch 53: workflow checkpoints + scene orientation + Tier-2 scaffolds (v2 wave 3) ──
+		Register( "checkpoint_scene",       () => new CheckpointSceneHandler() );
+		Register( "restore_checkpoint",     () => new RestoreCheckpointHandler() );
+		Register( "list_checkpoints",       () => new ListCheckpointsHandler() );
+		Register( "describe_scene",         () => new DescribeSceneHandler() );
+		Register( "create_team_assigner",   () => new CreateTeamAssignerHandler() );
+		Register( "create_idle_income",     () => new CreateIdleIncomeHandler() );
+
+		// ── Batch 54: bridge_vehicle — the corpus vehicles theme (v2 wave 4) ──
+		Register( "create_vehicle_controller", () => new CreateVehicleControllerHandler() );
+		Register( "create_seat_system",         () => new CreateSeatSystemHandler() );
+		Register( "tune_vehicle",               () => new TuneVehicleHandler() );
+		Register( "create_physics_grab_tool",   () => new CreatePhysicsGrabToolHandler() );
+
+		// ── Batch 55: Economy & Save family (Tier-2 wave A) ─────────────
+		Register( "create_currency_account",     () => new CreateCurrencyAccountHandler() );
+		Register( "create_idle_economy",         () => new CreateIdleEconomyHandler() );
+		Register( "create_signed_save",          () => new CreateSignedSaveHandler() );
+		Register( "create_meta_progression",     () => new CreateMetaProgressionHandler() );
+		Register( "add_steam_stat_currency",     () => new AddSteamStatCurrencyHandler() );
+		Register( "create_loot_table_resource",  () => new CreateLootTableResourceHandler() );
+
+		// ── Batch 56: Stats & Achievements family (Tier-2 wave B) ───────
+		Register( "add_leaderboard_stat",        () => new AddLeaderboardStatHandler() );
+		Register( "create_achievement_set",      () => new CreateAchievementSetHandler() );
+		Register( "add_achievement_trigger",     () => new AddAchievementTriggerHandler() );
+		Register( "create_speedrun_leaderboard", () => new CreateSpeedrunLeaderboardHandler() );
+		Register( "create_elo_rating_system",    () => new CreateEloRatingSystemHandler() );
+
+		// ── Batch 57: Round-flow & UI family (Tier-2 wave C) ────────────
+		Register( "create_round_timer_hud",      () => new CreateRoundTimerHudHandler() );
+		Register( "scaffold_map_vote_flow",      () => new ScaffoldMapVoteFlowHandler() );
+		Register( "add_panel_buildhash",         () => new AddPanelBuildhashHandler() );
+
+		// ── Batch 58: World & Render family (Tier-2 wave D) ─────────────
+		Register( "add_water_body",              () => new AddWaterBodyHandler() );
+		Register( "add_render_target_camera",    () => new AddRenderTargetCameraHandler() );
+		Register( "add_daynight_sun",            () => new AddDayNightSunHandler() );
+
+		// ── Batch 59: AI & Systems family (Tier-2 wave E) ───────────────
+		Register( "create_needs_system",         () => new CreateNeedsSystemHandler() );
+		Register( "create_utility_ai",           () => new CreateUtilityAiHandler() );
+		Register( "create_npc_schedule_brain",   () => new CreateNpcScheduleBrainHandler() );
+		Register( "create_event_bus",            () => new CreateEventBusHandler() );
+		Register( "add_tts_voice",               () => new AddTtsVoiceHandler() );
+
+		// ── Batch 60: Gameplay Recording family (MovieRecorder engine-watch #2) ──
+		// NOT scene-mutating: recording only exists in play mode (same precedent as play_movie)
+		Register( "record_gameplay_clip",        () => new RecordGameplayClipHandler() );
+		Register( "stop_gameplay_recording",     () => new StopGameplayRecordingHandler() );
+		Register( "gameplay_recording_status",   () => new GameplayRecordingStatusHandler() );
+
+		// ── Batch 61: Dialogue & Camera FX pair (cinematic wave) ────────
+		Register( "generate_lipsync_dialogue",   () => new GenerateLipsyncDialogueHandler() );
+		Register( "create_camera_effects",       () => new CreateCameraEffectsHandler() );
+
+		// ── Batch 62: Movie authoring (cinematic wave) ──────────────────
+		Register( "author_movie_clip",           () => new AuthorMovieClipHandler() );
+
+		// ── Batch 63: Playtest recording + killcam (cinematic wave) ─────
+		// record_playtest NOT scene-mutating: must run during play (Batch 60 precedent)
+		Register( "record_playtest",             () => new RecordPlaytestHandler() );
+		Register( "create_killcam",              () => new CreateKillcamHandler() );
 		Register( "list_project_files",  () => new ListProjectFilesHandler() );
 		Register( "read_file",           () => new ReadFileHandler() );
 		Register( "write_file",          () => new WriteFileHandler() );
@@ -164,7 +378,7 @@ public static partial class ClaudeBridge
 		Register( "rename_gameobject",   () => new RenameGameObjectHandler() );
 		Register( "set_parent",          () => new SetParentHandler() );
 		Register( "set_enabled",         () => new SetEnabledHandler() );
-		Register( "set_transform",       () => new SetTransformHandler() );
+		Register( "set_transform",       () => new SetTransformV2Handler() );
 		Register( "get_scene_hierarchy", () => new GetSceneHierarchyHandler() );
 		Register( "get_selected_objects",() => new GetSelectedObjectsHandler() );
 		Register( "select_object",       () => new SelectObjectHandler() );
@@ -183,13 +397,25 @@ public static partial class ClaudeBridge
 		Register( "stop_play",           () => new StopPlayHandler() );
 		// pause_play / resume_play — no API found, omitted
 		Register( "is_playing",          () => new IsPlayingHandler() );
-		Register( "simulate_input",      () => new SimulateInputHandler() );
 		Register( "get_runtime_property",() => new GetRuntimePropertyHandler() );
 		Register( "set_runtime_property",() => new SetRuntimePropertyHandler() );
+		// Unity carry-over (debugviz wave) — NOT scene-mutating: must run while playing.
+		Register( "set_time_scale",      () => new SetTimeScaleHandler() );
+		Register( "get_profiler_stats",  () => new GetProfilerStatsHandler() );
+		// debug-draw (Unity carry-over wave 2) — gizmos in edit, DebugOverlay in play; NOT scene-mutating-gated.
+		Register( "debug_draw_line",     () => new DebugDrawLineHandler() );
+		Register( "debug_draw_ray",      () => new DebugDrawRayHandler() );
+		Register( "debug_draw_box",      () => new DebugDrawBoxHandler() );
+		Register( "debug_draw_sphere",   () => new DebugDrawSphereHandler() );
+		Register( "debug_clear",         () => new DebugClearHandler() );
+		// playtest harness (gameplay verification) — async frame-loop step runner; NOT scene-mutating (runs in play).
+		Register( "playtest",            () => new PlaytestHandler() );
+		Register( "playtest_status",     () => new PlaytestStatusHandler() );
 
 		// ── Batch 6: Assets ──────────────────────────────────────────────
 		Register( "search_assets",       () => new SearchAssetsHandler() );
 		Register( "get_asset_info",      () => new GetAssetInfoHandler() );
+		Register( "inspect_model_geometry", () => new InspectModelGeometryHandler() );
 		Register( "assign_model",        () => new AssignModelHandler() );
 		Register( "create_material",     () => new CreateMaterialHandler() );
 		Register( "assign_material",     () => new AssignMaterialHandler() );
@@ -239,6 +465,9 @@ public static partial class ClaudeBridge
 		Register( "create_networked_player",  () => new CreateNetworkedPlayerHandler() );
 		Register( "create_lobby_manager",     () => new CreateLobbyManagerHandler() );
 		Register( "create_network_events",    () => new CreateNetworkEventsHandler() );
+		Register( "start_multiplayer_test",   () => new StartMultiplayerTestHandler() );
+		Register( "multiplayer_test_status",  () => new MultiplayerTestStatusHandler() );
+		Register( "stop_multiplayer_test",    () => new StopMultiplayerTestHandler() );
 
 		// ── Batch 13: Publishing / config ────────────────────────────────
 		Register( "get_project_config",  () => new GetProjectConfigHandler() );
@@ -252,12 +481,12 @@ public static partial class ClaudeBridge
 		// ── Batch 14: Console / diagnostics ─────────────────────────────
 		// get_console_output / get_compile_errors / clear_console — LogCapture not available, omitted
 		Register( "take_screenshot",     () => new TakeScreenshotHandler() );
-		Register( "screenshot_game",     () => new WindowCaptureHandler() );
 		Register( "trigger_hotload",     () => new TriggerHotloadHandler() );
 
 		// ── Batch 15: Terrain / Map building ────────────────────────────
 		Register( "build_terrain_mesh",       () => new BuildTerrainMeshHandler() );
 		Register( "invoke_button",            () => new InvokeButtonHandler() );
+		Register( "invoke_method",            () => new InvokeMethodHandler() );
 		Register( "list_component_buttons",   () => new ListComponentButtonsHandler() );
 		Register( "raycast_terrain",          () => new RaycastTerrainHandler() );
 		Register( "add_terrain_hill",         () => new AddTerrainHillHandler() );
@@ -272,7 +501,8 @@ public static partial class ClaudeBridge
 		Register( "clear_forest_pois",        () => new ClearForestPOIsHandler() );
 		Register( "sculpt_terrain",           () => new SculptTerrainHandler() );
 		Register( "paint_forest_density",     () => new PaintForestDensityHandler() );
-		Register( "place_along_path",         () => new PlaceAlongPathHandler() );
+		Register( "place_along_path",         () => new PlaceAlongPathV2Handler() );
+		Register( "commit_placement_plan",   () => new CommitPlacementPlanHandler() );
 
 		// ── Batch 16: Coding / type discovery ───────────────────────────
 		Register( "describe_type",            () => new DescribeTypeHandler() );
@@ -312,16 +542,17 @@ public static partial class ClaudeBridge
 		Register( "snap_to_ground",           () => new SnapToGroundHandler() );
 		Register( "align_objects",            () => new AlignObjectsHandler() );
 		Register( "distribute_objects",       () => new DistributeObjectsHandler() );
-		Register( "grid_duplicate",           () => new GridDuplicateHandler() );
+		Register( "grid_duplicate",           () => new GridDuplicateV2Handler() );
 		Register( "measure_distance",         () => new MeasureDistanceHandler() );
 
 		// ── Batch 22: Environment & props ───────────────────────────────
-		Register( "scatter_props",            () => new ScatterPropsHandler() );
+		Register( "scatter_props",            () => new ScatterPropsV2Handler() );
 		Register( "randomize_transforms",     () => new RandomizeTransformsHandler() );
 		Register( "group_objects",            () => new GroupObjectsHandler() );
 
 		// ── Batch 23: Object utilities & queries ────────────────────────
 		Register( "find_objects",             () => new FindObjectsHandler() );
+		Register( "find_objects_near",        () => new FindObjectsNearHandler() );
 		Register( "set_tint",                 () => new SetTintHandler() );
 		Register( "replace_model",            () => new ReplaceModelHandler() );
 		Register( "set_tags",                 () => new SetTagsHandler() );
@@ -330,7 +561,7 @@ public static partial class ClaudeBridge
 		Register( "frame_camera",             () => new FrameCameraHandler() );
 
 		// ── Batch 25: screenshot aiming + component/tag gaps ────────────
-		Register( "screenshot_from",          () => new ScreenshotFromHandler() );
+		Register( "screenshot_from",          () => new CaptureViewHandler() );
 		Register( "remove_component",         () => new RemoveComponentHandler() );
 		Register( "get_tags",                 () => new GetTagsHandler() );
 
@@ -361,10 +592,15 @@ public static partial class ClaudeBridge
 		Register( "list_animations",          () => new ListAnimationsHandler() );
 		Register( "play_animation",           () => new PlayAnimationHandler() );
 		Register( "set_animgraph_param",      () => new SetAnimgraphParamHandler() );
-		Register( "get_bounds",               () => new GetBoundsHandler() );
+		Register( "get_bounds",               () => new GetBoundsV2Handler() );
 
 		// ── Batch 34: play-mode eyes ────────────────────────────────────
 		Register( "capture_view",             () => new CaptureViewHandler() );
+		Register( "save_camera_bookmark",     () => new SaveCameraBookmarkHandler() );
+		Register( "list_camera_bookmarks",    () => new ListCameraBookmarksHandler() );
+		Register( "delete_camera_bookmark",   () => new DeleteCameraBookmarkHandler() );
+		Register( "capture_camera_set",       () => new CaptureCameraSetHandler() );
+		Register( "capture_topdown",          () => new CaptureTopdownHandler() );
 
 		// ── Batch 35: playable game scaffolds (Phase 1) ─────────────────
 		Register( "set_component_reference",     () => new SetComponentReferenceHandler() );
@@ -372,6 +608,16 @@ public static partial class ClaudeBridge
 		Register( "create_objective_system",     () => new CreateObjectiveSystemHandler() );
 		Register( "create_health_system",        () => new CreateHealthSystemHandler() );
 		Register( "create_pickup",               () => new CreatePickupHandler() );
+		Register( "create_economy_wallet",       () => new CreateEconomyWalletHandler() );
+		Register( "create_round_phase_machine",  () => new CreateRoundPhaseMachineHandler() );
+		Register( "create_day_night_clock",      () => new CreateDayNightClockHandler() );
+		Register( "create_interactable",         () => new CreateInteractableHandler() );
+		Register( "create_weighted_loot_table",  () => new CreateWeightedLootTableHandler() );
+		Register( "create_save_system",          () => new CreateSaveSystemHandler() );
+		Register( "create_leaderboard_panel",    () => new CreateLeaderboardPanelHandler() );
+		Register( "create_inventory",            () => new CreateInventoryHandler() );
+		Register( "create_stat_modifier_system", () => new CreateStatModifierSystemHandler() );
+		Register( "create_placement_mode",       () => new CreatePlacementModeHandler() );
 
 		// ── Batch 36: NPC brains ────────────────────────────────────────
 		Register( "create_npc_brain",         () => new CreateNpcBrainHandler() );
@@ -379,6 +625,69 @@ public static partial class ClaudeBridge
 		Register( "assign_patrol_route",      () => new AssignPatrolRouteHandler() );
 		Register( "create_npc_spawner",       () => new CreateNpcSpawnerHandler() );
 		Register( "simulate_npc_perception",  () => new SimulateNpcPerceptionHandler() );
+
+		// ── Batch 37: Inspection & validation (mined from 27 shipped games) ──
+		Register( "inspect_networked_object", () => new InspectNetworkedObjectHandler() );
+		Register( "networking_lint",          () => new NetworkingLintHandler() );
+		Register( "sandbox_lint",             () => new SandboxLintHandler() );
+		Register( "razor_lint",              () => new RazorLintHandler() );
+		Register( "scene_validate",           () => new SceneValidateHandler() );
+		Register( "save_inspect",             () => new SaveInspectHandler() );
+		Register( "services_query",           () => new ServicesQueryHandler() );
+		Register( "simulate_input",           () => new SimulateInputHandler() );
+
+		// ── Batch 38: Input actions (project config) ────────────────────
+		Register( "ensure_input_action",      () => new EnsureInputActionHandler() );
+
+		// ── Batch 39: Play-mode input driver (sustained / analog) ───────
+		Register( "drive_player",             () => new DrivePlayerHandler() );
+		Register( "drive_player_status",      () => new DrivePlayerStatusHandler() );
+
+		// ── Batch 40: Asset utilities ────────────────────────────────────
+		Register( "copy_asset_with_dependencies", () => new CopyAssetWithDependenciesHandler() );
+
+		// ── Batch 43: v1.18.0 — LipSync (new engine component) + community scaffolds ──
+		Register( "add_lipsync",                  () => new AddLipSyncHandler() );
+		Register( "create_round_state_machine",   () => new CreateRoundStateMachineHandler() );
+		Register( "add_interaction_station",      () => new AddInteractionStationHandler() );
+		Register( "create_event_director",        () => new CreateEventDirectorHandler() );
+		Register( "create_save_slots",            () => new CreateSaveSlotsHandler() );
+
+		// ── Batch 44: v1.19.0 — Game Feel pack (juice scaffolds) ────────
+		Register( "create_camera_shake",          () => new CreateCameraShakeHandler() );
+		Register( "add_flicker_light",            () => new AddFlickerLightHandler() );
+		Register( "create_floating_combat_text",  () => new CreateFloatingCombatTextHandler() );
+
+		// ── Batch 45: v1.20.0 — MovieMaker / cutscene family ────────────
+		Register( "list_movies",                  () => new ListMoviesHandler() );
+		Register( "add_movie_player",             () => new AddMoviePlayerHandler() );
+		Register( "play_movie",                   () => new PlayMovieHandler() );
+		Register( "stop_movie",                   () => new StopMovieHandler() );
+
+		// ── Batch 46: v1.20.0 — Networking primitives pack (Track B) ────
+		Register( "create_host_rpc_action",       () => new CreateHostRpcActionHandler() );
+		Register( "add_targeted_rpc",             () => new AddTargetedRpcHandler() );
+		Register( "create_local_player_resolver", () => new CreateLocalPlayerResolverHandler() );
+		Register( "add_host_migration_recovery",  () => new AddHostMigrationRecoveryHandler() );
+
+		// ── Batch 47: v1.20.0 — Interaction + carry pack (Tracks E/F) ───
+		Register( "add_interaction_prompt",       () => new AddInteractionPromptHandler() );
+		Register( "create_hold_to_confirm",       () => new CreateHoldToConfirmHandler() );
+		Register( "create_carry_system",          () => new CreateCarrySystemHandler() );
+
+		// ── Batch 48: v1.20.0 — Loot / Economy variants (Track D) ───────
+		Register( "create_gacha_drop_table",      () => new CreateGachaDropTableHandler() );
+		Register( "create_currency_pickup",       () => new CreateCurrencyPickupHandler() );
+		Register( "create_offline_progress",      () => new CreateOfflineProgressHandler() );
+
+		// ── Batch 49: v1.20.0 — UI / feedback pack (Track C) ────────────
+		Register( "create_worldpanel_ui",         () => new CreateWorldPanelUiHandler() );
+		Register( "create_proxy_nametag",         () => new CreateProxyNametagHandler() );
+		Register( "create_combo_meter",           () => new CreateComboMeterHandler() );
+
+		// ── Batch 50: v1.20.0 — Cinematics & Dialogue (hand-authored) ───
+		Register( "create_cutscene_director",     () => new CreateCutsceneDirectorHandler() );
+		Register( "create_dialogue_system",       () => new CreateDialogueSystemHandler() );
 
 		Log.Info( $"[SboxBridge] Registered {_handlers.Count} handlers" );
 	}
@@ -388,13 +697,15 @@ public static partial class ClaudeBridge
 	// Commands that mutate the scene/disk — refused while in play mode to avoid save corruption
 	private static readonly HashSet<string> _sceneMutatingCommands = new()
 	{
+		"batch_set_property", "batch_delete", "batch_add_component", "batch_reparent",
+		"restore_checkpoint", "tune_vehicle",
 		"add_light", "set_fog", "add_post_process", "set_skybox", "apply_atmosphere", "apply_post_fx_look", "add_envmap_probe",
 		"spawn_particle", "add_trail", "add_beam", "create_particle_effect",
 		"spawn_model", "spawn_citizen", "dress_citizen", "set_bodygroup", "pose_citizen",
 		"equip_model", "set_look_at", "add_ragdoll", "set_expression",
 		"set_animgraph_param", "play_animation",
 		"set_component_reference", "add_component_to_new_object",
-		"create_objective_system", "create_health_system", "create_pickup",
+		"create_objective_system", "create_health_system", "create_pickup", "create_economy_wallet", "create_round_phase_machine", "create_day_night_clock", "create_interactable", "create_weighted_loot_table", "create_save_system", "create_leaderboard_panel", "create_inventory", "create_stat_modifier_system", "create_placement_mode",
 		"create_npc_brain", "place_patrol_route", "assign_patrol_route", "create_npc_spawner",
 		"snap_to_ground", "align_objects", "distribute_objects", "grid_duplicate",
 		"scatter_props", "randomize_transforms", "group_objects",
@@ -418,9 +729,26 @@ public static partial class ClaudeBridge
 		"clear_terrain_features", "sculpt_terrain",
 		"add_cave_waypoint", "clear_cave_path",
 		"add_forest_poi", "add_forest_trail", "set_forest_seed", "clear_forest_pois",
-		"paint_forest_density", "place_along_path",
+		"paint_forest_density", "place_along_path", "commit_placement_plan",
 		"undo", "redo",
 		"set_project_config", "set_project_thumbnail",
+		"ensure_input_action",
+		"copy_asset_with_dependencies",
+		"add_lipsync", "create_round_state_machine", "add_interaction_station", "create_event_director", "create_save_slots",
+		"create_camera_shake", "add_flicker_light", "create_floating_combat_text",
+		"add_movie_player",
+		"create_host_rpc_action", "add_targeted_rpc", "create_local_player_resolver", "add_host_migration_recovery",
+		"add_interaction_prompt", "create_hold_to_confirm", "create_carry_system",
+		"create_gacha_drop_table", "create_currency_pickup", "create_offline_progress",
+		"create_worldpanel_ui", "create_proxy_nametag", "create_combo_meter",
+		"create_cutscene_director", "create_dialogue_system",
+		"create_currency_account", "create_idle_economy", "create_signed_save", "create_meta_progression", "add_steam_stat_currency", "create_loot_table_resource",
+		"add_leaderboard_stat", "create_achievement_set", "add_achievement_trigger", "create_speedrun_leaderboard", "create_elo_rating_system",
+		"create_round_timer_hud", "scaffold_map_vote_flow", "add_panel_buildhash",
+		"add_water_body", "add_render_target_camera", "add_daynight_sun",
+		"create_needs_system", "create_utility_ai", "create_npc_schedule_brain", "create_event_bus", "add_tts_voice",
+		"generate_lipsync_dialogue", "create_camera_effects", "author_movie_clip",
+		"create_killcam",
 	};
 
 	internal static bool IsSceneMutating( string command ) => _sceneMutatingCommands.Contains( command );
@@ -445,7 +773,11 @@ public static partial class ClaudeBridge
 	}
 
 	/// <summary>
-	/// Runs on a timer thread — only reads files from disk and queues them.
+	/// Runs on a timer thread — reads request files from disk and queues them for the
+	/// main thread, and publishes the status heartbeat. The request file is NOT deleted
+	/// here: it is renamed to a `.processing` sentinel that ProcessPendingOnMainThread
+	/// removes only after the response is on disk (issue #20). _seenRequestIds turns a
+	/// replayed id into a no-op (issue #19).
 	/// </summary>
 	static void ReadRequestFiles( object state )
 	{
@@ -453,30 +785,93 @@ public static partial class ClaudeBridge
 
 		try
 		{
+			var now = DateTime.UtcNow;
+
+			// Heartbeat from THIS thread (throttled) so status.json keeps updating —
+			// and can say "main thread stalled" — while a modal dialog blocks the editor.
+			if ( (now - _lastStatusWriteUtc).TotalMilliseconds >= HeartbeatIntervalMs )
+			{
+				_lastStatusWriteUtc = now;
+				WriteStatus( true );
+			}
+
 			var files = Directory.GetFiles( _ipcDir, "req_*.json" );
 			foreach ( var reqFile in files )
 			{
+				var fileName = Path.GetFileNameWithoutExtension( reqFile );
+				var responseId = fileName.Substring( 4 );
+
+				bool duplicate;
+				lock ( _seenLock )
+				{
+					// Already picked up this session (queued, executing, or done) — never run it twice.
+					duplicate = _seenRequestIds.ContainsKey( responseId );
+				}
+				if ( duplicate )
+				{
+					try { File.Delete( reqFile ); }
+					catch ( Exception ex ) { LogOnce( ref _lastPollError, $"[SboxBridge] Could not delete duplicate request {responseId}: {ex.Message}" ); }
+					Log.Info( $"[SboxBridge] Ignored replayed request {responseId} — already processed this session." );
+					continue;
+				}
+
 				try
 				{
 					var json = File.ReadAllText( reqFile, Encoding.UTF8 );
-					File.Delete( reqFile );
-
-					var fileName = Path.GetFileNameWithoutExtension( reqFile );
-					var responseId = fileName.Substring( 4 );
-
+					// Claim it: atomic rename to the sentinel. If this throws (client still
+					// holds the file), nothing is queued and the next tick retries.
+					var processingFile = reqFile + ProcessingSuffix;
+					File.Move( reqFile, processingFile, true );
+					lock ( _seenLock )
+					{
+						_seenRequestIds[responseId] = now;
+						_readFailures.Remove( reqFile );
+					}
 					lock ( _queueLock )
 					{
-						_pendingRequests.Enqueue( (responseId, json) );
+						_pendingRequests.Enqueue( (responseId, processingFile, json) );
 					}
 				}
-				catch ( IOException ) { }
+				catch ( IOException ex )
+				{
+					// Usually a sharing violation while the client renames the file into
+					// place — transient by design. A file that STAYS unreadable is a real
+					// problem, so say so once after ~1 s of retries instead of hiding it (#18).
+					int n;
+					lock ( _seenLock )
+					{
+						_readFailures.TryGetValue( reqFile, out n );
+						_readFailures[reqFile] = ++n;
+					}
+					if ( n == 20 )
+						Log.Warning( $"[SboxBridge] Request file {Path.GetFileName( reqFile )} has been unreadable for ~1 s: {ex.Message}" );
+				}
 				catch ( Exception ex )
 				{
-					Log.Warning( $"[SboxBridge] Read error: {ex.Message}" );
+					LogOnce( ref _lastPollError, $"[SboxBridge] Read error on {Path.GetFileName( reqFile )}: {ex.GetType().Name}: {ex.Message}" );
+				}
+			}
+
+			// Bound the dedup set: evict ids older than SeenIdRetention (~1 MB per 9k ids).
+			if ( (now - _lastEvictUtc).TotalSeconds >= 30 )
+			{
+				_lastEvictUtc = now;
+				lock ( _seenLock )
+				{
+					var cutoff = now - SeenIdRetention;
+					foreach ( var id in _seenRequestIds.Where( kv => kv.Value < cutoff ).Select( kv => kv.Key ).ToArray() )
+						_seenRequestIds.Remove( id );
+					foreach ( var f in _readFailures.Keys.Where( f => !File.Exists( f ) ).ToArray() )
+						_readFailures.Remove( f );
 				}
 			}
 		}
-		catch { }
+		catch ( Exception ex )
+		{
+			// Directory.GetFiles can fail if the IPC dir vanished (temp cleanup) — log once
+			// per distinct message rather than swallowing it (issue #18).
+			LogOnce( ref _lastPollError, $"[SboxBridge] Poll error: {ex.GetType().Name}: {ex.Message}" );
+		}
 	}
 
 	/// <summary>
@@ -488,7 +883,7 @@ public static partial class ClaudeBridge
 	{
 		while ( true )
 		{
-			(string responseId, string json) item;
+			(string responseId, string reqFile, string json) item;
 			lock ( _queueLock )
 			{
 				if ( _pendingRequests.Count == 0 ) break;
@@ -497,17 +892,24 @@ public static partial class ClaudeBridge
 
 			string response;
 			try { response = ProcessRequest( item.json ).GetAwaiter().GetResult(); }
-			catch ( Exception ex ) { response = MakeError( null, $"Processing error: {ex.Message}" ); }
+			catch ( Exception ex ) { response = MakeError( item.responseId, $"Processing error: {ex.Message}" ); }
 
 			try
 			{
 				var responsePath = Path.Combine( _ipcDir, $"res_{item.responseId}.json" );
-				File.WriteAllText( responsePath, response, _utf8NoBom );
+				// Atomic write: temp + rename so the MCP poller can never read a half-written response.
+				var tmpPath = responsePath + ".tmp";
+				File.WriteAllText( tmpPath, response, _utf8NoBom );
+				File.Move( tmpPath, responsePath, true );
 			}
 			catch ( Exception ex )
 			{
-				Log.Warning( $"[SboxBridge] Write error: {ex.Message}" );
+				Log.Warning( $"[SboxBridge] Write error for {item.responseId}: {ex.Message}" );
 			}
+
+			// Response is on disk — NOW the `.processing` sentinel can go (issue #20).
+			try { File.Delete( item.reqFile ); }
+			catch ( Exception ex ) { Log.Warning( $"[SboxBridge] Could not delete processed request {Path.GetFileName( item.reqFile )}: {ex.Message}" ); }
 		}
 	}
 
@@ -546,15 +948,13 @@ public static partial class ClaudeBridge
 			}
 		}
 
-		// Refresh the liveness heartbeat (throttled). Driven from the frame loop
-		// on purpose: if frames stop firing (editor closed or stalled) the
-		// heartbeat goes stale within seconds and the MCP server reports
-		// "disconnected" instead of a permanent false-positive.
-		if ( _running && (DateTime.UtcNow - _lastHeartbeatUtc).TotalMilliseconds >= HeartbeatIntervalMs )
-		{
-			_lastHeartbeatUtc = DateTime.UtcNow;
-			WriteStatus( true );
-		}
+		// Stamp main-thread liveness. Driven from the frame loop on purpose: if frames
+		// stop firing (editor closed, crashed, or blocked by a modal dialog) the
+		// `heartbeat` the poll thread publishes goes stale within seconds and the MCP
+		// server reports "disconnected" (with `blockedBy` when the process is still
+		// alive) instead of a permanent false-positive.
+		if ( _running )
+			Interlocked.Exchange( ref _lastFrameTicksUtc, DateTime.UtcNow.Ticks );
 
 		try
 		{
@@ -580,25 +980,16 @@ public static partial class ClaudeBridge
 
 		if ( string.IsNullOrEmpty( id ) )
 			return MakeError( null, "Missing 'id'" );
+
+		// Wire-contract check (issue #22): a client speaking a NEWER protocol than this
+		// addon gets a readable refusal instead of a misparsed request. Older clients
+		// (no protocolVersion field) are accepted as v1.
+		if ( root.TryGetProperty( "protocolVersion", out var pvProp ) && pvProp.ValueKind == JsonValueKind.Number
+			&& pvProp.TryGetInt32( out var pv ) && pv > IpcProtocolVersion )
+			return MakeError( id, $"Request uses IPC protocol v{pv} but this addon (v{BridgeVersion}) speaks v{IpcProtocolVersion} — update the addon in Libraries/ or pin sbox-mcp-server to a matching version." );
+
 		if ( string.IsNullOrEmpty( command ) )
 			return MakeError( id, "Missing 'command'" );
-
-		// Built-in status command
-		if ( command == "get_bridge_status" )
-		{
-			return JsonSerializer.Serialize( new
-			{
-				id, success = true,
-				data = new
-				{
-					connected = true,
-					running = _running,
-					version = BridgeVersion,
-					handlerCount = _handlers.Count,
-					registeredCommands = _handlers.Keys.ToArray()
-				}
-			} );
-		}
 
 		// Refuse scene-mutating commands while in play mode. Mutations during play can
 		// corrupt the .scene file when serializer state and editor state diverge.
@@ -611,63 +1002,6 @@ public static partial class ClaudeBridge
 				error = $"'{command}' is not allowed while play mode is active. Stop play first (stop_play) and try again."
 			} );
 		}
-
-		// Set prefab reference (inline — handles GameObject properties that set_property can't)
-		if ( command == "set_prefab_ref" )
-		{
-			try
-			{
-				var sceneRef = SceneEditorSession.Active?.Scene;
-				if ( sceneRef == null )
-					return JsonSerializer.Serialize( new { id, success = false, error = "No active scene" } );
-
-				var paramsEl = root.GetProperty( "params" );
-				var targetIdStr = paramsEl.GetProperty( "id" ).GetString();
-				if ( !Guid.TryParse( targetIdStr, out var targetGuid ) )
-					return JsonSerializer.Serialize( new { id, success = false, error = "Invalid target GUID" } );
-
-				var targetGo = sceneRef.Directory.FindByGuid( targetGuid );
-				if ( targetGo == null )
-					return JsonSerializer.Serialize( new { id, success = false, error = "Target GameObject not found" } );
-
-				var componentType = paramsEl.GetProperty( "component" ).GetString();
-				var propertyName = paramsEl.GetProperty( "property" ).GetString();
-				var prefabPath = paramsEl.GetProperty( "prefabPath" ).GetString();
-
-				var comp = targetGo.Components.GetAll()
-					.FirstOrDefault( c => c.GetType().Name.Equals( componentType, StringComparison.OrdinalIgnoreCase ) );
-				if ( comp == null )
-					return JsonSerializer.Serialize( new { id, success = false, error = $"Component not found: {componentType}" } );
-
-				var prefabFile = ResourceLibrary.Get<PrefabFile>( prefabPath );
-				if ( prefabFile == null )
-					return JsonSerializer.Serialize( new { id, success = false, error = $"Prefab not found: {prefabPath}" } );
-
-				GameObject prefabGo = null;
-				try { prefabGo = SceneUtility.GetPrefabScene( prefabFile ); }
-				catch ( Exception ex ) { return JsonSerializer.Serialize( new { id, success = false, error = $"GetPrefabScene failed: {ex.Message}" } ); }
-
-				if ( prefabGo == null )
-					return JsonSerializer.Serialize( new { id, success = false, error = "Prefab scene is null" } );
-
-				var tDesc = Game.TypeLibrary.GetType( comp.GetType().Name );
-				var prop = tDesc?.Properties.FirstOrDefault( pp => pp.Name == propertyName );
-				if ( prop == null )
-					return JsonSerializer.Serialize( new { id, success = false, error = $"Property not found: {propertyName}" } );
-
-				prop.SetValue( comp, prefabGo );
-				return JsonSerializer.Serialize( new { id, success = true, data = new { wired = propertyName, prefab = prefabPath } } );
-			}
-			catch ( Exception ex )
-			{
-				return MakeError( id, $"set_prefab_ref error: {ex.Message}" );
-			}
-		}
-
-		// Registration runs once per editor session and hotloads keep the old table; re-scan so
-		// handlers added since startup work without restarting the editor.
-		if ( !_handlers.ContainsKey( command ) )
-			RegisterHandlers();
 
 		if ( _handlers.TryGetValue( command, out var handler ) )
 		{
@@ -686,6 +1020,163 @@ public static partial class ClaudeBridge
 		}
 
 		return MakeError( id, $"Unknown command: {command}" );
+	}
+
+	/// <summary>
+	/// Look up a registered bridge handler by command name, or null. Used by the
+	/// native-MCP wrapper layer (Editor/Mcp/McpGate.cs) to reuse the same dispatch.
+	/// </summary>
+	internal static IBridgeHandler GetHandler( string command )
+		=> _handlers.TryGetValue( command, out var h ) ? h : null;
+
+	internal static bool IsRunning => _running;
+	internal static string[] RegisteredCommands => _handlers.Keys.ToArray();
+	internal static string IpcDirectory => _ipcDir;
+
+	private static string _lastGameAssemblyName;
+
+	/// <summary>
+	/// Fingerprint of the project's currently-loaded GAME assembly — the one hotload
+	/// swaps. Its MVID changes on every successful recompile, so an agent can tell
+	/// whether a trigger_hotload has actually landed instead of trusting silence and
+	/// running the old code (issue #15). The assembly NAME comes from the project ident
+	/// (via TypeLibrary); the fingerprint is the highest-Version loaded build of that name,
+	/// because a fast hotload never moves the TypeLibrary's assembly. Never throws.
+	/// </summary>
+	internal static object GetGameAssemblyFingerprint()
+	{
+		try
+		{
+			var ident = Project.Current?.Config?.Ident;
+			var candidates = new Dictionary<string, Assembly>( StringComparer.OrdinalIgnoreCase );
+			foreach ( var td in Game.TypeLibrary.GetTypes<Component>() )
+			{
+				var asm = td?.TargetType?.Assembly;
+				var name = asm?.GetName()?.Name;
+				if ( string.IsNullOrEmpty( name ) ) continue;
+				if ( name.StartsWith( "Sandbox", StringComparison.OrdinalIgnoreCase )
+					|| name.StartsWith( "System", StringComparison.OrdinalIgnoreCase )
+					|| name.StartsWith( "Microsoft", StringComparison.OrdinalIgnoreCase )
+					|| name.EndsWith( ".editor", StringComparison.OrdinalIgnoreCase ) ) continue;
+				candidates[name] = asm;
+			}
+
+			// Project game code compiles as [package.]<org>.<ident> (org is "local" for an
+			// unpublished project). Match the ident EXACTLY: mid-swap the game types briefly
+			// leave the TypeLibrary, and a "package.local.*" prefix rule then fingerprinted
+			// package.local.menu (and a first-non-engine last resort an unrelated library), so a
+			// caller comparing mvids saw a false "recompile landed" (caught live 2026-09-16).
+			// The prefix rule survives only for a project with no ident; the last resolved
+			// name is remembered so the swap window still answers correctly.
+			Assembly pick = null;
+			if ( !string.IsNullOrEmpty( ident ) )
+			{
+				var org = Project.Current?.Config?.Org;
+				foreach ( var o in new[] { org, "local" } )
+				{
+					if ( pick != null || string.IsNullOrEmpty( o ) ) continue;
+					if ( !candidates.TryGetValue( $"package.{o}.{ident}", out pick ) )
+						candidates.TryGetValue( $"{o}.{ident}", out pick );
+				}
+			}
+			else
+			{
+				foreach ( var kv in candidates )
+					if ( kv.Key.StartsWith( "local.", StringComparison.OrdinalIgnoreCase ) || kv.Key.StartsWith( "package.local.", StringComparison.OrdinalIgnoreCase ) ) { pick = kv.Value; break; }
+			}
+			var gameName = pick?.GetName().Name ?? _lastGameAssemblyName;
+			if ( string.IsNullOrEmpty( gameName ) )
+				return new { available = false, note = "No project Component types are loaded (empty Code/ folder, the game assembly failed to compile — check get_compile_errors — or a hotload is mid-swap: poll again)." };
+			_lastGameAssemblyName = gameName;
+
+			// FAST HOTLOAD: a method-body-only edit loads the new assembly and detours into it
+			// but leaves TypeLibrary pointing at the OLD one, so the TypeLibrary mvid never moves
+			// while the new code is already live. Every compile bumps the assembly Version
+			// (0.0.N), so the highest-Version loaded copy of this name is the real newest build.
+			Assembly newest = pick;
+			int loaded = 0;
+			foreach ( var asm in AppDomain.CurrentDomain.GetAssemblies() )
+			{
+				var an = asm.GetName();
+				if ( !string.Equals( an.Name, gameName, StringComparison.OrdinalIgnoreCase ) ) continue;
+				loaded++;
+				if ( newest == null || an.Version > newest.GetName().Version ) newest = asm;
+			}
+			if ( newest == null )
+				return new { available = false, note = $"'{gameName}' is not loaded right now (hotload mid-swap?) — poll again." };
+
+			return new
+			{
+				available = true,
+				assembly = gameName,
+				mvid = newest.ManifestModule.ModuleVersionId.ToString(),
+				version = newest.GetName().Version?.ToString(),
+				fastHotloaded = pick != null && !ReferenceEquals( newest, pick ),
+				loadedBuilds = loaded,
+				candidateAssemblies = candidates.Count,
+				note = "mvid/version change on every successful recompile (full swap OR fast hotload) — compare against trigger_hotload's assemblyBefore.mvid."
+			};
+		}
+		catch ( Exception ex )
+		{
+			return new { available = false, note = $"fingerprint unavailable: {ex.GetType().Name}: {ex.Message}" };
+		}
+	}
+
+	/// <summary>
+	/// Resolve a user-supplied ASSET path (sound / material / prefab) to an absolute file
+	/// under the project's Assets/ folder. 'sounds/x.sound' and 'Assets/sounds/x.sound'
+	/// both map to &lt;project&gt;/Assets/sounds/x.sound. assetPath is the engine-relative
+	/// form the runtime loads ('sounds/x.sound'); projectPath the project-relative form
+	/// ('Assets/sounds/x.sound'). Assets written anywhere else compile and even preview,
+	/// but the runtime cannot find them (issue #13).
+	/// </summary>
+	internal static bool TryResolveAssetPath( string userPath, out string fullPath, out string assetPath, out string projectPath, out string error )
+	{
+		fullPath = assetPath = projectPath = null;
+		var root = Project.Current.GetRootPath();
+		var assetsRoot = Project.Current.GetAssetsPath();
+		if ( string.IsNullOrEmpty( assetsRoot ) ) assetsRoot = Path.Combine( root, "Assets" );
+
+		var rel = (userPath ?? "").Replace( '\\', '/' ).TrimStart( '/' );
+		if ( rel.Length == 0 ) { error = "path is required"; return false; }
+
+		// Accept the project-relative form list_* tools report ('Assets/prefabs/x.prefab').
+		var assetsRel = Path.GetRelativePath( root, assetsRoot ).Replace( '\\', '/' ).Trim( '/' );
+		if ( assetsRel.Length > 0 && assetsRel != "." && rel.StartsWith( assetsRel + "/", StringComparison.OrdinalIgnoreCase ) )
+			rel = rel.Substring( assetsRel.Length + 1 );
+
+		fullPath = Path.GetFullPath( Path.Combine( assetsRoot, rel ) );
+		var boundary = assetsRoot.TrimEnd( '/', '\\' ) + Path.DirectorySeparatorChar;
+		if ( !fullPath.StartsWith( boundary, StringComparison.OrdinalIgnoreCase ) )
+		{
+			error = "Asset path must stay inside the project's Assets folder";
+			return false;
+		}
+
+		assetPath = Path.GetRelativePath( assetsRoot, fullPath ).Replace( '\\', '/' );
+		projectPath = Path.GetRelativePath( root, fullPath ).Replace( '\\', '/' );
+		error = null;
+		return true;
+	}
+
+	/// <summary>
+	/// Resolve a path to an EXISTING project file, accepting both the project-relative
+	/// form ('Assets/prefabs/x.prefab', what list_prefabs returns) and the engine-relative
+	/// form ('prefabs/x.prefab', what the asset system uses). Issue #13: every read tool
+	/// should accept whichever form another tool handed the agent.
+	/// </summary>
+	internal static bool TryResolveExistingProjectFile( string userPath, out string fullPath, out string error )
+	{
+		if ( !TryResolveProjectPath( userPath, out fullPath, out error ) ) return false;
+		if ( File.Exists( fullPath ) ) return true;
+		if ( TryResolveAssetPath( userPath, out var assetFull, out _, out _, out _ ) && File.Exists( assetFull ) )
+		{
+			fullPath = assetFull;
+			return true;
+		}
+		error = $"File not found: {userPath} (tried project-relative and Assets/-relative)";
+		return false;
 	}
 
 	// Many handlers signal failure by returning an object with a non-empty
@@ -713,10 +1204,91 @@ public static partial class ClaudeBridge
 	// ── Shared helpers ────────────────────────────────────────────────────
 	internal static Vector3 ParseVector3( JsonElement e )
 	{
+		// Non-objects (a "x,y,z" string, a [x,y,z] array, a bare number) route through
+		// ParseVector3Flexible so EVERY vector param honors the union the TS schema
+		// advertises. Fixes raycast / physics_overlap / screenshot_from / capture_view
+		// (and every other ParseVector3 caller) throwing "requires an element of type
+		// 'Object' … target … 'String'" when handed the comma-string form.
+		if ( e.ValueKind != JsonValueKind.Object )
+			return ParseVector3Flexible( e );
+
 		float x = e.TryGetProperty( "x", out var ex ) ? ex.GetSingle() : 0f;
 		float y = e.TryGetProperty( "y", out var ey ) ? ey.GetSingle() : 0f;
 		float z = e.TryGetProperty( "z", out var ez ) ? ez.GetSingle() : 0f;
 		return new Vector3( x, y, z );
+	}
+
+	/// <summary>
+	/// Flexible Vector3 parse for the cross-language contract: a vector value may arrive as
+	///   • an object  {"x":..,"y":..,"z":..}   (the canonical form — same as ParseVector3)
+	///   • a single number  5                  → uniform Vector3(5,5,5)  (mainly for scale)
+	///   • an array   [x,y,z]                   → component-wise
+	///   • a comma string  "x,y,z"             → component-wise
+	/// C# is the source of truth for parsing (the TS schema accepts the union and passes the
+	/// value through unchanged). Missing components default to <paramref name="uniformFallback"/>'s
+	/// behaviour: an object missing a key falls back to 0 (matches ParseVector3); a single
+	/// number fills all three axes. Used by set_transform / create_gameobject scale so a bare
+	/// number or a string no longer silently fails the way ParseVector3 alone did.
+	/// </summary>
+	internal static Vector3 ParseVector3Flexible( JsonElement e )
+	{
+		switch ( e.ValueKind )
+		{
+			case JsonValueKind.Object:
+				return ParseVector3( e );
+
+			case JsonValueKind.Number:
+			{
+				// A single number means uniform scale on every axis.
+				var u = e.GetSingle();
+				return new Vector3( u, u, u );
+			}
+
+			case JsonValueKind.Array:
+			{
+				var f = ExtractFloats( e.GetRawText() );
+				if ( f.Length == 1 ) return new Vector3( f[0], f[0], f[0] ); // [5] => uniform
+				return new Vector3( f.Length > 0 ? f[0] : 0f, f.Length > 1 ? f[1] : 0f, f.Length > 2 ? f[2] : 0f );
+			}
+
+			case JsonValueKind.String:
+			{
+				// The native MCP ToolRegistry stringifies structured args - recover
+				// {"x":..} / [x,y,z] passed as a JSON string before falling back to
+				// the comma-string digit scan (same contract as ParseRotation).
+				if ( TryUnwrapStructuredJsonString( e, out var structured ) )
+					return ParseVector3Flexible( structured );
+				var f = ExtractFloats( e.GetString() );
+				if ( f.Length == 1 ) return new Vector3( f[0], f[0], f[0] ); // "5" => uniform
+				return new Vector3( f.Length > 0 ? f[0] : 0f, f.Length > 1 ? f[1] : 0f, f.Length > 2 ? f[2] : 0f );
+			}
+
+			default:
+				return Vector3.Zero;
+		}
+	}
+
+	/// <summary>
+	/// Resolve a GameObject by its id string. Fast path: persisted-scene GUID lookup
+	/// (scene.Directory.FindByGuid). Fallback: scan the live scene tree by runtime .Id,
+	/// so runtime-spawned objects — which are never added to the scene Directory — are
+	/// addressable too (fixes set_runtime_property / get_runtime_property on spawned objects).
+	/// Returns null if the id is unparseable or no match exists.
+	/// </summary>
+	internal static GameObject ResolveGameObject( Scene scene, string idString )
+	{
+		if ( scene == null || string.IsNullOrEmpty( idString ) ) return null;
+		if ( !Guid.TryParse( idString, out var guid ) ) return null;
+
+		var go = scene.Directory.FindByGuid( guid );
+		if ( go != null ) return go;
+
+		// Runtime-spawned objects aren't in the Directory — fall back to a scene scan by .Id.
+		foreach ( var obj in scene.GetAllObjects( true ) )
+		{
+			if ( obj != null && obj.Id == guid ) return obj;
+		}
+		return null;
 	}
 
 	/// <summary>
@@ -768,12 +1340,104 @@ public static partial class ClaudeBridge
 		return sb.ToString();
 	}
 
+	/// <summary>
+	/// Recover a structured value that the native MCP ToolRegistry converted into a string
+	/// because the wrapper keeps the historical string parameter contract.
+	/// </summary>
+	internal static bool TryUnwrapStructuredJsonString( JsonElement value, out JsonElement structured )
+	{
+		structured = default;
+		if ( value.ValueKind != JsonValueKind.String ) return false;
+
+		var text = value.GetString()?.Trim();
+		if ( string.IsNullOrEmpty( text ) || (text[0] != '{' && text[0] != '[') )
+			return false;
+
+		try
+		{
+			using var document = JsonDocument.Parse( text );
+			if ( document.RootElement.ValueKind != JsonValueKind.Object
+				&& document.RootElement.ValueKind != JsonValueKind.Array )
+				return false;
+			structured = document.RootElement.Clone();
+			return true;
+		}
+		catch ( JsonException )
+		{
+			return false;
+		}
+	}
+
 	internal static Rotation ParseRotation( JsonElement e )
 	{
+		if ( TryUnwrapStructuredJsonString( e, out var structured ) )
+			return ParseRotation( structured );
+
+		if ( e.ValueKind == JsonValueKind.String || e.ValueKind == JsonValueKind.Array )
+		{
+			var values = ExtractFloats( e.ValueKind == JsonValueKind.String ? e.GetString() : e.GetRawText() );
+			if ( values.Length != 3 )
+				throw new FormatException( "Rotation must contain exactly pitch,yaw,roll." );
+			return Rotation.From( values[0], values[1], values[2] );
+		}
+
+		if ( e.ValueKind != JsonValueKind.Object )
+			throw new FormatException( "Rotation must be an object, array, or pitch,yaw,roll string." );
+
 		float pitch = e.TryGetProperty( "pitch", out var ep ) ? ep.GetSingle() : 0f;
 		float yaw   = e.TryGetProperty( "yaw",   out var ey ) ? ey.GetSingle() : 0f;
 		float roll  = e.TryGetProperty( "roll",  out var er ) ? er.GetSingle() : 0f;
 		return Rotation.From( pitch, yaw, roll );
+	}
+
+	internal static Vector2 ParseVector2( JsonElement e )
+	{
+		float x = e.TryGetProperty( "x", out var ex ) ? ex.GetSingle() : 0f;
+		float y = e.TryGetProperty( "y", out var ey ) ? ey.GetSingle() : 0f;
+		return new Vector2( x, y );
+	}
+
+	internal static Color ParseColor( JsonElement e )
+	{
+		float r = e.TryGetProperty( "r", out var er ) ? er.GetSingle() : 0f;
+		float g = e.TryGetProperty( "g", out var eg ) ? eg.GetSingle() : 0f;
+		float b = e.TryGetProperty( "b", out var eb ) ? eb.GetSingle() : 0f;
+		float a = e.TryGetProperty( "a", out var ea ) ? ea.GetSingle() : 1f;
+		return new Color( r, g, b, a );
+	}
+
+	/// <summary>
+	/// Flatten a JSON value into the string form CoercePropertyAndSet expects:
+	/// scalars as-is, arrays joined with commas (so [0,0,200] -> "0,0,200"), objects as raw JSON.
+	/// </summary>
+	internal static string ElementToValueString( JsonElement el )
+	{
+		switch ( el.ValueKind )
+		{
+			case JsonValueKind.String: return el.GetString();
+			case JsonValueKind.Number: return el.GetRawText();
+			case JsonValueKind.True:   return "true";
+			case JsonValueKind.False:  return "false";
+			case JsonValueKind.Null:   return "null";
+			case JsonValueKind.Array:  return string.Join( ",", el.EnumerateArray().Select( ElementToValueString ) );
+			default:                   return el.GetRawText();
+		}
+	}
+
+	/// <summary>
+	/// Extract the numeric components from a value string for building value types.
+	/// Accepts "1,2,3", "1 2 3", "[1,2,3]", or a JSON object like {"x":1,"y":2,"z":3}
+	/// / {"r":1,"g":0,"b":0,"a":1}. Needed because PropertyDescription.SetValue does
+	/// NOT auto-parse a string into Vector2/3, Color, or Rotation (it silently no-ops).
+	/// </summary>
+	internal static float[] ExtractFloats( string s )
+	{
+		if ( string.IsNullOrWhiteSpace( s ) ) return System.Array.Empty<float>();
+		var ms = System.Text.RegularExpressions.Regex.Matches( s, @"-?\d+(?:\.\d+)?" );
+		var arr = new float[ms.Count];
+		for ( int i = 0; i < ms.Count; i++ )
+			arr[i] = float.Parse( ms[i].Value, System.Globalization.CultureInfo.InvariantCulture );
+		return arr;
 	}
 
 	/// <summary>
@@ -886,8 +1550,37 @@ public static partial class ClaudeBridge
 				return true;
 			}
 
-			// 7. Everything else (Vector3, Color, Rotation, Angles, Transform…):
-			//    hand the string to s&box's setter, which parses value-type strings.
+			// 7. Common value types — parse explicitly. PropertyDescription.SetValue
+			//    does NOT auto-parse a string into these (verified: it silently no-ops),
+			//    so build the typed value from the numbers in the string and set THAT.
+			//    ExtractFloats accepts "x,y,z", "[..]", or a JSON object form.
+			if ( propType == typeof( Vector3 ) )
+			{
+				var f = ExtractFloats( valueStr );
+				setValue( new Vector3( f.Length > 0 ? f[0] : 0f, f.Length > 1 ? f[1] : 0f, f.Length > 2 ? f[2] : 0f ) );
+				return true;
+			}
+			if ( propType == typeof( Vector2 ) )
+			{
+				var f = ExtractFloats( valueStr );
+				setValue( new Vector2( f.Length > 0 ? f[0] : 0f, f.Length > 1 ? f[1] : 0f ) );
+				return true;
+			}
+			if ( propType == typeof( Color ) )
+			{
+				var f = ExtractFloats( valueStr );
+				setValue( new Color( f.Length > 0 ? f[0] : 0f, f.Length > 1 ? f[1] : 0f, f.Length > 2 ? f[2] : 0f, f.Length > 3 ? f[3] : 1f ) );
+				return true;
+			}
+			if ( propType == typeof( Rotation ) )
+			{
+				var f = ExtractFloats( valueStr );
+				setValue( Rotation.From( f.Length > 0 ? f[0] : 0f, f.Length > 1 ? f[1] : 0f, f.Length > 2 ? f[2] : 0f ) );
+				return true;
+			}
+
+			// 8. Anything else (Angles, Transform, BBox…): hand the string to s&box's
+			//    setter as a last resort (may parse some types, no-op others).
 			setValue( valueStr );
 			return true;
 		}
@@ -966,6 +1659,24 @@ public static partial class ClaudeBridge
 			children   = depth >= maxDepth
 				? Array.Empty<object>()
 				: go.Children.Select( c => SerializeGoTree( c, depth + 1, maxDepth ) ).ToArray()
+		};
+	}
+
+	/// <summary>
+	/// Compact variant for get_scene_hierarchy namesOnly:true — id, name, childCount and
+	/// children only (no components/enabled). childCount is the TOTAL child count even
+	/// when the depth cap stops recursion, so a truncated subtree is visible as such.
+	/// </summary>
+	internal static object SerializeGoTreeCompact( GameObject go, int depth, int maxDepth )
+	{
+		return new
+		{
+			id         = go.Id.ToString(),
+			name       = go.Name,
+			childCount = go.Children.Count,
+			children   = depth >= maxDepth
+				? Array.Empty<object>()
+				: go.Children.Select( c => SerializeGoTreeCompact( c, depth + 1, maxDepth ) ).ToArray()
 		};
 	}
 }
@@ -1189,7 +1900,15 @@ public class LoadSceneHandler : IBridgeHandler
 				try
 				{
 					var asset = AssetSystem.FindByPath( assetRel ) ?? AssetSystem.RegisterFile( fullPath );
+					// RegisterFile returns null for some types (e.g. a freshly-written .scene) —
+					// compile it from source text, then re-resolve the now-registered asset.
+					if ( asset == null )
+					{
+						AssetSystem.CompileResource( assetRel, File.ReadAllText( fullPath ) );
+						asset = AssetSystem.FindByPath( assetRel );
+					}
 					sceneFile = asset?.LoadResource( typeof( SceneFile ) ) as SceneFile;
+					sceneFile ??= ResourceLibrary.Get<SceneFile>( assetRel );
 				}
 				catch { /* fall through to the error below */ }
 			}
@@ -1228,20 +1947,41 @@ public class CreateSceneHandler : IBridgeHandler
 {
 	public Task<object> Execute( JsonElement p )
 	{
-		var name     = p.GetProperty( "name" ).GetString();
-		var rootPath = Project.Current.GetRootPath();
-		var subdir   = p.TryGetProperty( "directory", out var d ) ? d.GetString() : "Scenes";
+		var assetsPath = Project.Current.GetAssetsPath();
 
-		var fileName = name.EndsWith( ".scene" ) ? name : $"{name}.scene";
-		if ( !ClaudeBridge.TryResolveProjectPath( Path.Combine( subdir, fileName ), out var fullPath, out var pathErr ) )
-			return Task.FromResult<object>( new { error = pathErr } );
+		// Accept "path" (preferred — e.g. 'scenes/level_01.scene') or legacy name(+directory).
+		string rel = null;
+		if ( p.TryGetProperty( "path", out var pe ) && !string.IsNullOrWhiteSpace( pe.GetString() ) )
+			rel = pe.GetString();
+		else if ( p.TryGetProperty( "name", out var ne ) && !string.IsNullOrWhiteSpace( ne.GetString() ) )
+		{
+			var subdir = p.TryGetProperty( "directory", out var d ) ? d.GetString() : "scenes";
+			rel = Path.Combine( subdir, ne.GetString() );
+		}
+		if ( string.IsNullOrWhiteSpace( rel ) )
+			return Task.FromResult<object>( new { error = "path is required (e.g. 'scenes/level_01.scene')" } );
+
+		// Normalize: forward slashes, drop a leading 'Assets/', ensure the .scene extension.
+		rel = rel.Replace( '\\', '/' ).TrimStart( '/' );
+		if ( rel.StartsWith( "assets/", StringComparison.OrdinalIgnoreCase ) )
+			rel = rel.Substring( "assets/".Length );
+		if ( !rel.EndsWith( ".scene", StringComparison.OrdinalIgnoreCase ) )
+			rel += ".scene";
+
+		// Scenes MUST live under the project's Assets/ folder to be resolvable by
+		// ResourceLibrary/AssetSystem — root under Assets, NOT the project root.
+		var fullPath = Path.GetFullPath( Path.Combine( assetsPath, rel ) );
+		var assetsBoundary = assetsPath.TrimEnd( '/', '\\' ) + Path.DirectorySeparatorChar;
+		if ( !fullPath.StartsWith( assetsBoundary, StringComparison.OrdinalIgnoreCase ) )
+			return Task.FromResult<object>( new { error = "Scene path must stay inside the project's Assets folder" } );
 
 		if ( File.Exists( fullPath ) )
-			return Task.FromResult<object>( new { error = $"Scene already exists: {subdir}/{fileName}" } );
+			return Task.FromResult<object>( new { error = $"Scene already exists: {rel}" } );
 
 		Directory.CreateDirectory( Path.GetDirectoryName( fullPath ) );
 
-		// Minimal valid s&box scene JSON
+		// Minimal valid s&box scene JSON. (includeDefaults — camera/light/ground — is not
+		// generated here yet; add them via create_gameobject/add_light after loading.)
 		var sceneJson = JsonSerializer.Serialize( new
 		{
 			__version = 0,
@@ -1250,8 +1990,19 @@ public class CreateSceneHandler : IBridgeHandler
 		}, new JsonSerializerOptions { WriteIndented = true } );
 
 		File.WriteAllText( fullPath, sceneJson );
-		var relativePath = Path.GetRelativePath( rootPath, fullPath ).Replace( '\\', '/' );
-		return Task.FromResult<object>( new { created = true, path = relativePath } );
+
+		// Register the new scene with the AssetSystem so load_scene works immediately
+		// (RegisterFile returns null for a fresh .scene, so fall back to CompileResource).
+		bool registered = false;
+		try
+		{
+			var asset = Editor.AssetSystem.RegisterFile( fullPath );
+			if ( asset != null ) { asset.Compile( true ); registered = true; }
+			else registered = Editor.AssetSystem.CompileResource( rel, sceneJson );
+		}
+		catch { /* best-effort — load_scene also self-registers as a fallback */ }
+
+		return Task.FromResult<object>( new { created = true, path = rel, registered } );
 	}
 }
 
@@ -1279,13 +2030,21 @@ public class CreateGameObjectHandler : IBridgeHandler
 			go.WorldRotation = ClaudeBridge.ParseRotation( rot );
 
 		if ( p.TryGetProperty( "scale", out var scl ) )
-			go.WorldScale = ClaudeBridge.ParseVector3( scl );
+			go.WorldScale = ClaudeBridge.ParseVector3Flexible( scl ); // object / number(uniform) / string (Fix 1/7)
 
-		if ( p.TryGetProperty( "parentId", out var pid ) && Guid.TryParse( pid.GetString(), out var parentGuid ) )
+		// Honor the parent id so the new object can be created directly under a parent instead
+		// of always landing at the scene root. keepWorldPosition:false → the object adopts the
+		// parent's local space (the position/rotation/scale params above are treated as the
+		// world transform pre-parent, then re-based into the parent). Accept either "parentId"
+		// (the set_parent idiom) or "parent" (what the TS create_gameobject schema sends). (Fix 2)
+		JsonElement pidEl = default;
+		bool havePid = ( p.TryGetProperty( "parentId", out pidEl ) || p.TryGetProperty( "parent", out pidEl ) )
+			&& pidEl.ValueKind == JsonValueKind.String;
+		if ( havePid && Guid.TryParse( pidEl.GetString(), out var parentGuid ) )
 		{
 			var parent = scene.Directory.FindByGuid( parentGuid );
 			if ( parent != null )
-				go.SetParent( parent, keepWorldPosition: true );
+				go.SetParent( parent, keepWorldPosition: false );
 		}
 
 		if ( p.TryGetProperty( "tags", out var tags ) && tags.ValueKind == JsonValueKind.Array )
@@ -1336,7 +2095,15 @@ public class DuplicateGameObjectHandler : IBridgeHandler
 		if ( go == null )
 			return Task.FromResult<object>( new { error = $"GameObject not found: {id}" } );
 
-		var clone = go.Clone();
+		// go.Clone() resolves its destination from the AMBIENT active scene (Game.ActiveScene),
+		// which is null in edit mode — so a bare Clone() throws "No Active Scene" even though the
+		// editor scene exists. Push the editor scene as the active scope for the clone so it lands
+		// in the same scene add_component/set_property mutate. (Fix 3)
+		GameObject clone;
+		using ( scene.Push() )
+		{
+			clone = go.Clone();
+		}
 
 		if ( p.TryGetProperty( "offset", out var off ) )
 			clone.WorldPosition = go.WorldPosition + ClaudeBridge.ParseVector3( off );
@@ -1429,46 +2196,6 @@ public class SetEnabledHandler : IBridgeHandler
 	}
 }
 
-public class SetTransformHandler : IBridgeHandler
-{
-	public Task<object> Execute( JsonElement p )
-	{
-		var scene = SceneEditorSession.Active?.Scene;
-		if ( scene == null )
-			return Task.FromResult<object>( new { error = "No active scene" } );
-
-		var id = p.GetProperty( "id" ).GetString();
-		if ( !Guid.TryParse( id, out var guid ) )
-			return Task.FromResult<object>( new { error = "Invalid GUID" } );
-
-		var go = scene.Directory.FindByGuid( guid );
-		if ( go == null )
-			return Task.FromResult<object>( new { error = $"GameObject not found: {id}" } );
-
-		var local = p.TryGetProperty( "local", out var lc ) && lc.GetBoolean();
-
-		if ( p.TryGetProperty( "position", out var pos ) )
-		{
-			if ( local ) go.LocalPosition = ClaudeBridge.ParseVector3( pos );
-			else         go.WorldPosition = ClaudeBridge.ParseVector3( pos );
-		}
-
-		if ( p.TryGetProperty( "rotation", out var rot ) )
-		{
-			if ( local ) go.LocalRotation = ClaudeBridge.ParseRotation( rot );
-			else         go.WorldRotation = ClaudeBridge.ParseRotation( rot );
-		}
-
-		if ( p.TryGetProperty( "scale", out var scl ) )
-		{
-			if ( local ) go.LocalScale = ClaudeBridge.ParseVector3( scl );
-			else         go.WorldScale  = ClaudeBridge.ParseVector3( scl );
-		}
-
-		return Task.FromResult<object>( new { transformed = true, gameObject = ClaudeBridge.SerializeGo( go ) } );
-	}
-}
-
 public class GetSceneHierarchyHandler : IBridgeHandler
 {
 	public Task<object> Execute( JsonElement p )
@@ -1484,6 +2211,14 @@ public class GetSceneHierarchyHandler : IBridgeHandler
 			? md.GetInt32()
 			: 10;
 		if ( maxDepth < 0 ) maxDepth = 0;
+
+		// namesOnly:true — {id,name,childCount,children} per node, no components/enabled.
+		// A dressed scene (~900 objects) at maxDepth 2 was 147k chars with components; the
+		// "what is in this scene" question needs far less than the full tree (issue #16).
+		var namesOnly = p.TryGetProperty( "namesOnly", out var no ) && no.ValueKind == JsonValueKind.True;
+		Func<GameObject, int, int, object> serialize = ( go, depth, cap ) => namesOnly
+			? ClaudeBridge.SerializeGoTreeCompact( go, depth, cap )
+			: ClaudeBridge.SerializeGoTree( go, depth, cap );
 
 		// Optional: start traversal from a specific GameObject by GUID instead of from
 		// the scene roots. Useful for drilling into one subtree without dumping the
@@ -1505,13 +2240,14 @@ public class GetSceneHierarchyHandler : IBridgeHandler
 					sceneName = scene.Name,
 					rootId = idStr,
 					maxDepth,
-					hierarchy = new[] { ClaudeBridge.SerializeGoTree( root, 0, maxDepth ) }
+					namesOnly,
+					hierarchy = new[] { serialize( root, 0, maxDepth ) }
 				} );
 			}
 		}
 
 		var roots = scene.Children
-			.Select( go => ClaudeBridge.SerializeGoTree( go, 0, maxDepth ) )
+			.Select( go => serialize( go, 0, maxDepth ) )
 			.ToArray();
 
 		return Task.FromResult<object>( new
@@ -1519,6 +2255,7 @@ public class GetSceneHierarchyHandler : IBridgeHandler
 			sceneName = scene.Name,
 			objectCount = scene.GetAllObjects( true ).Count(),
 			maxDepth,
+			namesOnly,
 			hierarchy = roots
 		} );
 	}
@@ -1598,10 +2335,7 @@ public class GetPropertyHandler : IBridgeHandler
 			return Task.FromResult<object>( new { error = "No active scene" } );
 
 		var id = p.GetProperty( "id" ).GetString();
-		if ( !Guid.TryParse( id, out var guid ) )
-			return Task.FromResult<object>( new { error = "Invalid GUID" } );
-
-		var go = scene.Directory.FindByGuid( guid );
+		var go = ClaudeBridge.ResolveGameObject( scene, id );
 		if ( go == null )
 			return Task.FromResult<object>( new { error = $"GameObject not found: {id}" } );
 
@@ -1755,16 +2489,13 @@ public class SetPropertyHandler : IBridgeHandler
 			return Task.FromResult<object>( new { error = "No active scene" } );
 
 		var id = p.GetProperty( "id" ).GetString();
-		if ( !Guid.TryParse( id, out var guid ) )
-			return Task.FromResult<object>( new { error = "Invalid GUID" } );
-
-		var go = scene.Directory.FindByGuid( guid );
+		var go = ClaudeBridge.ResolveGameObject( scene, id );
 		if ( go == null )
 			return Task.FromResult<object>( new { error = $"GameObject not found: {id}" } );
 
 		var componentType = p.TryGetProperty( "component", out var ct ) ? ct.GetString() : null;
 		var propertyName  = p.GetProperty( "property" ).GetString();
-		var valueStr      = p.GetProperty( "value" ).GetString();
+		var valueEl       = p.GetProperty( "value" );
 
 		var component = go.Components.GetAll()
 			.FirstOrDefault( c => string.IsNullOrEmpty( componentType ) ||
@@ -1773,6 +2504,18 @@ public class SetPropertyHandler : IBridgeHandler
 		if ( component == null )
 			return Task.FromResult<object>( new { error = $"Component not found: {componentType}" } );
 
+		// Engine landmines (issue #12, SDK 26.07.22): setting either of these on a Terrain
+		// kills its rendering until the scene is reloaded, and a scene that SERIALIZES
+		// ClipMapLodExtentTexels NREs in CreateClipmapSceneObject on every subsequent load.
+		if ( component.GetType().Name == "Terrain"
+			&& ( propertyName == "ClipMapLodExtentTexels" || propertyName == "Enabled" ) )
+			return Task.FromResult<object>( new
+			{
+				error = $"Refusing Terrain.{propertyName}: on current engine builds this stops the terrain rendering until the scene is reloaded" +
+					( propertyName == "ClipMapLodExtentTexels" ? " and, once saved, throws in CreateClipmapSceneObject on every load" : "" ) +
+					". If you really need it, use execute_csharp and reload the scene afterwards (checkpoint_scene first)."
+			} );
+
 		try
 		{
 			var typeDesc = Game.TypeLibrary.GetType( component.GetType().Name );
@@ -1780,11 +2523,32 @@ public class SetPropertyHandler : IBridgeHandler
 			if ( propDesc == null )
 				return Task.FromResult<object>( new { error = $"Property not found: {propertyName}" } );
 
+			// Value-type given as a JSON object ({x,y,z} / {r,g,b,a}) — parse to the typed
+			// value and set it directly so it reliably applies (s&box's string auto-parse
+			// can silently no-op for some value types). Scalars/strings/arrays/refs fall
+			// through to the audited string-coercion path below.
+			var pt = propDesc.PropertyType;
+			if ( valueEl.ValueKind == JsonValueKind.Object )
+			{
+				object typed = null;
+				if ( pt == typeof( Vector3 ) )       typed = ClaudeBridge.ParseVector3( valueEl );
+				else if ( pt == typeof( Vector2 ) )  typed = ClaudeBridge.ParseVector2( valueEl );
+				else if ( pt == typeof( Color ) )    typed = ClaudeBridge.ParseColor( valueEl );
+				else if ( pt == typeof( Rotation ) ) typed = ClaudeBridge.ParseRotation( valueEl );
+
+				if ( typed != null )
+				{
+					propDesc.SetValue( component, typed );
+					return Task.FromResult<object>( new { set = true, id, component = component.GetType().Name, property = propertyName, value = valueEl.ToString() } );
+				}
+			}
+
 			// Type-aware set: handles primitives, enums, value-type strings (Color/Vector3),
 			// AND asset/object references (Model/Material/GameObject/Component) which the old
 			// raw-string path silently dropped to null. Reports success=false on a bad ref/path
 			// instead of a false "set":true.
-			if ( !ClaudeBridge.CoercePropertyAndSet( propDesc.PropertyType, v => propDesc.SetValue( component, v ), propDesc.Name, valueStr, out var setErr ) )
+			var valueStr = ClaudeBridge.ElementToValueString( valueEl );
+			if ( !ClaudeBridge.CoercePropertyAndSet( pt, v => propDesc.SetValue( component, v ), propDesc.Name, valueStr, out var setErr ) )
 				return Task.FromResult<object>( new { error = setErr } );
 
 			return Task.FromResult<object>( new { set = true, id, component = component.GetType().Name, property = propertyName, value = valueStr } );
@@ -1944,8 +2708,6 @@ public class StopPlayHandler : IBridgeHandler
 {
 	public Task<object> Execute( JsonElement p )
 	{
-		// Don't carry held input into the next play session.
-		BridgeInput.ReleaseAll();
 		// StartPlayHandler enters play via the editor's own EditorScene.Play(session) path.
 		// The symmetric teardown is the STATIC EditorScene.Stop() — it tears down the play
 		// GameSession and restores the editor scene the same way the editor's Stop button
@@ -2009,38 +2771,6 @@ public class StopPlayHandler : IBridgeHandler
 	static bool SafeGameIsPlaying()
 	{
 		try { return Game.IsPlaying; } catch { return false; }
-	}
-}
-
-public class SimulateInputHandler : IBridgeHandler
-{
-	public Task<object> Execute( JsonElement p )
-	{
-		if ( !Game.IsPlaying && !PlayState.IsPlaying )
-			throw new System.Exception( "simulate_input requires play mode (call start_play first)." );
-
-		var action = p.TryGetProperty( "action", out var a ) ? a.GetString() : null;
-		if ( string.IsNullOrWhiteSpace( action ) )
-			throw new System.Exception( "Missing 'action' (e.g. 'attack2', 'jump')." );
-
-		var state = p.TryGetProperty( "state", out var s ) ? s.GetString() : "press";
-		var durationMs = p.TryGetProperty( "durationMs", out var d ) && d.ValueKind == JsonValueKind.Number ? d.GetSingle() : 0f;
-
-		switch ( state )
-		{
-			case "hold": BridgeInput.Hold( action, durationMs / 1000f ); break;
-			case "release": BridgeInput.Release( action ); break;
-			default: BridgeInput.Press( action ); break;
-		}
-
-		return Task.FromResult<object>( new
-		{
-			action,
-			state = state == "release" ? "up" : "down",
-			note = state == "hold"
-				? (durationMs > 0 ? $"Held for {durationMs}ms, re-applied every frame." : "Held until state 'release'.")
-				: state == "release" ? "Released." : "Pressed for one frame."
-		} );
 	}
 }
 
@@ -2180,7 +2910,6 @@ public class CreateMaterialHandler : IBridgeHandler
 {
 	public Task<object> Execute( JsonElement p )
 	{
-		var rootPath = Project.Current.GetRootPath();
 		// Accept "path" (preferred — matches the create_material tool) or legacy "name"(+"directory").
 		// Previously this did p.GetProperty("name") which THREW KeyNotFoundException when the
 		// tool sent "path" (the "dictionary key" bug). Now it reads either.
@@ -2196,10 +2925,11 @@ public class CreateMaterialHandler : IBridgeHandler
 			return Task.FromResult<object>( new { error = "path is required (e.g. 'materials/walls/brick.vmat')" } );
 		if ( !rel.EndsWith( ".vmat", StringComparison.OrdinalIgnoreCase ) ) rel += ".vmat";
 
-		if ( !ClaudeBridge.TryResolveProjectPath( rel, out var fullPath, out var pathErr ) )
+		// Materials must live under Assets/ to be mounted by the asset system (issue #13).
+		if ( !ClaudeBridge.TryResolveAssetPath( rel, out var fullPath, out var assetPath, out var projectPath, out var pathErr ) )
 			return Task.FromResult<object>( new { error = pathErr } );
 		if ( File.Exists( fullPath ) )
-			return Task.FromResult<object>( new { error = $"Material already exists: {rel}" } );
+			return Task.FromResult<object>( new { error = $"Material already exists: {projectPath}" } );
 
 		Directory.CreateDirectory( Path.GetDirectoryName( fullPath ) );
 
@@ -2229,8 +2959,7 @@ public class CreateMaterialHandler : IBridgeHandler
 		sb.Append( "}\n" );
 
 		File.WriteAllText( fullPath, sb.ToString() );
-		var relativePath = Path.GetRelativePath( rootPath, fullPath ).Replace( '\\', '/' );
-		return Task.FromResult<object>( new { created = true, path = relativePath, shader, propertiesWritten = wrote } );
+		return Task.FromResult<object>( new { created = true, path = projectPath, assetPath, shader, propertiesWritten = wrote } );
 	}
 }
 
@@ -2285,32 +3014,74 @@ public class CreateSoundEventHandler : IBridgeHandler
 {
 	public Task<object> Execute( JsonElement p )
 	{
-		var rootPath = Project.Current.GetRootPath();
-		var name     = p.GetProperty( "name" ).GetString();
-		var subdir   = p.TryGetProperty( "directory", out var d ) ? d.GetString() : "Sounds";
 
-		var fileName = name.EndsWith( ".sound" ) ? name : $"{name}.sound";
-		if ( !ClaudeBridge.TryResolveProjectPath( Path.Combine( subdir, fileName ), out var fullPath, out var pathErr ) )
+		// Preferred: a full project-relative "path" (what the MCP schema sends).
+		// Legacy fallback: "name" + optional "directory" (pre-v2 callers).
+		string relRequested;
+		if ( p.TryGetProperty( "path", out var pathProp ) )
+		{
+			relRequested = pathProp.GetString();
+			if ( !relRequested.EndsWith( ".sound" ) ) relRequested += ".sound";
+		}
+		else if ( p.TryGetProperty( "name", out var nameProp ) )
+		{
+			var name   = nameProp.GetString();
+			var subdir = p.TryGetProperty( "directory", out var d ) ? d.GetString() : "Sounds";
+			var fileName = name.EndsWith( ".sound" ) ? name : $"{name}.sound";
+			relRequested = Path.Combine( subdir, fileName );
+		}
+		else
+			return Task.FromResult<object>( new { error = "path (e.g. 'sounds/footstep.sound') is required" } );
+
+		// Sound events must live under Assets/ — a file at the project root compiles to a
+		// .sound_c and even previews, but the runtime reports "Couldn't find sound event"
+		// once per frame (issue #13). Resolve relative paths under Assets/ by default.
+		if ( !ClaudeBridge.TryResolveAssetPath( relRequested, out var fullPath, out var assetPath, out var projectPath, out var pathErr ) )
 			return Task.FromResult<object>( new { error = pathErr } );
 
 		if ( File.Exists( fullPath ) )
-			return Task.FromResult<object>( new { error = $"Sound already exists: {subdir}/{fileName}" } );
+			return Task.FromResult<object>( new { error = $"Sound already exists: {projectPath}" } );
 
 		Directory.CreateDirectory( Path.GetDirectoryName( fullPath ) );
 
+		// Field names/format verified against real .sound files + describe_type SoundEvent:
+		// Volume/Pitch are RangedFloat (plain "1" string works), Sounds is the .vsnd list,
+		// Distance is the max audible distance. SoundEvent has NO loop/min-distance fields.
 		var volume = p.TryGetProperty( "volume", out var v ) ? v.GetSingle() : 1.0f;
-		var soundJson = JsonSerializer.Serialize( new
-		{
-			__version  = 0,
-			Sounds     = Array.Empty<object>(),
-			Volume     = volume,
-			Pitch      = 1.0f,
-			Attenuation = 1.0f
-		}, new JsonSerializerOptions { WriteIndented = true } );
+		var pitch  = p.TryGetProperty( "pitch", out var pit ) ? pit.GetSingle() : 1.0f;
+		var sounds = p.TryGetProperty( "sound", out var s ) && !string.IsNullOrWhiteSpace( s.GetString() )
+			? new[] { s.GetString().Replace( '\\', '/' ) }
+			: Array.Empty<string>();
+		bool hasDistance = p.TryGetProperty( "maxDistance", out var dist );
 
-		File.WriteAllText( fullPath, soundJson );
-		var relativePath = Path.GetRelativePath( rootPath, fullPath ).Replace( '\\', '/' );
-		return Task.FromResult<object>( new { created = true, path = relativePath } );
+		var evt = new Dictionary<string, object>
+		{
+			["UI"] = false,
+			["Volume"] = volume.ToString( System.Globalization.CultureInfo.InvariantCulture ),
+			["Pitch"] = pitch.ToString( System.Globalization.CultureInfo.InvariantCulture ),
+			["Decibels"] = 70,
+			["SelectionMode"] = "Random",
+			["Sounds"] = sounds,
+			["__references"] = Array.Empty<object>(),
+			["__version"] = 1
+		};
+		if ( hasDistance )
+		{
+			evt["DistanceAttenuation"] = true;
+			evt["Distance"] = dist.GetSingle();
+		}
+
+		File.WriteAllText( fullPath, JsonSerializer.Serialize( evt, new JsonSerializerOptions { WriteIndented = true } ) );
+		return Task.FromResult<object>( new
+		{
+			created = true,
+			path = projectPath,
+			assetPath,
+			soundReferenced = sounds.Length > 0,
+			note = sounds.Length > 0
+				? "Sound event written with the source .vsnd wired. Preview with play_sound_preview or attach with assign_sound."
+				: "Sound event written with an EMPTY Sounds list — pass 'sound' (a .vsnd path) or edit the file to wire one."
+		} );
 	}
 }
 
@@ -2334,7 +3105,6 @@ public class CreatePrefabHandler : IBridgeHandler
 		if ( go == null )
 			return Task.FromResult<object>( new { error = $"GameObject not found: {id}" } );
 
-		var rootPath = Project.Current.GetRootPath();
 
 		// If "path" is given use it directly, otherwise fall back to name+directory
 		string relPath;
@@ -2350,27 +3120,40 @@ public class CreatePrefabHandler : IBridgeHandler
 			relPath = Path.Combine( subdir, fileName );
 		}
 
-		if ( !ClaudeBridge.TryResolveProjectPath( relPath, out var fullPath, out var pathErr ) )
+		// Prefabs must live under Assets/ for GameObject.Clone(path) to resolve them (issue #13).
+		if ( !ClaudeBridge.TryResolveAssetPath( relPath, out var fullPath, out var assetPath, out var projectPath, out var pathErr ) )
 			return Task.FromResult<object>( new { error = pathErr } );
 
 		Directory.CreateDirectory( Path.GetDirectoryName( fullPath ) );
 
-		// Serialize a minimal prefab descriptor referencing the GameObject
-		var prefabJson = JsonSerializer.Serialize( new
+		// FULL engine serialization (v2): the same JSON the editor writes — every component
+		// property, every child, ready for real instantiation. (The pre-v2 handler wrote a
+		// minimal descriptor that dropped component values and children.)
+		try
 		{
-			__version  = 0,
-			RootObject = new
-			{
-				Id         = go.Id.ToString(),
-				Name       = go.Name,
-				Enabled    = go.Enabled,
-				Components = go.Components.GetAll().Select( c => new { Type = c.GetType().Name } ).ToArray()
-			}
-		}, new JsonSerializerOptions { WriteIndented = true } );
+			var node = go.Serialize( new GameObject.SerializeOptions() );
+			var file = new System.Text.Json.Nodes.JsonObject { ["RootObject"] = node };
+			// JsonSerializer.Serialize, NOT node.ToJsonString(options): ToJsonString with fresh
+			// options throws "must specify a TypeInfoResolver" in the editor's serializer context.
+			File.WriteAllText( fullPath, JsonSerializer.Serialize( file, new JsonSerializerOptions { WriteIndented = true } ) );
 
-		File.WriteAllText( fullPath, prefabJson );
-		var relativePath = Path.GetRelativePath( rootPath, fullPath ).Replace( '\\', '/' );
-		return Task.FromResult<object>( new { created = true, path = relativePath, sourceId = id } );
+			int compCount = node["Components"] is System.Text.Json.Nodes.JsonArray ca ? ca.Count : 0;
+			int childCount = node["Children"] is System.Text.Json.Nodes.JsonArray ch ? ch.Count : 0;
+			return Task.FromResult<object>( new
+			{
+				created = true,
+				path = projectPath,
+				assetPath,
+				sourceId = id,
+				components = compCount,
+				children = childCount,
+				note = "Full serialization (components + children). Instantiate copies with instantiate_prefab; inspect with get_prefab_info."
+			} );
+		}
+		catch ( Exception ex )
+		{
+			return Task.FromResult<object>( new { error = $"Prefab serialization failed: {ex.Message}" } );
+		}
 	}
 }
 
@@ -2383,45 +3166,85 @@ public class InstantiatePrefabHandler : IBridgeHandler
 			return Task.FromResult<object>( new { error = "No active scene" } );
 
 		var prefabPath = p.GetProperty( "path" ).GetString();
-		if ( !ClaudeBridge.TryResolveProjectPath( prefabPath, out var fullPath, out var pathErr ) )
-			return Task.FromResult<object>( new { error = pathErr } );
-
-		if ( !File.Exists( fullPath ) )
-			return Task.FromResult<object>( new { error = $"Prefab not found: {prefabPath}" } );
+		// Accept both 'Assets/prefabs/x.prefab' (what list_prefabs returns) and
+		// 'prefabs/x.prefab' (the engine-relative form) — issue #13.
+		if ( !ClaudeBridge.TryResolveExistingProjectFile( prefabPath, out var fullPath, out var pathErr ) )
+			return Task.FromResult<object>( new { error = $"Prefab not found: {prefabPath} ({pathErr})" } );
 
 		try
 		{
-			// Read the prefab to get the name
-			var json      = File.ReadAllText( fullPath );
-			using var doc = JsonDocument.Parse( json );
-			var prefabName = doc.RootElement
-				.TryGetProperty( "RootObject", out var ro ) &&
-				ro.TryGetProperty( "Name", out var nm )
-				? nm.GetString()
-				: Path.GetFileNameWithoutExtension( prefabPath );
+			// Path 1 — engine-blessed: GameObject.Clone(prefabPath) resolves through the
+			// asset system, recreates the full tree, and handles guid remapping. Works for
+			// any REGISTERED .prefab. Try both the given path and the Assets/-stripped form.
+			GameObject go = null;
+			string method = null;
+			// A prefab (re)written moments ago can still be STALE in the asset system — Clone
+			// then returns the PREVIOUS contents (caught live 2026-09-16: create_prefab →
+			// instantiate_prefab over a cached path lost its components). Read it from disk.
+			// Known ceiling: a 10 s write-age heuristic; ask the asset system for its load stamp if
+			// a slow machine ever proves that window too short.
+			bool justWritten = ( DateTime.UtcNow - File.GetLastWriteTimeUtc( fullPath ) ).TotalSeconds < 10;
+			foreach ( var candidate in new[] { prefabPath, StripAssetsPrefix( prefabPath ) }.Distinct() )
+			{
+				if ( justWritten ) break;
+				try { go = GameObject.Clone( candidate ); } catch { /* fall through */ }
+				if ( go != null ) { method = "engine (GameObject.Clone)"; break; }
+			}
 
-			// Create a new GO mirroring the prefab descriptor
-			var go = scene.CreateObject( true );
-			go.Name = prefabName;
+			// Path 2 — fallback for freshly-written prefabs the asset system hasn't
+			// registered yet: deserialize the file directly, remapping EVERY guid
+			// consistently (old→new map) so internal component references stay wired and
+			// repeat instantiations can't collide. The all-zero guid means "none" — kept.
+			if ( go == null )
+			{
+				var text = File.ReadAllText( fullPath );
+				var map = new Dictionary<string, string>();
+				text = System.Text.RegularExpressions.Regex.Replace( text,
+					"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}",
+					m =>
+					{
+						if ( m.Value == "00000000-0000-0000-0000-000000000000" ) return m.Value;
+						if ( !map.TryGetValue( m.Value, out var nv ) ) { nv = Guid.NewGuid().ToString(); map[m.Value] = nv; }
+						return nv;
+					} );
 
+				var rootNode = System.Text.Json.Nodes.JsonNode.Parse( text )?["RootObject"]?.AsObject();
+				if ( rootNode == null )
+					return Task.FromResult<object>( new { error = "Prefab has no RootObject — not a valid .prefab file" } );
+
+				go = scene.CreateObject( true );
+				go.Deserialize( rootNode );
+				method = "deserialize (fresh prefab, guids remapped)";
+			}
+
+			if ( p.TryGetProperty( "name", out var nameEl ) && !string.IsNullOrWhiteSpace( nameEl.GetString() ) )
+				go.Name = nameEl.GetString();
 			if ( p.TryGetProperty( "position", out var pos ) )
 				go.WorldPosition = ClaudeBridge.ParseVector3( pos );
-
 			if ( p.TryGetProperty( "rotation", out var rot ) )
 				go.WorldRotation = ClaudeBridge.ParseRotation( rot );
 
 			return Task.FromResult<object>( new
 			{
 				instantiated = true,
-				prefab       = prefabPath,
-				gameObject   = ClaudeBridge.SerializeGo( go ),
-				note         = "Basic instantiation — full prefab resource loading requires s&box prefab asset pipeline"
+				prefab = prefabPath,
+				method,
+				gameObject = ClaudeBridge.SerializeGo( go ),
+				components = go.Components.GetAll().Select( c => c.GetType().Name ).ToArray(),
+				childCount = go.Children.Count,
+				note = "Full instantiation — components and children recreated. Position/inspect via the returned id."
 			} );
 		}
 		catch ( Exception ex )
 		{
 			return Task.FromResult<object>( new { error = $"Failed to instantiate prefab: {ex.Message}" } );
 		}
+	}
+
+	static string StripAssetsPrefix( string path )
+	{
+		var norm = path.Replace( '\\', '/' );
+		return norm.StartsWith( "Assets/", StringComparison.OrdinalIgnoreCase ) ? norm.Substring( 7 ) : norm;
 	}
 }
 
@@ -2443,22 +3266,73 @@ public class GetPrefabInfoHandler : IBridgeHandler
 	public Task<object> Execute( JsonElement p )
 	{
 		var prefabPath = p.GetProperty( "path" ).GetString();
-		if ( !ClaudeBridge.TryResolveProjectPath( prefabPath, out var fullPath, out var pathErr ) )
-			return Task.FromResult<object>( new { error = pathErr } );
+		// Accept both 'Assets/prefabs/x.prefab' (what list_prefabs returns) and
+		// 'prefabs/x.prefab' (the engine-relative form) — issue #13.
+		if ( !ClaudeBridge.TryResolveExistingProjectFile( prefabPath, out var fullPath, out var pathErr ) )
+			return Task.FromResult<object>( new { error = $"Prefab not found: {prefabPath} ({pathErr})" } );
 
-		if ( !File.Exists( fullPath ) )
-			return Task.FromResult<object>( new { error = $"Prefab not found: {prefabPath}" } );
-
-		var content = File.ReadAllText( fullPath );
-		var info    = new FileInfo( fullPath );
-		return Task.FromResult<object>( new
+		// Structured summary (v2) — the raw JSON is available via read_file; this reports
+		// what an agent needs to decide whether/where to instantiate.
+		try
 		{
-			path     = prefabPath,
-			name     = info.Name,
-			size     = info.Length,
-			modified = info.LastWriteTimeUtc.ToString( "o" ),
-			content
-		} );
+			var info = new FileInfo( fullPath );
+			using var doc = JsonDocument.Parse( File.ReadAllText( fullPath ) );
+			if ( !doc.RootElement.TryGetProperty( "RootObject", out var root ) )
+				return Task.FromResult<object>( new { error = "Prefab has no RootObject — not a valid .prefab file" } );
+
+			var prefabRefs = new HashSet<string>();
+			int totalObjects = 0, maxDepth = 0;
+
+			object Walk( JsonElement el, int depth )
+			{
+				totalObjects++;
+				if ( depth > maxDepth ) maxDepth = depth;
+
+				var comps = new List<string>();
+				if ( el.TryGetProperty( "Components", out var cs ) && cs.ValueKind == JsonValueKind.Array )
+					foreach ( var c in cs.EnumerateArray() )
+					{
+						if ( c.TryGetProperty( "__type", out var t ) )
+							comps.Add( t.GetString()?.Split( '.' ).Last() );
+						// nested { "_type": "gameobject", "prefab": "..." } references
+						foreach ( var prop in c.EnumerateObject() )
+							if ( prop.Value.ValueKind == JsonValueKind.Object &&
+							     prop.Value.TryGetProperty( "prefab", out var pr ) && pr.ValueKind == JsonValueKind.String )
+								prefabRefs.Add( pr.GetString() );
+					}
+
+				var children = new List<object>();
+				if ( el.TryGetProperty( "Children", out var ch ) && ch.ValueKind == JsonValueKind.Array )
+					foreach ( var child in ch.EnumerateArray() )
+						children.Add( Walk( child, depth + 1 ) );
+
+				return new
+				{
+					name = el.TryGetProperty( "Name", out var n ) ? n.GetString() : null,
+					components = comps,
+					children = children.Count > 8 ? children.Take( 8 ).ToList() : children,
+					childrenTruncated = children.Count > 8 ? children.Count - 8 : 0
+				};
+			}
+
+			var tree = Walk( root, 0 );
+			return Task.FromResult<object>( new
+			{
+				path = prefabPath,
+				name = info.Name,
+				size = info.Length,
+				modified = info.LastWriteTimeUtc.ToString( "o" ),
+				totalObjects,
+				maxDepth,
+				referencedPrefabs = prefabRefs.ToArray(),
+				tree,
+				note = "Instantiate with instantiate_prefab (pass this path). Raw JSON via read_file if needed."
+			} );
+		}
+		catch ( JsonException )
+		{
+			return Task.FromResult<object>( new { error = "Prefab file is not valid JSON" } );
+		}
 	}
 }
 
@@ -2589,6 +3463,21 @@ public class RaycastHandler : IBridgeHandler
 		}
 		catch ( Exception ex )
 		{
+			var emsg = ex.Message ?? string.Empty;
+			// "Default Surface not found" (and kin) = the surface registry isn't loaded into
+			// this editor session yet (a known transient after certain state changes). A trace
+			// can't rebuild it in-place, so surface a clear, actionable recovery hint instead of
+			// a cryptic failure. (v1.10.0 auto-handled: detected + a restart recommendation.)
+			if ( emsg.IndexOf( "Default Surface", StringComparison.OrdinalIgnoreCase ) >= 0
+			  || ( emsg.IndexOf( "surface", StringComparison.OrdinalIgnoreCase ) >= 0
+			    && emsg.IndexOf( "not found", StringComparison.OrdinalIgnoreCase ) >= 0 ) )
+			{
+				return Task.FromResult<object>( new {
+					error       = "Scene trace failed: the surface registry isn't loaded (\"Default Surface not found\") — a known transient editor state. Call restart_editor to rebuild it, then retry the trace.",
+					recoverable = true,
+					recovery    = "restart_editor"
+				} );
+			}
 			return Task.FromResult<object>( new { error = $"Raycast failed: {ex.Message}" } );
 		}
 	}
@@ -3129,12 +4018,11 @@ public class AddSyncPropertyHandler : IBridgeHandler
 
 		var content = File.ReadAllText( fullPath );
 
-		// Find the property declaration and add [Sync] above it if not already present
-		var propPattern = $"public ";
-		var propIndex   = content.IndexOf( $"public ", StringComparison.Ordinal );
+		// Build the attribute: optional SyncFlags (e.g. "Interpolate") for smoothly-changing values.
+		var syncFlags = p.TryGetProperty( "syncFlags", out var sf ) ? sf.GetString() : null;
+		var syncAttr  = string.IsNullOrWhiteSpace( syncFlags ) ? "[Sync]" : $"[Sync( SyncFlags.{syncFlags} )]";
 
-		// More targeted: find the specific property
-		var searchStr = $"public.*{propertyName}";
+		// Find the property declaration and add the attribute above it if not already present.
 		var lines     = content.Split( '\n' ).ToList();
 		bool modified = false;
 
@@ -3142,13 +4030,13 @@ public class AddSyncPropertyHandler : IBridgeHandler
 		{
 			if ( lines[i].Contains( propertyName ) && lines[i].Contains( "public" ) && lines[i].Contains( "{" ) )
 			{
-				if ( i > 0 && lines[i - 1].TrimStart().StartsWith( "[Sync]" ) )
+				if ( i > 0 && lines[i - 1].TrimStart().StartsWith( "[Sync" ) )
 				{
 					return Task.FromResult<object>( new { error = $"Property '{propertyName}' already has [Sync]" } );
 				}
 
 				var indent = new string( '\t', lines[i].TakeWhile( c => c == '\t' ).Count() );
-				lines.Insert( i, $"{indent}[Sync]" );
+				lines.Insert( i, $"{indent}{syncAttr}" );
 				modified = true;
 				break;
 			}
@@ -3158,7 +4046,7 @@ public class AddSyncPropertyHandler : IBridgeHandler
 			return Task.FromResult<object>( new { error = $"Property '{propertyName}' not found in file" } );
 
 		File.WriteAllText( fullPath, string.Join( '\n', lines ) );
-		return Task.FromResult<object>( new { added = true, path = filePath, property = propertyName, attribute = "[Sync]" } );
+		return Task.FromResult<object>( new { added = true, path = filePath, property = propertyName, attribute = syncAttr } );
 	}
 }
 
@@ -3188,11 +4076,12 @@ public class AddRpcMethodHandler : IBridgeHandler
 			_        => "[Rpc.Broadcast]"
 		};
 
-		var methodCode = $"\n\t{rpcAttr}\n\tpublic void {methodName}()\n\t{{\n\t\t// TODO: implement RPC\n\t}}\n";
+		var methodParams = p.TryGetProperty( "methodParams", out var mp ) ? ( mp.GetString() ?? "" ) : "";
+		var methodCode = $"\n\t{rpcAttr}\n\tpublic void {methodName}( {methodParams} )\n\t{{\n\t\t// TODO: implement RPC\n\t}}\n";
 		content = content.Insert( lastBrace, methodCode );
 		File.WriteAllText( fullPath, content );
 
-		return Task.FromResult<object>( new { added = true, path = filePath, method = methodName, attribute = rpcAttr } );
+		return Task.FromResult<object>( new { added = true, path = filePath, method = methodName, attribute = rpcAttr, parameters = methodParams } );
 	}
 }
 
@@ -3202,6 +4091,8 @@ public class CreateNetworkedPlayerHandler : IBridgeHandler
 	{
 		var name      = p.TryGetProperty( "name",      out var n ) ? n.GetString() : "NetworkedPlayer";
 		var directory = p.TryGetProperty( "directory", out var d ) ? d.GetString() : "Code";
+		float moveSpeed = p.TryGetProperty( "moveSpeed", out var msEl ) && msEl.TryGetSingle( out var msv ) ? msv : 200f;
+		string moveSpeedStr = moveSpeed.ToString( System.Globalization.CultureInfo.InvariantCulture ) + "f";
 
 		var fileName = name.EndsWith( ".cs" ) ? name : $"{name}.cs";
 		if ( !ClaudeBridge.TryResolveProjectPath( Path.Combine( directory, fileName ), out var fullPath, out var pathErr ) )
@@ -3220,7 +4111,7 @@ public sealed class {className} : Component
 	[Sync] public string PlayerName {{ get; set; }}
 	[Sync] public int    Health     {{ get; set; }} = 100;
 
-	[Property] public float MoveSpeed {{ get; set; }} = 200f;
+	[Property] public float MoveSpeed {{ get; set; }} = {moveSpeedStr};
 
 	private CharacterController _controller;
 
@@ -3688,10 +4579,18 @@ public class SetMaterialPropertyHandler : IBridgeHandler
 
 		try
 		{
-			// Ensure we have a mutable material override
+			// Ensure we have a mutable material override — auto-create one from the default
+			// shader if none is assigned, so callers don't need a separate assign_material step.
 			var mat = renderer.MaterialOverride;
+			bool autoCreatedMaterial = false;
 			if ( mat == null )
-				return Task.FromResult<object>( new { error = "No MaterialOverride set — assign a material first via assign_material" } );
+			{
+				mat = Material.Create( "auto_override", "shaders/complex.shader", true );
+				if ( mat == null )
+					return Task.FromResult<object>( new { error = "No MaterialOverride and failed to create a default material" } );
+				renderer.MaterialOverride = mat;
+				autoCreatedMaterial = true;
+			}
 
 			// Apply the property based on the JSON value kind
 			switch ( value.ValueKind )
@@ -3726,7 +4625,7 @@ public class SetMaterialPropertyHandler : IBridgeHandler
 					break;
 			}
 
-			return Task.FromResult<object>( new { set = true, id, property = propertyName } );
+			return Task.FromResult<object>( new { set = true, id, property = propertyName, autoCreatedMaterial } );
 		}
 		catch ( Exception ex )
 		{
@@ -3951,6 +4850,665 @@ public class GetNetworkStatusHandler : IBridgeHandler
 	}
 }
 
+// ═══════════════════════════════════════════════════════════════════
+// Batch 37 — Inspection & validation (mined from 27 shipped s&box games)
+// The 3 self-contained handlers (networking_lint / scene_validate / save_inspect)
+// are solid; inspect_networked_object / services_query / simulate_input touch
+// drift-prone engine API — verify members via describe_type before relying on them.
+// ═══════════════════════════════════════════════════════════════════
+
+/// <summary>Per-object networking contract: Network.* state + each component's [Sync] fields and current values.</summary>
+public class InspectNetworkedObjectHandler : IBridgeHandler
+{
+	public Task<object> Execute( JsonElement p )
+	{
+		var scene = Game.IsPlaying ? Game.ActiveScene : SceneEditorSession.Active?.Scene;
+		if ( scene == null )
+			return Task.FromResult<object>( new { error = "No active scene" } );
+		var id = p.TryGetProperty( "id", out var idEl ) ? idEl.GetString() : null;
+		if ( string.IsNullOrEmpty( id ) )
+			return Task.FromResult<object>( new { error = "id is required" } );
+		var go = ClaudeBridge.ResolveGameObject( scene, id );
+		if ( go == null )
+			return Task.FromResult<object>( new { error = $"GameObject not found: {id}" } );
+		bool allProps = p.TryGetProperty( "allProps", out var ap ) && ap.ValueKind == JsonValueKind.True;
+
+		object net;
+		try
+		{
+			var n = go.Network;
+			net = new
+			{
+				active        = n.Active,
+				isProxy       = n.IsProxy,
+				isOwner       = n.IsOwner,
+				isCreator     = n.IsCreator,
+				ownerId       = n.OwnerId.ToString(),
+				ownerSteamId  = n.Owner?.SteamId.ToString(),
+				ownerTransfer = n.OwnerTransfer.ToString(),
+				orphaned      = n.NetworkOrphaned.ToString(),
+				flags         = n.Flags.ToString()
+			};
+		}
+		catch ( Exception ex ) { net = new { note = $"network state unavailable: {ex.Message}" }; }
+
+		var components = new List<object>();
+		foreach ( var c in go.Components.GetAll() )
+		{
+			var td = Game.TypeLibrary.GetType( c.GetType() );
+			if ( td == null ) continue;
+			var fields = new List<object>();
+			foreach ( var prop in td.Properties )
+			{
+				bool isSync = false; string syncFlags = null;
+				try
+				{
+					var attr = prop.GetCustomAttribute<Sandbox.SyncAttribute>();
+					if ( attr != null ) { isSync = true; try { syncFlags = attr.Flags.ToString(); } catch { } }
+				}
+				catch { }
+				if ( !isSync && !allProps ) continue;
+				object val; try { val = prop.GetValue( c )?.ToString(); } catch { val = "<error>"; }
+				fields.Add( new { name = prop.Name, type = prop.PropertyType?.Name, isSync, syncFlags, value = val } );
+			}
+			if ( fields.Count > 0 )
+				components.Add( new { component = c.GetType().Name, fields } );
+		}
+		return Task.FromResult<object>( new { id = go.Id.ToString(), name = go.Name, network = net, components } );
+	}
+}
+
+/// <summary>Static scan of the project's C# for the highest-frequency networking/authority bugs.</summary>
+public class NetworkingLintHandler : IBridgeHandler
+{
+	public Task<object> Execute( JsonElement p )
+	{
+		var root = Project.Current?.GetRootPath();
+		if ( string.IsNullOrEmpty( root ) )
+			return Task.FromResult<object>( new { error = "No current project" } );
+		var sub = p.TryGetProperty( "path", out var sp ) ? sp.GetString() : null;
+		var scanDir = string.IsNullOrEmpty( sub ) ? root : Path.Combine( root, sub );
+		if ( !Directory.Exists( scanDir ) )
+			return Task.FromResult<object>( new { error = $"Path not found: {sub}" } );
+
+		var findings = new List<object>();
+		var files = Directory.GetFiles( scanDir, "*.cs", SearchOption.AllDirectories )
+			.Where( f => f.IndexOf( "\\obj\\", StringComparison.OrdinalIgnoreCase ) < 0
+					  && f.IndexOf( "/obj/", StringComparison.OrdinalIgnoreCase ) < 0
+					  && f.IndexOf( "Libraries", StringComparison.OrdinalIgnoreCase ) < 0 )
+			.ToList();
+
+		var rxAuthField  = new System.Text.RegularExpressions.Regex( @"\[Sync\]\s*public", System.Text.RegularExpressions.RegexOptions.IgnoreCase );
+		var rxAuthName   = new System.Text.RegularExpressions.Regex( @"\b(money|cash|coins?|balance|wallet|funds|health|score|prestige|gems?|tokens?)\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase );
+		var rxCollection = new System.Text.RegularExpressions.Regex( @"\[Sync[^\]]*\]\s*public\s+(List\s*<|Dictionary\s*<)" );
+		var rxNonRepl    = new System.Text.RegularExpressions.Regex( @"\[Sync[^\]]*\]\s*public\s+(Connection|GameObject)\b" );
+
+		foreach ( var file in files )
+		{
+			string[] lines; try { lines = File.ReadAllLines( file ); } catch { continue; }
+			var rel = Path.GetRelativePath( root, file ).Replace( '\\', '/' );
+			for ( int i = 0; i < lines.Length; i++ )
+			{
+				var line = lines[i];
+				if ( rxAuthField.IsMatch( line ) && rxAuthName.IsMatch( line ) )
+					findings.Add( new { file = rel, line = i + 1, rule = "sync-authoritative-field", fix = "Cheat-sensitive field on plain [Sync] — clients can author it. Use [Sync(SyncFlags.FromHost)].", code = line.Trim() } );
+				if ( rxCollection.IsMatch( line ) )
+					findings.Add( new { file = rel, line = i + 1, rule = "sync-collection", fix = "[Sync] List/Dictionary doesn't replicate granularly. Use NetList<>/NetDictionary<>.", code = line.Trim() } );
+				if ( rxNonRepl.IsMatch( line ) )
+					findings.Add( new { file = rel, line = i + 1, rule = "sync-nonreplicable", fix = "Connection/GameObject can't be [Sync]'d (local handle). Sync a Guid and resolve it.", code = line.Trim() } );
+			}
+			var text = string.Join( "\n", lines );
+			foreach ( System.Text.RegularExpressions.Match m in System.Text.RegularExpressions.Regex.Matches( text, @"\[Rpc\.Host\]" ) )
+			{
+				var seg = text.Substring( m.Index, Math.Min( 700, text.Length - m.Index ) );
+				if ( !seg.Contains( "Rpc.Caller" ) && !seg.Contains( "HasAccess" ) && !seg.Contains( "IsHost" ) )
+				{
+					int ln = 1; for ( int k = 0; k < m.Index; k++ ) if ( text[k] == '\n' ) ln++;
+					findings.Add( new { file = rel, line = ln, rule = "rpc-host-unchecked", fix = "Re-validate Rpc.Caller / ownership and re-clamp inside the [Rpc.Host] body — forged args bypass NetFlags.", code = "[Rpc.Host]" } );
+				}
+			}
+		}
+		return Task.FromResult<object>( new { scannedFiles = files.Count, findingCount = findings.Count, findings = findings.Take( 200 ).ToList() } );
+	}
+}
+
+/// <summary>Static scan of project C# for s&box sandbox whitelist violations — detects banned APIs before they fail to compile.</summary>
+public class SandboxLintHandler : IBridgeHandler
+{
+	public Task<object> Execute( JsonElement p )
+	{
+		var root = Project.Current?.GetRootPath();
+		if ( string.IsNullOrEmpty( root ) )
+			return Task.FromResult<object>( new { error = "No current project" } );
+
+		var dirParam = p.TryGetProperty( "directory", out var dp ) && !string.IsNullOrWhiteSpace( dp.GetString() ) ? dp.GetString() : "Code";
+		string scanDir;
+		if ( !ClaudeBridge.TryResolveProjectPath( dirParam, out scanDir, out var pathErr ) )
+			return Task.FromResult<object>( new { error = pathErr } );
+
+		if ( !Directory.Exists( scanDir ) )
+			return Task.FromResult<object>( new { error = $"Directory not found: {dirParam}" } );
+
+		var findings = new List<object>();
+		var files = Directory.GetFiles( scanDir, "*.cs", SearchOption.AllDirectories )
+			.Where( f => f.IndexOf( "\\obj\\",  StringComparison.OrdinalIgnoreCase ) < 0
+					  && f.IndexOf( "/obj/",    StringComparison.OrdinalIgnoreCase ) < 0
+					  && f.IndexOf( "\\bin\\",  StringComparison.OrdinalIgnoreCase ) < 0
+					  && f.IndexOf( "/bin/",    StringComparison.OrdinalIgnoreCase ) < 0
+					  && f.IndexOf( "Libraries", StringComparison.OrdinalIgnoreCase ) < 0 )
+			.ToList();
+
+		// Detection table — each entry: (regex, advice)
+		// These patterns match common sandbox violations. All regexes are case-sensitive
+		// unless the real API is case-sensitive (it is in C#).
+		// NOTE (verified live 2026-06-09): System.Math and System.MathF now COMPILE in
+		// game code on the current SDK — the old "use MathX" rules were removed as stale.
+		// Array.Clone() is still rejected ("System.Array.Clone() is not allowed when
+		// whitelist is enabled" — confirmed via a live compile). GameObject.Clone() is a
+		// legitimate s&box API, so the .Clone() rule is advisory, not a hard error.
+		var rules = new (System.Text.RegularExpressions.Regex Rx, string Advice)[]
+		{
+			(
+				new System.Text.RegularExpressions.Regex( @"\.Clone\(\)" ),
+				"If this is an ARRAY .Clone() it will not compile (System.Array.Clone() is whitelist-blocked) — use .ToArray(). GameObject.Clone() and other s&box Clone APIs are fine; ignore this finding for those."
+			),
+			(
+				new System.Text.RegularExpressions.Regex( @"System\.Net\b" ),
+				"System.Net is blocked in the s&box sandbox — use Sandbox.Http for outbound HTTP requests"
+			),
+			(
+				new System.Text.RegularExpressions.Regex( @"\bHttpListener\b|\bTcpListener\b|\bTcpClient\b" ),
+				"Raw sockets (HttpListener/TcpListener/TcpClient) are blocked in the sandbox — use Sandbox.Http for outbound requests"
+			),
+			(
+				new System.Text.RegularExpressions.Regex( @"System\.IO\.File\b|\bFile\.ReadAllText\b|\bFile\.WriteAllText\b" ),
+				"System.IO.File is blocked in s&box game code — use FileSystem.Data (or FileSystem.Mounted) instead"
+			),
+			(
+				new System.Text.RegularExpressions.Regex( @"\bSystem\.Threading\.Thread\b|new Thread\(" ),
+				"Raw System.Threading.Thread is blocked in the sandbox — use async/Task or GameTask for async work"
+			),
+		};
+
+		foreach ( var file in files )
+		{
+			string[] lines; try { lines = File.ReadAllLines( file ); } catch { continue; }
+			var rel = Path.GetRelativePath( root, file ).Replace( '\\', '/' );
+			for ( int i = 0; i < lines.Length; i++ )
+			{
+				var line = lines[i];
+				foreach ( var (rx, advice) in rules )
+				{
+					var m = rx.Match( line );
+					if ( m.Success )
+						findings.Add( new { file = rel, line = i + 1, match = m.Value, advice } );
+				}
+			}
+		}
+
+		return Task.FromResult<object>( new { scanned = files.Count, findings, clean = findings.Count == 0 } );
+	}
+}
+
+/// <summary>
+/// Static scan of .razor and .razor.scss files for common Razor/stylesheet pitfalls:
+/// switch expressions in @code (crash the transpiler), non-ASCII in @code
+/// (crashes the transpiler), PanelComponent without BuildHash (panel never re-renders),
+/// and root type-selector CSS rules (silently skipped by the stylesheet engine).
+/// Returns { scanned, findings:[{file,line,match,advice}], clean } like sandbox_lint.
+/// </summary>
+public class RazorLintHandler : IBridgeHandler
+{
+	public Task<object> Execute( JsonElement p )
+	{
+		var root = Project.Current?.GetRootPath();
+		if ( string.IsNullOrEmpty( root ) )
+			return Task.FromResult<object>( new { error = "No current project" } );
+
+		var dirParam = p.TryGetProperty( "directory", out var dp ) && !string.IsNullOrWhiteSpace( dp.GetString() ) ? dp.GetString() : "Code";
+		string scanDir;
+		if ( !ClaudeBridge.TryResolveProjectPath( dirParam, out scanDir, out var pathErr ) )
+			return Task.FromResult<object>( new { error = pathErr } );
+
+		if ( !Directory.Exists( scanDir ) )
+			return Task.FromResult<object>( new { error = $"Directory not found: {dirParam}" } );
+
+		var findings = new List<object>();
+
+		// Collect .razor and .razor.scss files, skip obj/bin/Libraries (same as sandbox_lint).
+		static bool IsSkipped( string f ) =>
+			f.IndexOf( "\\obj\\",     StringComparison.OrdinalIgnoreCase ) >= 0 ||
+			f.IndexOf( "/obj/",       StringComparison.OrdinalIgnoreCase ) >= 0 ||
+			f.IndexOf( "\\bin\\",     StringComparison.OrdinalIgnoreCase ) >= 0 ||
+			f.IndexOf( "/bin/",       StringComparison.OrdinalIgnoreCase ) >= 0 ||
+			f.IndexOf( "Libraries",   StringComparison.OrdinalIgnoreCase ) >= 0;
+
+		var razorFiles = Directory.GetFiles( scanDir, "*.razor", SearchOption.AllDirectories )
+			.Where( f => !IsSkipped( f ) ).ToList();
+		var scssFiles  = Directory.GetFiles( scanDir, "*.razor.scss", SearchOption.AllDirectories )
+			.Where( f => !IsSkipped( f ) ).ToList();
+
+		// Regex tools (all ASCII patterns, constructed once).
+		var rxSwitchExpr     = new System.Text.RegularExpressions.Regex( @"[\w\)\]]\s+switch\s*\{" );
+		var rxRootTypeSelector = new System.Text.RegularExpressions.Regex( @"^[A-Z][A-Za-z0-9_]*\s*\{", System.Text.RegularExpressions.RegexOptions.Multiline );
+
+		foreach ( var file in razorFiles )
+		{
+			string text; try { text = File.ReadAllText( file ); } catch { continue; }
+			string[] lines = text.Split( '\n' );
+			var rel = Path.GetRelativePath( root, file ).Replace( '\\', '/' );
+
+			// Find @code { ... } block ranges using brace matching.
+			var codeRanges = FindCodeBlockLines( lines );
+
+			for ( int i = 0; i < lines.Length; i++ )
+			{
+				var line = lines[i];
+				bool inCode = codeRanges.Any( r => i >= r.Start && i <= r.End );
+
+				if ( inCode )
+				{
+					// Rule 1: switch expressions in @code.
+					var m1 = rxSwitchExpr.Match( line );
+					if ( m1.Success )
+						findings.Add( new { file = rel, line = i + 1, match = m1.Value,
+							advice = "switch EXPRESSIONS in @code can crash the Razor transpiler with no useful error - use if/else" } );
+
+					// Rule 2: non-ASCII characters in @code.
+					for ( int c = 0; c < line.Length; c++ )
+					{
+						if ( line[c] > '\x7F' )
+						{
+							findings.Add( new { file = rel, line = i + 1, match = line[c].ToString(),
+								advice = "non-ASCII/emoji in @code can crash the Razor transpiler - move it to markup or data" } );
+							break; // one finding per line is enough
+						}
+					}
+				}
+			}
+
+			// Rule 3 (whole file): PanelComponent without BuildHash.
+			if ( text.Contains( "inherits PanelComponent" ) && !text.Contains( "BuildHash" ) )
+				findings.Add( new { file = rel, line = 1, match = "inherits PanelComponent",
+					advice = "PanelComponent without BuildHash override - panel may not re-render when state changes (and remember it renders nothing without a ScreenPanel/WorldPanel host)" } );
+		}
+
+		// .razor.scss rules.
+		foreach ( var file in scssFiles )
+		{
+			string text; try { text = File.ReadAllText( file ); } catch { continue; }
+			string[] lines = text.Split( '\n' );
+			var rel = Path.GetRelativePath( root, file ).Replace( '\\', '/' );
+
+			for ( int i = 0; i < lines.Length; i++ )
+			{
+				var line = lines[i];
+				// Rule 4: root (column-0) type selector starting with uppercase.
+				// The line must start at column 0 (no leading whitespace).
+				if ( line.Length > 0 && line[0] != ' ' && line[0] != '\t' )
+				{
+					var m = rxRootTypeSelector.Match( line );
+					if ( m.Success && m.Index == 0 )
+						findings.Add( new { file = rel, line = i + 1, match = m.Value.TrimEnd( '{' ).Trim(),
+							advice = "root type-selector rules are silently skipped by the stylesheet engine - use a class selector (.my-panel)" } );
+				}
+			}
+		}
+
+		int scanned = razorFiles.Count + scssFiles.Count;
+		return Task.FromResult<object>( new { scanned, findings, clean = findings.Count == 0 } );
+	}
+
+	// Brace-match the @code { ... } blocks. Returns a list of (Start, End) line ranges (inclusive).
+	static List<(int Start, int End)> FindCodeBlockLines( string[] lines )
+	{
+		var ranges = new List<(int, int)>();
+		int depth  = 0;
+		int start  = -1;
+		bool inCode = false;
+
+		for ( int i = 0; i < lines.Length; i++ )
+		{
+			var line = lines[i];
+			if ( !inCode )
+			{
+				// Look for @code on this line (may be followed by { on the same line).
+				int atCode = line.IndexOf( "@code", StringComparison.Ordinal );
+				if ( atCode >= 0 )
+				{
+					inCode = true;
+					start  = i;
+					depth  = 0;
+					// Count braces on the same line after @code.
+					for ( int c = atCode + 5; c < line.Length; c++ )
+					{
+						if ( line[c] == '{' ) depth++;
+						else if ( line[c] == '}' ) depth--;
+					}
+					if ( depth <= 0 && start >= 0 ) { ranges.Add( (start, i) ); inCode = false; start = -1; }
+				}
+			}
+			else
+			{
+				foreach ( char ch in line )
+				{
+					if ( ch == '{' ) depth++;
+					else if ( ch == '}' ) { depth--; if ( depth <= 0 ) break; }
+				}
+				if ( depth <= 0 ) { ranges.Add( (start, i) ); inCode = false; start = -1; depth = 0; }
+			}
+		}
+		return ranges;
+	}
+}
+
+/// <summary>Validate the active scene for common setup footguns (no camera, stray root rigidbodies, trigger-vs-trace).</summary>
+
+// ═════════════════════════════════════════════════════════════════════
+//  Batch 34 — PLAY-MODE EYES (v1.7.0)
+//  capture_view (and its historical screenshot_from alias) renders a
+//  CameraComponent's view via RenderToBitmap + Bitmap.ToPng. Unlike
+//  take_screenshot's EditorScene path, this renders the ACTIVE scene — so
+//  during PLAY it captures the RUNNING game (incl. HUD
+//  when renderUI=true). No pose  -> the live main camera (player POV).
+//  position/id -> a temp camera (created + destroyed in one frame, never
+//  disturbs the game's own camera). Saves a uniquely-named PNG to TEMP and
+//  returns the absolute path (no 1-second filename collisions).
+// ═════════════════════════════════════════════════════════════════════
+public class CaptureViewHandler : IBridgeHandler
+{
+	public Task<object> Execute( JsonElement p )
+	{
+		bool playing = Game.IsPlaying;
+		var scene = playing ? Game.ActiveScene : SceneEditorSession.Active?.Scene;
+		if ( scene == null ) return Task.FromResult<object>( new { error = "No active scene" } );
+
+		int w = p.TryGetProperty( "width", out var wEl ) ? wEl.GetInt32() : 1280;
+		int h = p.TryGetProperty( "height", out var hEl ) ? hEl.GetInt32() : 720;
+		if ( w < 16 ) w = 16; if ( w > 3840 ) w = 3840;
+		if ( h < 16 ) h = 16; if ( h > 2160 ) h = 2160;
+		bool renderUI = !( p.TryGetProperty( "renderUI", out var uiEl ) && uiEl.ValueKind == JsonValueKind.False );
+
+		GameObject tempCam = null;
+		try
+		{
+			CameraComponent cam;
+			string framed;
+			bool hasId = p.TryGetProperty( "id", out var idEl )
+				&& idEl.ValueKind != JsonValueKind.Null
+				&& idEl.ValueKind != JsonValueKind.Undefined;
+			bool hasPos = p.TryGetProperty( "position", out var posEl )
+				&& posEl.ValueKind != JsonValueKind.Null
+				&& posEl.ValueKind != JsonValueKind.Undefined;
+			if ( hasId && hasPos )
+				return Task.FromResult<object>( new { error = "Pass id OR position, not both." } );
+
+			if ( hasId || hasPos )
+			{
+				Vector3 camPos;
+				Rotation camRot;
+				float? farPlane = null;
+				if ( hasId )
+				{
+					if ( idEl.ValueKind != JsonValueKind.String
+						|| !Guid.TryParse( idEl.GetString(), out _ ) )
+						return Task.FromResult<object>( new { error = "id must be a GameObject GUID" } );
+					var t = ClaudeBridge.ResolveGameObject( scene, idEl.GetString() );
+					if ( t == null ) return Task.FromResult<object>( new { error = $"GameObject not found: {idEl.GetString()}" } );
+					var box = t.GetBounds();
+					var c = box.Center;
+					if ( !BoundsInspection.IsFinite( c ) || !BoundsInspection.IsFinite( box.Size ) )
+						return Task.FromResult<object>( new { error = $"GameObject has non-finite bounds: {idEl.GetString()}" } );
+					float sz = box.Size.Length; if ( sz < 1f ) sz = 128f;
+					float dist = sz * 1.4f; if ( dist < 150f ) dist = 150f;
+					camPos = c + new Vector3( -1f, -0.6f, 0.7f ).Normal * dist;
+					camRot = CameraCaptureService.LookAtRotation( camPos, c );
+					farPlane = CameraCaptureService.FramingFarPlane( dist, sz * 0.5f );
+					framed = t.Name;
+				}
+				else
+				{
+					camPos = CameraCaptureService.ParseVector3Element( posEl, "position" );
+					bool hasLookAt = p.TryGetProperty( "lookAt", out var laEl )
+						&& laEl.ValueKind != JsonValueKind.Null
+						&& laEl.ValueKind != JsonValueKind.Undefined;
+					bool hasRotation = p.TryGetProperty( "rotation", out var rotEl )
+						&& rotEl.ValueKind != JsonValueKind.Null
+						&& rotEl.ValueKind != JsonValueKind.Undefined;
+					if ( hasLookAt && hasRotation )
+						return Task.FromResult<object>( new { error = "Pass lookAt OR rotation, not both." } );
+					if ( hasLookAt )
+					{
+						var lookAt = CameraCaptureService.ParseVector3Element( laEl, "lookAt" );
+						camRot = CameraCaptureService.LookAtRotation( camPos, lookAt );
+						farPlane = CameraCaptureService.FramingFarPlane(
+							Vector3.DistanceBetween( camPos, lookAt ),
+							0f );
+					}
+					else if ( hasRotation )
+						camRot = CharacterHelpers.ParseRotation( rotEl );
+					else camRot = Rotation.Identity;
+					framed = $"({camPos.x:0.#},{camPos.y:0.#},{camPos.z:0.#})";
+				}
+				tempCam = scene.CreateObject( false );
+				tempCam.Name = "__bridge_capture_cam";
+				tempCam.WorldPosition = camPos;
+				tempCam.WorldRotation = camRot;
+				cam = tempCam.AddComponent<CameraComponent>();
+				cam.IsMainCamera = false;
+				cam.Priority = -100;
+				if ( p.TryGetProperty( "fov", out var fovEl ) )
+					cam.FieldOfView = CameraCaptureService.ClampFov( fovEl.GetSingle() );
+				if ( farPlane.HasValue ) cam.ZFar = farPlane.Value;
+				tempCam.Enabled = true;
+			}
+			else
+			{
+				cam = VisualHelpers.FindMainCamera( scene );
+				if ( cam == null ) return Task.FromResult<object>( new { error = "No main camera in the scene. Pass position {x,y,z} or id to capture from a temporary camera." } );
+				framed = playing ? "live main camera (player view)" : "main camera";
+			}
+
+			using var bmp = new Bitmap( w, h );
+			cam.RenderToBitmap( bmp, renderUI );
+			byte[] png = bmp.ToPng();
+			string path = System.IO.Path.Combine( System.IO.Path.GetTempPath(), $"bridge_capture_{System.Guid.NewGuid():N}.png" );
+			System.IO.File.WriteAllBytes( path, png );
+
+			return Task.FromResult<object>( new
+			{
+				captured = true,
+				playing,
+				framed,
+				width = w,
+				height = h,
+				renderUI,
+				path,
+				note = playing
+					? "Captured the RUNNING game. Read the PNG at 'path'."
+					: "Captured the edit scene from a camera. Read the PNG at 'path'."
+			} );
+		}
+		catch ( Exception ex )
+		{
+			return Task.FromResult<object>( new { error = $"capture_view failed: {ex.Message}" } );
+		}
+		finally
+		{
+			tempCam?.Destroy();
+		}
+	}
+}
+
+public class SceneValidateHandler : IBridgeHandler
+{
+	public Task<object> Execute( JsonElement p )
+	{
+		var scene = Game.IsPlaying ? Game.ActiveScene : SceneEditorSession.Active?.Scene;
+		if ( scene == null )
+			return Task.FromResult<object>( new { error = "No active scene" } );
+		var issues = new List<object>();
+		var all = scene.GetAllObjects( true ).ToList();
+
+		try
+		{
+			if ( scene.GetAllComponents<CameraComponent>().FirstOrDefault() == null )
+				issues.Add( new { severity = "high", issue = "No CameraComponent in the scene — nothing renders in play unless a controller spawns one.", fix = "Add a GameObject with a CameraComponent, or a PlayerController that creates one." } );
+		}
+		catch { }
+		try
+		{
+			var rbRoots = all.Where( o => o.Parent == scene && o.Components.Get<Rigidbody>() != null ).ToList();
+			if ( rbRoots.Count > 1 )
+				issues.Add( new { severity = "medium", issue = $"{rbRoots.Count} Rigidbodies at the scene root.", fix = "Give each dynamic body its own GameObject; a child Rigidbody also breaks collider binding to the root." } );
+		}
+		catch { }
+		try
+		{
+			int triggers = scene.GetAllComponents<Collider>().Count( c => { try { return c.IsTrigger; } catch { return false; } } );
+			if ( triggers > 0 )
+				issues.Add( new { severity = "info", issue = $"{triggers} IsTrigger collider(s) — Scene.Trace ignores triggers by default.", fix = "Triggers fire via ITriggerListener, not traces; if a trace must hit them, configure tags/UseHitboxes." } );
+		}
+		catch { }
+
+		return Task.FromResult<object>( new { objectCount = all.Count, issueCount = issues.Count, issues } );
+	}
+}
+
+/// <summary>Inspect FileSystem.Data save files: list / read / diff.</summary>
+public class SaveInspectHandler : IBridgeHandler
+{
+	public Task<object> Execute( JsonElement p )
+	{
+		var action = p.TryGetProperty( "action", out var a ) ? a.GetString() : "list";
+		var path   = p.TryGetProperty( "path", out var pp ) ? ( pp.GetString() ?? "" ) : "";
+		try
+		{
+			var fs = Sandbox.FileSystem.Data;
+			if ( action == "list" )
+			{
+				var dir = path;
+				var dirs  = fs.FindDirectory( dir, "*", false ).ToList();
+				var files = fs.FindFile( dir, "*", false ).Select( f =>
+				{
+					var full = string.IsNullOrEmpty( dir ) ? f : ( dir.TrimEnd( '/' ) + "/" + f );
+					long size = 0; try { size = fs.FileSize( full ); } catch { }
+					return new { name = f, path = full, size };
+				} ).ToList();
+				return Task.FromResult<object>( new { path = dir, directories = dirs, files } );
+			}
+			if ( action == "read" )
+			{
+				if ( !fs.FileExists( path ) )
+					return Task.FromResult<object>( new { error = $"Save file not found: {path}" } );
+				var json = fs.ReadAllText( path );
+				return Task.FromResult<object>( new { path, length = json.Length, content = json.Length > 60000 ? json.Substring( 0, 60000 ) + "\n…[truncated]" : json } );
+			}
+			if ( action == "diff" )
+			{
+				var pathB = p.TryGetProperty( "pathB", out var pb ) ? pb.GetString() : null;
+				if ( string.IsNullOrEmpty( pathB ) || !fs.FileExists( path ) || !fs.FileExists( pathB ) )
+					return Task.FromResult<object>( new { error = "Both 'path' and 'pathB' must be existing save files for diff" } );
+				var diffs = new List<object>();
+				try
+				{
+					using var da = System.Text.Json.JsonDocument.Parse( fs.ReadAllText( path ) );
+					using var db = System.Text.Json.JsonDocument.Parse( fs.ReadAllText( pathB ) );
+					DiffJson( "", da.RootElement, db.RootElement, diffs );
+				}
+				catch ( Exception ex ) { return Task.FromResult<object>( new { error = $"diff parse failed: {ex.Message}" } ); }
+				return Task.FromResult<object>( new { a = path, b = pathB, diffCount = diffs.Count, diffs = diffs.Take( 200 ).ToList() } );
+			}
+			return Task.FromResult<object>( new { error = $"Unknown action: {action}" } );
+		}
+		catch ( Exception ex ) { return Task.FromResult<object>( new { error = $"save_inspect failed: {ex.Message}" } ); }
+	}
+
+	static void DiffJson( string prefix, JsonElement a, JsonElement b, List<object> outp )
+	{
+		if ( a.ValueKind == JsonValueKind.Object && b.ValueKind == JsonValueKind.Object )
+		{
+			var keys = new HashSet<string>();
+			foreach ( var pr in a.EnumerateObject() ) keys.Add( pr.Name );
+			foreach ( var pr in b.EnumerateObject() ) keys.Add( pr.Name );
+			foreach ( var k in keys )
+			{
+				bool ha = a.TryGetProperty( k, out var av );
+				bool hb = b.TryGetProperty( k, out var bv );
+				var key = string.IsNullOrEmpty( prefix ) ? k : prefix + "." + k;
+				if ( !ha ) outp.Add( new { key, change = "added", value = bv.ToString() } );
+				else if ( !hb ) outp.Add( new { key, change = "removed", value = av.ToString() } );
+				else DiffJson( key, av, bv, outp );
+			}
+		}
+		else if ( a.ToString() != b.ToString() )
+		{
+			outp.Add( new { key = prefix, change = "changed", a = a.ToString(), b = b.ToString() } );
+		}
+	}
+}
+
+/// <summary>Read Sandbox.Services stats / leaderboards. NOTE: verify the Services API via describe_type before trusting.</summary>
+public class ServicesQueryHandler : IBridgeHandler
+{
+	public async Task<object> Execute( JsonElement p )
+	{
+		var action = p.TryGetProperty( "action", out var a ) ? a.GetString() : "stats";
+		var name   = p.TryGetProperty( "name", out var nm ) ? nm.GetString() : null;
+		int limit  = p.TryGetProperty( "limit", out var l ) ? l.GetInt32() : 10;
+		try
+		{
+			if ( action == "leaderboard" )
+			{
+				if ( string.IsNullOrEmpty( name ) )
+					return new { error = "leaderboard 'name' is required" };
+				var board = Sandbox.Services.Leaderboards.Get( name );
+				board.MaxEntries = limit;
+				await board.Refresh( default );
+				return new { board = name, displayName = board.DisplayName, totalEntries = board.TotalEntries, count = board.Entries?.Length ?? 0, entries = board.Entries?.Take( limit ).ToArray() };
+			}
+			// stats — needs the package ident; build it from the project config
+			var cfg = Project.Current?.Config;
+			var ident = cfg == null ? "" : ( string.IsNullOrEmpty( cfg.Org ) ? cfg.Ident : $"{cfg.Org}.{cfg.Ident}" );
+			var ps = Sandbox.Services.Stats.GetLocalPlayerStats( ident );
+			await ps.Refresh();
+			if ( !string.IsNullOrEmpty( name ) )
+			{
+				var s = ps.Get( name );
+				return new { ident, stat = name, value = s.Value, sum = s.Sum, min = s.Min, max = s.Max, lastValue = s.LastValue, valueString = s.ValueString };
+			}
+			return new { ident, note = "Pass 'name' to read a stat (Value/Sum/Min/Max/LastValue). For a board, action='leaderboard'." };
+		}
+		catch ( Exception ex ) { return new { error = $"services_query failed: {ex.Message}" }; }
+	}
+}
+
+/// <summary>Synthesize player input during play. NOTE: input-injection API must be verified live via describe_type "Sandbox.Input".</summary>
+public class SimulateInputHandler : IBridgeHandler
+{
+	public Task<object> Execute( JsonElement p )
+	{
+		if ( !Game.IsPlaying )
+			return Task.FromResult<object>( new { error = "simulate_input requires play mode" } );
+		var action = p.TryGetProperty( "action", out var a ) ? a.GetString() : null;
+		var state  = p.TryGetProperty( "state", out var s ) ? s.GetString() : "press";
+		if ( string.IsNullOrEmpty( action ) )
+			return Task.FromResult<object>( new { error = "action is required — a named input action like 'jump', 'attack1', 'use'. (Analog move/look injection is not supported by Sandbox.Input.)" } );
+		try
+		{
+			bool down = state != "release";
+			Sandbox.Input.SetAction( action, down );
+			return Task.FromResult<object>( new
+			{
+				action,
+				state = down ? "down" : "up",
+				note = "SetAction sets the action for the current input frame; for a sustained hold call it each tick. Analog (move/look) has no injection API — drive the controller directly or use a real device."
+			} );
+		}
+		catch ( Exception ex ) { return Task.FromResult<object>( new { error = $"simulate_input failed: {ex.Message}" } ); }
+	}
+}
+
 public class SetOwnershipHandler : IBridgeHandler
 {
 	public Task<object> Execute( JsonElement p )
@@ -4043,7 +5601,12 @@ public class InstallAssetHandler : IBridgeHandler
 				ident,
 				name          = asset.Name,
 				path          = asset.Path,
-				relativePath  = asset.RelativePath
+				relativePath  = asset.RelativePath,
+				// A freshly-installed CODE library adds a PackageReference the running editor
+				// hasn't compiled — trigger_hotload will NOT surface its types. (v1.10.0
+				// auto-handled: the install path now tells the caller to restart.)
+				restartRecommended = true,
+				note = "If this installed a code LIBRARY (new PackageReference), trigger_hotload will NOT make its types available — call restart_editor so the new package compiles into the project."
 			};
 		}
 		catch ( Exception ex )
@@ -4112,11 +5675,48 @@ public class TriggerHotloadHandler : IBridgeHandler
 {
 	public Task<object> Execute( JsonElement p )
 	{
-		return Task.FromResult<object>( new
+		try
 		{
-			message = "Hotload is automatic in s&box when files change. Save a .cs file to trigger recompilation.",
-			note    = "No manual hotload API is available. Modify a script file to trigger a hotload."
-		} );
+			var root = Project.Current?.GetRootPath();
+			if ( string.IsNullOrEmpty( root ) )
+				return Task.FromResult<object>( new { error = "No current project" } );
+
+			// s&box recompiles when it detects a source change, but it can miss files
+			// edited directly on disk (via write_file/edit_script). Bumping the project's
+			// .csproj timestamps nudges the watcher to re-scan and recompile. Skip
+			// Libraries/ (packages) so we only touch this project's code.
+			// Fingerprint BEFORE touching anything so the caller can tell when the
+			// recompile has actually landed (issue #15): the nudge below is asynchronous,
+			// editing an EXISTING .cs can leave the old assembly running silently, and
+			// successful compiles log nothing.
+			var assemblyBefore = ClaudeBridge.GetGameAssemblyFingerprint();
+
+			var touched = new List<string>();
+			var skipped = new List<string>();
+			foreach ( var csproj in Directory.GetFiles( root, "*.csproj", SearchOption.AllDirectories ) )
+			{
+				if ( csproj.Replace( '\\', '/' ).Contains( "/Libraries/" ) ) continue;
+				try { File.SetLastWriteTimeUtc( csproj, DateTime.UtcNow ); touched.Add( Path.GetRelativePath( root, csproj ).Replace( '\\', '/' ) ); }
+				catch ( Exception ex ) { skipped.Add( $"{Path.GetRelativePath( root, csproj ).Replace( '\\', '/' )}: {ex.Message}" ); }
+			}
+
+			return Task.FromResult<object>( new
+			{
+				triggered = touched.Count > 0,
+				touched,
+				skipped,
+				assemblyBefore,
+				upToDate = false,
+				note = touched.Count > 0
+					? "Bumped .csproj timestamps to nudge a recompile. NOT synchronous: poll get_bridge_status.gameAssembly until its mvid differs from assemblyBefore.mvid (or check get_compile_errors) BEFORE trusting invoke_button/describe_type output — an edited (not new) .cs can otherwise run the OLD assembly silently. If the mvid never changes within ~30 s the file-watcher missed the edit: enter+exit play mode or use restart_editor (the reliable path for externally-edited C#)."
+					: "No project .csproj found to touch. Enter+exit play mode or use restart_editor to force a recompile.",
+				packageNote = "A newly-added PackageReference (installed library dependency) is NEVER resolved by hotload — use restart_editor for new package dependencies."
+			} );
+		}
+		catch ( Exception ex )
+		{
+			return Task.FromResult<object>( new { error = $"trigger_hotload failed: {ex.Message}" } );
+		}
 	}
 }
 
@@ -4317,7 +5917,7 @@ internal static class WorldGenHelpers
 				if ( comp.GetType().Name == typeName ) { error = null; return comp; }
 			}
 		}
-		error = $"No component of type '{typeName}' found in scene"; return null;
+		error = $"No '{typeName}' component in the scene. Pass component='YourComponentName' to target a differently-named one, or use invoke_button to call a method by name."; return null;
 	}
 
 	public static Component ResolveComponent( JsonElement p, string defaultType, out string error )
@@ -4356,21 +5956,22 @@ internal static class WorldGenHelpers
 		error = $"Property '{propertyName}' is not a list"; return null;
 	}
 
-	public static bool InvokeButton( Component comp, string buttonLabel )
+	public static bool InvokeButton( Component comp, string buttonLabel, object[] args = null )
 	{
+		args ??= System.Array.Empty<object>();
 		var type = comp.GetType();
 		var methods = type.GetMethods( BindingFlags.Public | BindingFlags.Instance );
 
-		// Strategy 1: ButtonAttribute label match
+		// Strategy 1: ButtonAttribute label match (arg count must match)
 		foreach ( var method in methods )
 		{
-			if ( method.GetParameters().Length > 0 ) continue;
+			if ( method.GetParameters().Length != args.Length ) continue;
 			foreach ( var attr in method.GetCustomAttributes( true ) )
 			{
 				if ( !attr.GetType().Name.Contains( "Button" ) ) continue;
 				if ( AttributeStringMatches( attr, buttonLabel ) )
 				{
-					InvokeUnwrap( method, comp );
+					InvokeUnwrap( method, comp, args );
 					return true;
 				}
 			}
@@ -4379,10 +5980,10 @@ internal static class WorldGenHelpers
 		// Strategy 2: exact method name
 		foreach ( var method in methods )
 		{
-			if ( method.GetParameters().Length > 0 ) continue;
+			if ( method.GetParameters().Length != args.Length ) continue;
 			if ( method.Name == buttonLabel )
 			{
-				InvokeUnwrap( method, comp );
+				InvokeUnwrap( method, comp, args );
 				return true;
 			}
 		}
@@ -4391,10 +5992,10 @@ internal static class WorldGenHelpers
 		var normalized = buttonLabel.Replace( " ", "" );
 		foreach ( var method in methods )
 		{
-			if ( method.GetParameters().Length > 0 ) continue;
+			if ( method.GetParameters().Length != args.Length ) continue;
 			if ( string.Equals( method.Name, normalized, StringComparison.OrdinalIgnoreCase ) )
 			{
-				InvokeUnwrap( method, comp );
+				InvokeUnwrap( method, comp, args );
 				return true;
 			}
 		}
@@ -4404,9 +6005,20 @@ internal static class WorldGenHelpers
 
 	// Invoke a method and re-throw the inner exception (not the TargetInvocationException wrapper)
 	// so callers see the real error message instead of "Exception has been thrown by the target of an invocation."
-	private static void InvokeUnwrap( MethodInfo method, object target )
+	private static void InvokeUnwrap( MethodInfo method, object target, object[] args = null )
 	{
-		try { method.Invoke( target, null ); }
+		try
+		{
+			var ps = method.GetParameters();
+			object[] callArgs = null;
+			if ( ps.Length > 0 )
+			{
+				callArgs = new object[ps.Length];
+				for ( int i = 0; i < ps.Length; i++ )
+					callArgs[i] = ConvertValue( ( args != null && i < args.Length ) ? args[i] : null, ps[i].ParameterType );
+			}
+			method.Invoke( target, callArgs );
+		}
 		catch ( TargetInvocationException tie )
 		{
 			var inner = tie.InnerException ?? tie;
@@ -4493,11 +6105,30 @@ public class InvokeButtonHandler : IBridgeHandler
 		var comp = WorldGenHelpers.ResolveComponent( p, typeName, out var err );
 		if ( comp == null ) return Task.FromResult<object>( new { error = err } );
 
+		object[] args = null;
+		if ( p.TryGetProperty( "args", out var argsEl ) && argsEl.ValueKind == JsonValueKind.Array )
+		{
+			var list = new List<object>();
+			foreach ( var el in argsEl.EnumerateArray() )
+			{
+				switch ( el.ValueKind )
+				{
+					case JsonValueKind.String: list.Add( el.GetString() ); break;
+					case JsonValueKind.Number: list.Add( el.GetDouble() ); break;
+					case JsonValueKind.True:   list.Add( true );  break;
+					case JsonValueKind.False:  list.Add( false ); break;
+					case JsonValueKind.Null:   list.Add( null );  break;
+					default:                   list.Add( el.GetRawText() ); break;
+				}
+			}
+			args = list.ToArray();
+		}
+
 		try
 		{
-			var ok = WorldGenHelpers.InvokeButton( comp, label );
-			if ( !ok ) return Task.FromResult<object>( new { error = $"Button '{label}' not found on {typeName}" } );
-			return Task.FromResult<object>( new { invoked = true, component = typeName, button = label } );
+			var ok = WorldGenHelpers.InvokeButton( comp, label, args );
+			if ( !ok ) return Task.FromResult<object>( new { error = $"Button '{label}' not found on {typeName} (with {( args?.Length ?? 0 )} arg(s))" } );
+			return Task.FromResult<object>( new { invoked = true, component = typeName, button = label, argCount = args?.Length ?? 0 } );
 		}
 		catch ( Exception ex )
 		{
@@ -4543,6 +6174,21 @@ public class RaycastTerrainHandler : IBridgeHandler
 		}
 		catch ( Exception ex )
 		{
+			var emsg = ex.Message ?? string.Empty;
+			// "Default Surface not found" (and kin) = the surface registry isn't loaded into
+			// this editor session yet (a known transient after certain state changes). A trace
+			// can't rebuild it in-place, so surface a clear, actionable recovery hint instead of
+			// a cryptic failure. (v1.10.0 auto-handled: detected + a restart recommendation.)
+			if ( emsg.IndexOf( "Default Surface", StringComparison.OrdinalIgnoreCase ) >= 0
+			  || ( emsg.IndexOf( "surface", StringComparison.OrdinalIgnoreCase ) >= 0
+			    && emsg.IndexOf( "not found", StringComparison.OrdinalIgnoreCase ) >= 0 ) )
+			{
+				return Task.FromResult<object>( new {
+					error       = "Scene trace failed: the surface registry isn't loaded (\"Default Surface not found\") — a known transient editor state. Call restart_editor to rebuild it, then retry the trace.",
+					recoverable = true,
+					recovery    = "restart_editor"
+				} );
+			}
 			return Task.FromResult<object>( new { error = $"Raycast failed: {ex.Message}" } );
 		}
 	}
@@ -4880,25 +6526,65 @@ public class PlaceAlongPathHandler : IBridgeHandler
 		var jitter = p.TryGetProperty( "jitter", out var jp ) ? jp.GetSingle() : 0f;
 		var minScale = p.TryGetProperty( "min_scale", out var mnp ) ? mnp.GetSingle() : 1f;
 		var maxScale = p.TryGetProperty( "max_scale", out var mxp ) ? mxp.GetSingle() : 1f;
+		if ( !float.IsFinite( spacing ) || spacing <= 0f )
+			return Task.FromResult<object>( new { error = "spacing must be a finite number greater than zero" } );
+		if ( !float.IsFinite( jitter ) || jitter < 0f )
+			return Task.FromResult<object>( new { error = "jitter must be a finite non-negative number" } );
+		if ( !float.IsFinite( minScale ) || !float.IsFinite( maxScale )
+			|| minScale <= 0f || maxScale <= 0f || minScale > maxScale )
+			return Task.FromResult<object>( new { error = "min_scale/max_scale must be finite positive numbers with min_scale <= max_scale" } );
 		var seed = p.TryGetProperty( "seed", out var sdp ) ? sdp.GetInt32() : 42;
 		var name = p.TryGetProperty( "name", out var np ) ? np.GetString() : "PathItem";
+
+		// Yaw control (Fix 4): previously yaw was ALWAYS randomized, so a fence/lamppost line
+		// came out crooked even when the caller wanted a clean run.
+		//   align == true        → orient each piece to face along the path direction.
+		//   randomizeYaw == true → jitter yaw randomly (only honored when NOT aligning).
+		//   both false (default) → deterministic identity yaw (no randomization).
+		var align       = p.TryGetProperty( "align", out var alEl ) && alEl.ValueKind == JsonValueKind.True;
+		var randomizeYaw = p.TryGetProperty( "randomizeYaw", out var ryEl ) && ryEl.ValueKind == JsonValueKind.True;
 
 		if ( !p.TryGetProperty( "points", out var pointsEl ) || pointsEl.ValueKind != JsonValueKind.Array )
 			return Task.FromResult<object>( new { error = "points must be an array of {x,y,z}" } );
 
 		var points = new List<Vector3>();
-		foreach ( var pt in pointsEl.EnumerateArray() )
+		try
 		{
-			points.Add( new Vector3(
-				pt.TryGetProperty( "x", out var px ) ? px.GetSingle() : 0f,
-				pt.TryGetProperty( "y", out var py ) ? py.GetSingle() : 0f,
-				pt.TryGetProperty( "z", out var pz ) ? pz.GetSingle() : 0f ) );
+			foreach ( var point in pointsEl.EnumerateArray() )
+				points.Add( PlacementPlanV2Helpers.ParseVector(
+					point,
+					$"points[{points.Count}]" ) );
+		}
+		catch ( Exception ex )
+		{
+			return Task.FromResult<object>( new { error = $"Invalid path point: {ex.Message}" } );
 		}
 		if ( points.Count < 2 ) return Task.FromResult<object>( new { error = "need at least 2 points" } );
 
 		Model model;
 		try { model = Model.Load( modelPath ); }
 		catch ( Exception ex ) { return Task.FromResult<object>( new { error = $"Could not load model '{modelPath}': {ex.Message}" } ); }
+		if ( model == null || model.IsError )
+			return Task.FromResult<object>( new { error = $"Model not found or failed to compile: {modelPath}" } );
+
+		int planned = 0;
+		for ( int i = 0; i < points.Count - 1; i++ )
+		{
+			float length = (points[i + 1] - points[i]).Length;
+			if ( length < 0.01f ) continue;
+			double segmentSteps = Math.Max( 1d, Math.Truncate( (double)length / spacing ) );
+			double segmentPlacements = segmentSteps + 1d;
+			if ( segmentPlacements > PlacementPlanV2Store.MaxPlacementsPerPlan - planned )
+			{
+				return Task.FromResult<object>( new
+				{
+					error = $"Path would create more than {PlacementPlanV2Store.MaxPlacementsPerPlan} objects; increase spacing, shorten the path, or preview smaller sections with dryRun:true."
+				} );
+			}
+			planned += (int)segmentPlacements;
+		}
+		if ( planned == 0 )
+			return Task.FromResult<object>( new { error = "path produced no placements; provide at least one non-zero segment" } );
 
 		var rng = new Random( seed );
 		var folder = scene.CreateObject( true );
@@ -4926,7 +6612,13 @@ public class PlaceAlongPathHandler : IBridgeHandler
 				go.Name = $"{name} {++placed}";
 				go.SetParent( folder );
 				go.WorldPosition = pos;
-				go.WorldRotation = Rotation.FromYaw( (float)(rng.NextDouble() * 360.0) );
+				// Deterministic by default; only spin the yaw when explicitly asked. (Fix 4)
+				if ( align )
+					go.WorldRotation = PlacementPlanV2Helpers.AlignRotation( dir );
+				else if ( randomizeYaw )
+					go.WorldRotation = Rotation.FromYaw( (float)(rng.NextDouble() * 360.0) );
+				else
+					go.WorldRotation = Rotation.Identity;
 				var scale = MathX.Lerp( minScale, maxScale, (float)rng.NextDouble() );
 				go.WorldScale = new Vector3( scale );
 
@@ -5255,8 +6947,8 @@ public class SetFogHandler : IBridgeHandler
 			return Task.FromResult<object>( new { error = "No active scene" } );
 
 		var type = (p.TryGetProperty( "type", out var t ) ? t.GetString() : "gradient")?.ToLowerInvariant();
-		if ( type != "gradient" )
-			return Task.FromResult<object>( new { error = $"Fog type '{type}' is not supported yet (v1 supports 'gradient')." } );
+		if ( type != "gradient" && type != "cubemap" && type != "volumetric" )
+			return Task.FromResult<object>( new { error = $"Unknown fog type '{type}'. Use gradient|cubemap|volumetric." } );
 
 		// Re-use an existing GameObject if targetId is given, else create a dedicated Fog object.
 		GameObject go = null;
@@ -5265,15 +6957,46 @@ public class SetFogHandler : IBridgeHandler
 		if ( go == null )
 		{
 			go = scene.CreateObject( true );
-			go.Name = p.TryGetProperty( "name", out var n ) ? n.GetString() : "Gradient Fog";
+			go.Name = p.TryGetProperty( "name", out var n ) ? n.GetString() : (type + " fog");
 		}
 
+		float F( string key, float fallback ) => p.TryGetProperty( key, out var v ) ? v.GetSingle() : fallback;
+
+		if ( type == "cubemap" )
+		{
+			var cf = go.GetOrAddComponent<CubemapFog>();
+			cf.Tint            = AddLightHandler.ParseColor( p, "color", cf.Tint );
+			cf.StartDistance   = F( "startDistance",  cf.StartDistance );
+			cf.EndDistance     = F( "endDistance",    cf.EndDistance );
+			cf.FalloffExponent = F( "falloff",        cf.FalloffExponent );
+			cf.Blur            = F( "blur",           cf.Blur );
+			cf.HeightStart     = F( "heightStart",    cf.HeightStart );
+			cf.HeightWidth     = F( "heightWidth",    cf.HeightWidth );
+			cf.HeightExponent  = F( "heightExponent", cf.HeightExponent );
+			return Task.FromResult<object>( new { created = true, type = "cubemap", gameObject = ClaudeBridge.SerializeGo( go ) } );
+		}
+
+		if ( type == "volumetric" )
+		{
+			var vf = go.GetOrAddComponent<VolumetricFogVolume>();
+			vf.Color           = AddLightHandler.ParseColor( p, "color", vf.Color );
+			vf.Strength        = F( "strength", vf.Strength );
+			vf.FalloffExponent = F( "falloff",  vf.FalloffExponent );
+			if ( p.TryGetProperty( "size", out var sz ) )
+			{
+				var s = ClaudeBridge.ParseVector3( sz );
+				vf.Bounds = new BBox( -s * 0.5f, s * 0.5f );
+			}
+			return Task.FromResult<object>( new { created = true, type = "volumetric", gameObject = ClaudeBridge.SerializeGo( go ) } );
+		}
+
+		// gradient (default)
 		var fog = go.GetOrAddComponent<GradientFog>();
-		fog.Color = AddLightHandler.ParseColor( p, "color", fog.Color );
-		if ( p.TryGetProperty( "startDistance", out var sd ) ) fog.StartDistance = sd.GetSingle();
-		if ( p.TryGetProperty( "endDistance",   out var ed ) ) fog.EndDistance   = ed.GetSingle();
-		if ( p.TryGetProperty( "height",        out var h  ) ) fog.Height        = h.GetSingle();
-		if ( p.TryGetProperty( "falloff",       out var f  ) ) fog.FalloffExponent = f.GetSingle();
+		fog.Color           = AddLightHandler.ParseColor( p, "color", fog.Color );
+		fog.StartDistance   = F( "startDistance", fog.StartDistance );
+		fog.EndDistance     = F( "endDistance",   fog.EndDistance );
+		fog.Height          = F( "height",        fog.Height );
+		fog.FalloffExponent = F( "falloff",       fog.FalloffExponent );
 
 		return Task.FromResult<object>( new { created = true, type = "gradient", gameObject = ClaudeBridge.SerializeGo( go ) } );
 	}
@@ -5282,15 +7005,42 @@ public class SetFogHandler : IBridgeHandler
 // ───────── Batch 17 shared helpers ────────────────────────────────────────
 public static class VisualHelpers
 {
-	/// <summary>Parse a {r,g,b,a?} colour object (0-1 floats) or return the fallback.</summary>
+	/// <summary>
+	/// Parse a colour per the cross-language contract: accept EITHER an object
+	/// {"r":..,"g":..,"b":..,"a"?:..} OR a comma string "r,g,b,a" OR an array [r,g,b,a]
+	/// (0-1 floats). Falls back to <paramref name="fallback"/> for an unparseable/empty value.
+	/// C# is the source of truth for parsing; the TS schema accepts the union and passes
+	/// the value through unchanged. (Fix 7)
+	/// </summary>
 	public static Color ParseColorElement( JsonElement c, Color fallback )
 	{
-		if ( c.ValueKind != JsonValueKind.Object ) return fallback;
-		float r = c.TryGetProperty( "r", out var rv ) ? rv.GetSingle() : fallback.r;
-		float g = c.TryGetProperty( "g", out var gv ) ? gv.GetSingle() : fallback.g;
-		float b = c.TryGetProperty( "b", out var bv ) ? bv.GetSingle() : fallback.b;
-		float a = c.TryGetProperty( "a", out var av ) ? av.GetSingle() : 1f;
-		return new Color( r, g, b, a );
+		switch ( c.ValueKind )
+		{
+			case JsonValueKind.Object:
+			{
+				float r = c.TryGetProperty( "r", out var rv ) ? rv.GetSingle() : fallback.r;
+				float g = c.TryGetProperty( "g", out var gv ) ? gv.GetSingle() : fallback.g;
+				float b = c.TryGetProperty( "b", out var bv ) ? bv.GetSingle() : fallback.b;
+				float a = c.TryGetProperty( "a", out var av ) ? av.GetSingle() : 1f;
+				return new Color( r, g, b, a );
+			}
+
+			case JsonValueKind.String:
+			case JsonValueKind.Array:
+			{
+				var s = c.ValueKind == JsonValueKind.String ? c.GetString() : c.GetRawText();
+				var f = ClaudeBridge.ExtractFloats( s );
+				if ( f.Length == 0 ) return fallback;
+				return new Color(
+					f.Length > 0 ? f[0] : fallback.r,
+					f.Length > 1 ? f[1] : fallback.g,
+					f.Length > 2 ? f[2] : fallback.b,
+					f.Length > 3 ? f[3] : 1f );
+			}
+
+			default:
+				return fallback;
+		}
 	}
 
 	/// <summary>Wrap a plain float as a constant ParticleFloat (the s&box particle curve type).</summary>
@@ -5787,14 +7537,9 @@ public class CreateParticleEffectHandler : IBridgeHandler
 
 public static class CharacterHelpers
 {
-	/// <summary>Parse {pitch,yaw,roll} → Rotation (identity if absent).</summary>
+	/// <summary>Parse object, array, comma string, or native-stringified JSON into a Rotation.</summary>
 	public static Rotation ParseRotation( JsonElement e )
-	{
-		float pitch = e.TryGetProperty( "pitch", out var p ) ? p.GetSingle() : 0f;
-		float yaw   = e.TryGetProperty( "yaw",   out var y ) ? y.GetSingle() : 0f;
-		float roll  = e.TryGetProperty( "roll",  out var r ) ? r.GetSingle() : 0f;
-		return Rotation.From( pitch, yaw, roll );
-	}
+		=> ClaudeBridge.ParseRotation( e );
 
 	/// <summary>Apply position/rotation/scale params to a GameObject.</summary>
 	public static void ApplyTransform( GameObject go, JsonElement p )
@@ -5833,6 +7578,12 @@ public class SpawnModelHandler : IBridgeHandler
 		if ( model == null )
 			return Task.FromResult<object>( new { error = $"Model not found: {modelPath}. Cloud assets must be installed first (install_asset)." } );
 
+		// Model.Load NEVER returns null for an unmounted/missing path — it returns the engine
+		// ERROR placeholder (the giant checkered box), which then renders as a "success". Detect
+		// that (Model.IsError) and surface a warning instead of a clean success so the caller
+		// knows the path didn't resolve (likely a Cloud asset that needs install_asset). (Fix 6)
+		bool isErrorModel = model.IsError;
+
 		var go = scene.CreateObject( true );
 		go.Name = p.TryGetProperty( "name", out var n ) ? n.GetString() : "Model";
 		CharacterHelpers.ApplyTransform( go, p );
@@ -5843,6 +7594,20 @@ public class SpawnModelHandler : IBridgeHandler
 			r.Tint = VisualHelpers.ParseColorElement( t, Color.White );
 
 		CharacterHelpers.ApplyParent( go, scene, p );
+
+		if ( isErrorModel )
+		{
+			return Task.FromResult<object>( new
+			{
+				created = true,
+				model = modelPath,
+				warning = $"'{modelPath}' resolved to the ERROR placeholder model (path not mounted). " +
+					"The object spawned but renders as the giant checkered ERROR box. " +
+					"If this is a Cloud asset, install it first with install_asset.",
+				gameObject = ClaudeBridge.SerializeGo( go )
+			} );
+		}
+
 		return Task.FromResult<object>( new { created = true, model = modelPath, gameObject = ClaudeBridge.SerializeGo( go ) } );
 	}
 }
@@ -6301,16 +8066,22 @@ public class GridDuplicateHandler : IBridgeHandler
 
 		var basePos = go.WorldPosition;
 		var created = new List<string>();
-		for ( int ix = 0; ix < countX; ix++ )
-			for ( int iy = 0; iy < countY; iy++ )
-				for ( int iz = 0; iz < countZ; iz++ )
-				{
-					if ( ix == 0 && iy == 0 && iz == 0 ) continue; // keep the original in place
-					if ( created.Count >= 500 ) break;             // safety cap
-					var clone = go.Clone();
-					clone.WorldPosition = basePos + new Vector3( ix * spacing.x, iy * spacing.y, iz * spacing.z );
-					created.Add( clone.Id.ToString() );
-				}
+		// go.Clone() resolves its destination from the ambient active scene, which is null in
+		// edit mode → "No Active Scene". Push the editor scene as the active scope so every
+		// clone lands in it, the same way add_component/set_property mutate it. (Fix 3)
+		using ( scene.Push() )
+		{
+			for ( int ix = 0; ix < countX; ix++ )
+				for ( int iy = 0; iy < countY; iy++ )
+					for ( int iz = 0; iz < countZ; iz++ )
+					{
+						if ( ix == 0 && iy == 0 && iz == 0 ) continue; // keep the original in place
+						if ( created.Count >= 500 ) break;             // safety cap
+						var clone = go.Clone();
+						clone.WorldPosition = basePos + new Vector3( ix * spacing.x, iy * spacing.y, iz * spacing.z );
+						created.Add( clone.Id.ToString() );
+					}
+		}
 		return Task.FromResult<object>( new { duplicated = created.Count, grid = new { countX, countY, countZ }, ids = created } );
 	}
 }
@@ -6378,7 +8149,7 @@ public class ScatterPropsHandler : IBridgeHandler
 			return Task.FromResult<object>( new { error = "model (path) is required" } );
 		Model model = null;
 		try { model = Model.Load( modelPath ); } catch { }
-		if ( model == null ) return Task.FromResult<object>( new { error = $"Model not found: {modelPath}" } );
+		if ( model == null || model.IsError ) return Task.FromResult<object>( new { error = $"Model not found or failed to compile: {modelPath}" } );
 
 		var center   = p.TryGetProperty( "center", out var c ) ? ClaudeBridge.ParseVector3( c ) : Vector3.Zero;
 		float radius = p.TryGetProperty( "radius", out var r ) ? r.GetSingle() : 256f;
@@ -6388,6 +8159,10 @@ public class ScatterPropsHandler : IBridgeHandler
 		bool snap      = !p.TryGetProperty( "snapToGround", out var sg ) || sg.GetBoolean();
 		float scaleMin = p.TryGetProperty( "scaleMin", out var smn ) ? smn.GetSingle() : 1f;
 		float scaleMax = p.TryGetProperty( "scaleMax", out var smx ) ? smx.GetSingle() : 1f;
+		if ( !float.IsFinite( radius ) || radius < 0f )
+			return Task.FromResult<object>( new { error = "radius must be a finite non-negative number" } );
+		if ( !float.IsFinite( scaleMin ) || !float.IsFinite( scaleMax ) || scaleMin <= 0f || scaleMax <= 0f || scaleMin > scaleMax )
+			return Task.FromResult<object>( new { error = "scaleMin/scaleMax must be finite positive numbers with scaleMin <= scaleMax" } );
 		uint seed      = p.TryGetProperty( "seed", out var sd ) ? (uint)sd.GetInt32() : 1u;
 		var rng = new Lcg( seed );
 		string name = p.TryGetProperty( "name", out var nm ) ? nm.GetString() : "Prop";
@@ -6406,12 +8181,18 @@ public class ScatterPropsHandler : IBridgeHandler
 		{
 			var dir = Rotation.FromYaw( rng.Range( 0f, 360f ) ).Forward; // unit direction, no trig
 			var pos = center + dir * ( radius * rng.Float01() );
+			var rotation = randomYaw ? Rotation.FromYaw( rng.Range( 0f, 360f ) ) : Rotation.Identity;
+			float uniformScale = scaleMax > scaleMin ? rng.Range( scaleMin, scaleMax ) : scaleMin;
 			if ( snap )
 			{
 				try
 				{
 					var tr = scene.Trace.Ray( pos + Vector3.Up * 2000f, pos + Vector3.Down * 20000f ).Run();
-					if ( tr.Hit ) pos = new Vector3( pos.x, pos.y, tr.HitPosition.z );
+					if ( tr.Hit )
+					{
+						float groundingOffsetZ = -model.Bounds.Mins.z * uniformScale;
+						pos = new Vector3( pos.x, pos.y, tr.EndPosition.z + groundingOffsetZ );
+					}
 				}
 				catch { }
 			}
@@ -6419,8 +8200,8 @@ public class ScatterPropsHandler : IBridgeHandler
 			var prop = scene.CreateObject( true );
 			prop.Name = $"{name} {i + 1}";
 			prop.WorldPosition = pos;
-			if ( randomYaw ) prop.WorldRotation = Rotation.FromYaw( rng.Range( 0f, 360f ) );
-			if ( scaleMax > scaleMin ) { float s = rng.Range( scaleMin, scaleMax ); prop.WorldScale = new Vector3( s, s, s ); }
+			prop.WorldRotation = rotation;
+			prop.WorldScale = new Vector3( uniformScale );
 			var mr = prop.AddComponent<ModelRenderer>();
 			mr.Model = model;
 			if ( tinted ) mr.Tint = VisualHelpers.ParseColorElement( tEl, Color.White );
@@ -6497,7 +8278,10 @@ public class FindObjectsHandler : IBridgeHandler
 		int limit = p.TryGetProperty( "limit", out var l ) ? l.GetInt32() : 50;
 		if ( limit < 1 ) limit = 1; if ( limit > 500 ) limit = 500;
 
+		// Count EVERY match but only materialise `limit` rows, and say so: a capped list
+		// with a matching total looked complete when it wasn't (issue #16).
 		var results = new List<object>();
+		int total = 0;
 		foreach ( var go in scene.GetAllObjects( true ) )
 		{
 			if ( go == null ) continue;
@@ -6510,10 +8294,21 @@ public class FindObjectsHandler : IBridgeHandler
 					if ( string.Equals( comp.GetType().Name, compQ, StringComparison.OrdinalIgnoreCase ) ) { has = true; break; }
 				if ( !has ) continue;
 			}
-			results.Add( new { id = go.Id.ToString(), name = go.Name } );
-			if ( results.Count >= limit ) break;
+			total++;
+			if ( results.Count < limit )
+				results.Add( new { id = go.Id.ToString(), name = go.Name } );
 		}
-		return Task.FromResult<object>( new { count = results.Count, objects = results } );
+		bool truncated = total > results.Count;
+		return Task.FromResult<object>( new
+		{
+			count = results.Count,
+			total,
+			showing = results.Count,
+			limit,
+			truncated,
+			objects = results,
+			note = truncated ? $"Showing {results.Count} of {total} matches — raise limit (max 500) or narrow the filter." : null
+		} );
 	}
 }
 
@@ -6653,61 +8448,6 @@ public class FrameCameraHandler : IBridgeHandler
 // ═════════════════════════════════════════════════════════════════════
 //  Batch 25 — screenshot aiming + component/tag gaps
 // ═════════════════════════════════════════════════════════════════════
-
-// ───────── screenshot_from (THE fix: aim Claude's screenshots) ─────────
-//  take_screenshot renders from the scene's MAIN CAMERA (not the viewport).
-//  This saves the main camera's transform, moves it to frame a target,
-//  captures, and restores it — so screenshots can finally be aimed.
-public class ScreenshotFromHandler : IBridgeHandler
-{
-	public Task<object> Execute( JsonElement p )
-	{
-		var scene = SceneEditorSession.Active?.Scene;
-		if ( scene == null ) return Task.FromResult<object>( new { error = "No active scene" } );
-
-		var cam = VisualHelpers.FindMainCamera( scene );
-		if ( cam == null ) return Task.FromResult<object>( new { error = "No main camera found (take_screenshot renders from the scene's main camera)." } );
-		var go = cam.GameObject;
-		var savedPos = go.WorldPosition;
-		var savedRot = go.WorldRotation;
-
-		Vector3 camPos; Rotation camRot; string framed;
-		if ( p.TryGetProperty( "id", out var idEl ) && Guid.TryParse( idEl.GetString(), out var guid ) )
-		{
-			var t = scene.Directory.FindByGuid( guid );
-			if ( t == null ) return Task.FromResult<object>( new { error = $"GameObject not found: {idEl.GetString()}" } );
-			var box = t.GetBounds();
-			var c = box.Center;
-			float sz = box.Size.Length; if ( sz < 1f ) sz = 128f;
-			float dist = sz * 1.4f; if ( dist < 150f ) dist = 150f;
-			camPos = c + new Vector3( -1f, -0.6f, 0.7f ).Normal * dist; // 3/4 elevated view
-			camRot = Rotation.LookAt( ( c - camPos ).Normal, Vector3.Up );
-			framed = t.Name;
-		}
-		else if ( p.TryGetProperty( "position", out var posEl ) )
-		{
-			camPos = ClaudeBridge.ParseVector3( posEl );
-			if ( p.TryGetProperty( "lookAt", out var laEl ) )
-				camRot = Rotation.LookAt( ( ClaudeBridge.ParseVector3( laEl ) - camPos ).Normal, Vector3.Up );
-			else if ( p.TryGetProperty( "rotation", out var rotEl ) )
-				camRot = CharacterHelpers.ParseRotation( rotEl );
-			else camRot = savedRot;
-			framed = $"({camPos.x:0.#},{camPos.y:0.#},{camPos.z:0.#})";
-		}
-		else return Task.FromResult<object>( new { error = "provide id (object to frame) or position {x,y,z} (+ optional lookAt or rotation)" } );
-
-		int w = p.TryGetProperty( "width", out var wEl ) ? wEl.GetInt32() : 1920;
-		int h = p.TryGetProperty( "height", out var hEl ) ? hEl.GetInt32() : 1080;
-
-		go.WorldPosition = camPos;
-		go.WorldRotation = camRot;
-		EditorScene.TakeHighResScreenshot( w, h );
-		go.WorldPosition = savedPos; // restore (assumes synchronous capture; verify on first use)
-		go.WorldRotation = savedRot;
-
-		return Task.FromResult<object>( new { captured = true, framed, note = "Main camera framed, captured, and restored — read the newest screenshot." } );
-	}
-}
 
 // ───────── remove_component (remove a component by type from a GO) ──────
 public class RemoveComponentHandler : IBridgeHandler
@@ -7259,73 +8999,6 @@ public class RecompileAssetHandler : IBridgeHandler
 //    TS-side screenshot_orbit verification tool)
 // ═════════════════════════════════════════════════════════════════════
 
-public class GetBoundsHandler : IBridgeHandler
-{
-	public Task<object> Execute( JsonElement p )
-	{
-		var scene = SceneEditorSession.Active?.Scene;
-		if ( scene == null ) return Task.FromResult<object>( new { error = "No active scene" } );
-		if ( !p.TryGetProperty( "id", out var idEl ) || !Guid.TryParse( idEl.GetString(), out var guid ) )
-			return Task.FromResult<object>( new { error = "id (GameObject GUID) is required" } );
-		var go = scene.Directory.FindByGuid( guid );
-		if ( go == null ) return Task.FromResult<object>( new { error = $"GameObject not found: {idEl.GetString()}" } );
-
-		var box = go.GetBounds();
-		var c = box.Center; var s = box.Size; var e = box.Extents;
-		var mins = c - e; var maxs = c + e;
-		bool empty = s.Length < 0.01f;
-		return Task.FromResult<object>( new
-		{
-			id = idEl.GetString(),
-			name = go.Name,
-			center   = new { c.x, c.y, c.z },
-			size     = new { s.x, s.y, s.z },
-			extents  = new { e.x, e.y, e.z },
-			mins     = new { mins.x, mins.y, mins.z },
-			maxs     = new { maxs.x, maxs.y, maxs.z },
-			radius   = s.Length * 0.5f,
-			position = new { go.WorldPosition.x, go.WorldPosition.y, go.WorldPosition.z },
-			empty,
-			note = empty ? "Zero/near-zero bounds (no renderer) — using world position; orbit will frame a default radius." : null
-		} );
-	}
-}
-
-public class ListAnimationsHandler : IBridgeHandler
-{
-	public Task<object> Execute( JsonElement p )
-	{
-		var scene = SceneEditorSession.Active?.Scene;
-		if ( scene == null ) return Task.FromResult<object>( new { error = "No active scene" } );
-		if ( !p.TryGetProperty( "id", out var idEl ) || !Guid.TryParse( idEl.GetString(), out var guid ) )
-			return Task.FromResult<object>( new { error = "id (GameObject GUID) is required" } );
-		var go = scene.Directory.FindByGuid( guid );
-		if ( go == null ) return Task.FromResult<object>( new { error = $"GameObject not found: {idEl.GetString()}" } );
-		var body = go.GetComponent<SkinnedModelRenderer>();
-		if ( body == null ) return Task.FromResult<object>( new { error = "Target has no SkinnedModelRenderer (animations need one — e.g. spawn_citizen, or a model with sequences)" } );
-		if ( body.Model == null ) return Task.FromResult<object>( new { error = "The SkinnedModelRenderer has no Model assigned" } );
-
-		var names = new List<string>();
-		try { foreach ( var n in body.Sequence.SequenceNames ) if ( !string.IsNullOrEmpty( n ) && !names.Contains( n ) ) names.Add( n ); } catch { }
-		try { foreach ( var n in body.Model.AnimationNames ) if ( !string.IsNullOrEmpty( n ) && !names.Contains( n ) ) names.Add( n ); } catch { }
-		names.Sort( StringComparer.OrdinalIgnoreCase );
-
-		return Task.FromResult<object>( new
-		{
-			id = idEl.GetString(),
-			name = go.Name,
-			model = body.Model.ResourceName,
-			useAnimGraph = body.UseAnimGraph,
-			hasAnimGraph = body.AnimationGraph != null,
-			count = names.Count,
-			animations = names,
-			note = body.UseAnimGraph
-				? "Uses an AnimationGraph (e.g. Citizen) — drive motion with set_animgraph_param (graph params like move_x / move_y / b_grounded / b_ducked). play_animation sets a raw sequence by name."
-				: "Drive these with play_animation (sequence name)."
-		} );
-	}
-}
-
 public class PlayAnimationHandler : IBridgeHandler
 {
 	public Task<object> Execute( JsonElement p )
@@ -7430,104 +9103,37 @@ public class SetAnimgraphParamHandler : IBridgeHandler
 	}
 }
 
-// ═════════════════════════════════════════════════════════════════════
-//  Batch 34 — PLAY-MODE EYES (v1.7.0)
-//  capture_view renders a CameraComponent's view to a PNG via
-//  CameraComponent.RenderToBitmap + Bitmap.ToPng. Unlike take_screenshot /
-//  screenshot_from (EditorScene, EDIT-only), this renders a camera's view of
-//  the ACTIVE scene — so during PLAY it captures the RUNNING game (incl. HUD
-//  when renderUI=true). No pose  -> the live main camera (player POV).
-//  position/id -> a temp camera (created + destroyed in one frame, never
-//  disturbs the game's own camera). Saves a uniquely-named PNG to TEMP and
-//  returns the absolute path (no 1-second filename collisions).
-// ═════════════════════════════════════════════════════════════════════
-public class CaptureViewHandler : IBridgeHandler
+public class ListAnimationsHandler : IBridgeHandler
 {
 	public Task<object> Execute( JsonElement p )
 	{
-		bool playing = Game.IsPlaying;
-		var scene = playing ? Game.ActiveScene : SceneEditorSession.Active?.Scene;
+		var scene = SceneEditorSession.Active?.Scene;
 		if ( scene == null ) return Task.FromResult<object>( new { error = "No active scene" } );
+		if ( !p.TryGetProperty( "id", out var idEl ) || !Guid.TryParse( idEl.GetString(), out var guid ) )
+			return Task.FromResult<object>( new { error = "id (GameObject GUID) is required" } );
+		var go = scene.Directory.FindByGuid( guid );
+		if ( go == null ) return Task.FromResult<object>( new { error = $"GameObject not found: {idEl.GetString()}" } );
+		var body = go.GetComponent<SkinnedModelRenderer>();
+		if ( body == null ) return Task.FromResult<object>( new { error = "Target has no SkinnedModelRenderer (animations need one — e.g. spawn_citizen, or a model with sequences)" } );
+		if ( body.Model == null ) return Task.FromResult<object>( new { error = "The SkinnedModelRenderer has no Model assigned" } );
 
-		int w = p.TryGetProperty( "width", out var wEl ) ? wEl.GetInt32() : 1280;
-		int h = p.TryGetProperty( "height", out var hEl ) ? hEl.GetInt32() : 720;
-		if ( w < 16 ) w = 16; if ( w > 3840 ) w = 3840;
-		if ( h < 16 ) h = 16; if ( h > 2160 ) h = 2160;
-		bool renderUI = !( p.TryGetProperty( "renderUI", out var uiEl ) && uiEl.ValueKind == JsonValueKind.False );
+		var names = new List<string>();
+		try { foreach ( var n in body.Sequence.SequenceNames ) if ( !string.IsNullOrEmpty( n ) && !names.Contains( n ) ) names.Add( n ); } catch { }
+		try { foreach ( var n in body.Model.AnimationNames ) if ( !string.IsNullOrEmpty( n ) && !names.Contains( n ) ) names.Add( n ); } catch { }
+		names.Sort( StringComparer.OrdinalIgnoreCase );
 
-		GameObject tempCam = null;
-		try
+		return Task.FromResult<object>( new
 		{
-			CameraComponent cam;
-			string framed;
-			bool hasId = p.TryGetProperty( "id", out var idEl ) && Guid.TryParse( idEl.GetString(), out _ );
-			bool hasPos = p.TryGetProperty( "position", out var posEl );
-
-			if ( hasId || hasPos )
-			{
-				Vector3 camPos; Rotation camRot;
-				if ( hasId )
-				{
-					Guid.TryParse( idEl.GetString(), out var guid );
-					var t = scene.Directory.FindByGuid( guid );
-					if ( t == null ) return Task.FromResult<object>( new { error = $"GameObject not found: {idEl.GetString()}" } );
-					var box = t.GetBounds(); var c = box.Center; float sz = box.Size.Length; if ( sz < 1f ) sz = 128f;
-					float dist = sz * 1.4f; if ( dist < 150f ) dist = 150f;
-					camPos = c + new Vector3( -1f, -0.6f, 0.7f ).Normal * dist;
-					camRot = Rotation.LookAt( ( c - camPos ).Normal, Vector3.Up );
-					framed = t.Name;
-				}
-				else
-				{
-					camPos = ClaudeBridge.ParseVector3( posEl );
-					if ( p.TryGetProperty( "lookAt", out var laEl ) )
-						camRot = Rotation.LookAt( ( ClaudeBridge.ParseVector3( laEl ) - camPos ).Normal, Vector3.Up );
-					else if ( p.TryGetProperty( "rotation", out var rotEl ) )
-						camRot = CharacterHelpers.ParseRotation( rotEl );
-					else camRot = Rotation.Identity;
-					framed = $"({camPos.x:0.#},{camPos.y:0.#},{camPos.z:0.#})";
-				}
-				tempCam = scene.CreateObject( true );
-				tempCam.Name = "__bridge_capture_cam";
-				tempCam.WorldPosition = camPos;
-				tempCam.WorldRotation = camRot;
-				cam = tempCam.AddComponent<CameraComponent>();
-				if ( p.TryGetProperty( "fov", out var fovEl ) ) cam.FieldOfView = fovEl.GetSingle();
-			}
-			else
-			{
-				cam = VisualHelpers.FindMainCamera( scene );
-				if ( cam == null ) return Task.FromResult<object>( new { error = "No main camera in the scene. Pass position {x,y,z} or id to capture from a temporary camera." } );
-				framed = playing ? "live main camera (player view)" : "main camera";
-			}
-
-			var bmp = new Bitmap( w, h );
-			cam.RenderToBitmap( bmp, renderUI );
-			byte[] png = bmp.ToPng();
-			string path = System.IO.Path.Combine( System.IO.Path.GetTempPath(), $"bridge_capture_{System.Guid.NewGuid():N}.png" );
-			System.IO.File.WriteAllBytes( path, png );
-
-			return Task.FromResult<object>( new
-			{
-				captured = true,
-				playing,
-				framed,
-				width = w,
-				height = h,
-				renderUI,
-				path,
-				note = playing
-					? "Captured the RUNNING game. Read the PNG at 'path'."
-					: "Captured the edit scene from a camera. Read the PNG at 'path'."
-			} );
-		}
-		catch ( Exception ex )
-		{
-			return Task.FromResult<object>( new { error = $"capture_view failed: {ex.Message}" } );
-		}
-		finally
-		{
-			tempCam?.Destroy();
-		}
+			id = idEl.GetString(),
+			name = go.Name,
+			model = body.Model.ResourceName,
+			useAnimGraph = body.UseAnimGraph,
+			hasAnimGraph = body.AnimationGraph != null,
+			count = names.Count,
+			animations = names,
+			note = body.UseAnimGraph
+				? "Uses an AnimationGraph (e.g. Citizen) — drive motion with set_animgraph_param (graph params like move_x / move_y / b_grounded / b_ducked). play_animation sets a raw sequence by name."
+				: "Drive these with play_animation (sequence name)."
+		} );
 	}
 }

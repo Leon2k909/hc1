@@ -1,22 +1,16 @@
-HEADER
-{
-    Description = "Lowtide finish metal: sample the original scan instead of its padded border";
-}
-FEATURES
-{
+// finish-metal: a standalone module, the whole shader for Borealis.Vulkan (docs/reference/borealis-standalone-modules.md).
+// HEADER: Description = "Lowtide finish metal: sample the original scan instead of its padded border";
+
+#include "sbox/pass.slangh"
+
+Mode( Forward );
+Mode( Depth, S_MODE_DEPTH );
+Mode( ToolsShadingComplexity, "tools_shading_complexity.shader" );
     #include "common/features.hlsl"
-}
-MODES
-{
-    Forward();
-    Depth( S_MODE_DEPTH );
-    ToolsShadingComplexity( "tools_shading_complexity.shader" );
-}
-COMMON
-{
+
     #define S_SPECULAR 1
     #include "common/shared.hlsl"
-}
+
 struct VertexInput
 {
     #include "common/vertexinput.hlsl"
@@ -25,13 +19,13 @@ struct PixelInput
 {
     #include "common/pixelinput.hlsl"
 };
-VS
-{
+#if ( PROGRAM == VFX_PROGRAM_VS )
     #include "common/vertex.hlsl"
-    PixelInput MainVs( VertexInput input ) { return FinalizeVertex( ProcessVertex( input ) ); }
-}
-PS
-{
+    [shader( "vertex" )] PixelInput MainVs( VertexInput input ) { return FinalizeVertex( ProcessVertex( input ) ); }
+
+#endif // VS
+
+#if ( PROGRAM == VFX_PROGRAM_PS )
     #define CUSTOM_TEXTURE_FILTERING 1
     SamplerState TextureFiltering < Filter( ANISOTROPIC ); MaxAniso( 8 ); AddressU( CLAMP ); AddressV( CLAMP ); >;
     #include "common/utils/Material.CommonInputs.hlsl"
@@ -41,7 +35,7 @@ PS
     float g_flFinishRoughness < Default( .62 ); Range( 0, 1 ); UiGroup( "Finish" ); >;
     float g_flFinishMetalness < Default( .45 ); Range( 0, 1 ); UiGroup( "Finish" ); >;
 
-    float4 MainPs( PixelInput input ) : SV_Target0
+    [shader( "pixel" )] float4 MainPs( PixelInput input ) : SV_Target0
     {
         float2 repeat = input.vTextureCoords.xy * g_flFinishScale;
         float2 uv = g_vFinishRegion.xy + frac( repeat ) * g_vFinishRegion.zw;
@@ -60,4 +54,6 @@ PS
         material.Opacity = color.a;
         return ShadingModelStandard::Shade( input, material );
     }
-}
+
+#endif // PS
+

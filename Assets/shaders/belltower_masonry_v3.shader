@@ -1,21 +1,15 @@
-HEADER
-{
-    Description = "Belltower irregular limestone: matched color and height, recessed lime joints";
-}
-FEATURES
-{
+// belltower_masonry_v3: a standalone module, the whole shader for Borealis.Vulkan (docs/reference/borealis-standalone-modules.md).
+// HEADER: Description = "Belltower irregular limestone: matched color and height, recessed lime joints";
+
+#include "sbox/pass.slangh"
+
+Mode( Forward );
+Mode( Depth, S_MODE_DEPTH );
+Mode( ToolsShadingComplexity, "tools_shading_complexity.shader" );
     #include "common/features.hlsl"
-}
-MODES
-{
-    Forward();
-    Depth( S_MODE_DEPTH );
-    ToolsShadingComplexity( "tools_shading_complexity.shader" );
-}
-COMMON
-{
+
     #include "common/shared.hlsl"
-}
+
 struct VertexInput
 {
     #include "common/vertexinput.hlsl"
@@ -24,13 +18,13 @@ struct PixelInput
 {
     #include "common/pixelinput.hlsl"
 };
-VS
-{
+#if ( PROGRAM == VFX_PROGRAM_VS )
     #include "common/vertex.hlsl"
-    PixelInput MainVs( VertexInput i ) { return FinalizeVertex( ProcessVertex( i ) ); }
-}
-PS
-{
+    [shader( "vertex" )] PixelInput MainVs( VertexInput i ) { return FinalizeVertex( ProcessVertex( i ) ); }
+
+#endif // VS
+
+#if ( PROGRAM == VFX_PROGRAM_PS )
     #include "common/pixel.hlsl"
     CreateInputTexture2D( TextureStoneColor, Srgb, 8, "", "_color", "Masonry,10/10", Default3( .5, .48, .44 ) );
     CreateInputTexture2D( TextureStoneHeight, Linear, 8, "", "_height", "Masonry,10/20", Default( .75 ) );
@@ -97,7 +91,7 @@ PS
         float after = surface - depth;
         return lerp( at, at + delta, saturate( after / min( after - previous, -.00001 ) ) );
     }
-    float4 MainPs( PixelInput i ) : SV_Target0
+    [shader( "pixel" )] float4 MainPs( PixelInput i ) : SV_Target0
     {
         Material m = Material::Init( i );
         #if !S_MODE_DEPTH
@@ -159,4 +153,6 @@ PS
         m.Opacity = 1;
         return ShadingModelStandard::Shade( i, m );
     }
-}
+
+#endif // PS
+

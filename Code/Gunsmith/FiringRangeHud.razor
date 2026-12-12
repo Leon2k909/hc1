@@ -8,6 +8,8 @@
     var range = FiringRangeSystem.Current;
     var player = range?.Player;
     var weapon = player?.CurrentEquipment?.Resource;
+    var knife = weapon?.Slot == EquipmentSlot.Melee;
+    var skin = knife ? EquipmentSkins.GetEquipped( weapon ) : null;
     var ammo = player?.CurrentEquipment?.GetComponentInChildren<WeaponAmmo>();
 }
 
@@ -22,7 +24,7 @@
 
         <div class="range-heading">
             <label class="range-caption">FIRING RANGE</label>
-            <label class="range-weapon">@(weapon?.Name?.ToUpperInvariant() ?? "PREPARING LOADOUT")</label>
+            <label class="range-weapon">@(skin?.ModelPath is not null ? skin.Name.ToUpperInvariant() : weapon?.Name?.ToUpperInvariant() ?? "PREPARING LOADOUT")</label>
             <label class="range-distances">10 / 25 / 50 / 100 M</label>
         </div>
         <div class="range-stats">
@@ -40,8 +42,15 @@
         }
         <div class="range-help">
             <div><label class="range-key">ESC</label><label>RANGE MENU</label></div>
-            <div><InputHint Action="Reload" Size=@InputGlyphSize.Small /><label>RELOAD</label></div>
-            <label class="range-reserve">UNLIMITED RESERVE AMMO</label>
+            @if ( knife )
+            {
+                <div><InputHint Action="InspectWeapon" Size=@InputGlyphSize.Small /><label>INSPECT</label></div>
+            }
+            else
+            {
+                <div><InputHint Action="Reload" Size=@InputGlyphSize.Small /><label>RELOAD</label></div>
+                <label class="range-reserve">UNLIMITED RESERVE AMMO</label>
+            }
         </div>
         @if ( ammo is not null && !range.MenuOpen )
         {

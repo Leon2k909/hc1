@@ -1,19 +1,14 @@
-HEADER
-{
-    Description = "A lamp's beam through hazy night air (Riverside's searchlight): single scattering off the haze in a cone of light, ray-marched through a closed proxy cone. Soft across the beam, fading as one over the distance squared from the lamp, brighter looking up the beam (forward scattering), with drifting haze, and ending where it meets anything";
-}
-MODES
-{
-    VrForward();
-}
-FEATURES
-{
+// hc1_light_beam: a standalone module, the whole shader for Borealis.Vulkan (docs/reference/borealis-standalone-modules.md).
+// HEADER: Description = "A lamp's beam through hazy night air (Riverside's searchlight): single scattering off the haze in a cone of light, ray-marched through a closed proxy cone. Soft across the beam, fading as one over the distance squared from the lamp, brighter looking up the beam (forward scattering), with drifting haze, and ending where it meets anything";
+
+#include "sbox/pass.slangh"
+
+Mode( VrForward );
+
     #include "common/features.hlsl"
-}
-COMMON
-{
+
     #include "common/shared.hlsl"
-}
+
 struct VertexInput
 {
     #include "common/vertexinput.hlsl"
@@ -22,17 +17,17 @@ struct PixelInput
 {
     #include "common/pixelinput.hlsl"
 };
-VS
-{
+#if ( PROGRAM == VFX_PROGRAM_VS )
     #include "common/vertex.hlsl"
-    PixelInput MainVs( VertexInput i )
+    [shader( "vertex" )] PixelInput MainVs( VertexInput i )
     {
         PixelInput o = ProcessVertex( i );
         return FinalizeVertex( o );
     }
-}
-PS
-{
+
+#endif // VS
+
+#if ( PROGRAM == VFX_PROGRAM_PS )
     #include "common/pixel.hlsl"
     #include "common/classes/Depth.hlsl"
     #include "common/classes/Fog.hlsl"
@@ -89,7 +84,7 @@ PS
                            lerp( Hash( i + float3( 0, 1, 1 ) ), Hash( i + float3( 1, 1, 1 ) ), f.x ), f.y ), f.z );
     }
 
-    float4 MainPs( PixelInput i ) : SV_Target0
+    [shader( "pixel" )] float4 MainPs( PixelInput i ) : SV_Target0
     {
         float2 screen = i.vPositionSs.xy;
         float3 origin = g_vCameraPositionWs;
@@ -227,4 +222,6 @@ PS
             discard;
         return float4( colour, 1.0 );
     }
-}
+
+#endif // PS
+

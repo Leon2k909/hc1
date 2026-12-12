@@ -1,21 +1,15 @@
-HEADER
-{
-    Description = "Spillway weathered concrete: cast seams, rain streaks, damp foundations and wet terraces";
-}
-FEATURES
-{
+// hc1_spillway_concrete_v2: a standalone module, the whole shader for Borealis.Vulkan (docs/reference/borealis-standalone-modules.md).
+// HEADER: Description = "Spillway weathered concrete: cast seams, rain streaks, damp foundations and wet terraces";
+
+#include "sbox/pass.slangh"
+
+Mode( Forward );
+Mode( Depth, S_MODE_DEPTH );
+Mode( ToolsShadingComplexity, "tools_shading_complexity.shader" );
     #include "common/features.hlsl"
-}
-MODES
-{
-    Forward();
-    Depth( S_MODE_DEPTH );
-    ToolsShadingComplexity( "tools_shading_complexity.shader" );
-}
-COMMON
-{
+
     #include "common/shared.hlsl"
-}
+
 struct VertexInput
 {
     #include "common/vertexinput.hlsl"
@@ -24,13 +18,13 @@ struct PixelInput
 {
     #include "common/pixelinput.hlsl"
 };
-VS
-{
+#if ( PROGRAM == VFX_PROGRAM_VS )
     #include "common/vertex.hlsl"
-    PixelInput MainVs( VertexInput i ) { return FinalizeVertex( ProcessVertex( i ) ); }
-}
-PS
-{
+    [shader( "vertex" )] PixelInput MainVs( VertexInput i ) { return FinalizeVertex( ProcessVertex( i ) ); }
+
+#endif // VS
+
+#if ( PROGRAM == VFX_PROGRAM_PS )
     #define CUSTOM_TEXTURE_FILTERING 1
     SamplerState TextureFiltering < Filter( ANISOTROPIC ); MaxAniso( 8 ); AddressU( WRAP ); AddressV( WRAP ); >;
     #include "common/utils/Material.CommonInputs.hlsl"
@@ -56,7 +50,7 @@ PS
         return lerp(lerp(SWHash(a),SWHash(a+float2(1,0)),f.x),
                     lerp(SWHash(a+float2(0,1)),SWHash(a+1),f.x),f.y);
     }
-    float4 MainPs( PixelInput i ) : SV_Target0
+    [shader( "pixel" )] float4 MainPs( PixelInput i ) : SV_Target0
     {
         Material m=Material::From(i);
         m.Metalness=0;m.Transmission=0;
@@ -84,4 +78,6 @@ PS
         }
         return ShadingModelStandard::Shade(i,m);
     }
-}
+
+#endif // PS
+

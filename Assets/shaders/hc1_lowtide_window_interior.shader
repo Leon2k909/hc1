@@ -1,21 +1,15 @@
-HEADER
-{
-    Description = "Lowtide sealed-window glass with view-dependent warehouse interiors";
-}
-FEATURES
-{
+// hc1_lowtide_window_interior: a standalone module, the whole shader for Borealis.Vulkan (docs/reference/borealis-standalone-modules.md).
+// HEADER: Description = "Lowtide sealed-window glass with view-dependent warehouse interiors";
+
+#include "sbox/pass.slangh"
+
+Mode( Forward );
+Mode( Depth, S_MODE_DEPTH );
+Mode( ToolsShadingComplexity, "tools_shading_complexity.shader" );
     #include "common/features.hlsl"
-}
-MODES
-{
-    Forward();
-    Depth( S_MODE_DEPTH );
-    ToolsShadingComplexity( "tools_shading_complexity.shader" );
-}
-COMMON
-{
+
     #include "common/shared.hlsl"
-}
+
 struct VertexInput
 {
     #include "common/vertexinput.hlsl"
@@ -24,13 +18,13 @@ struct PixelInput
 {
     #include "common/pixelinput.hlsl"
 };
-VS
-{
+#if ( PROGRAM == VFX_PROGRAM_VS )
     #include "common/vertex.hlsl"
-    PixelInput MainVs( VertexInput i ) { return FinalizeVertex( ProcessVertex( i ) ); }
-}
-PS
-{
+    [shader( "vertex" )] PixelInput MainVs( VertexInput i ) { return FinalizeVertex( ProcessVertex( i ) ); }
+
+#endif // VS
+
+#if ( PROGRAM == VFX_PROGRAM_PS )
     #include "common/utils/Material.CommonInputs.hlsl"
     #include "common/pixel.hlsl"
     CreateInputTexture2D( TextureRoomBack, Srgb, 8, "", "_color", "Interior", Default3( .1, .1, .1 ) );
@@ -43,7 +37,7 @@ PS
     float g_flInteriorBrightness < Default( .16 ); Range( 0, 2 ); >;
     float g_flRoomDepth < Default( 32 ); Range( 8, 240 ); >;
 
-    float4 MainPs( PixelInput i ) : SV_Target0
+    [shader( "pixel" )] float4 MainPs( PixelInput i ) : SV_Target0
     {
         float2 authoredUv = i.vTextureCoords.xy;
         float variant = floor( authoredUv.x * .5 );
@@ -108,4 +102,6 @@ PS
         #endif
         return ShadingModelStandard::Shade( i, m );
     }
-}
+
+#endif // PS
+

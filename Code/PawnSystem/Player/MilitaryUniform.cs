@@ -6,8 +6,9 @@ public enum MilitaryUniformStyle { Standard, Field, Tactical, Desert, Militia }
 /// <summary>Team military uniforms using the realistic human clothing variants.</summary>
 public sealed class MilitaryUniform : Component
 {
-	public const string HumanModelPath = "models/citizen_human/citizen_human_male.vmdl";
-	public const string FemaleHumanModelPath = "models/citizen_human/citizen_human_female.vmdl";
+	public const string HumanModelPath = "models/citizen_human/human.vmdl";
+	public const string MaleSkinPath = "models/citizen_clothes/body/human01.clothing";
+	public const string FemaleSkinPath = "models/citizen_clothes/body/human02.clothing";
 	public const string LegacyPoliceModelPath = "models/player/ct_side/ct_side_player_01/ct_side_player_01_v2.vmdl";
 	public static readonly string[] ClothingPaths =
 	{
@@ -47,6 +48,8 @@ public sealed class MilitaryUniform : Component
 	[Property] public List<Clothing> FieldPieces { get; set; } = new();
 	[Property] public List<Clothing> TacticalPieces { get; set; } = new();
 	[Property] public List<Clothing> MilitiaPieces { get; set; } = new();
+	public string SkinPath { get; internal set; } = MaleSkinPath;
+	private string dressedSkin;
 	private Model dressedModel;
 	private MilitaryUniformStyle dressedStyle;
 	private bool dressed;
@@ -58,7 +61,7 @@ public sealed class MilitaryUniform : Component
 	public static bool IsLegacyModel( Model model ) => IsPoliceModel( model ) || IsFieldModel( model );
 	public static Model ResolveModel( Model model ) => IsLegacyModel( model ) ? Model.Load( HumanModelPath ) : model;
 	public static MilitaryUniformStyle StyleForTeam( Team team ) => team == Team.CounterTerrorist ? MilitaryUniformStyle.Standard : MilitaryUniformStyle.Field;
-	public static bool UsesHumanSkeleton( Model model ) => model?.Name is HumanModelPath or FemaleHumanModelPath;
+	public static bool UsesHumanSkeleton( Model model ) => model is { IsError: false, Name: HumanModelPath };
 	private static readonly Dictionary<Model, Transform> humanWristAxesOffsets = new();
 	public static Transform WeaponHandOffset( Model model )
 	{
@@ -69,8 +72,10 @@ public sealed class MilitaryUniform : Component
 		// and rest poses. Their positional difference would push the grip out of the palm.
 		if ( !humanWristAxesOffsets.TryGetValue( model, out var offset ) )
 		{
-			var oldHand = Model.Load( LegacyPoliceModelPath ).Bones.GetBone( "r_hand" ).LocalTransform;
-			var newHand = model.Bones.GetBone( "hand_R" ).LocalTransform;
+			if ( Model.Load( LegacyPoliceModelPath )?.Bones?.GetBone( "r_hand" )?.LocalTransform is not { } oldHand
+				|| model.Bones?.GetBone( "hand_R" )?.LocalTransform is not { } newHand )
+				return legacyOffset;
+
 			offset = new Transform( Vector3.Zero, newHand.Rotation.Inverse * oldHand.Rotation ).ToWorld( legacyOffset );
 			humanWristAxesOffsets[model] = offset;
 		}
@@ -81,13 +86,17 @@ public sealed class MilitaryUniform : Component
 	public static Transform HandIkTransform( Model model, string hand, Transform target )
 	{
 		if ( !UsesHumanSkeleton( model ) || (hand != "hand_left" && hand != "hand_right") ) return target;
-		// Keep each body's offsets: mixed male/female matches must not repeat bone lookups every frame.
 		if ( !handIkAxesOffsets.TryGetValue( model, out var offsets ) )
 		{
-			var legacy = Model.Load( LegacyPoliceModelPath ).Bones;
+			var legacy = Model.Load( LegacyPoliceModelPath )?.Bones;
+			// A streamed model can be missing its skeleton. Retry once it becomes available.
+			if ( legacy?.GetBone( "l_hand" ) is not { } oldLeft || legacy.GetBone( "r_hand" ) is not { } oldRight
+				|| model.Bones?.GetBone( "hand_L" ) is not { } left || model.Bones.GetBone( "hand_R" ) is not { } right )
+				return target;
+
 			offsets = (
-				legacy.GetBone( "l_hand" ).LocalTransform.Rotation.Inverse * model.Bones.GetBone( "hand_L" ).LocalTransform.Rotation,
-				legacy.GetBone( "r_hand" ).LocalTransform.Rotation.Inverse * model.Bones.GetBone( "hand_R" ).LocalTransform.Rotation );
+				oldLeft.LocalTransform.Rotation.Inverse * left.LocalTransform.Rotation,
+				oldRight.LocalTransform.Rotation.Inverse * right.LocalTransform.Rotation );
 			handIkAxesOffsets[model] = offsets;
 		}
 		return target.WithRotation( target.Rotation * (hand == "hand_left" ? offsets.Left : offsets.Right) );
@@ -103,11 +112,14 @@ public sealed class MilitaryUniform : Component
 	{
 		var renderer = GetComponent<SkinnedModelRenderer>();
 		if ( !renderer.IsValid() || renderer.Model is null ) return;
-		if ( dressed && dressedModel == renderer.Model && dressedStyle == Style ) return;
+		if ( dressed && dressedModel == renderer.Model && dressedStyle == Style && dressedSkin == SkinPath ) return;
 		if ( !UsesHumanSkeleton( renderer.Model ) ) return;
 		if ( dressed ) new ClothingContainer().Reset( renderer );
 
 		var outfit = new ClothingContainer { PrefersHuman = true };
+		// The shared human rig gets its body groups and garment variants from the skin.
+		var skin = ResourceLibrary.Get<Clothing>( SkinPath );
+		if ( skin.IsValid() ) outfit.Clothing.Add( new ClothingContainer.ClothingEntry { Clothing = skin } );
 		var paths = Style switch
 		{
 			MilitaryUniformStyle.Field or MilitaryUniformStyle.Desert => FieldClothingPaths,
@@ -157,6 +169,7 @@ public sealed class MilitaryUniform : Component
 		dressed = true;
 		dressedModel = renderer.Model;
 		dressedStyle = Style;
+		dressedSkin = SkinPath;
 		wornPieces = pieces.Where( c => c.IsValid() ).ToList();
 		if ( legsOnly ) HideAboveTheWaist( renderer );
 	}
@@ -208,14 +221,22 @@ public sealed class MilitaryUniform : Component
 		if ( dressed && renderer.IsValid() ) HideAboveTheWaist( renderer );
 	}
 
+	internal static void HideBodyPart( SkinnedModelRenderer renderer, string name )
+	{
+		// New heads are appended after the empty choice.
+		if ( renderer.Model?.Parts.Get( name ) is not { } part ) return;
+		for ( var i = 0; i < part.Choices.Count; i++ )
+		{
+			if ( part.Choices[i].Mask != 0 ) continue;
+			renderer.SetBodyGroup( name, i );
+			return;
+		}
+	}
+
 	private void HideAboveTheWaist( SkinnedModelRenderer renderer )
 	{
 		foreach ( var name in new[] { "Head", "Chest", "Hands" } )
-		{
-			// A group's last choice is its empty one.
-			if ( renderer.Model?.Parts.Get( name ) is { } part )
-				renderer.SetBodyGroup( name, part.Choices.Count - 1 );
-		}
+			HideBodyPart( renderer, name );
 
 		var legwear = new HashSet<string>( StringComparer.OrdinalIgnoreCase );
 		foreach ( var piece in wornPieces )
@@ -236,12 +257,14 @@ public sealed class MilitaryUniform : Component
 	}
 
 	/// <summary>Change the body while retaining authored weapon sockets across the two human skeletons.</summary>
-	public static void SetModel( SkinnedModelRenderer renderer, Model selected, MilitaryUniformStyle? style = null )
+	public static void SetModel( SkinnedModelRenderer renderer, Model selected, MilitaryUniformStyle? style = null, string skinPath = null )
 	{
 		if ( !renderer.IsValid() || selected is null ) return;
 		if ( IsLegacyModel( selected ) ) style ??= IsFieldModel( selected ) ? MilitaryUniformStyle.Field : MilitaryUniformStyle.Standard;
 		selected = ResolveModel( selected );
+		if ( selected is null || selected.IsError ) return;
 		var uniform = renderer.GetComponent<MilitaryUniform>( true ) ?? renderer.GameObject.AddComponent<MilitaryUniform>();
+		if ( skinPath is not null ) uniform.SkinPath = skinPath;
 		if ( style.HasValue ) uniform.Style = style.Value;
 		// Prefabs can already use the human mesh while still holding legacy animation or physics settings.
 		if ( UsesHumanSkeleton( selected ) ) renderer.AnimationGraph = null;

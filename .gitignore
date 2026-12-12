@@ -27,6 +27,7 @@ Exports/*
 
 # Auto-generated asset related files
 .sbox/*
+Libraries/*/.sbox/build/lock
 *.generated.*
 *.*_c
 !*.shader_c
@@ -175,3 +176,11 @@ __pycache__/
 Sources/ForestBase/*.blend
 Sources/ForestBase/*.bin
 Sources/ForestBase/**/*.bin
+
+# Machine-local sync state, editor discovery cache and accidental copies of Git hooks.
+/.stfolder/
+/output/native-tools-cache.json
+/dev/null/post-checkout
+/dev/null/post-commit
+/dev/null/post-merge
+/dev/null/pre-push

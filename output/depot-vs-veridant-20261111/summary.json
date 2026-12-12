@@ -1,0 +1,196 @@
+{
+  "date": "2026-11-11",
+  "engine": "26.11.10a",
+  "hardware": {
+    "cpu": "Intel Core i7-11700K",
+    "gpu": "NVIDIA GeForce RTX 5070"
+  },
+  "settings": {
+    "game_resolution": [
+      1920,
+      1080
+    ],
+    "aa": "Cmaa2",
+    "msaa": "None",
+    "upscaling": "Off",
+    "field_of_view": 60,
+    "mode": "offline TDM",
+    "rain": "Clear",
+    "background_fps_limit_during_sampling": 0,
+    "vsync": true,
+    "display_refresh_hz": 239.96,
+    "stationary_invulnerable_player": true
+  },
+  "selection": "Three representative views per map, two warmed 600-frame repeats per view. First traversal retained as warm-up data and excluded from comparison.",
+  "analyzed_frame_count": 14400,
+  "all_valid_sample_frames": 23400,
+  "discarded_sample_summaries": 2,
+  "table": [
+    {
+      "map": "depot",
+      "bots": 0,
+      "frames": 3600,
+      "samples": 6,
+      "average_fps": 133.33,
+      "mean_frame_ms": 7.5001,
+      "p99_frame_ms": 13.8008,
+      "hitches_over_33ms": 0,
+      "mean_bot_components_ms": 0,
+      "mean_bot_thinking_ms": 0,
+      "cpu_category_snapshot_ms": {
+        "Render": 4.4017,
+        "UI": 1.145,
+        "Physics": 0.8233,
+        "Editor": 0.5317,
+        "Animation": 0.4483,
+        "Update": 0.355,
+        "Particles": 0.0867,
+        "Audio": 0.0417,
+        "Async": 0.0267,
+        "GcPause": 0.02,
+        "Input": 0.0167,
+        "Network": 0.01
+      },
+      "mean_frame_snapshot_draw_calls": 716.7,
+      "mean_frame_snapshot_triangles": 1138375,
+      "shadow_maps_in_snapshots": [
+        0
+      ],
+      "aa": [
+        "Cmaa2"
+      ]
+    },
+    {
+      "map": "depot",
+      "bots": 9,
+      "frames": 3600,
+      "samples": 6,
+      "average_fps": 83.59,
+      "mean_frame_ms": 11.9634,
+      "p99_frame_ms": 23.4958,
+      "hitches_over_33ms": 9,
+      "mean_bot_components_ms": 0.3877,
+      "mean_bot_thinking_ms": 0.2566,
+      "cpu_category_snapshot_ms": {
+        "Render": 5.435,
+        "UI": 1.3083,
+        "Physics": 1.15,
+        "Update": 0.995,
+        "Editor": 0.885,
+        "Animation": 0.83,
+        "Audio": 0.2683,
+        "Particles": 0.15,
+        "NavMesh": 0.0917,
+        "GcPause": 0.038,
+        "Async": 0.0367,
+        "Input": 0.0117,
+        "Network": 0.01
+      },
+      "mean_frame_snapshot_draw_calls": 1041.3,
+      "mean_frame_snapshot_triangles": 2357359,
+      "shadow_maps_in_snapshots": [
+        0
+      ],
+      "aa": [
+        "Cmaa2"
+      ]
+    },
+    {
+      "map": "veridant",
+      "bots": 0,
+      "frames": 3600,
+      "samples": 6,
+      "average_fps": 120.96,
+      "mean_frame_ms": 8.2675,
+      "p99_frame_ms": 13.1408,
+      "hitches_over_33ms": 0,
+      "mean_bot_components_ms": 0,
+      "mean_bot_thinking_ms": 0,
+      "cpu_category_snapshot_ms": {
+        "Render": 5.9617,
+        "UI": 0.9917,
+        "Editor": 0.4683,
+        "Animation": 0.4483,
+        "Update": 0.4167,
+        "Physics": 0.0983,
+        "Audio": 0.035,
+        "GcPause": 0.03,
+        "Async": 0.03,
+        "Input": 0.0117,
+        "Network": 0.01,
+        "NavMesh": 0
+      },
+      "mean_frame_snapshot_draw_calls": 3925.3,
+      "mean_frame_snapshot_triangles": 26144352,
+      "shadow_maps_in_snapshots": [
+        0
+      ],
+      "aa": [
+        "Cmaa2"
+      ]
+    },
+    {
+      "map": "veridant",
+      "bots": 9,
+      "frames": 3600,
+      "samples": 6,
+      "average_fps": 67.87,
+      "mean_frame_ms": 14.7339,
+      "p99_frame_ms": 37.2632,
+      "hitches_over_33ms": 55,
+      "mean_bot_components_ms": 0.4419,
+      "mean_bot_thinking_ms": 0.2935,
+      "cpu_category_snapshot_ms": {
+        "Render": 8.2683,
+        "UI": 1.4083,
+        "Update": 1.3167,
+        "Editor": 1.455,
+        "Animation": 0.9167,
+        "Particles": 0.2967,
+        "Audio": 0.3467,
+        "Physics": 0.2483,
+        "NavMesh": 0.12,
+        "GcPause": 0.0467,
+        "Async": 0.0567,
+        "Input": 0.0133,
+        "Network": 0.01
+      },
+      "mean_frame_snapshot_draw_calls": 4303.7,
+      "mean_frame_snapshot_triangles": 27660597,
+      "shadow_maps_in_snapshots": [
+        0
+      ],
+      "aa": [
+        "Cmaa2"
+      ]
+    }
+  ],
+  "renderer_ablation": {
+    "on_bracket_mean_ms": 11.63738525,
+    "off_ms": 10.352271,
+    "saved_ms": 1.2851142499999995,
+    "saved_percent": 11.042981068277339,
+    "hidden_render_components": 73,
+    "alive_bots": 9,
+    "restored_render_components": 73
+  },
+  "verdict": "Depot was faster overall than Veridant in these sampled conditions. No evidence of a Depot-specific overall FPS deficit against Veridant.",
+  "limits": [
+    "Editor measurements include desktop/editor overhead and stochastic bot combat.",
+    "Three stationary views are not an exhaustive map traversal or standalone/multiplayer benchmark.",
+    "One Veridant cafe repeat coincided with high Windows Defender, System and desktop compositor CPU activity. All valid warm samples remain included.",
+    "Some native GPU-total snapshots remained above measured CPU frame duration after scene switches. GPU totals are retained raw but excluded from the FPS ranking and bottleneck conclusion.",
+    "The editor exited before timed sampling. Startup asset recompilation required cache rebuilding; both comparison maps were then measured on the same updated engine version.",
+    "Two invalid camera/state samples were retried and excluded; invalid summaries remain in results.json."
+  ],
+  "restoration": {
+    "play_stopped": true,
+    "original_scene": "depot",
+    "original_editor_camera_restored": true,
+    "original_view_sizes_restored": true,
+    "background_fps_limit_restored": 90,
+    "no_damage_restored": false,
+    "editor_lobby_restored": false,
+    "bot_renderers_restored": 73
+  }
+}

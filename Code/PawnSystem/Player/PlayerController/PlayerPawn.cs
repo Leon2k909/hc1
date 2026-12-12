@@ -125,7 +125,7 @@ public sealed partial class PlayerPawn : Pawn, IDescription, IAreaDamageReceiver
 		UpdateHealthRegen();
 		OnUpdateMovement();
 
-		_smoothEyeHeight = _smoothEyeHeight.LerpTo( _eyeHeightOffset, Time.Delta * StanceChangeRate( _eyeHeightOffset > _smoothEyeHeight ) );
+		UpdateStanceHeight();
 		CharacterController.Height = Height + _smoothEyeHeight;
 		UpdateProneBlend();
 

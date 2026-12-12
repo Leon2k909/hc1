@@ -5,7 +5,8 @@ namespace Facepunch;
 /// most of that speed for the first half of the slide and then slowing until you come up in a crouch (or standing, if
 /// Duck isn't held). A tap is enough: letting go of Duck doesn't stop it. Press Duck again to cancel it and stand straight
 /// back into the sprint. Jump ends it in a jump that keeps the speed, Prone ends it on the floor. Duck pressed in the air
-/// with running momentum slides as you land, including Jump and Duck pressed together. Downhill keeps it going and uphill stops it sooner. Only the owner moves the
+/// with running momentum slides as you land, including Jump and Duck pressed together. A late press can use the same
+/// landing momentum. Downhill keeps it going and uphill stops it sooner. Only the owner moves the
 /// pawn; everyone else sees the third-person hip slide and hears it go down.
 /// </summary>
 public partial class PlayerPawn
@@ -13,8 +14,8 @@ public partial class PlayerPawn
 	/// <summary>The eye's offset in a slide: lower than a crouch (-16), sat back on one hip.</summary>
 	private const float SlideEyeOffset = -24f;
 
-	/// <summary>How fast the eyes drop into a slide, as a lerp rate per second (a stance change's is 10): most of the way in ~0.1 s.</summary>
-	private const float SlideDropRate = 24f;
+	private const float SlideDropTime = 0.075f;
+	private const float SlideRiseTime = 0.1f;
 
 	/// <summary>
 	/// How fast a slide bleeds speed (a crouch's is 4). It starts almost free (<see cref="SlideFrictionStart"/>), holds
@@ -45,7 +46,10 @@ public partial class PlayerPawn
 	private const float SlideMaxTime = 1.5f;
 
 	/// <summary>How long after a slide ends before another can start.</summary>
-	private const float SlideCooldown = 0.4f;
+	private const float SlideCooldown = 0.15f;
+	private const float SlideLatePress = 0.22f;
+	private const float SlideLandingGrace = 0.3f;
+	private const float SlideAirGrace = 0.15f;
 
 	/// <summary>How soon into a slide a second Duck press cancels it (so the press that started it doesn't).</summary>
 	private const float SlideCancelDelay = 0.15f;
@@ -71,6 +75,12 @@ public partial class PlayerPawn
 	/// </summary>
 	private bool _slideOnLanding;
 	private bool _landingSlideToggleSprint;
+	private bool _slideAirborne;
+	private TimeSince _slideAirTime;
+	private TimeSince _slideSinceLanding = 100f;
+	private Vector3 _slideLandingVelocity;
+	private bool _slideEyeActive;
+	private float _slideEyeVelocity;
 
 	/// <summary>A cancelled slide's Duck press: it doesn't crouch until Duck is let go.</summary>
 	private bool _slideCancelHeld;
@@ -94,17 +104,49 @@ public partial class PlayerPawn
 	{
 		// Quick into the hip, a little slower back up.
 		var target = IsSliding ? 1f : 0f;
-		SlideBlend = SlideBlend.LerpTo( target, Time.Delta * (IsSliding ? 16f : 7f) );
+		SlideBlend = SlideBlend.LerpTo( target, 1f - MathF.Exp( -Time.Delta * (IsSliding ? 16f : 7f) ) );
 		if ( MathF.Abs( SlideBlend - target ) < 0.002f ) SlideBlend = target;
 	}
 
+	// The eye and controller share one height. Use the same headroom-limited target as other stances.
+	private void UpdateStanceHeight()
+	{
+		var target = _eyeHeightOffset;
+		var rising = target > _smoothEyeHeight;
+		if ( IsSliding ) _slideEyeActive = true;
+		if ( !_slideEyeActive || IsProne || IsMantling || IsPipeClimbing || HealthComponent.State != LifeState.Alive )
+		{
+			_slideEyeActive = false;
+			_slideEyeVelocity = 0f;
+			_smoothEyeHeight = _smoothEyeHeight.LerpTo( target, Time.Delta * StanceChangeRate( rising ) );
+			return;
+		}
+
+		// Exact critically damped spring. Cancel residual motion on a reversal or blocked rise.
+		var delta = _smoothEyeHeight - target;
+		if ( _slideEyeVelocity * delta >= 0f ) _slideEyeVelocity = 0f;
+		var omega = 2f / (rising ? SlideRiseTime : SlideDropTime);
+		var decay = MathF.Exp( -omega * Time.Delta );
+		var step = (_slideEyeVelocity + omega * delta) * Time.Delta;
+		_slideEyeVelocity = (_slideEyeVelocity - omega * step) * decay;
+		_smoothEyeHeight = target + (delta + step) * decay;
+		if ( delta * (_smoothEyeHeight - target) <= 0f || MathF.Abs( target - _smoothEyeHeight ) < .01f )
+		{
+			_smoothEyeHeight = target;
+			_slideEyeVelocity = 0f;
+			// A blocked rise can pause between stances. Finish only at the requested stance.
+			_slideEyeActive = IsSliding || target != GetEyeHeightOffset();
+		}
+	}
+
 	/// <summary>
-	/// Start a slide on a Duck press while sprinting, or keep one going until it's slowed down, timed out, left the ground,
+	/// Start a slide on a Duck press while sprinting, or keep one going until it's slowed down, timed out, fallen off a ledge,
 	/// or been cancelled, jumped or dropped out of. Runs from <see cref="BuildInput"/>, before the crouch is read.
 	/// </summary>
 	private void UpdateSlide( bool wasSprinting )
 	{
 		var cc = CharacterController;
+		TrackSlideContact();
 
 		if ( _slideCancelHeld && !Input.Down( "Duck" ) )
 			_slideCancelHeld = false;
@@ -119,8 +161,11 @@ public partial class PlayerPawn
 
 			var sprinting = wasSprinting || IsSprinting;
 			var jumping = !cc.IsOnGround || Input.Pressed( "Jump" );
-			if ( jumping && Input.Down( "Duck" ) && !_slideCancelHeld
-				&& (sprinting || cc.Velocity.WithZ( 0f ).Length >= SlideMinStartSpeed) )
+			var airDuck = jumping && Input.Down( "Duck" ) && !_slideCancelHeld
+				&& (sprinting || cc.Velocity.WithZ( 0f ).Length >= SlideMinStartSpeed);
+			var lateDuck = !jumping && Input.Pressed( "Duck" ) && _slideSinceLanding <= SlideLatePress
+				&& _slideLandingVelocity.Length >= SlideMinStartSpeed;
+			if ( airDuck || lateDuck )
 			{
 				// The sprint flag can disappear in the air while its momentum remains. Keep the press for this landing.
 				if ( !_slideOnLanding ) _landingSlideToggleSprint = WantsToggleSprint;
@@ -153,9 +198,40 @@ public partial class PlayerPawn
 			return;
 		}
 
-		if ( CanSlide( ignoreInput: true ) is not null || !cc.IsOnGround
+		if ( CanSlide( ignoreInput: true ) is not null || (_slideAirborne && _slideAirTime >= SlideAirGrace)
 			|| cc.Velocity.WithZ( 0 ).Length < SlideEndSpeed || _slideTime > SlideMaxTime )
 			StopSlide();
+	}
+
+	// Called either side of movement so the contact tick is recorded even if Duck comes later.
+	private void TrackSlideContact()
+	{
+		var cc = CharacterController;
+		if ( !cc.IsOnGround )
+		{
+			if ( !_slideAirborne ) _slideAirTime = 0f;
+			_slideAirborne = true;
+			_slideLandingVelocity = cc.Velocity.WithZ( 0f );
+		}
+		else if ( _slideAirborne )
+		{
+			_slideAirborne = false;
+			_slideSinceLanding = 0f;
+			var flat = cc.Velocity.WithZ( 0f );
+			// A wall can remove or redirect momentum on impact. Keep only the component still travelling.
+			_slideLandingVelocity = flat.Normal * MathF.Max( flat.Length, _slideLandingVelocity.Dot( flat.Normal ) );
+		}
+		else if ( _slideSinceLanding <= SlideLandingGrace && cc.Velocity.WithZ( 0f ).IsNearZeroLength )
+		{
+			_slideLandingVelocity = Vector3.Zero;
+		}
+	}
+
+	private float SlideEntrySpeed( Vector3 flat )
+	{
+		// Don't revive a stopped slide or redirect saved speed after turning around.
+		if ( !_slideOnLanding || _slideSinceLanding > SlideLandingGrace || flat.IsNearZeroLength ) return flat.Length;
+		return MathF.Max( flat.Length, _slideLandingVelocity.Dot( flat.Normal ) );
 	}
 
 	/// <summary>Consume the request at ground contact, before the next tick can apply crouch friction.</summary>
@@ -171,7 +247,7 @@ public partial class PlayerPawn
 		var cc = CharacterController;
 		// BuildInput has not applied a Jump press yet: let that jump leave the ground first.
 		if ( !cc.IsOnGround || Input.Pressed( "Jump" ) ) return;
-		if ( cc.Velocity.WithZ( 0f ).Length < SlideMinStartSpeed )
+		if ( _slideSinceLanding > SlideLandingGrace || SlideEntrySpeed( cc.Velocity.WithZ( 0f ) ) < SlideMinStartSpeed )
 		{
 			ClearLandingSlide();
 			return;
@@ -185,6 +261,9 @@ public partial class PlayerPawn
 	{
 		_slideOnLanding = false;
 		_landingSlideToggleSprint = false;
+		_slideLandingVelocity = Vector3.Zero;
+		_slideAirborne = false;
+		_slideSinceLanding = 100f;
 	}
 
 	internal bool TryStartSlide( bool ignoreInput = false, bool log = false )
@@ -195,7 +274,8 @@ public partial class PlayerPawn
 		var cc = CharacterController;
 		var flat = cc.IsValid() ? cc.Velocity.WithZ( 0 ) : Vector3.Zero;
 		if ( reason is null && !cc.IsOnGround ) reason = "in the air";
-		if ( reason is null && flat.Length < SlideMinStartSpeed ) reason = $"too slow ({flat.Length:F0} u/s)";
+		var entrySpeed = SlideEntrySpeed( flat );
+		if ( reason is null && entrySpeed < SlideMinStartSpeed ) reason = $"too slow ({entrySpeed:F0} u/s)";
 		if ( reason is null && !ignoreInput && _slideCooldown.Relative > 0f ) reason = "cooling down";
 
 		if ( reason is not null )
@@ -204,7 +284,7 @@ public partial class PlayerPawn
 			return false;
 		}
 
-		var speed = MathF.Min( MathF.Max( flat.Length + SlideBoost, SlideStartFloor ), SlideMaxSpeed );
+		var speed = MathF.Min( MathF.Max( entrySpeed + SlideBoost, SlideStartFloor ), SlideMaxSpeed );
 		cc.Velocity = flat.Normal * speed;
 		if ( log ) Log.Info( $"Slide: from {flat.Length:F0} to {speed:F0} u/s" );
 

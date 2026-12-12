@@ -1,0 +1,126 @@
+{
+  "label": "depot-0bots-r1-pump-baseline",
+  "map": "depot",
+  "bots": 0,
+  "repeat": 1,
+  "view": "pump",
+  "variant": "baseline",
+  "valid": true,
+  "configured": {
+    "scene": "scenes/maps/depot/depot.scene",
+    "targetBots": 0,
+    "Enabled": false
+  },
+  "start": {
+    "Utc": "2026-11-11T19:18:29.3624151Z",
+    "Scene": "scenes/maps/depot/depot.scene",
+    "Screen": "1920,1080",
+    "GameAssembly": "package.verarp.razedtest, Version=0.0.116.0, Culture=neutral, PublicKeyToken=null",
+    "CameraPosition": "-1183,112,948.0413",
+    "CameraAngles": "Pitch = -0.00, Yaw = 0.00, Roll = 0.00",
+    "Fov": 60,
+    "PlayerPosition": "-1192,112,888.0413",
+    "Bots": 0,
+    "NoDamage": true,
+    "Mode": "tdm",
+    "Weather": [
+      "Clear"
+    ]
+  },
+  "summary": {
+    "Utc": "2026-11-11T19:18:35.9726657Z",
+    "Frames": 600,
+    "FrameMs": {
+      "Average": 6.7914352,
+      "P50": 6.1949997,
+      "P95": 9.195,
+      "P99": 12.5384,
+      "Max": 38.1874,
+      "Over33Ms": 1,
+      "Over50Ms": 0
+    },
+    "GameAssembly": "package.verarp.razedtest, Version=0.0.116.0, Culture=neutral, PublicKeyToken=null",
+    "BotMs": {
+      "Average": 0,
+      "Max": 0,
+      "Thinking": 0
+    },
+    "BytesPerFrame": 21015.573333333334,
+    "MinBots": 0,
+    "MaxBots": 0,
+    "Gc": {
+      "Gen0": 2,
+      "Gen1": 1,
+      "Gen2": 0
+    },
+    "Screen": "1920,1080",
+    "CameraPosition": "-1183,112,948.0413",
+    "CameraAngles": "Pitch = -0.00, Yaw = 0.00, Roll = 0.00",
+    "PlayerPosition": "-1192,112,888.0413"
+  },
+  "source_changes": [],
+  "compile_activity": [],
+  "process_activity": [
+    {
+      "pid": 0,
+      "name": "System Idle Process",
+      "one_core_percent": 1214.07
+    },
+    {
+      "pid": 30632,
+      "name": "sbox-dev.exe",
+      "one_core_percent": 357.45
+    },
+    {
+      "pid": 19016,
+      "name": "Discord.exe",
+      "one_core_percent": 43.98
+    },
+    {
+      "pid": 1900,
+      "name": "dwm.exe",
+      "one_core_percent": 29.42
+    },
+    {
+      "pid": 4,
+      "name": "System",
+      "one_core_percent": 21.39
+    },
+    {
+      "pid": 4272,
+      "name": "Discord.exe",
+      "one_core_percent": 16.94
+    },
+    {
+      "pid": 3800,
+      "name": "audiodg.exe",
+      "one_core_percent": 14.26
+    },
+    {
+      "pid": 4424,
+      "name": "Corsair.Service.exe",
+      "one_core_percent": 13.97
+    },
+    {
+      "pid": 2168,
+      "name": "python.exe",
+      "one_core_percent": 13.37
+    },
+    {
+      "pid": 8024,
+      "name": "CorsairCpuIdService.exe",
+      "one_core_percent": 10.7
+    },
+    {
+      "pid": 14040,
+      "name": "caveman-proxy.exe",
+      "one_core_percent": 8.02
+    },
+    {
+      "pid": 33948,
+      "name": "Fetflix.exe",
+      "one_core_percent": 5.94
+    }
+  ],
+  "detail_file": "depot-0bots-r1-pump-baseline-details.json"
+}

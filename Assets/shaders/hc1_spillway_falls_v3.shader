@@ -1,21 +1,15 @@
-HEADER
-{
-    Description = "Spillway: turbulent falling water, soft banks and advected whitewater";
-}
-FEATURES
-{
+// hc1_spillway_falls_v3: a standalone module, the whole shader for Borealis.Vulkan (docs/reference/borealis-standalone-modules.md).
+// HEADER: Description = "Spillway: turbulent falling water, soft banks and advected whitewater";
+
+#include "sbox/pass.slangh"
+
+Mode( Forward );
     #include "common/features.hlsl"
-}
-MODES
-{
-    Forward();
-}
-COMMON
-{
+
     #define S_SPECULAR 1
     #define S_TRANSLUCENT 1
     #include "common/shared.hlsl"
-}
+
 struct VertexInput
 {
     #include "common/vertexinput.hlsl"
@@ -24,13 +18,13 @@ struct PixelInput
 {
     #include "common/pixelinput.hlsl"
 };
-VS
-{
+#if ( PROGRAM == VFX_PROGRAM_VS )
     #include "common/vertex.hlsl"
-    PixelInput MainVs( VertexInput i ) { return FinalizeVertex( ProcessVertex( i ) ); }
-}
-PS
-{
+    [shader( "vertex" )] PixelInput MainVs( VertexInput i ) { return FinalizeVertex( ProcessVertex( i ) ); }
+
+#endif // VS
+
+#if ( PROGRAM == VFX_PROGRAM_PS )
     #define BLEND_MODE_ALREADY_SET 1
     #define DEPTH_STATE_ALREADY_SET 1
     #include "common/pixel.hlsl"
@@ -50,7 +44,7 @@ PS
         return lerp( lerp( Hash( a ), Hash( a + float2(1,0) ), f.x ),
                      lerp( Hash( a + float2(0,1) ), Hash( a + 1 ), f.x ), f.y );
     }
-    float4 MainPs( PixelInput i ) : SV_Target0
+    [shader( "pixel" )] float4 MainPs( PixelInput i ) : SV_Target0
     {
         Material m = Material::Init( i );
         float2 uv = i.vTextureCoords.xy;
@@ -83,4 +77,6 @@ PS
         }
         return ShadingModelStandard::Shade( i, m );
     }
-}
+
+#endif // PS
+

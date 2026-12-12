@@ -79,6 +79,7 @@ public sealed partial class ViewModelClothing : Component, ICameraSetup
 	// Posed with the layers but left their own materials: FirstPersonGrime's skins over them.
 	readonly List<Layer> _followers = new();
 	Model _dressedModel;
+	string _dressedSkin;
 	MilitaryUniformStyle _dressedStyle;
 	int? _armsChoice;
 	TimeSince _sinceChecked = 1f;
@@ -95,9 +96,9 @@ public sealed partial class ViewModelClothing : Component, ICameraSetup
 		{
 			_sinceChecked = 0;
 			var uniform = Body.GetComponent<MilitaryUniform>( true );
-				var wearsUniform = uniform.IsValid() && MilitaryUniform.UsesHumanSkeleton( Body.Model );
+			var wearsUniform = uniform.IsValid() && MilitaryUniform.UsesHumanSkeleton( Body.Model );
 			if ( !wearsUniform ) Undress();
-			else if ( !_root.IsValid() || _dressedModel != Body.Model || _dressedStyle != uniform.Style ) Dress( uniform );
+			else if ( !_root.IsValid() || _dressedModel != Body.Model || _dressedStyle != uniform.Style || _dressedSkin != uniform.SkinPath ) Dress( uniform );
 			foreach ( var layer in _layers ) ApplyDetailedMaterials( layer.Renderer );
 		}
 
@@ -116,6 +117,7 @@ public sealed partial class ViewModelClothing : Component, ICameraSetup
 
 		_dressedModel = Body.Model;
 		_dressedStyle = from.Style;
+		_dressedSkin = from.SkinPath;
 
 		_root = new GameObject( Arms.GameObject, true, "Clothing" );
 		_root.Flags |= GameObjectFlags.NotSaved | GameObjectFlags.NotNetworked;
@@ -128,6 +130,7 @@ public sealed partial class ViewModelClothing : Component, ICameraSetup
 
 		var uniform = _root.AddComponent<MilitaryUniform>();
 		uniform.Style = from.Style;
+		uniform.SkinPath = from.SkinPath;
 		uniform.Pieces = from.Pieces.ToList();
 		uniform.FieldPieces = from.FieldPieces.ToList();
 		uniform.TacticalPieces = from.TacticalPieces.ToList();
@@ -135,10 +138,7 @@ public sealed partial class ViewModelClothing : Component, ICameraSetup
 		uniform.Refresh();
 
 		foreach ( var name in HiddenParts )
-		{
-			// A group's last choice is its empty one.
-			if ( _skin.Model.Parts.Get( name ) is { } part ) _skin.SetBodyGroup( name, part.Choices.Count - 1 );
-		}
+			MilitaryUniform.HideBodyPart( _skin, name );
 
 		_layers.Add( new Layer { Renderer = _skin } );
 		foreach ( var garment in _root.GetComponentsInChildren<SkinnedModelRenderer>( true ) )
@@ -158,8 +158,34 @@ public sealed partial class ViewModelClothing : Component, ICameraSetup
 			_layers.Add( new Layer { Renderer = garment } );
 		}
 
+		FitBareHands();
 		_armsChoice = Arms.GetBodyGroup( ArmsPart );
 		Arms.SetBodyGroup( ArmsPart, armsPart.Choices.Count - 1 );
+	}
+
+	// Keep the full human skeleton as the pose source. Only replace the exposed
+	// hand surfaces, and leave the original fit under fingerless gloves alone.
+	void FitBareHands()
+	{
+		if ( _skin.Model.Name != MilitaryUniform.HumanModelPath ) return;
+		if ( _layers.Any( l => l.Renderer.Model.Name.Contains( "/gloves/", StringComparison.OrdinalIgnoreCase ) ) ) return;
+		var group = _skin.MaterialGroup;
+		if ( string.IsNullOrEmpty( group ) ) return;
+		var female = group.StartsWith( "female_body_", StringComparison.Ordinal );
+		if ( !female && !group.StartsWith( "body_", StringComparison.Ordinal ) ) return;
+		var model = Model.Load( female ? "models/operators/first_person/hands/female.vmdl"
+			: "models/operators/first_person/hands/male.vmdl" );
+		if ( model is null || model.IsError || model.GetMaterialGroupIndex( group ) < 0 ) return;
+
+		var hands = new GameObject( _root, true, "First-person hands" ).AddComponent<SkinnedModelRenderer>();
+		hands.GameObject.LocalTransform = global::Transform.Zero;
+		hands.UseAnimGraph = false;
+		hands.Model = model;
+		hands.MaterialGroup = group;
+		hands.Tint = _skin.Tint;
+		Overlay( hands );
+		_layers.Add( new Layer { Renderer = hands } );
+		MilitaryUniform.HideBodyPart( _skin, "Hands" );
 	}
 
 	void Undress()
@@ -169,6 +195,8 @@ public sealed partial class ViewModelClothing : Component, ICameraSetup
 		_root?.Destroy();
 		_root = null;
 		_skin = null;
+		_shirt = null;
+		_gloves = null;
 		_layers.Clear();
 		_followers.Clear();
 		_dressedModel = null;

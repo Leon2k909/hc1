@@ -1,23 +1,17 @@
-HEADER
-{
-    Description = "M4 coated optical glass and collimated reticle";
-    Version = 9;
-}
-FEATURES
-{
+// m4_optic_lens: a standalone module, the whole shader for Borealis.Vulkan (docs/reference/borealis-standalone-modules.md).
+// HEADER: Description = "M4 coated optical glass and collimated reticle";
+// HEADER: Version = 9;
+
+#include "sbox/pass.slangh"
+
+Mode( Forward );
     #include "common/features.hlsl"
-}
-MODES
-{
-    Forward();
-}
-COMMON
-{
+
     #define BLEND_MODE_ALREADY_SET 1
     #define DEPTH_STATE_ALREADY_SET 1
     #define S_TRANSLUCENT 1
     #include "common/shared.hlsl"
-}
+
 struct VertexInput
 {
     #include "common/vertexinput.hlsl"
@@ -29,10 +23,9 @@ struct PixelInput
     float3 vOpticForwardWs : TEXCOORD8;
     float3 vOpticUpWs : TEXCOORD9;
 };
-VS
-{
+#if ( PROGRAM == VFX_PROGRAM_VS )
     #include "common/vertex.hlsl"
-    PixelInput MainVs( VertexInput i )
+    [shader( "vertex" )] PixelInput MainVs( VertexInput i )
     {
         PixelInput o = ProcessVertex( i );
         float3x4 m = GetTransformMatrix( i.nInstanceTransformID );
@@ -40,9 +33,10 @@ VS
         o.vOpticUpWs = float3( m[0][2], m[1][2], m[2][2] );
         return FinalizeVertex( o );
     }
-}
-PS
-{
+
+#endif // VS
+
+#if ( PROGRAM == VFX_PROGRAM_PS )
     #include "common/utils/Material.CommonInputs.hlsl"
     #include "common/pixel.hlsl"
     RenderState( BlendEnable, true );
@@ -130,7 +124,7 @@ PS
         return scatter + 0.004 + 0.016 * smoothstep( 0.55, 0.85, film );
     }
 
-    float4 MainPs( PixelInput i ) : SV_Target0
+    [shader( "pixel" )] float4 MainPs( PixelInput i ) : SV_Target0
     {
         float3 viewRay = normalize(i.vPositionWithOffsetWs.xyz);
         float3 normal = normalize(i.vNormalWs);
@@ -250,4 +244,6 @@ PS
         float3 colour = reflected + tinted + dustLight + g_vSightLightColor * 1.4 * saturate(mark);
         return float4(colour, alpha);
     }
-}
+
+#endif // PS
+

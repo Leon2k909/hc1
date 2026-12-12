@@ -1,0 +1,14 @@
+"Layer0"
+{
+    shader "shaders/complex.shader"
+    F_SPECULAR "1"
+    TextureColor "models/maps/derelict_corridor_test/corridor_window_stained_slats.png"
+    TextureRoughness "[0.71 0.71 0.71 1]"
+    g_vTexCoordScale "[0.20000000298023224 0.20000000298023224]"
+    F_SELF_ILLUM "1"
+    TextureSelfIllumMask "models/maps/derelict_corridor_test/corridor_window_emissive_slats.png"
+    g_flSelfIllumBrightness "2.7"
+    g_flSelfIllumAlbedoFactor "1"
+    F_RENDER_BACKFACES "1"
+    g_vSelfIllumTint "[1 0.97 0.91 0]"
+}

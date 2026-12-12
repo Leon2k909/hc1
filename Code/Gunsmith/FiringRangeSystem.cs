@@ -37,6 +37,11 @@ public sealed class FiringRangeSystem : SingletonComponent<FiringRangeSystem>
             Player.Components.GetOrCreate<PlayerPerks>().LoadFromCookies();
             Player.Components.GetOrCreate<FiringRangeShotRecorder>();
             RefillLoadout();
+            // An ordinary loadout can equip its primary while spawning. Honour a knife preview once, on entry.
+            if ( GunsmithRangeSession.WeaponPath is { } path && path == EquipmentSkins.RangeKnife?.ResourcePath
+                && Player.Inventory.Equipment.FirstOrDefault( item => item.Resource.Slot == EquipmentSlot.Melee ) is { } preview
+                && Player.CurrentEquipment != preview )
+                Player.SetCurrentEquipment( preview );
         }
 
         Player.IsFrozen = MenuOpen;
@@ -72,6 +77,8 @@ public sealed class FiringRangeSystem : SingletonComponent<FiringRangeSystem>
         var selected = ResourceLibrary.Get<EquipmentResource>( GunsmithRangeSession.WeaponPath ?? "" )
             ?? GunsmithLoadoutManager.GetPrimaryResource() ?? GunsmithLoadoutManager.GetSecondaryResource();
         var resources = GunsmithLoadoutManager.GetLoadoutResources().ToList();
+        if ( !Player.Inventory.HasInSlot( EquipmentSlot.Melee ) && EquipmentSkins.RangeKnife is { } knife )
+            resources.Add( knife );
         if ( selected.IsValid() && !resources.Contains( selected ) ) resources.Add( selected );
         foreach ( var resource in resources )
             if ( !Player.Inventory.Has( resource ) ) Player.Inventory.Give( resource, false );

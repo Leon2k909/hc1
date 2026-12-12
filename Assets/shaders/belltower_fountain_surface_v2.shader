@@ -1,21 +1,15 @@
-HEADER
-{
-    Description = "Belltower clear shallow fountain water and fading impact ripples";
-}
-FEATURES
-{
+// belltower_fountain_surface_v2: a standalone module, the whole shader for Borealis.Vulkan (docs/reference/borealis-standalone-modules.md).
+// HEADER: Description = "Belltower clear shallow fountain water and fading impact ripples";
+
+#include "sbox/pass.slangh"
+
+Mode( Forward );
     #include "common/features.hlsl"
-}
-MODES
-{
-    Forward();
-}
-COMMON
-{
+
     #define S_SPECULAR 1
     #define S_TRANSLUCENT 1
     #include "common/shared.hlsl"
-}
+
 struct VertexInput
 {
     #include "common/vertexinput.hlsl"
@@ -25,18 +19,18 @@ struct PixelInput
     #include "common/pixelinput.hlsl"
     float3 vBasinPosition : TEXCOORD8;
 };
-VS
-{
+#if ( PROGRAM == VFX_PROGRAM_VS )
     #include "common/vertex.hlsl"
-    PixelInput MainVs(VertexInput i)
+    [shader( "vertex" )] PixelInput MainVs(VertexInput i)
     {
         PixelInput o = ProcessVertex(i);
         o.vBasinPosition = i.vPositionOs.xyz;
         return FinalizeVertex(o);
     }
-}
-PS
-{
+
+#endif // VS
+
+#if ( PROGRAM == VFX_PROGRAM_PS )
     #define BLEND_MODE_ALREADY_SET 1
     #define DEPTH_STATE_ALREADY_SET 1
     #include "common/pixel.hlsl"
@@ -73,7 +67,7 @@ PS
         float bubbles = exp(-radius*radius/5.5) * (.55+.45*sin(angle*7+g_flTime*9+phase));
         return float3(slope, bubbles);
     }
-    float4 MainPs(PixelInput i) : SV_Target0
+    [shader( "pixel" )] float4 MainPs(PixelInput i) : SV_Target0
     {
         Material water = Material::Init(i);
         float3 world = water.WorldPosition;
@@ -127,4 +121,6 @@ PS
         colour.a *= contact;
         return colour;
     }
-}
+
+#endif // PS
+

@@ -1,21 +1,15 @@
-HEADER
-{
-    Description = "Spillway tailrace: running alpine water, turbulent eddies and advected whitewater";
-}
-FEATURES
-{
+// hc1_spillway_river_v2: a standalone module, the whole shader for Borealis.Vulkan (docs/reference/borealis-standalone-modules.md).
+// HEADER: Description = "Spillway tailrace: running alpine water, turbulent eddies and advected whitewater";
+
+#include "sbox/pass.slangh"
+
+Mode( Forward );
     #include "common/features.hlsl"
-}
-MODES
-{
-    Forward();
-}
-COMMON
-{
+
     #define S_SPECULAR 1
     #define S_TRANSLUCENT 1
     #include "common/shared.hlsl"
-}
+
 struct VertexInput
 {
     #include "common/vertexinput.hlsl"
@@ -24,13 +18,13 @@ struct PixelInput
 {
     #include "common/pixelinput.hlsl"
 };
-VS
-{
+#if ( PROGRAM == VFX_PROGRAM_VS )
     #include "common/vertex.hlsl"
-    PixelInput MainVs( VertexInput input ) { return FinalizeVertex( ProcessVertex( input ) ); }
-}
-PS
-{
+    [shader( "vertex" )] PixelInput MainVs( VertexInput input ) { return FinalizeVertex( ProcessVertex( input ) ); }
+
+#endif // VS
+
+#if ( PROGRAM == VFX_PROGRAM_PS )
     #define BLEND_MODE_ALREADY_SET 1
     #define DEPTH_STATE_ALREADY_SET 1
     #include "common/pixel.hlsl"
@@ -81,7 +75,7 @@ PS
         return lerp(lerp(SWHash(a),SWHash(a+float2(1,0)),f.x),lerp(SWHash(a+float2(0,1)),SWHash(a+1),f.x),f.y);
     }
 
-    float4 MainPs( PixelInput input ) : SV_Target0
+    [shader( "pixel" )] float4 MainPs( PixelInput input ) : SV_Target0
     {
         // Explicit water draws also run in child views. The reflected camera is
         // behind this plane, so it must never sample its own render target.
@@ -168,4 +162,6 @@ PS
         color.rgb = max( 0, color.rgb - fog * ( 1 - water.Opacity ) );
         return color * bank;
     }
-}
+
+#endif // PS
+

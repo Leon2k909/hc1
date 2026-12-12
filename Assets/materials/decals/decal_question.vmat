@@ -2,7 +2,9 @@
 
 Layer0
 {
-	shader "shaders/decal.shader"
+	shader "shaders/static_overlay.shader"
+	F_LIT "1"
+	F_BLEND_MODE "1"
 
 	//---- Ambient Occlusion ----
 	TextureAmbientOcclusion "materials/default/default_ao.tga"

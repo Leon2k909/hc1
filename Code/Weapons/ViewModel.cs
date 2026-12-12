@@ -137,6 +137,7 @@ public partial class ViewModel : WeaponModel, ICameraSetup, IGameEventHandler<Pl
 
 		ApplyVelocity();
 		ApplyAnimationTransform();
+		ApplyCarryMotion();
 		ApplyInspectPose();
 
 		var baseFov = GameSettingsSystem.Current.FieldOfView;

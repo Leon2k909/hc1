@@ -1,19 +1,14 @@
-HEADER
-{
-    Description = "Quiet garden well water: clear dark water and fine surface ripples";
-}
-MODES
-{
-    VrForward();
-}
-FEATURES
-{
+// belltower_well_water_v2: a standalone module, the whole shader for Borealis.Vulkan (docs/reference/borealis-standalone-modules.md).
+// HEADER: Description = "Quiet garden well water: clear dark water and fine surface ripples";
+
+#include "sbox/pass.slangh"
+
+Mode( VrForward );
+
     #include "common/features.hlsl"
-}
-COMMON
-{
+
     #include "common/shared.hlsl"
-}
+
 struct VertexInput
 {
     #include "common/vertexinput.hlsl"
@@ -22,13 +17,13 @@ struct PixelInput
 {
     #include "common/pixelinput.hlsl"
 };
-VS
-{
+#if ( PROGRAM == VFX_PROGRAM_VS )
     #include "common/vertex.hlsl"
-    PixelInput MainVs( VertexInput i ) { return FinalizeVertex( ProcessVertex( i ) ); }
-}
-PS
-{
+    [shader( "vertex" )] PixelInput MainVs( VertexInput i ) { return FinalizeVertex( ProcessVertex( i ) ); }
+
+#endif // VS
+
+#if ( PROGRAM == VFX_PROGRAM_PS )
     #include "common/pixel.hlsl"
     BoolAttribute( translucent, true );
     RenderState( DepthWriteEnable, false );
@@ -48,7 +43,7 @@ PS
     float g_flRippleStrength < Default(.24); Range(0,.5); UiGroup("Water"); >;
     float g_flWaterRoughness < Default(.035); Range(.01,.3); UiGroup("Water"); >;
 
-    float4 MainPs( PixelInput i ) : SV_Target0
+    [shader( "pixel" )] float4 MainPs( PixelInput i ) : SV_Target0
     {
         float2 uv = i.vTextureCoords.xy;
         float3 a = DecodeNormal(g_tNormalA.Sample(g_sFlow, uv * 1.6 + float2(.31, -.47) * g_flFlowSpeed * g_flTime).xyz);
@@ -67,4 +62,6 @@ PS
         float fresnel = pow(1 - saturate(abs(dot(view, m.Normal))), 5);
         return float4(colour, lerp(g_flWaterOpacity, .98, fresnel));
     }
-}
+
+#endif // PS
+

@@ -52,6 +52,50 @@ public sealed class GunsmithController : Component
 	/// <summary> The Reticle tab turns the gun to this yaw: from behind and a little to the side, so the lens faces the camera. </summary>
 	private const float ReticleViewYaw = -75f;
 	private float? yawBeforeReticle;
+	private ModelRenderer knifePreview;
+	private GameObject hiddenWeapon;
+	private EquipmentSkin shownKnife;
+
+	// Use the studio's existing camera, zoom and orbit. Leave the class build intact while browsing finishes.
+	private void UpdateKnifePreview()
+	{
+		var panel = GunsmithPanel.Instance;
+		if ( !panel.IsValid() || panel.System != System || !panel.IsKnifePickerOpen || !Weapon.IsValid() )
+		{
+			ClearKnifePreview();
+			return;
+		}
+
+		var skin = EquipmentSkins.SelectedKnife;
+		if ( shownKnife == skin && knifePreview.IsValid() && hiddenWeapon == Weapon.GameObject ) return;
+		if ( hiddenWeapon != Weapon.GameObject ) ClearKnifePreview();
+		var model = skin.ModelPath is null ? EquipmentSkins.RangeKnife?.WorldModel : Model.Load( skin.ModelPath );
+		if ( model is null || model.IsError ) return;
+
+		if ( !knifePreview.IsValid() )
+		{
+			hiddenWeapon = Weapon.GameObject;
+			var stand = new GameObject( hiddenWeapon.Parent, true, "Knife preview" );
+			stand.Flags |= GameObjectFlags.NotSaved | GameObjectFlags.NotNetworked;
+			stand.WorldPosition = hiddenWeapon.WorldPosition;
+			knifePreview = stand.AddComponent<ModelRenderer>();
+			hiddenWeapon.Enabled = false;
+		}
+		knifePreview.Model = model;
+		shownKnife = skin;
+	}
+
+	private void ClearKnifePreview()
+	{
+		if ( shownKnife is null ) return;
+		if ( hiddenWeapon.IsValid() ) hiddenWeapon.Enabled = true;
+		if ( knifePreview.IsValid() ) knifePreview.GameObject.Destroy();
+		hiddenWeapon = null;
+		knifePreview = null;
+		shownKnife = null;
+	}
+
+	protected override void OnDisabled() => ClearKnifePreview();
 
 	protected override void OnStart()
 	{
@@ -64,6 +108,7 @@ public sealed class GunsmithController : Component
 
 	protected override void OnUpdate()
 	{
+		UpdateKnifePreview();
 		if ( !System.IsValid() || !Weapon.IsValid() || !CameraComponent.IsValid() )
 			return;
 
@@ -144,7 +189,7 @@ public sealed class GunsmithController : Component
 			viewRoll = (viewRoll - angleOffset.y).Clamp( RollRange.Min, RollRange.Max );
 
 			// Reticle tab: turn the fitted optic's lens towards the camera. Dragging still spins the gun meanwhile.
-			var reticleTab = GunsmithPanel.Instance.IsValid() && GunsmithPanel.Instance.IsReticleTabOpen && OpticRenderers().Any();
+			var reticleTab = !knifePreview.IsValid() && GunsmithPanel.Instance.IsValid() && GunsmithPanel.Instance.IsReticleTabOpen && OpticRenderers().Any();
 			if ( reticleTab )
 			{
 				yawBeforeReticle ??= viewYaw;
@@ -160,7 +205,10 @@ public sealed class GunsmithController : Component
 				viewYaw = yaw;
 				yawBeforeReticle = null;
 			}
-			Weapon.WorldRotation = Rotation.From( 0, viewYaw, viewRoll );
+			if ( knifePreview.IsValid() )
+				knifePreview.WorldRotation = Rotation.From( -9f, viewYaw, viewRoll );
+			else
+				Weapon.WorldRotation = Rotation.From( 0, viewYaw, viewRoll );
 
 			panOffsetTarget.x = panOffsetTarget.x.Clamp( -25f, 25f );
 			panOffsetTarget.y = panOffsetTarget.y.Clamp( -25f, 25f );
@@ -200,7 +248,8 @@ public sealed class GunsmithController : Component
 		var rotation = CameraComponent.WorldRotation;
 
 		// The gun's extent across and up the view, all at its nearest depth, which errs on the roomy side.
-		var renderers = reticleTab ? OpticRenderers() : Weapon.GameObject.Components.GetAll<ModelRenderer>( FindMode.EverythingInSelfAndDescendants )
+		var renderers = knifePreview.IsValid() ? knifePreview.GameObject.Components.GetAll<ModelRenderer>() :
+			reticleTab ? OpticRenderers() : Weapon.GameObject.Components.GetAll<ModelRenderer>( FindMode.EverythingInSelfAndDescendants )
 			.Where( x => x.Enabled && x.Model is not null );
 		var minRight = float.MaxValue;
 		var maxRight = float.MinValue;
@@ -228,10 +277,10 @@ public sealed class GunsmithController : Component
 		if ( minRight < maxRight && depth > 1f )
 		{
 			// The share of the stage the gun may fill; the optic fills more of it, so its reticle is readable.
-			var fill = reticleTab ? 0.62f : 0.9f;
+			var fill = knifePreview.IsValid() ? 0.74f : reticleTab ? 0.62f : 0.9f;
 			var fitWidth = (maxRight - minRight) / (2f * depth * (fx1 - fx0) * fill);
 			var fitHeight = (maxUp - minUp) * aspect / (2f * depth * (fy1 - fy0) * fill);
-			halfWidth = reticleTab ? MathF.Max( fitWidth, fitHeight ) : MathF.Max( halfWidth, MathF.Max( fitWidth, fitHeight ) );
+			halfWidth = reticleTab || knifePreview.IsValid() ? MathF.Max( fitWidth, fitHeight ) : MathF.Max( halfWidth, MathF.Max( fitWidth, fitHeight ) );
 
 			// Slide the camera so the gun's middle lands on the stage's middle.
 			var halfHeight = halfWidth / aspect;

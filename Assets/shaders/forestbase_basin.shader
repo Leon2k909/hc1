@@ -1,21 +1,15 @@
-HEADER
-{
-    Description = "Forest Base plunge water: impact ripples and broken surface froth";
-}
-FEATURES
-{
+// forestbase_basin: a standalone module, the whole shader for Borealis.Vulkan (docs/reference/borealis-standalone-modules.md).
+// HEADER: Description = "Forest Base plunge water: impact ripples and broken surface froth";
+
+#include "sbox/pass.slangh"
+
+Mode( Forward );
+Mode( Depth );
     #include "common/features.hlsl"
-}
-MODES
-{
-    Forward();
-    Depth();
-}
-COMMON
-{
+
     #define S_SPECULAR 1
     #include "common/shared.hlsl"
-}
+
 struct VertexInput
 {
     #include "common/vertexinput.hlsl"
@@ -24,13 +18,13 @@ struct PixelInput
 {
     #include "common/pixelinput.hlsl"
 };
-VS
-{
+#if ( PROGRAM == VFX_PROGRAM_VS )
     #include "common/vertex.hlsl"
-    PixelInput MainVs(VertexInput i) { return FinalizeVertex(ProcessVertex(i)); }
-}
-PS
-{
+    [shader( "vertex" )] PixelInput MainVs(VertexInput i) { return FinalizeVertex(ProcessVertex(i)); }
+
+#endif // VS
+
+#if ( PROGRAM == VFX_PROGRAM_PS )
     #include "common/pixel.hlsl"
     SamplerState WaterSampler < Filter(ANISO); AddressU(WRAP); AddressV(WRAP); >;
     CreateInputTexture2D(FrothMask,Linear,8,"","_mask","Water",Default3(0,0,0));
@@ -56,7 +50,7 @@ PS
         return float3(q/d*slope,froth);
     }
 
-    float4 MainPs(PixelInput i) : SV_Target0
+    [shader( "pixel" )] float4 MainPs(PixelInput i) : SV_Target0
     {
         Material m=Material::From(i);
         float2 p=m.WorldPosition.xy;
@@ -86,4 +80,6 @@ PS
             return DepthNormals::Output(m.Normal,m.Roughness,1);
         return ShadingModelStandard::Shade(i,m);
     }
-}
+
+#endif // PS
+

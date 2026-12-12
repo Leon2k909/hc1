@@ -1,21 +1,15 @@
-HEADER
-{
-    Description = "Lowtide bridge steel: scanned paint, fine corrosion and physical edge wear";
-}
-FEATURES
-{
+// hc1_bridge_steel: a standalone module, the whole shader for Borealis.Vulkan (docs/reference/borealis-standalone-modules.md).
+// HEADER: Description = "Lowtide bridge steel: scanned paint, fine corrosion and physical edge wear";
+
+#include "sbox/pass.slangh"
+
+Mode( Forward );
+Mode( Depth, S_MODE_DEPTH );
     #include "common/features.hlsl"
-}
-MODES
-{
-    Forward();
-    Depth( S_MODE_DEPTH );
-}
-COMMON
-{
+
     #define S_SPECULAR 1
     #include "common/shared.hlsl"
-}
+
 struct VertexInput
 {
     #include "common/vertexinput.hlsl"
@@ -24,13 +18,13 @@ struct PixelInput
 {
     #include "common/pixelinput.hlsl"
 };
-VS
-{
+#if ( PROGRAM == VFX_PROGRAM_VS )
     #include "common/vertex.hlsl"
-    PixelInput MainVs( VertexInput input ) { return FinalizeVertex( ProcessVertex( input ) ); }
-}
-PS
-{
+    [shader( "vertex" )] PixelInput MainVs( VertexInput input ) { return FinalizeVertex( ProcessVertex( input ) ); }
+
+#endif // VS
+
+#if ( PROGRAM == VFX_PROGRAM_PS )
     #define CUSTOM_TEXTURE_FILTERING 1
     SamplerState TextureFiltering < Filter( ANISOTROPIC ); MaxAniso( 8 ); AddressU( CLAMP ); AddressV( CLAMP ); >;
     #include "common/utils/Material.CommonInputs.hlsl"
@@ -39,7 +33,7 @@ PS
     float g_flSteelTile < Default( 24 ); Range( 4, 96 ); UiGroup( "Steel" ); >;
     float g_flEdgeWearWidth < Default( .11 ); Range( .01, .4 ); UiGroup( "Steel" ); >;
 
-    float4 MainPs( PixelInput input ) : SV_Target0
+    [shader( "pixel" )] float4 MainPs( PixelInput input ) : SV_Target0
     {
         Material material = Material::Init( input );
         float2 face = input.vTextureCoords.xy;
@@ -79,4 +73,6 @@ PS
         material.Roughness = lerp( material.Roughness, .38, wear );
         return ShadingModelStandard::Shade( material );
     }
-}
+
+#endif // PS
+

@@ -53,11 +53,31 @@ def indent(text: str, depth: int) -> str:
 
 
 def material_group(weapon: Weapon) -> str:
+    import hc1_sight_art
+    materials = dict(weapon.materials())
+    if weapon.model in hc1_sight_art.MODELS:
+        # Other variants still reference the original paint on some models.
+        shared = ("sight_rear_ak_izhmash_ak12_rear_sight_std_LOD0",
+                  "sight_rear_all_izhmash_ak12_rear_sight_base_LOD0")
+        obsolete = {
+            "l85a2": ("weapon_vm_lm_lima86_sights",),
+            "aug": ("weapon_vm_sm_augolf_sights",),
+            "p90": ("weapon_vm_papa90_sights",),
+            "mp7": ("weapon_vm_sm_mpapa7_sight",),
+            "m16": ("material_39a89cffab3d08bf",),
+            "ak12": shared,
+            "ak15": shared,
+            "rpk16": ("sight_rear_ak_izhmash_rpk16_rear_sight_std_LOD0",),
+        }
+        for unused in obsolete.get(weapon.model, ()):
+            materials.pop(unused, None)
+        atlas = hc1_sight_art.MODELS[weapon.model]
+        materials[atlas] = f"weapons/common/{atlas}.vmat"
     remaps = "".join(
         "{\n"
         f'\tfrom = "{name}.vmat"\n'
         f'\tto = "{material}"\n'
-        "},\n" for name, material in weapon.materials().items())
+        "},\n" for name, material in materials.items())
     return (
         "{\n"
         '\t_class = "MaterialGroupList"\n'

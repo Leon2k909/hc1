@@ -1,21 +1,15 @@
-HEADER
-{
-    Description = "Forest Base: Aerated cascade: moving surface relief and branching flow";
-}
-FEATURES
-{
+// forestbase_waterfall: a standalone module, the whole shader for Borealis.Vulkan (docs/reference/borealis-standalone-modules.md).
+// HEADER: Description = "Forest Base: Aerated cascade: moving surface relief and branching flow";
+
+#include "sbox/pass.slangh"
+
+Mode( Forward );
     #include "common/features.hlsl"
-}
-MODES
-{
-    Forward();
-}
-COMMON
-{
+
     #define S_TRANSLUCENT 1
     #define S_SPECULAR 1
     #include "common/shared.hlsl"
-}
+
 struct VertexInput
 {
     #include "common/vertexinput.hlsl"
@@ -24,10 +18,9 @@ struct PixelInput
 {
     #include "common/pixelinput.hlsl"
 };
-VS
-{
+#if ( PROGRAM == VFX_PROGRAM_VS )
     #include "common/vertex.hlsl"
-    PixelInput MainVs(VertexInput i)
+    [shader( "vertex" )] PixelInput MainVs(VertexInput i)
     {
         PixelInput o=ProcessVertex(i);
         // The existing dense grid carries a few inches of moving relief.
@@ -43,9 +36,10 @@ VS
         o.vPositionPs=Position3WsToPs(o.vPositionWs);
         return FinalizeVertex(o);
     }
-}
-PS
-{
+
+#endif // VS
+
+#if ( PROGRAM == VFX_PROGRAM_PS )
     #define BLEND_MODE_ALREADY_SET 1
     RenderState(BlendEnable, true);
     RenderState(SrcBlend, SRC_ALPHA);
@@ -58,7 +52,7 @@ PS
     float FlowTiling < Default(1); Range(1,12); UiGroup("Water"); >;
     float FlowTop < Default(1200); Range(0,3000); UiGroup("Water"); >;
     float FlowPhase < Default(0); Range(0,1); UiGroup("Water"); >;
-    float4 MainPs(PixelInput i) : SV_Target0
+    [shader( "pixel" )] float4 MainPs(PixelInput i) : SV_Target0
     {
         Material m=Material::From(i);
         float2 uvDx=ddx(i.vTextureCoords.xy),uvDy=ddy(i.vTextureCoords.xy);
@@ -100,4 +94,6 @@ PS
         m.Opacity=curtain*tail*entry*(.70+.27*filaments);
         return ShadingModelStandard::Shade(i,m);
     }
-}
+
+#endif // PS
+

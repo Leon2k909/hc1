@@ -1,21 +1,15 @@
-HEADER
-{
-    Description = "Forest Base cool wet boulders with slope-dependent moss";
-}
-FEATURES
-{
+// forestbase_rock: a standalone module, the whole shader for Borealis.Vulkan (docs/reference/borealis-standalone-modules.md).
+// HEADER: Description = "Forest Base cool wet boulders with slope-dependent moss";
+
+#include "sbox/pass.slangh"
+
+Mode( Forward );
+Mode( Depth, S_MODE_DEPTH );
     #include "common/features.hlsl"
-}
-MODES
-{
-    Forward();
-    Depth(S_MODE_DEPTH);
-}
-COMMON
-{
+
     #define S_SPECULAR 1
     #include "common/shared.hlsl"
-}
+
 struct VertexInput
 {
     #include "common/vertexinput.hlsl"
@@ -24,13 +18,13 @@ struct PixelInput
 {
     #include "common/pixelinput.hlsl"
 };
-VS
-{
+#if ( PROGRAM == VFX_PROGRAM_VS )
     #include "common/vertex.hlsl"
-    PixelInput MainVs(VertexInput i) { return FinalizeVertex(ProcessVertex(i)); }
-}
-PS
-{
+    [shader( "vertex" )] PixelInput MainVs(VertexInput i) { return FinalizeVertex(ProcessVertex(i)); }
+
+#endif // VS
+
+#if ( PROGRAM == VFX_PROGRAM_PS )
     #include "common/utils/Material.CommonInputs.hlsl"
     #include "common/pixel.hlsl"
     float RockDesaturation < Default(0.82); Range(0,1); UiGroup("Rock"); >;
@@ -51,7 +45,7 @@ PS
         return lerp(lerp(RockHash(a),RockHash(a+float2(1,0)),f.x),
                     lerp(RockHash(a+float2(0,1)),RockHash(a+1),f.x),f.y);
     }
-    float4 MainPs(PixelInput i) : SV_Target0
+    [shader( "pixel" )] float4 MainPs(PixelInput i) : SV_Target0
     {
         Material m=Material::From(i);
         float3 p=m.WorldPosition;
@@ -72,4 +66,6 @@ PS
         m.Opacity=1;
         return ShadingModelStandard::Shade(i,m);
     }
-}
+
+#endif // PS
+

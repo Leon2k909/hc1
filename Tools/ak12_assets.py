@@ -51,7 +51,7 @@ import ported_foley
 import ported_shots
 import suppressed_shots
 from hk416_assets import roughness_from_exponent
-from ks74u_assets import ASSETS, TOOLS, asset_path, ffmpeg, load_vtf, markings, sound_event
+from ks74u_assets import ASSETS, TOOLS, asset_path, ffmpeg, load_vtf, markings, material_finish, sound_event
 
 EXTRACTED = TOOLS / "extracted" / "2962829818"
 DEST = ASSETS / "Weapons" / "AK12"
@@ -174,7 +174,7 @@ def build_eft(source: str, name: str, out: Path, root: Path = EXTRACTED, texture
     normal[:, :, 1] = 255 - normal[:, :, 1]
     Image.fromarray(normal).save(out / f"{name}_normal.png")
     return write_vmat(name, out, [
-        '\tF_SPECULAR "1"', '\tg_flMetalness "0"', '\tg_flRoughnessScaleFactor "1"', '\tg_vColorTint "[1 1 1 1]"',
+        '\tF_SPECULAR "1"', '\tg_flMetalness "0"', *material_finish(name),
         f'\tTextureColor "{rel("color")}"', f'\tTextureNormal "{rel("normal")}"',
         f'\tTextureRoughness "{rel("roughness")}"', '\tTextureAmbientOcclusion "materials/default/default_ao.tga"'])
 

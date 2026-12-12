@@ -1,21 +1,15 @@
-HEADER
-{
-    Description = "First-person garments: preserved tailoring with independent fine surface detail";
-    Version = 1;
-}
-FEATURES
-{
+// viewmodel_fabric_v2: a standalone module, the whole shader for Borealis.Vulkan (docs/reference/borealis-standalone-modules.md).
+// HEADER: Description = "First-person garments: preserved tailoring with independent fine surface detail";
+// HEADER: Version = 1;
+
+#include "sbox/pass.slangh"
+
+Mode( Forward );
+Mode( Depth );
     #include "common/features.hlsl"
-}
-MODES
-{
-    Forward();
-    Depth();
-}
-COMMON
-{
+
     #include "common/shared.hlsl"
-}
+
 struct VertexInput
 {
     #include "common/vertexinput.hlsl"
@@ -24,13 +18,13 @@ struct PixelInput
 {
     #include "common/pixelinput.hlsl"
 };
-VS
-{
+#if ( PROGRAM == VFX_PROGRAM_VS )
     #include "common/vertex.hlsl"
-    PixelInput MainVs( VertexInput i ) { return FinalizeVertex( ProcessVertex( i ) ); }
-}
-PS
-{
+    [shader( "vertex" )] PixelInput MainVs( VertexInput i ) { return FinalizeVertex( ProcessVertex( i ) ); }
+
+#endif // VS
+
+#if ( PROGRAM == VFX_PROGRAM_PS )
     #define CUSTOM_TEXTURE_FILTERING
     SamplerState TextureFiltering < Filter( ANISOTROPIC ); MaxAniso( 16 ); >;
     #include "common/utils/Material.CommonInputs.hlsl"
@@ -44,7 +38,7 @@ PS
     float g_flFineNormalStrength < Default( 0.45 ); Range( 0.0, 1.0 ); UiGroup( "Surface,20/40" ); >;
     float g_flFineColourStrength < Default( 0.025 ); Range( 0.0, 0.1 ); UiGroup( "Surface,20/50" ); >;
 
-    float4 MainPs( PixelInput i ) : SV_Target0
+    [shader( "pixel" )] float4 MainPs( PixelInput i ) : SV_Target0
     {
         Material m = Material::From( i );
         float4 colour = g_tColor.SampleBias( TextureFiltering, i.vTextureCoords.xy, -0.65 );
@@ -65,4 +59,6 @@ PS
         m.Metalness = 0.0;
         return ShadingModelStandard::Shade( i, m );
     }
-}
+
+#endif // PS
+

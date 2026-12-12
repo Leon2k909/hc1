@@ -1,32 +1,28 @@
-HEADER
-{
-    Description = "Lowtide estuary silt with continuous bank moisture";
-}
-FEATURES {
+// hc1_lowtide_silt: a standalone module, the whole shader for Borealis.Vulkan (docs/reference/borealis-standalone-modules.md).
+// HEADER: Description = "Lowtide estuary silt with continuous bank moisture";
+
+#include "sbox/pass.slangh"
+
+Mode( Forward );
+Mode( Depth, S_MODE_DEPTH );
+Mode( ToolsShadingComplexity, "tools_shading_complexity.shader" );
     #include "common/features.hlsl"
-}
-MODES
-{
-    Forward();
-    Depth( S_MODE_DEPTH );
-    ToolsShadingComplexity( "tools_shading_complexity.shader" );
-}
-COMMON {
+
     #include "common/shared.hlsl"
-}
+
 struct VertexInput {
     #include "common/vertexinput.hlsl"
 };
 struct PixelInput {
     #include "common/pixelinput.hlsl"
 };
-VS
-{
+#if ( PROGRAM == VFX_PROGRAM_VS )
     #include "common/vertex.hlsl"
-    PixelInput MainVs( VertexInput i ) { return FinalizeVertex( ProcessVertex( i ) ); }
-}
-PS
-{
+    [shader( "vertex" )] PixelInput MainVs( VertexInput i ) { return FinalizeVertex( ProcessVertex( i ) ); }
+
+#endif // VS
+
+#if ( PROGRAM == VFX_PROGRAM_PS )
     #define CUSTOM_TEXTURE_FILTERING 1
     SamplerState TextureFiltering < Filter( ANISOTROPIC ); MaxAniso( 8 ); AddressU( WRAP ); AddressV( WRAP ); >;
     #include "common/utils/Material.CommonInputs.hlsl"
@@ -46,7 +42,7 @@ PS
         h = frac( sin( h ) * 43758.5453 );
         return lerp( lerp( h.x, h.y, f.x ), lerp( h.z, h.w, f.x ), f.y );
     }
-    float4 MainPs( PixelInput i ) : SV_Target0
+    [shader( "pixel" )] float4 MainPs( PixelInput i ) : SV_Target0
     {
         // Shared UVs and a continuous moisture field eliminate the old random
         // wet/dry material rectangles on individual terrain grid cells.
@@ -78,4 +74,6 @@ PS
         m.Transmission = 0;
         return ShadingModelStandard::Shade( i, m );
     }
-}
+
+#endif // PS
+

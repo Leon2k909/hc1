@@ -2,7 +2,7 @@ using Sandbox.Events;
 
 namespace Facepunch;
 
-public sealed class Door : Component, IUse,
+public sealed class Door : Component, Component.ExecuteInEditor, IUse,
 	IGameEventHandler<BetweenRoundCleanupEvent>
 {
 	/// <summary>
@@ -50,6 +50,9 @@ public sealed class Door : Component, IUse,
 	/// </summary>
 	[Property] public bool OpenAwayFromPlayer { get; set; } = true;
 
+	/// <summary>Signed opening angle on spawn and round reset. Zero starts closed.</summary>
+	[Property, Range( -90f, 90f )] public float InitialOpenAngle { get; set; }
+
 	public enum DoorState
 	{
 		Open,
@@ -74,8 +77,16 @@ public sealed class Door : Component, IUse,
 
 	protected override void OnStart()
 	{
+		if ( Scene.IsEditor ) return;
+
 		StartTransform = Transform.Local;
 		PivotPosition = Pivot is not null ? Pivot.WorldPosition : StartTransform.Position;
+		if ( InitialOpenAngle != 0f )
+		{
+			ReverseDirection = InitialOpenAngle < 0f;
+			Transform.Local = StartTransform.RotateAround( PivotPosition, Rotation.FromYaw( InitialOpenAngle ) );
+			State = DoorState.Open;
+		}
 		DefaultState = State;
 		if ( GameObject.Tags.Has( "paired_door" ) )
 		{
@@ -95,9 +106,36 @@ public sealed class Door : Component, IUse,
 		return State is DoorState.Open or DoorState.Closed;
 	}
 
+	protected override void OnPreRender()
+	{
+		if ( !Scene.IsEditor ) return;
+
+		var renderer = Components.Get<ModelRenderer>();
+		if ( renderer?.SceneObject is null ) return;
+
+		// Preview only the rendered leaf so scene saves retain the closed hinge pose.
+		var pivot = Pivot.IsValid() ? Pivot.WorldPosition : WorldPosition;
+		renderer.SceneObject.Transform = renderer.WorldTransform.RotateAround(
+			pivot, Rotation.FromYaw( InitialOpenAngle ) );
+	}
+
+	protected override void OnDisabled()
+	{
+		if ( !Scene.IsEditor ) return;
+
+		var renderer = Components.Get<ModelRenderer>();
+		if ( renderer?.SceneObject is not null )
+			renderer.SceneObject.Transform = renderer.WorldTransform;
+	}
+
 	void IGameEventHandler<BetweenRoundCleanupEvent>.OnGameEvent( BetweenRoundCleanupEvent eventArgs )
 	{
 		Transform.Local = StartTransform;
+		if ( InitialOpenAngle != 0f )
+		{
+			ReverseDirection = InitialOpenAngle < 0f;
+			Transform.Local = StartTransform.RotateAround( PivotPosition, Rotation.FromYaw( InitialOpenAngle ) );
+		}
 		State = DefaultState;
 	}
 
@@ -154,6 +192,8 @@ public sealed class Door : Component, IUse,
 
 	protected override void OnFixedUpdate()
 	{
+		if ( Scene.IsEditor ) return;
+
 		// Don't do anything if we're not opening or closing
 		if ( State != DoorState.Opening && State != DoorState.Closing )
 			return;

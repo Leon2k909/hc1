@@ -645,6 +645,12 @@ GunsmithPanel
         flex-direction: column;
         overflow-y: scroll;
         padding: 12px 14px 6px 14px;
+
+        // Keep the perks visible below the new row without reducing the gear hit areas.
+        .gs-section-label { margin: 9px 0 4px 2px; }
+        .gs-class-card { padding: 8px 12px 8px 14px; }
+        .gs-card-img.side { margin: 4px 0 4px 12px; }
+        .gs-perk { padding: 8px 6px 6px 6px; }
     }
 
     .gs-class-card
@@ -895,6 +901,17 @@ GunsmithPanel
 
         .gs-card-chevron { height: 100%; }
     }
+
+    .gs-gear-row.knife .gs-choice-img
+    {
+        margin-left: 4px;
+        height: 54px;
+    }
+
+    .gs-choice.knife .gs-choice-img { height: 58px; }
+    .gs-choice.knife .gs-choice-desc { color: $text-mid; }
+    .knife-stage .knife-title { flex-grow: 0; flex-shrink: 0; }
+    .knife-stage .gs-actions { width: 420px; max-width: 100%; align-self: center; }
 
     .gs-gear-img
     {

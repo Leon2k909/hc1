@@ -1,0 +1,13 @@
+"Layer0"
+{
+    shader "shaders/complex.shader"
+    F_SPECULAR "1"
+    F_RENDER_BACKFACES "1"
+    TextureAmbientOcclusion "models/maps/derelict/t_res_furn_chair_metal_armless_01_orm_am.png"
+    TextureRoughness "models/maps/derelict/t_res_furn_chair_metal_armless_01_orm_ro.png"
+    TextureMetalness "models/maps/derelict/t_res_furn_chair_metal_armless_01_orm_me.png"
+    TextureNormal "models/maps/derelict/t_res_furn_chair_metal_armless_01_n.png"
+    TextureColor "models/maps/derelict/t_res_furn_chair_metal_armless_01_b.png"
+    g_vColorTint "[1 1 1 1]"
+    g_vTexCoordScale "[1 1]"
+}

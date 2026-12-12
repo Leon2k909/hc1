@@ -1,0 +1,126 @@
+{
+  "label": "depot-9bots-r1-upper-baseline",
+  "map": "depot",
+  "bots": 9,
+  "repeat": 1,
+  "view": "upper",
+  "variant": "baseline",
+  "valid": true,
+  "configured": {
+    "scene": "scenes/maps/depot/depot.scene",
+    "targetBots": 9,
+    "Enabled": true
+  },
+  "start": {
+    "Utc": "2026-11-11T19:20:41.1614659Z",
+    "Scene": "scenes/maps/depot/depot.scene",
+    "Screen": "1920,1080",
+    "GameAssembly": "package.verarp.razedtest, Version=0.0.116.0, Culture=neutral, PublicKeyToken=null",
+    "CameraPosition": "-16,-755,1092.041",
+    "CameraAngles": "Pitch = 12.00, Yaw = 90.00, Roll = 0.00",
+    "Fov": 60,
+    "PlayerPosition": "-16,-764,1032.041",
+    "Bots": 9,
+    "NoDamage": true,
+    "Mode": "tdm",
+    "Weather": [
+      "Clear"
+    ]
+  },
+  "summary": {
+    "Utc": "2026-11-11T19:20:50.6830722Z",
+    "Frames": 600,
+    "FrameMs": {
+      "Average": 12.630839,
+      "P50": 12.1828,
+      "P95": 17.224901,
+      "P99": 21.0263,
+      "Max": 37.0395,
+      "Over33Ms": 1,
+      "Over50Ms": 0
+    },
+    "GameAssembly": "package.verarp.razedtest, Version=0.0.116.0, Culture=neutral, PublicKeyToken=null",
+    "BotMs": {
+      "Average": 0.45640585,
+      "Max": 2.2744,
+      "Thinking": 0.3368323333333331
+    },
+    "BytesPerFrame": 92137.05333333333,
+    "MinBots": 9,
+    "MaxBots": 9,
+    "Gc": {
+      "Gen0": 7,
+      "Gen1": 1,
+      "Gen2": 0
+    },
+    "Screen": "1920,1080",
+    "CameraPosition": "-16,-755,1092.041",
+    "CameraAngles": "Pitch = 12.00, Yaw = 90.00, Roll = 0.00",
+    "PlayerPosition": "-16,-764,1032.041"
+  },
+  "source_changes": [],
+  "compile_activity": [],
+  "process_activity": [
+    {
+      "pid": 0,
+      "name": "System Idle Process",
+      "one_core_percent": 1141.19
+    },
+    {
+      "pid": 30632,
+      "name": "sbox-dev.exe",
+      "one_core_percent": 379.0
+    },
+    {
+      "pid": 19016,
+      "name": "Discord.exe",
+      "one_core_percent": 32.64
+    },
+    {
+      "pid": 1900,
+      "name": "dwm.exe",
+      "one_core_percent": 25.81
+    },
+    {
+      "pid": 4272,
+      "name": "Discord.exe",
+      "one_core_percent": 14.99
+    },
+    {
+      "pid": 4,
+      "name": "System",
+      "one_core_percent": 13.66
+    },
+    {
+      "pid": 29900,
+      "name": "Fetflix.exe",
+      "one_core_percent": 11.01
+    },
+    {
+      "pid": 2168,
+      "name": "python.exe",
+      "one_core_percent": 9.49
+    },
+    {
+      "pid": 8024,
+      "name": "CorsairCpuIdService.exe",
+      "one_core_percent": 9.49
+    },
+    {
+      "pid": 21432,
+      "name": "iCUE.exe",
+      "one_core_percent": 9.11
+    },
+    {
+      "pid": 4424,
+      "name": "Corsair.Service.exe",
+      "one_core_percent": 8.54
+    },
+    {
+      "pid": 4608,
+      "name": "MsMpEng.exe",
+      "one_core_percent": 7.4
+    }
+  ],
+  "detail_file": "depot-9bots-r1-upper-baseline-details.json"
+}

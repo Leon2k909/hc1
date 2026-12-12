@@ -210,6 +210,14 @@ def write_model(path: Path, model_name: str, nodes: list[tuple[str, int]], bind_
             uv_indices.append(t_index)
         faces.append(-1)
 
+    # These small first-person mesh groups fill the foreground in close-ups.
+    if model_name.startswith("v_") and model_name.endswith(("_iron_sights", "_carry_handle")):
+        from hc1_sight_art import ATLASES
+        from viewmodel_finish import soften_edges
+        if ATLASES.keys().isdisjoint(faces_by_material):
+            soften_edges(positions, normals, uvs, influences, position_indices, normal_indices, uv_indices,
+                         faces_by_material)
+
     weights: list[float] = []
     indices: list[int] = []
     for links in influences:

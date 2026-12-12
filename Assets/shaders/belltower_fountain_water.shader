@@ -1,19 +1,14 @@
-HEADER
-{
-    Description = "Belltower fountain ripples and flowing spouts";
-}
-MODES
-{
-    VrForward();
-}
-FEATURES
-{
+// belltower_fountain_water: a standalone module, the whole shader for Borealis.Vulkan (docs/reference/borealis-standalone-modules.md).
+// HEADER: Description = "Belltower fountain ripples and flowing spouts";
+
+#include "sbox/pass.slangh"
+
+Mode( VrForward );
+
     #include "common/features.hlsl"
-}
-COMMON
-{
+
     #include "common/shared.hlsl"
-}
+
 struct VertexInput
 {
     #include "common/vertexinput.hlsl"
@@ -22,13 +17,13 @@ struct PixelInput
 {
     #include "common/pixelinput.hlsl"
 };
-VS
-{
+#if ( PROGRAM == VFX_PROGRAM_VS )
     #include "common/vertex.hlsl"
-    PixelInput MainVs( VertexInput i ) { return FinalizeVertex( ProcessVertex( i ) ); }
-}
-PS
-{
+    [shader( "vertex" )] PixelInput MainVs( VertexInput i ) { return FinalizeVertex( ProcessVertex( i ) ); }
+
+#endif // VS
+
+#if ( PROGRAM == VFX_PROGRAM_PS )
     #include "common/pixel.hlsl"
     BoolAttribute( translucent, true );
     RenderState( DepthWriteEnable, false );
@@ -46,7 +41,7 @@ PS
     float g_flFlowSpeed < Default(.18); Range(0,1); UiGroup("Water"); >;
     float g_flWaterOpacity < Default(.65); Range(0,1); UiGroup("Water"); >;
 
-    float4 MainPs( PixelInput i ) : SV_Target0
+    [shader( "pixel" )] float4 MainPs( PixelInput i ) : SV_Target0
     {
         float2 uv = i.vTextureCoords.xy;
         float3 a = DecodeNormal(g_tNormalA.Sample(g_sFlow, uv + float2(.014, -g_flFlowSpeed) * g_flTime).xyz);
@@ -65,4 +60,6 @@ PS
         float fresnel = pow(1 - saturate(abs(dot(view, m.Normal))), 4);
         return float4(colour, lerp(g_flWaterOpacity, .94, fresnel));
     }
-}
+
+#endif // PS
+

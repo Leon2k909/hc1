@@ -1,27 +1,18 @@
+// hc1_coastal_sky: a standalone module, the whole shader for Borealis.Vulkan (docs/reference/borealis-standalone-modules.md).
 // Lowtide: a fixed HDR sky and sun, with two moving cloud layers.
 // Cloud lighting/opacity is authored offline (Tools/lowtide_sky.py). Only three
 // sky texture reads per visible sky pixel: no runtime volume march, meshes or particles.
-HEADER
-{
-    Description = "Coastal sky with wind-driven, shaded clouds";
-    Version = 1;
-}
+// HEADER: Description = "Coastal sky with wind-driven, shaded clouds";
+// HEADER: Version = 1;
 
-MODES
-{
-    Forward();
-}
+#include "sbox/pass.slangh"
 
-FEATURES
-{
+Mode( Forward );
+
     #include "vr_common_features.fxc"
-}
 
-COMMON
-{
     #include "system.fxc"
     #include "vr_common.fxc"
-}
 
 struct VS_INPUT
 {
@@ -39,9 +30,8 @@ struct PS_INPUT
     #endif
 };
 
-VS
-{
-    PS_INPUT MainVs( VS_INPUT i )
+#if ( PROGRAM == VFX_PROGRAM_VS )
+    [shader( "vertex" )] PS_INPUT MainVs( VS_INPUT i )
     {
         PS_INPUT o;
         float3 position = g_vCameraPositionWs.xyz + i.vPositionOs.xyz * (g_flNearPlane + g_flFarPlane);
@@ -49,10 +39,10 @@ VS
         o.vRay = i.vPositionOs.xyz;
         return o;
     }
-}
 
-PS
-{
+#endif // VS
+
+#if ( PROGRAM == VFX_PROGRAM_PS )
     #include "volumetric_fog.fxc"
 
     RenderState( CullMode, NONE );
@@ -80,7 +70,7 @@ PS
     // QA can compare fixed times using a copied material; the map leaves this zero.
     float g_flCloudTimeOffset < Default(0); UiGroup("Clouds,20/70"); >;
 
-    float4 MainPs( PS_INPUT i ) : SV_Target0
+    [shader( "pixel" )] float4 MainPs( PS_INPUT i ) : SV_Target0
     {
         // SkyBox2D renders a fullscreen primitive. Reconstruct the world ray from
         // the camera projection; its mesh coordinates are not a world-space dome.
@@ -112,4 +102,6 @@ PS
         float3 farPosition = g_vCameraPositionWs.xyz + ray * g_flFarPlane;
         return float4(ApplyVolumetricFog(sky, farPosition, i.vPositionSs.xy), 1);
     }
-}
+
+#endif // PS
+

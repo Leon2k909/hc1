@@ -3,6 +3,7 @@ namespace Facepunch;
 public partial class ViewModel
 {
 	private readonly WeaponInspectAnimation _inspectAnimation = new();
+	internal KnifeAppearance KnifeLook { get; set; }
 	private TimeSince _timeSinceInspectDeploy = 0f;
 	[Property, Range( 0, 1 ), Group( "Configuration" )] public float InspectPoseScale { get; set; } = 1f;
 	[Property, Range( 0, 1 ), Group( "Configuration" )] public float InspectRotationScale { get; set; } = 1f;
@@ -17,6 +18,7 @@ public partial class ViewModel
 
 	protected override void OnDisabled()
 	{
+		KnifeLook?.Release();
 		_inspectAnimation.Reset();
 	}
 
@@ -40,12 +42,13 @@ public partial class ViewModel
 			|| Input.Down( "reload" ) || Input.Down( "use" )
 			|| (Input.Down( "Run" ) && Owner.WishMove.Length > 0f);
 
+		_inspectAnimation.ClipDuration = KnifeLook?.Duration ?? WeaponInspectAnimation.Duration;
 		_inspectAnimation.Update( Input.Pressed( WeaponInspectAnimation.InputAction ), blocked, Time.Delta, InspectPoseScale, InspectRotationScale );
 	}
 
 	private void ApplyInspectPose()
 	{
-		var pose = _inspectAnimation.Pose;
+		var pose = KnifeLook?.Pose( ModelRenderer, _inspectAnimation, InspectPoseScale, InspectRotationScale ) ?? _inspectAnimation.Pose;
 		WorldPosition += WorldRotation * pose.Position;
 		WorldRotation *= pose.Rotation;
 	}

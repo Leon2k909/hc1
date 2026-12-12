@@ -1,21 +1,15 @@
-HEADER
-{
-    Description = "Lowtide warehouse lime plaster: fine mineral grain and floor-contact damp wear";
-}
-FEATURES
-{
+// hc1_lowtide_plaster: a standalone module, the whole shader for Borealis.Vulkan (docs/reference/borealis-standalone-modules.md).
+// HEADER: Description = "Lowtide warehouse lime plaster: fine mineral grain and floor-contact damp wear";
+
+#include "sbox/pass.slangh"
+
+Mode( Forward );
+Mode( Depth, S_MODE_DEPTH );
+Mode( ToolsShadingComplexity, "tools_shading_complexity.shader" );
     #include "common/features.hlsl"
-}
-MODES
-{
-    Forward();
-    Depth( S_MODE_DEPTH );
-    ToolsShadingComplexity( "tools_shading_complexity.shader" );
-}
-COMMON
-{
+
     #include "common/shared.hlsl"
-}
+
 struct VertexInput
 {
     #include "common/vertexinput.hlsl"
@@ -24,13 +18,13 @@ struct PixelInput
 {
     #include "common/pixelinput.hlsl"
 };
-VS
-{
+#if ( PROGRAM == VFX_PROGRAM_VS )
     #include "common/vertex.hlsl"
-    PixelInput MainVs( VertexInput input ) { return FinalizeVertex( ProcessVertex( input ) ); }
-}
-PS
-{
+    [shader( "vertex" )] PixelInput MainVs( VertexInput input ) { return FinalizeVertex( ProcessVertex( input ) ); }
+
+#endif // VS
+
+#if ( PROGRAM == VFX_PROGRAM_PS )
     #include "common/utils/Material.CommonInputs.hlsl"
     #include "common/pixel.hlsl"
     float4 g_vPlasterRegion < Default4( 0, 0, 1, 1 ); UiGroup( "Plaster" ); >;
@@ -52,7 +46,7 @@ PS
                      lerp( PlasterHash( cell + float2( 0, 1 ) ), PlasterHash( cell + 1 ), blend.x ), blend.y );
     }
 
-    float4 MainPs( PixelInput input ) : SV_Target0
+    [shader( "pixel" )] float4 MainPs( PixelInput input ) : SV_Target0
     {
         float2 repeat = input.vTextureCoords.xy;
         // Mirror alternating copies so opposite scan edges never form a
@@ -94,4 +88,6 @@ PS
         material.Roughness = max( material.Roughness, .93 + contact * .035 );
         return ShadingModelStandard::Shade( input, material );
     }
-}
+
+#endif // PS
+

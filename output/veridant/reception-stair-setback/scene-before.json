@@ -1,0 +1,1093 @@
+{
+  "building": {
+    "__guid": "5137af6b-977e-54ea-bc08-8abb98e85f77",
+    "__version": 2,
+    "Flags": 0,
+    "Name": "Buildings",
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Tags": "",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkFlags": 0,
+    "NetworkOrphaned": 0,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Components": [
+      {
+        "__type": "Sandbox.ModelRenderer",
+        "__guid": "71d2be30-1656-5001-be4e-c4d181072a22",
+        "__enabled": true,
+        "Flags": 0,
+        "BodyGroups": 18446744073709551615,
+        "CreateAttachments": false,
+        "LodOverride": null,
+        "MaterialGroup": null,
+        "MaterialOverride": null,
+        "Materials": null,
+        "Model": {
+          "Id": "9116d2b8-02fc-4ddc-889f-7af8c4b4325d",
+          "Path": "models/maps/veridant/cafe-backbar-relocated/buildings.vmdl"
+        },
+        "OnComponentDestroy": null,
+        "OnComponentDisabled": null,
+        "OnComponentEnabled": null,
+        "OnComponentFixedUpdate": null,
+        "OnComponentStart": null,
+        "OnComponentUpdate": null,
+        "RenderOptions": {
+          "GameLayer": true,
+          "OverlayLayer": false,
+          "BloomLayer": false,
+          "AfterUILayer": false
+        },
+        "RenderType": "On",
+        "Tint": "1,1,1,1"
+      },
+      {
+        "__type": "Sandbox.ModelCollider",
+        "__guid": "65a4fa0a-1f57-5196-aa9d-3be4e51e9cb5",
+        "__enabled": true,
+        "Flags": 0,
+        "ColliderFlags": 0,
+        "Elasticity": null,
+        "Friction": null,
+        "IsTrigger": false,
+        "Model": {
+          "Id": "b0049000-0189-47b4-85d6-66204f787d0a",
+          "Path": "models/maps/veridant/veridant_buildings.vmdl"
+        },
+        "OnComponentDestroy": null,
+        "OnComponentDisabled": null,
+        "OnComponentEnabled": null,
+        "OnComponentFixedUpdate": null,
+        "OnComponentStart": null,
+        "OnComponentUpdate": null,
+        "OnObjectTriggerEnter": null,
+        "OnObjectTriggerExit": null,
+        "OnTriggerEnter": null,
+        "OnTriggerExit": null,
+        "RollingResistance": null,
+        "Static": true,
+        "Surface": null,
+        "SurfaceVelocity": "0,0,0"
+      }
+    ],
+    "Children": []
+  },
+  "objects": [
+    {
+      "__guid": "e43d4005-f7fd-540e-b2ae-417582b0a404",
+      "__version": 2,
+      "Flags": 0,
+      "Name": "Breakable Rail Glass veridant_buildings_004",
+      "Position": "422.333008,183,149.75",
+      "Rotation": "0,0,0.707107008,0.707107008",
+      "Scale": "1,1,1",
+      "Tags": "glass,navskip",
+      "Enabled": true,
+      "NetworkMode": 2,
+      "NetworkFlags": 0,
+      "NetworkOrphaned": 0,
+      "NetworkTransmit": true,
+      "OwnerTransfer": 1,
+      "Components": [
+        {
+          "__type": "Sandbox.ModelRenderer",
+          "__guid": "8aede0d8-9f45-5d71-b7c3-b54ea5eac2bb",
+          "__enabled": true,
+          "Flags": 0,
+          "BodyGroups": 18446744073709551615,
+          "CreateAttachments": false,
+          "LodOverride": null,
+          "MaterialGroup": null,
+          "MaterialOverride": null,
+          "Materials": null,
+          "Model": {
+            "Id": "51d4cc45-99f0-4142-b892-37d3fd56243a",
+            "Path": "models/maps/veridant/breakable-rails-v1/veridant_buildings_004.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "RenderOptions": {
+            "GameLayer": true,
+            "OverlayLayer": false,
+            "BloomLayer": false,
+            "AfterUILayer": false
+          },
+          "RenderType": "Off",
+          "Tint": "1,1,1,1"
+        },
+        {
+          "__type": "Sandbox.ModelCollider",
+          "__guid": "10ee701b-09cc-5453-a38d-d6c41ecbb235",
+          "__enabled": true,
+          "Flags": 0,
+          "ColliderFlags": 0,
+          "Elasticity": null,
+          "Friction": null,
+          "IsTrigger": false,
+          "Model": {
+            "Id": "51d4cc45-99f0-4142-b892-37d3fd56243a",
+            "Path": "models/maps/veridant/breakable-rails-v1/veridant_buildings_004.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OnObjectTriggerEnter": null,
+          "OnObjectTriggerExit": null,
+          "OnTriggerEnter": null,
+          "OnTriggerExit": null,
+          "RollingResistance": null,
+          "Static": true,
+          "Surface": null,
+          "SurfaceVelocity": "0,0,0"
+        },
+        {
+          "__type": "Facepunch.BreakableGlass",
+          "__guid": "38c6981f-6ced-5773-90f0-80857b396d85",
+          "__enabled": true,
+          "Flags": 0,
+          "BreakSound": {
+            "Id": "92540ba9-623c-4ba3-8571-fc7dfed06e2e",
+            "Path": "sounds/buildings/glass_break.sound"
+          },
+          "BrokenModels": [],
+          "IntactModel": {
+            "Id": "51d4cc45-99f0-4142-b892-37d3fd56243a",
+            "Path": "models/maps/veridant/breakable-rails-v1/veridant_buildings_004.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "PaneSize": "48.5330009,37.5",
+          "ShardDensity": 14,
+          "ShardEffect": {
+            "_type": "gameobject",
+            "prefab": "prefabs/buildings/glass_shatter.prefab"
+          }
+        }
+      ],
+      "Children": []
+    },
+    {
+      "__guid": "493c9cc8-3933-5218-a232-9a98054f9ca3",
+      "__version": 2,
+      "Flags": 0,
+      "Name": "Breakable Rail Glass veridant_buildings_005",
+      "Position": "373,183,149.75",
+      "Rotation": "0,0,0.707107008,0.707107008",
+      "Scale": "1,1,1",
+      "Tags": "glass,navskip",
+      "Enabled": true,
+      "NetworkMode": 2,
+      "NetworkFlags": 0,
+      "NetworkOrphaned": 0,
+      "NetworkTransmit": true,
+      "OwnerTransfer": 1,
+      "Components": [
+        {
+          "__type": "Sandbox.ModelRenderer",
+          "__guid": "c5405c1f-d312-583f-a370-04c68c42bc04",
+          "__enabled": true,
+          "Flags": 0,
+          "BodyGroups": 18446744073709551615,
+          "CreateAttachments": false,
+          "LodOverride": null,
+          "MaterialGroup": null,
+          "MaterialOverride": null,
+          "Materials": null,
+          "Model": {
+            "Id": "c1644cca-641c-4491-a8fe-baf3b8eab4c5",
+            "Path": "models/maps/veridant/breakable-rails-v1/veridant_buildings_005.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "RenderOptions": {
+            "GameLayer": true,
+            "OverlayLayer": false,
+            "BloomLayer": false,
+            "AfterUILayer": false
+          },
+          "RenderType": "Off",
+          "Tint": "1,1,1,1"
+        },
+        {
+          "__type": "Sandbox.ModelCollider",
+          "__guid": "82b82df1-71c5-53b0-aab4-3aba46bd6e2c",
+          "__enabled": true,
+          "Flags": 0,
+          "ColliderFlags": 0,
+          "Elasticity": null,
+          "Friction": null,
+          "IsTrigger": false,
+          "Model": {
+            "Id": "c1644cca-641c-4491-a8fe-baf3b8eab4c5",
+            "Path": "models/maps/veridant/breakable-rails-v1/veridant_buildings_005.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OnObjectTriggerEnter": null,
+          "OnObjectTriggerExit": null,
+          "OnTriggerEnter": null,
+          "OnTriggerExit": null,
+          "RollingResistance": null,
+          "Static": true,
+          "Surface": null,
+          "SurfaceVelocity": "0,0,0"
+        },
+        {
+          "__type": "Facepunch.BreakableGlass",
+          "__guid": "6a4b0bdd-cb87-5aad-b0f5-b24f231b237e",
+          "__enabled": true,
+          "Flags": 0,
+          "BreakSound": {
+            "Id": "92540ba9-623c-4ba3-8571-fc7dfed06e2e",
+            "Path": "sounds/buildings/glass_break.sound"
+          },
+          "BrokenModels": [],
+          "IntactModel": {
+            "Id": "c1644cca-641c-4491-a8fe-baf3b8eab4c5",
+            "Path": "models/maps/veridant/breakable-rails-v1/veridant_buildings_005.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "PaneSize": "48.5340004,37.5",
+          "ShardDensity": 14,
+          "ShardEffect": {
+            "_type": "gameobject",
+            "prefab": "prefabs/buildings/glass_shatter.prefab"
+          }
+        }
+      ],
+      "Children": []
+    },
+    {
+      "__guid": "2d3ec839-ea22-5306-bd60-1feadae93348",
+      "__version": 2,
+      "Flags": 0,
+      "Name": "Breakable Rail Glass veridant_buildings_006",
+      "Position": "323.665985,183,149.75",
+      "Rotation": "0,0,0.707107008,0.707107008",
+      "Scale": "1,1,1",
+      "Tags": "glass,navskip",
+      "Enabled": true,
+      "NetworkMode": 2,
+      "NetworkFlags": 0,
+      "NetworkOrphaned": 0,
+      "NetworkTransmit": true,
+      "OwnerTransfer": 1,
+      "Components": [
+        {
+          "__type": "Sandbox.ModelRenderer",
+          "__guid": "81319b16-5ad2-5e7d-bf2a-298825bc9d6a",
+          "__enabled": true,
+          "Flags": 0,
+          "BodyGroups": 18446744073709551615,
+          "CreateAttachments": false,
+          "LodOverride": null,
+          "MaterialGroup": null,
+          "MaterialOverride": null,
+          "Materials": null,
+          "Model": {
+            "Id": "8ecc6898-5b84-454a-bea9-dde16bac3fdc",
+            "Path": "models/maps/veridant/breakable-rails-v1/veridant_buildings_006.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "RenderOptions": {
+            "GameLayer": true,
+            "OverlayLayer": false,
+            "BloomLayer": false,
+            "AfterUILayer": false
+          },
+          "RenderType": "Off",
+          "Tint": "1,1,1,1"
+        },
+        {
+          "__type": "Sandbox.ModelCollider",
+          "__guid": "bbf8c71f-d363-5539-a0b1-fc8fb91dda3c",
+          "__enabled": true,
+          "Flags": 0,
+          "ColliderFlags": 0,
+          "Elasticity": null,
+          "Friction": null,
+          "IsTrigger": false,
+          "Model": {
+            "Id": "8ecc6898-5b84-454a-bea9-dde16bac3fdc",
+            "Path": "models/maps/veridant/breakable-rails-v1/veridant_buildings_006.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OnObjectTriggerEnter": null,
+          "OnObjectTriggerExit": null,
+          "OnTriggerEnter": null,
+          "OnTriggerExit": null,
+          "RollingResistance": null,
+          "Static": true,
+          "Surface": null,
+          "SurfaceVelocity": "0,0,0"
+        },
+        {
+          "__type": "Facepunch.BreakableGlass",
+          "__guid": "187301b4-8fe7-5224-bf10-8eba3da15e3e",
+          "__enabled": true,
+          "Flags": 0,
+          "BreakSound": {
+            "Id": "92540ba9-623c-4ba3-8571-fc7dfed06e2e",
+            "Path": "sounds/buildings/glass_break.sound"
+          },
+          "BrokenModels": [],
+          "IntactModel": {
+            "Id": "8ecc6898-5b84-454a-bea9-dde16bac3fdc",
+            "Path": "models/maps/veridant/breakable-rails-v1/veridant_buildings_006.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "PaneSize": "48.5330009,37.5",
+          "ShardDensity": 14,
+          "ShardEffect": {
+            "_type": "gameobject",
+            "prefab": "prefabs/buildings/glass_shatter.prefab"
+          }
+        }
+      ],
+      "Children": []
+    },
+    {
+      "__guid": "f581237f-4e8a-5731-b1a0-bfe9ef4d4a3d",
+      "__version": 2,
+      "Flags": 0,
+      "Name": "Breakable Rail Glass veridant_buildings_007",
+      "Position": "299,156.5,149.75",
+      "Rotation": "0,0,1,-0",
+      "Scale": "1,1,1",
+      "Tags": "glass,navskip",
+      "Enabled": true,
+      "NetworkMode": 2,
+      "NetworkFlags": 0,
+      "NetworkOrphaned": 0,
+      "NetworkTransmit": true,
+      "OwnerTransfer": 1,
+      "Components": [
+        {
+          "__type": "Sandbox.ModelRenderer",
+          "__guid": "23fa1664-a9e1-571a-a613-58dc4f25ea04",
+          "__enabled": true,
+          "Flags": 0,
+          "BodyGroups": 18446744073709551615,
+          "CreateAttachments": false,
+          "LodOverride": null,
+          "MaterialGroup": null,
+          "MaterialOverride": null,
+          "Materials": null,
+          "Model": {
+            "Id": "ff5611e2-9d80-496a-92f9-2a562600d521",
+            "Path": "models/maps/veridant/breakable-rails-v1/veridant_buildings_007.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "RenderOptions": {
+            "GameLayer": true,
+            "OverlayLayer": false,
+            "BloomLayer": false,
+            "AfterUILayer": false
+          },
+          "RenderType": "Off",
+          "Tint": "1,1,1,1"
+        },
+        {
+          "__type": "Sandbox.ModelCollider",
+          "__guid": "d0c63935-9cb2-5131-b752-97a27ccc262c",
+          "__enabled": true,
+          "Flags": 0,
+          "ColliderFlags": 0,
+          "Elasticity": null,
+          "Friction": null,
+          "IsTrigger": false,
+          "Model": {
+            "Id": "ff5611e2-9d80-496a-92f9-2a562600d521",
+            "Path": "models/maps/veridant/breakable-rails-v1/veridant_buildings_007.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OnObjectTriggerEnter": null,
+          "OnObjectTriggerExit": null,
+          "OnTriggerEnter": null,
+          "OnTriggerExit": null,
+          "RollingResistance": null,
+          "Static": true,
+          "Surface": null,
+          "SurfaceVelocity": "0,0,0"
+        },
+        {
+          "__type": "Facepunch.BreakableGlass",
+          "__guid": "2ed0078f-b02d-5d2e-8ee7-83bc2697acdb",
+          "__enabled": true,
+          "Flags": 0,
+          "BreakSound": {
+            "Id": "92540ba9-623c-4ba3-8571-fc7dfed06e2e",
+            "Path": "sounds/buildings/glass_break.sound"
+          },
+          "BrokenModels": [],
+          "IntactModel": {
+            "Id": "ff5611e2-9d80-496a-92f9-2a562600d521",
+            "Path": "models/maps/veridant/breakable-rails-v1/veridant_buildings_007.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "PaneSize": "52.2000008,37.5",
+          "ShardDensity": 14,
+          "ShardEffect": {
+            "_type": "gameobject",
+            "prefab": "prefabs/buildings/glass_shatter.prefab"
+          }
+        }
+      ],
+      "Children": []
+    },
+    {
+      "__guid": "824a1a5a-55b4-512b-b4a6-795b0fa9851e",
+      "__version": 2,
+      "Flags": 0,
+      "Name": "Breakable Rail Glass veridant_buildings_008",
+      "Position": "299,103.5,149.75",
+      "Rotation": "0,0,1,-0",
+      "Scale": "1,1,1",
+      "Tags": "glass,navskip",
+      "Enabled": true,
+      "NetworkMode": 2,
+      "NetworkFlags": 0,
+      "NetworkOrphaned": 0,
+      "NetworkTransmit": true,
+      "OwnerTransfer": 1,
+      "Components": [
+        {
+          "__type": "Sandbox.ModelRenderer",
+          "__guid": "cb6203e6-c8b9-5501-8230-652b6326d939",
+          "__enabled": true,
+          "Flags": 0,
+          "BodyGroups": 18446744073709551615,
+          "CreateAttachments": false,
+          "LodOverride": null,
+          "MaterialGroup": null,
+          "MaterialOverride": null,
+          "Materials": null,
+          "Model": {
+            "Id": "ed3e16dc-5464-443e-9c3a-53d5fc74eb04",
+            "Path": "models/maps/veridant/breakable-rails-v1/veridant_buildings_008.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "RenderOptions": {
+            "GameLayer": true,
+            "OverlayLayer": false,
+            "BloomLayer": false,
+            "AfterUILayer": false
+          },
+          "RenderType": "Off",
+          "Tint": "1,1,1,1"
+        },
+        {
+          "__type": "Sandbox.ModelCollider",
+          "__guid": "c3dcd446-a813-518e-8ca1-6cd0d3b18bc0",
+          "__enabled": true,
+          "Flags": 0,
+          "ColliderFlags": 0,
+          "Elasticity": null,
+          "Friction": null,
+          "IsTrigger": false,
+          "Model": {
+            "Id": "ed3e16dc-5464-443e-9c3a-53d5fc74eb04",
+            "Path": "models/maps/veridant/breakable-rails-v1/veridant_buildings_008.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OnObjectTriggerEnter": null,
+          "OnObjectTriggerExit": null,
+          "OnTriggerEnter": null,
+          "OnTriggerExit": null,
+          "RollingResistance": null,
+          "Static": true,
+          "Surface": null,
+          "SurfaceVelocity": "0,0,0"
+        },
+        {
+          "__type": "Facepunch.BreakableGlass",
+          "__guid": "97dcfb29-86a8-580c-ac2c-a5085f48276e",
+          "__enabled": true,
+          "Flags": 0,
+          "BreakSound": {
+            "Id": "92540ba9-623c-4ba3-8571-fc7dfed06e2e",
+            "Path": "sounds/buildings/glass_break.sound"
+          },
+          "BrokenModels": [],
+          "IntactModel": {
+            "Id": "ed3e16dc-5464-443e-9c3a-53d5fc74eb04",
+            "Path": "models/maps/veridant/breakable-rails-v1/veridant_buildings_008.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "PaneSize": "52.2000008,37.5",
+          "ShardDensity": 14,
+          "ShardEffect": {
+            "_type": "gameobject",
+            "prefab": "prefabs/buildings/glass_shatter.prefab"
+          }
+        }
+      ],
+      "Children": []
+    },
+    {
+      "__guid": "a382f55d-815c-52c4-91ec-8d500dd90a97",
+      "__version": 2,
+      "Flags": 0,
+      "Name": "Breakable Rail Glass veridant_buildings_009",
+      "Position": "323.665985,77,149.75",
+      "Rotation": "-0,0,-0.707107008,0.707107008",
+      "Scale": "1,1,1",
+      "Tags": "glass,navskip",
+      "Enabled": true,
+      "NetworkMode": 2,
+      "NetworkFlags": 0,
+      "NetworkOrphaned": 0,
+      "NetworkTransmit": true,
+      "OwnerTransfer": 1,
+      "Components": [
+        {
+          "__type": "Sandbox.ModelRenderer",
+          "__guid": "b2fbe115-39e6-5e37-aaf0-39145c2fae74",
+          "__enabled": true,
+          "Flags": 0,
+          "BodyGroups": 18446744073709551615,
+          "CreateAttachments": false,
+          "LodOverride": null,
+          "MaterialGroup": null,
+          "MaterialOverride": null,
+          "Materials": null,
+          "Model": {
+            "Id": "5a465185-8f00-4216-a472-b3bfccf34747",
+            "Path": "models/maps/veridant/breakable-rails-v1/veridant_buildings_009.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "RenderOptions": {
+            "GameLayer": true,
+            "OverlayLayer": false,
+            "BloomLayer": false,
+            "AfterUILayer": false
+          },
+          "RenderType": "Off",
+          "Tint": "1,1,1,1"
+        },
+        {
+          "__type": "Sandbox.ModelCollider",
+          "__guid": "13b6cfe1-4c88-524a-9d41-25507c08be00",
+          "__enabled": true,
+          "Flags": 0,
+          "ColliderFlags": 0,
+          "Elasticity": null,
+          "Friction": null,
+          "IsTrigger": false,
+          "Model": {
+            "Id": "5a465185-8f00-4216-a472-b3bfccf34747",
+            "Path": "models/maps/veridant/breakable-rails-v1/veridant_buildings_009.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OnObjectTriggerEnter": null,
+          "OnObjectTriggerExit": null,
+          "OnTriggerEnter": null,
+          "OnTriggerExit": null,
+          "RollingResistance": null,
+          "Static": true,
+          "Surface": null,
+          "SurfaceVelocity": "0,0,0"
+        },
+        {
+          "__type": "Facepunch.BreakableGlass",
+          "__guid": "f1585aea-adb3-514e-9947-c458cbbc959b",
+          "__enabled": true,
+          "Flags": 0,
+          "BreakSound": {
+            "Id": "92540ba9-623c-4ba3-8571-fc7dfed06e2e",
+            "Path": "sounds/buildings/glass_break.sound"
+          },
+          "BrokenModels": [],
+          "IntactModel": {
+            "Id": "5a465185-8f00-4216-a472-b3bfccf34747",
+            "Path": "models/maps/veridant/breakable-rails-v1/veridant_buildings_009.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "PaneSize": "48.5330009,37.5",
+          "ShardDensity": 14,
+          "ShardEffect": {
+            "_type": "gameobject",
+            "prefab": "prefabs/buildings/glass_shatter.prefab"
+          }
+        }
+      ],
+      "Children": []
+    },
+    {
+      "__guid": "ce596c54-10f3-5abe-9606-64091a0a6fdc",
+      "__version": 2,
+      "Flags": 0,
+      "Name": "Breakable Rail Glass veridant_buildings_010",
+      "Position": "373,77,149.75",
+      "Rotation": "-0,0,-0.707107008,0.707107008",
+      "Scale": "1,1,1",
+      "Tags": "glass,navskip",
+      "Enabled": true,
+      "NetworkMode": 2,
+      "NetworkFlags": 0,
+      "NetworkOrphaned": 0,
+      "NetworkTransmit": true,
+      "OwnerTransfer": 1,
+      "Components": [
+        {
+          "__type": "Sandbox.ModelRenderer",
+          "__guid": "8d228915-d36b-5f63-aa67-400a766a1e07",
+          "__enabled": true,
+          "Flags": 0,
+          "BodyGroups": 18446744073709551615,
+          "CreateAttachments": false,
+          "LodOverride": null,
+          "MaterialGroup": null,
+          "MaterialOverride": null,
+          "Materials": null,
+          "Model": {
+            "Id": "14cfcbbc-ef11-4d0a-a32c-380a5a8b4053",
+            "Path": "models/maps/veridant/breakable-rails-v1/veridant_buildings_010.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "RenderOptions": {
+            "GameLayer": true,
+            "OverlayLayer": false,
+            "BloomLayer": false,
+            "AfterUILayer": false
+          },
+          "RenderType": "Off",
+          "Tint": "1,1,1,1"
+        },
+        {
+          "__type": "Sandbox.ModelCollider",
+          "__guid": "fa4fe8a1-2771-56ef-95df-8880a9642f12",
+          "__enabled": true,
+          "Flags": 0,
+          "ColliderFlags": 0,
+          "Elasticity": null,
+          "Friction": null,
+          "IsTrigger": false,
+          "Model": {
+            "Id": "14cfcbbc-ef11-4d0a-a32c-380a5a8b4053",
+            "Path": "models/maps/veridant/breakable-rails-v1/veridant_buildings_010.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OnObjectTriggerEnter": null,
+          "OnObjectTriggerExit": null,
+          "OnTriggerEnter": null,
+          "OnTriggerExit": null,
+          "RollingResistance": null,
+          "Static": true,
+          "Surface": null,
+          "SurfaceVelocity": "0,0,0"
+        },
+        {
+          "__type": "Facepunch.BreakableGlass",
+          "__guid": "ff16a568-71e9-5fcb-8d42-572a4eea7178",
+          "__enabled": true,
+          "Flags": 0,
+          "BreakSound": {
+            "Id": "92540ba9-623c-4ba3-8571-fc7dfed06e2e",
+            "Path": "sounds/buildings/glass_break.sound"
+          },
+          "BrokenModels": [],
+          "IntactModel": {
+            "Id": "14cfcbbc-ef11-4d0a-a32c-380a5a8b4053",
+            "Path": "models/maps/veridant/breakable-rails-v1/veridant_buildings_010.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "PaneSize": "48.5340004,37.5",
+          "ShardDensity": 14,
+          "ShardEffect": {
+            "_type": "gameobject",
+            "prefab": "prefabs/buildings/glass_shatter.prefab"
+          }
+        }
+      ],
+      "Children": []
+    },
+    {
+      "__guid": "3d36bb60-3588-5557-a51d-f62feb91ba73",
+      "__version": 2,
+      "Flags": 0,
+      "Name": "Breakable Rail Glass veridant_buildings_011",
+      "Position": "422.333008,77,149.75",
+      "Rotation": "-0,0,-0.707107008,0.707107008",
+      "Scale": "1,1,1",
+      "Tags": "glass,navskip",
+      "Enabled": true,
+      "NetworkMode": 2,
+      "NetworkFlags": 0,
+      "NetworkOrphaned": 0,
+      "NetworkTransmit": true,
+      "OwnerTransfer": 1,
+      "Components": [
+        {
+          "__type": "Sandbox.ModelRenderer",
+          "__guid": "fa29fd2f-8f9e-5d27-931d-015be358052d",
+          "__enabled": true,
+          "Flags": 0,
+          "BodyGroups": 18446744073709551615,
+          "CreateAttachments": false,
+          "LodOverride": null,
+          "MaterialGroup": null,
+          "MaterialOverride": null,
+          "Materials": null,
+          "Model": {
+            "Id": "503474b5-56d9-44fa-a8ae-700e80ecf9e0",
+            "Path": "models/maps/veridant/breakable-rails-v1/veridant_buildings_011.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "RenderOptions": {
+            "GameLayer": true,
+            "OverlayLayer": false,
+            "BloomLayer": false,
+            "AfterUILayer": false
+          },
+          "RenderType": "Off",
+          "Tint": "1,1,1,1"
+        },
+        {
+          "__type": "Sandbox.ModelCollider",
+          "__guid": "b9ef12af-0b3e-58e1-9237-b259dd03bd32",
+          "__enabled": true,
+          "Flags": 0,
+          "ColliderFlags": 0,
+          "Elasticity": null,
+          "Friction": null,
+          "IsTrigger": false,
+          "Model": {
+            "Id": "503474b5-56d9-44fa-a8ae-700e80ecf9e0",
+            "Path": "models/maps/veridant/breakable-rails-v1/veridant_buildings_011.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OnObjectTriggerEnter": null,
+          "OnObjectTriggerExit": null,
+          "OnTriggerEnter": null,
+          "OnTriggerExit": null,
+          "RollingResistance": null,
+          "Static": true,
+          "Surface": null,
+          "SurfaceVelocity": "0,0,0"
+        },
+        {
+          "__type": "Facepunch.BreakableGlass",
+          "__guid": "4aac1a54-0691-527d-8a15-771cfbfd106a",
+          "__enabled": true,
+          "Flags": 0,
+          "BreakSound": {
+            "Id": "92540ba9-623c-4ba3-8571-fc7dfed06e2e",
+            "Path": "sounds/buildings/glass_break.sound"
+          },
+          "BrokenModels": [],
+          "IntactModel": {
+            "Id": "503474b5-56d9-44fa-a8ae-700e80ecf9e0",
+            "Path": "models/maps/veridant/breakable-rails-v1/veridant_buildings_011.vmdl"
+          },
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "PaneSize": "48.5330009,37.5",
+          "ShardDensity": 14,
+          "ShardEffect": {
+            "_type": "gameobject",
+            "prefab": "prefabs/buildings/glass_shatter.prefab"
+          }
+        }
+      ],
+      "Children": []
+    },
+    {
+      "__guid": "2191764d-0e36-5f72-abc5-74d82948a360",
+      "__version": 2,
+      "Flags": 0,
+      "Name": "Player Clip reception stair rail 14",
+      "Position": "353.5,83,91.5",
+      "Rotation": "0,0,0,1",
+      "Scale": "1,1,1",
+      "Tags": "playerclip",
+      "Enabled": true,
+      "NetworkMode": 2,
+      "NetworkFlags": 0,
+      "NetworkOrphaned": 0,
+      "NetworkTransmit": true,
+      "OwnerTransfer": 1,
+      "Components": [
+        {
+          "__type": "Sandbox.BoxCollider",
+          "__guid": "9dbbdf0c-8bde-5263-b59b-ea5b45c9d102",
+          "__enabled": true,
+          "Flags": 0,
+          "Center": "0,0,0",
+          "ColliderFlags": 0,
+          "Elasticity": null,
+          "Friction": null,
+          "IsTrigger": false,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OnObjectTriggerEnter": null,
+          "OnObjectTriggerExit": null,
+          "OnTriggerEnter": null,
+          "OnTriggerExit": null,
+          "RollingResistance": null,
+          "Scale": "187,4,169",
+          "Static": true,
+          "Surface": null,
+          "SurfaceVelocity": "0,0,0"
+        }
+      ],
+      "Children": []
+    },
+    {
+      "__guid": "836e9086-c929-513b-b37a-e43e561c8672",
+      "__version": 2,
+      "Flags": 0,
+      "Name": "Player Clip stairwell rail 15",
+      "Position": "373,183,164",
+      "Rotation": "0,0,-1,0",
+      "Scale": "1,1,1",
+      "Tags": "playerclip",
+      "Enabled": true,
+      "NetworkMode": 2,
+      "NetworkFlags": 0,
+      "NetworkOrphaned": 0,
+      "NetworkTransmit": true,
+      "OwnerTransfer": 1,
+      "Components": [
+        {
+          "__type": "Sandbox.BoxCollider",
+          "__guid": "8a4a40bd-1f20-566f-8bbf-20dd1ed99bf2",
+          "__enabled": true,
+          "Flags": 0,
+          "Center": "0,0,0",
+          "ColliderFlags": 0,
+          "Elasticity": null,
+          "Friction": null,
+          "IsTrigger": false,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OnObjectTriggerEnter": null,
+          "OnObjectTriggerExit": null,
+          "OnTriggerEnter": null,
+          "OnTriggerExit": null,
+          "RollingResistance": null,
+          "Scale": "148,4,72",
+          "Static": true,
+          "Surface": null,
+          "SurfaceVelocity": "0,0,0"
+        }
+      ],
+      "Children": []
+    },
+    {
+      "__guid": "27df7cd1-f965-55dd-9a56-87e26230d3ef",
+      "__version": 2,
+      "Flags": 0,
+      "Name": "Player Clip stairwell rail 16",
+      "Position": "299,130,164",
+      "Rotation": "0,0,-0.707106829,0.707106829",
+      "Scale": "1,1,1",
+      "Tags": "playerclip",
+      "Enabled": true,
+      "NetworkMode": 2,
+      "NetworkFlags": 0,
+      "NetworkOrphaned": 0,
+      "NetworkTransmit": true,
+      "OwnerTransfer": 1,
+      "Components": [
+        {
+          "__type": "Sandbox.BoxCollider",
+          "__guid": "8f8d601b-150d-5352-982a-817aa0147d42",
+          "__enabled": true,
+          "Flags": 0,
+          "Center": "0,0,0",
+          "ColliderFlags": 0,
+          "Elasticity": null,
+          "Friction": null,
+          "IsTrigger": false,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OnObjectTriggerEnter": null,
+          "OnObjectTriggerExit": null,
+          "OnTriggerEnter": null,
+          "OnTriggerExit": null,
+          "RollingResistance": null,
+          "Scale": "106,4,72",
+          "Static": true,
+          "Surface": null,
+          "SurfaceVelocity": "0,0,0"
+        }
+      ],
+      "Children": []
+    },
+    {
+      "__guid": "04476c96-61a1-53d2-8470-83601e6745e8",
+      "__version": 2,
+      "Flags": 0,
+      "Name": "Player Clip stairwell rail 17",
+      "Position": "373,77,164",
+      "Rotation": "0,0,0,1",
+      "Scale": "1,1,1",
+      "Tags": "playerclip",
+      "Enabled": true,
+      "NetworkMode": 2,
+      "NetworkFlags": 0,
+      "NetworkOrphaned": 0,
+      "NetworkTransmit": true,
+      "OwnerTransfer": 1,
+      "Components": [
+        {
+          "__type": "Sandbox.BoxCollider",
+          "__guid": "fbececf2-9452-553a-aa34-b17321e6b82c",
+          "__enabled": true,
+          "Flags": 0,
+          "Center": "0,0,0",
+          "ColliderFlags": 0,
+          "Elasticity": null,
+          "Friction": null,
+          "IsTrigger": false,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OnObjectTriggerEnter": null,
+          "OnObjectTriggerExit": null,
+          "OnTriggerEnter": null,
+          "OnTriggerExit": null,
+          "RollingResistance": null,
+          "Scale": "148,4,72",
+          "Static": true,
+          "Surface": null,
+          "SurfaceVelocity": "0,0,0"
+        }
+      ],
+      "Children": []
+    }
+  ]
+}

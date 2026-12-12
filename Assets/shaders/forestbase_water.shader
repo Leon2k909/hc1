@@ -1,20 +1,14 @@
-HEADER
-{
-    Description = "Forest Base: descending waterfall ribbons and gorge water";
-}
-FEATURES
-{
+// forestbase_water: a standalone module, the whole shader for Borealis.Vulkan (docs/reference/borealis-standalone-modules.md).
+// HEADER: Description = "Forest Base: descending waterfall ribbons and gorge water";
+
+#include "sbox/pass.slangh"
+
+Mode( Forward );
     #include "common/features.hlsl"
-}
-MODES
-{
-    Forward();
-}
-COMMON
-{
+
     #define S_SPECULAR 1
     #include "common/shared.hlsl"
-}
+
 struct VertexInput
 {
     #include "common/vertexinput.hlsl"
@@ -23,13 +17,13 @@ struct PixelInput
 {
     #include "common/pixelinput.hlsl"
 };
-VS
-{
+#if ( PROGRAM == VFX_PROGRAM_VS )
     #include "common/vertex.hlsl"
-    PixelInput MainVs(VertexInput i) { return FinalizeVertex(ProcessVertex(i)); }
-}
-PS
-{
+    [shader( "vertex" )] PixelInput MainVs(VertexInput i) { return FinalizeVertex(ProcessVertex(i)); }
+
+#endif // VS
+
+#if ( PROGRAM == VFX_PROGRAM_PS )
     #define S_TRANSLUCENT 1
     #define BLEND_MODE_ALREADY_SET 1
     RenderState(BlendEnable, true);
@@ -44,7 +38,7 @@ PS
         return lerp(lerp(WaterHash(a),WaterHash(a+float2(1,0)),f.x),
                     lerp(WaterHash(a+float2(0,1)),WaterHash(a+float2(1,1)),f.x),f.y);
     }
-    float4 MainPs(PixelInput i) : SV_Target0
+    [shader( "pixel" )] float4 MainPs(PixelInput i) : SV_Target0
     {
         Material m = Material::From(i);
         float3 p = m.WorldPosition;
@@ -66,4 +60,6 @@ PS
         m.Opacity = lerp((.32+foam*.60)*lerp(1,curtainEdge*(.55+.45*streak),vertical),edge*.42,puddle);
         return ShadingModelStandard::Shade(i,m);
     }
-}
+
+#endif // PS
+

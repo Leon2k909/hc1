@@ -1,0 +1,1001 @@
+{
+  "perf_overview": {
+    "Window": {
+      "Frames": 147,
+      "Seconds": 2.01
+    },
+    "Fps": 73,
+    "TargetFps": 240,
+    "TargetSource": "vsync",
+    "LimitedBy": "CPU",
+    "MeetingTarget": false,
+    "Rating": "Bad",
+    "Frame": {
+      "AvgMs": 13.7,
+      "P50Ms": 13.34,
+      "P99Ms": 20.99,
+      "MaxMs": 23.17
+    },
+    "CpuWork": {
+      "AvgMs": 13.7,
+      "P50Ms": 13.34,
+      "P99Ms": 20.99,
+      "MaxMs": 23.17
+    },
+    "Gpu": {
+      "AvgMs": 4.78,
+      "P50Ms": 4.75,
+      "P99Ms": 5.36,
+      "MaxMs": 5.66
+    },
+    "CapWait": {
+      "AvgMs": 0,
+      "P50Ms": 0,
+      "P99Ms": 0,
+      "MaxMs": 0
+    },
+    "DevToolsWindow": null,
+    "Hitches": {
+      "Count": 0,
+      "OverMs": 26.7,
+      "WorstMs": 0
+    },
+    "Issues": [
+      {
+        "Severity": "Warning",
+        "Title": "GC pauses",
+        "Detail": "7.7 ms in the last second",
+        "MoreIn": "perf_memory"
+      },
+      {
+        "Severity": "Info",
+        "Title": "Material changes",
+        "Detail": "0.63 per draw, over 0.5. Share materials so draws batch",
+        "MoreIn": "perf_rendering"
+      }
+    ],
+    "MainThread": [
+      {
+        "Name": "Render",
+        "AvgMs": 5.92,
+        "MaxMs": 8.28
+      },
+      {
+        "Name": "Physics",
+        "AvgMs": 1.53,
+        "MaxMs": 4.42
+      },
+      {
+        "Name": "UI",
+        "AvgMs": 1.49,
+        "MaxMs": 2.47
+      },
+      {
+        "Name": "Update",
+        "AvgMs": 1.01,
+        "MaxMs": 1.89
+      },
+      {
+        "Name": "Animation",
+        "AvgMs": 0.98,
+        "MaxMs": 1.61
+      },
+      {
+        "Name": "Editor",
+        "AvgMs": 0.96,
+        "MaxMs": 6.67
+      },
+      {
+        "Name": "Audio",
+        "AvgMs": 0.31,
+        "MaxMs": 0.81
+      },
+      {
+        "Name": "Particles",
+        "AvgMs": 0.13,
+        "MaxMs": 0.42
+      }
+    ],
+    "GpuPasses": [
+      {
+        "Name": "Static Opaque Forward",
+        "AvgMs": 0.59,
+        "MaxMs": 0.76,
+        "Path": "RenderToSwapChain / Static Opaque Forward"
+      },
+      {
+        "Name": "GameOverlay",
+        "AvgMs": 0.38,
+        "MaxMs": 0.57,
+        "Path": "RenderToSwapChain / GameOverlay"
+      },
+      {
+        "Name": "CommandList",
+        "AvgMs": 0.33,
+        "MaxMs": 0.52,
+        "Path": "Managed: AfterTransparent / CommandList"
+      },
+      {
+        "Name": "VolumetricFog",
+        "AvgMs": 0.32,
+        "MaxMs": 0.33,
+        "Path": "RenderToSwapChain / VolumetricFog"
+      },
+      {
+        "Name": "UI Root: GameRootPanel",
+        "AvgMs": 0.28,
+        "MaxMs": 0.6,
+        "Path": "Managed: UI / UI Root: GameRootPanel"
+      },
+      {
+        "Name": "Dynamic Opaque Forward",
+        "AvgMs": 0.24,
+        "MaxMs": 0.26,
+        "Path": "RenderToSwapChain / Dynamic Opaque Forward"
+      },
+      {
+        "Name": "Depth Normal Prepass (Large)",
+        "AvgMs": 0.22,
+        "MaxMs": 0.22,
+        "Path": "RenderToSwapChain / Depth Normal Prepass (Large)"
+      },
+      {
+        "Name": "SSR intersect",
+        "AvgMs": 0.18,
+        "MaxMs": 0.36,
+        "Path": "Screen-space reflections / SSR intersect"
+      }
+    ],
+    "Memory": {
+      "ProcessMiB": 18978.2,
+      "VideoMemory": {
+        "UsedMiB": 7912,
+        "BudgetMiB": 10608.4
+      },
+      "AllocatedMiBPerSecond": 4.8,
+      "GcPauseMsLastSecond": 7.7,
+      "GcLastSecond": {
+        "Gen0": 1,
+        "Gen1": 1,
+        "Gen2": 0
+      }
+    },
+    "DrawCalls": 1110,
+    "Triangles": 2927005
+  },
+  "perf_cpu": {
+    "Window": {
+      "Frames": 145,
+      "Seconds": 2.01
+    },
+    "CpuWork": {
+      "AvgMs": 13.85,
+      "P50Ms": 13.46,
+      "P99Ms": 20.99,
+      "MaxMs": 23.17
+    },
+    "CapWait": {
+      "AvgMs": 0,
+      "P50Ms": 0,
+      "P99Ms": 0,
+      "MaxMs": 0
+    },
+    "Frame": {
+      "AvgMs": 13.85,
+      "P50Ms": 13.46,
+      "P99Ms": 20.99,
+      "MaxMs": 23.17
+    },
+    "FrameStdDevMs": 2.56,
+    "Hitches": {
+      "Count": 0,
+      "OverMs": 26.9,
+      "WorstMs": 0
+    },
+    "NotPresentedPercent": 0,
+    "Cap": {
+      "CappedBy": "vsync",
+      "CapFps": 240,
+      "Display": "borderless",
+      "VSync": true,
+      "RefreshRate": 239.96,
+      "FpsMax": 0,
+      "FpsMaxMenu": 0,
+      "FpsMaxInactive": 0
+    },
+    "Categories": [
+      {
+        "Name": "Render",
+        "AvgMs": 5.97,
+        "MaxMs": 8.28
+      },
+      {
+        "Name": "Physics",
+        "AvgMs": 1.56,
+        "MaxMs": 4.42
+      },
+      {
+        "Name": "UI",
+        "AvgMs": 1.5,
+        "MaxMs": 2.47
+      },
+      {
+        "Name": "Update",
+        "AvgMs": 1.02,
+        "MaxMs": 1.89
+      },
+      {
+        "Name": "Animation",
+        "AvgMs": 0.99,
+        "MaxMs": 1.61
+      },
+      {
+        "Name": "Editor",
+        "AvgMs": 0.91,
+        "MaxMs": 6.67
+      },
+      {
+        "Name": "Audio",
+        "AvgMs": 0.31,
+        "MaxMs": 0.81
+      },
+      {
+        "Name": "Particles",
+        "AvgMs": 0.13,
+        "MaxMs": 0.42
+      },
+      {
+        "Name": "NavMesh",
+        "AvgMs": 0.11,
+        "MaxMs": 0.24
+      },
+      {
+        "Name": "GcPause",
+        "AvgMs": 0.06,
+        "MaxMs": 7.7
+      },
+      {
+        "Name": "Async",
+        "AvgMs": 0.05,
+        "MaxMs": 0.78
+      },
+      {
+        "Name": "Input",
+        "AvgMs": 0.02,
+        "MaxMs": 0.18
+      },
+      {
+        "Name": "Network",
+        "AvgMs": 0.01,
+        "MaxMs": 0.08
+      }
+    ],
+    "TotalScopes": 24,
+    "Scopes": [
+      {
+        "Name": "GameFrame",
+        "AvgMs": 6.02,
+        "MaxMs": 10.17
+      },
+      {
+        "Name": "Render",
+        "AvgMs": 5.88,
+        "MaxMs": 8.28
+      },
+      {
+        "Name": "Physics",
+        "AvgMs": 1.49,
+        "MaxMs": 4.42
+      },
+      {
+        "Name": "UI",
+        "AvgMs": 1.48,
+        "MaxMs": 2.47
+      },
+      {
+        "Name": "Update",
+        "AvgMs": 1,
+        "MaxMs": 1.89
+      },
+      {
+        "Name": "Animation",
+        "AvgMs": 0.97,
+        "MaxMs": 1.61
+      },
+      {
+        "Name": "Editor",
+        "AvgMs": 0.89,
+        "MaxMs": 6.67
+      },
+      {
+        "Name": "Tick Panels",
+        "AvgMs": 0.58,
+        "MaxMs": 0.96
+      },
+      {
+        "Name": "Build Command Lists",
+        "AvgMs": 0.43,
+        "MaxMs": 1.11
+      },
+      {
+        "Name": "Audio",
+        "AvgMs": 0.31,
+        "MaxMs": 0.81
+      },
+      {
+        "Name": "Pre Layout",
+        "AvgMs": 0.28,
+        "MaxMs": 0.49
+      },
+      {
+        "Name": "GenerateMips",
+        "AvgMs": 0.27,
+        "MaxMs": 0.49
+      },
+      {
+        "Name": "Particles",
+        "AvgMs": 0.14,
+        "MaxMs": 0.42
+      },
+      {
+        "Name": "NavMesh",
+        "AvgMs": 0.1,
+        "MaxMs": 0.24
+      },
+      {
+        "Name": "Layout",
+        "AvgMs": 0.06,
+        "MaxMs": 0.18
+      },
+      {
+        "Name": "CalculateLayout",
+        "AvgMs": 0.06,
+        "MaxMs": 0.17
+      },
+      {
+        "Name": "Tick Input",
+        "AvgMs": 0.05,
+        "MaxMs": 0.2
+      },
+      {
+        "Name": "GcPause",
+        "AvgMs": 0.05,
+        "MaxMs": 7.7
+      },
+      {
+        "Name": "Async",
+        "AvgMs": 0.04,
+        "MaxMs": 0.78
+      },
+      {
+        "Name": "Post Layout",
+        "AvgMs": 0.04,
+        "MaxMs": 0.17
+      },
+      {
+        "Name": "Execute Command Lists",
+        "AvgMs": 0.03,
+        "MaxMs": 0.05
+      },
+      {
+        "Name": "Tool Binds",
+        "AvgMs": 0.02,
+        "MaxMs": 0.04
+      },
+      {
+        "Name": "Input",
+        "AvgMs": 0.02,
+        "MaxMs": 0.18
+      },
+      {
+        "Name": "Network",
+        "AvgMs": 0.01,
+        "MaxMs": 0.08
+      }
+    ]
+  },
+  "perf_gpu": {
+    "Gpu": {
+      "AvgMs": 4.74,
+      "P50Ms": 4.71,
+      "P99Ms": 5.24,
+      "MaxMs": 5.34
+    },
+    "OfFramePercent": 33.8,
+    "VideoMemory": {
+      "UsedMiB": 7912,
+      "BudgetMiB": 10608.4
+    },
+    "Renderer": "native",
+    "LeafPasses": [
+      {
+        "Name": "Static Opaque Forward",
+        "AvgMs": 0.59,
+        "MaxMs": 0.75,
+        "Path": "RenderToSwapChain / Static Opaque Forward"
+      },
+      {
+        "Name": "GameOverlay",
+        "AvgMs": 0.38,
+        "MaxMs": 0.68,
+        "Path": "RenderToSwapChain / GameOverlay"
+      },
+      {
+        "Name": "CommandList",
+        "AvgMs": 0.33,
+        "MaxMs": 0.51,
+        "Path": "Managed: AfterTransparent / CommandList"
+      },
+      {
+        "Name": "VolumetricFog",
+        "AvgMs": 0.32,
+        "MaxMs": 0.33,
+        "Path": "RenderToSwapChain / VolumetricFog"
+      },
+      {
+        "Name": "UI Root: GameRootPanel",
+        "AvgMs": 0.28,
+        "MaxMs": 0.58,
+        "Path": "Managed: UI / UI Root: GameRootPanel"
+      },
+      {
+        "Name": "Dynamic Opaque Forward",
+        "AvgMs": 0.24,
+        "MaxMs": 0.26,
+        "Path": "RenderToSwapChain / Dynamic Opaque Forward"
+      },
+      {
+        "Name": "Depth Normal Prepass (Large)",
+        "AvgMs": 0.22,
+        "MaxMs": 0.22,
+        "Path": "RenderToSwapChain / Depth Normal Prepass (Large)"
+      },
+      {
+        "Name": "SSR intersect",
+        "AvgMs": 0.18,
+        "MaxMs": 0.34,
+        "Path": "Screen-space reflections / SSR intersect"
+      },
+      {
+        "Name": "Bloom",
+        "AvgMs": 0.11,
+        "MaxMs": 0.15,
+        "Path": "Managed: BeforePostProcessing / Bloom"
+      },
+      {
+        "Name": "SSR bilateral upscale",
+        "AvgMs": 0.1,
+        "MaxMs": 0.29,
+        "Path": "Screen-space reflections / SSR bilateral upscale"
+      },
+      {
+        "Name": "AO Main Pass",
+        "AvgMs": 0.09,
+        "MaxMs": 0.09,
+        "Path": "Ambient Occlusion / AO Main Pass"
+      },
+      {
+        "Name": "AO Denoise",
+        "AvgMs": 0.08,
+        "MaxMs": 0.22,
+        "Path": "Ambient Occlusion / AO Denoise"
+      },
+      {
+        "Name": "Marker Mask",
+        "AvgMs": 0.08,
+        "MaxMs": 0.09,
+        "Path": "Managed: AfterTransparent / Marker Mask"
+      },
+      {
+        "Name": "Hi-Z Depth Downsample",
+        "AvgMs": 0.06,
+        "MaxMs": 0.12,
+        "Path": "RenderToSwapChain / Hi-Z Depth Downsample"
+      },
+      {
+        "Name": "Photographic Response",
+        "AvgMs": 0.06,
+        "MaxMs": 0.27,
+        "Path": "Managed: AfterPostProcessing / Photographic Response"
+      },
+      {
+        "Name": "Screen-space reflections (history)",
+        "AvgMs": 0.06,
+        "MaxMs": 0.06,
+        "Path": "Screen-space reflections history / Screen-space reflections (history)"
+      },
+      {
+        "Name": "Depth Normal Prepass (Overlay)",
+        "AvgMs": 0.05,
+        "MaxMs": 0.06,
+        "Path": "RenderToSwapChain / Depth Normal Prepass (Overlay)"
+      },
+      {
+        "Name": "AO Upsample",
+        "AvgMs": 0.05,
+        "MaxMs": 0.13,
+        "Path": "Ambient Occlusion / AO Upsample"
+      },
+      {
+        "Name": "Sharpen",
+        "AvgMs": 0.05,
+        "MaxMs": 0.15,
+        "Path": "Managed: AfterPostProcessing / Sharpen"
+      },
+      {
+        "Name": "Depth Normal Prepass (Small)",
+        "AvgMs": 0.05,
+        "MaxMs": 0.05,
+        "Path": "RenderToSwapChain / Depth Normal Prepass (Small)"
+      },
+      {
+        "Name": "DrawDepthOpaque",
+        "AvgMs": 0.05,
+        "MaxMs": 0.05,
+        "Path": "CSM Cascade 1 / DrawDepthOpaque"
+      },
+      {
+        "Name": "SpriteBatch",
+        "AvgMs": 0.04,
+        "MaxMs": 0.19,
+        "Path": "Translucent Forward / SpriteBatch"
+      },
+      {
+        "Name": "Tonemapping",
+        "AvgMs": 0.04,
+        "MaxMs": 0.17,
+        "Path": "Managed: Tonemapping / Tonemapping"
+      },
+      {
+        "Name": "DrawDepthOpaque",
+        "AvgMs": 0.04,
+        "MaxMs": 0.04,
+        "Path": "CSM Cascade 2 / DrawDepthOpaque"
+      },
+      {
+        "Name": "Clustered Light Culling",
+        "AvgMs": 0.04,
+        "MaxMs": 0.04,
+        "Path": "RenderToSwapChain / Clustered Light Culling"
+      },
+      {
+        "Name": "Static World Overlays",
+        "AvgMs": 0.02,
+        "MaxMs": 0.03,
+        "Path": "RenderToSwapChain / Static World Overlays"
+      },
+      {
+        "Name": "DrawDepthOpaque",
+        "AvgMs": 0.02,
+        "MaxMs": 0.02,
+        "Path": "CSM Cascade 0 / DrawDepthOpaque"
+      },
+      {
+        "Name": "LightBinner",
+        "AvgMs": 0.02,
+        "MaxMs": 0.03,
+        "Path": "RenderToSwapChain / LightBinner"
+      },
+      {
+        "Name": "SSR classify tiles",
+        "AvgMs": 0.02,
+        "MaxMs": 0.06,
+        "Path": "Screen-space reflections / SSR classify tiles"
+      }
+    ],
+    "TotalTreeRows": 48,
+    "Tree": [
+      {
+        "Name": "Graphics",
+        "Depth": 0,
+        "AvgMs": null,
+        "MaxMs": null
+      },
+      {
+        "Name": "CSM Cascade 0",
+        "Depth": 1,
+        "AvgMs": null,
+        "MaxMs": null
+      },
+      {
+        "Name": "DrawDepthOpaque",
+        "Depth": 2,
+        "AvgMs": 0.02,
+        "MaxMs": 0.02
+      },
+      {
+        "Name": "CSM Cascade 1",
+        "Depth": 1,
+        "AvgMs": null,
+        "MaxMs": null
+      },
+      {
+        "Name": "DrawDepthOpaque",
+        "Depth": 2,
+        "AvgMs": 0.05,
+        "MaxMs": 0.05
+      },
+      {
+        "Name": "CSM Cascade 2",
+        "Depth": 1,
+        "AvgMs": null,
+        "MaxMs": null
+      },
+      {
+        "Name": "DrawDepthOpaque",
+        "Depth": 2,
+        "AvgMs": 0.04,
+        "MaxMs": 0.04
+      },
+      {
+        "Name": "RenderToSwapChain",
+        "Depth": 1,
+        "AvgMs": null,
+        "MaxMs": null
+      },
+      {
+        "Name": "LightBinner",
+        "Depth": 2,
+        "AvgMs": 0.02,
+        "MaxMs": 0.03
+      },
+      {
+        "Name": "Clustered Light Culling",
+        "Depth": 2,
+        "AvgMs": 0.04,
+        "MaxMs": 0.04
+      },
+      {
+        "Name": "Depth Normal Prepass (Overlay)",
+        "Depth": 2,
+        "AvgMs": 0.05,
+        "MaxMs": 0.06
+      },
+      {
+        "Name": "Depth Normal Prepass (Large)",
+        "Depth": 2,
+        "AvgMs": 0.22,
+        "MaxMs": 0.22
+      },
+      {
+        "Name": "Depth Normal Prepass (Small)",
+        "Depth": 2,
+        "AvgMs": 0.05,
+        "MaxMs": 0.05
+      },
+      {
+        "Name": "Hi-Z Depth Downsample",
+        "Depth": 2,
+        "AvgMs": 0.06,
+        "MaxMs": 0.12
+      },
+      {
+        "Name": "Screen-space reflections",
+        "Depth": 2,
+        "AvgMs": 0.37,
+        "MaxMs": 0.55
+      },
+      {
+        "Name": "Refraction Stencil Layer",
+        "Depth": 2,
+        "AvgMs": 0.01,
+        "MaxMs": 0.01
+      },
+      {
+        "Name": "VolumetricFog",
+        "Depth": 2,
+        "AvgMs": 0.32,
+        "MaxMs": 0.33
+      },
+      {
+        "Name": "Managed: AfterDepthPrepass",
+        "Depth": 2,
+        "AvgMs": 0.37,
+        "MaxMs": 0.53
+      },
+      {
+        "Name": "Static Opaque Forward",
+        "Depth": 2,
+        "AvgMs": 0.59,
+        "MaxMs": 0.75
+      },
+      {
+        "Name": "Static World Overlays",
+        "Depth": 2,
+        "AvgMs": 0.02,
+        "MaxMs": 0.03
+      },
+      {
+        "Name": "Dynamic Opaque Forward",
+        "Depth": 2,
+        "AvgMs": 0.24,
+        "MaxMs": 0.26
+      },
+      {
+        "Name": "Screen-space reflections history",
+        "Depth": 2,
+        "AvgMs": 0.08,
+        "MaxMs": 0.09
+      },
+      {
+        "Name": "Translucent Forward",
+        "Depth": 2,
+        "AvgMs": 0.23,
+        "MaxMs": 0.41
+      },
+      {
+        "Name": "GameOverlay",
+        "Depth": 2,
+        "AvgMs": 0.38,
+        "MaxMs": 0.68
+      },
+      {
+        "Name": "Managed: AfterTransparent",
+        "Depth": 2,
+        "AvgMs": 0.42,
+        "MaxMs": 0.6
+      },
+      {
+        "Name": "Managed: BeforePostProcessing",
+        "Depth": 2,
+        "AvgMs": 0.22,
+        "MaxMs": 0.27
+      },
+      {
+        "Name": "Managed: Tonemapping",
+        "Depth": 2,
+        "AvgMs": 0.04,
+        "MaxMs": 0.18
+      },
+      {
+        "Name": "ResolveHDRToFinalSDR",
+        "Depth": 2,
+        "AvgMs": 0.01,
+        "MaxMs": 0.13
+      },
+      {
+        "Name": "Managed: AfterPostProcessing",
+        "Depth": 2,
+        "AvgMs": 0.11,
+        "MaxMs": 0.33
+      },
+      {
+        "Name": "Managed: UI",
+        "Depth": 2,
+        "AvgMs": 0.3,
+        "MaxMs": 0.59
+      },
+      {
+        "Name": "Screen-space reflections (history)",
+        "Depth": 3,
+        "AvgMs": 0.06,
+        "MaxMs": 0.06
+      },
+      {
+        "Name": "Screen-space reflections",
+        "Depth": 3,
+        "AvgMs": 0.34,
+        "MaxMs": 0.52
+      },
+      {
+        "Name": "Tonemapping",
+        "Depth": 3,
+        "AvgMs": 0.04,
+        "MaxMs": 0.17
+      },
+      {
+        "Name": "Ambient Occlusion",
+        "Depth": 3,
+        "AvgMs": 0.24,
+        "MaxMs": 0.37
+      },
+      {
+        "Name": "Sharpen",
+        "Depth": 3,
+        "AvgMs": 0.05,
+        "MaxMs": 0.15
+      },
+      {
+        "Name": "Photographic Response",
+        "Depth": 3,
+        "AvgMs": 0.06,
+        "MaxMs": 0.27
+      },
+      {
+        "Name": "Bloom",
+        "Depth": 3,
+        "AvgMs": 0.11,
+        "MaxMs": 0.15
+      },
+      {
+        "Name": "Vignette",
+        "Depth": 3,
+        "AvgMs": 0.02,
+        "MaxMs": 0.06
+      },
+      {
+        "Name": "UI Root: GameRootPanel",
+        "Depth": 3,
+        "AvgMs": 0.28,
+        "MaxMs": 0.58
+      },
+      {
+        "Name": "CommandList",
+        "Depth": 3,
+        "AvgMs": 0.33,
+        "MaxMs": 0.51
+      },
+      {
+        "Name": "Marker Mask",
+        "Depth": 3,
+        "AvgMs": 0.08,
+        "MaxMs": 0.09
+      },
+      {
+        "Name": "SpriteBatch",
+        "Depth": 3,
+        "AvgMs": 0.04,
+        "MaxMs": 0.19
+      },
+      {
+        "Name": "SSR classify tiles",
+        "Depth": 4,
+        "AvgMs": 0.02,
+        "MaxMs": 0.06
+      },
+      {
+        "Name": "SSR intersect",
+        "Depth": 4,
+        "AvgMs": 0.18,
+        "MaxMs": 0.34
+      },
+      {
+        "Name": "SSR bilateral upscale",
+        "Depth": 4,
+        "AvgMs": 0.1,
+        "MaxMs": 0.29
+      },
+      {
+        "Name": "AO Main Pass",
+        "Depth": 4,
+        "AvgMs": 0.09,
+        "MaxMs": 0.09
+      },
+      {
+        "Name": "AO Denoise",
+        "Depth": 4,
+        "AvgMs": 0.08,
+        "MaxMs": 0.22
+      },
+      {
+        "Name": "AO Upsample",
+        "Depth": 4,
+        "AvgMs": 0.05,
+        "MaxMs": 0.13
+      }
+    ]
+  },
+  "perf_rendering": {
+    "Renderer": "native",
+    "Resolution": "1920x1080",
+    "AntiAliasing": "MultisampleNone",
+    "AntiAliasMode": "Cmaa2",
+    "Upscaling": "Off",
+    "Issues": [
+      {
+        "Severity": "Info",
+        "Title": "Material changes",
+        "Detail": "0.62 per draw, over 0.5. Share materials so draws batch",
+        "MoreIn": "perf_rendering"
+      }
+    ],
+    "Counters": {
+      "ObjectsRendered": 464,
+      "ObjectsPreCull": 2913,
+      "ObjectsTested": 10740,
+      "BaseObjectDraws": 647,
+      "AnimatableObjectDraws": 516,
+      "AggregateObjectDraws": 0,
+      "AggregateObjectsFullyCulled": 0,
+      "AggregateObjectDrawCalls": 0,
+      "AggregateIndirectSubmits": 0,
+      "AggregateIndirectFragments": 0,
+      "RenderBatchDraws": 559,
+      "TrianglesRendered": 3084094,
+      "DrawCalls": 1153,
+      "MaterialChanges": 552,
+      "ShadowMaterialChanges": 165,
+      "ShadowMaterialChangesAlphaTested": 0,
+      "InitialMaterialChanges": 532,
+      "InitialShadowMaterialChanges": 151,
+      "CopyMaterialChanges": 0,
+      "MaterialComputes": 1030,
+      "FullMaterialSets": 1030,
+      "SimilarMaterialSets": 90,
+      "TextureOnlyMaterialSets": 0,
+      "VfxEvals": 0,
+      "VfxRuleChecks": 563,
+      "ConstantBufferUpdates": 1857,
+      "ConstantBufferBytes": 417056,
+      "UnbatchableMaterialDraws": 0,
+      "UniqueMaterials": 0,
+      "DisplayLists": 106,
+      "SceneViewsRendered": 4,
+      "RenderTargetResolves": 1,
+      "PrimaryContexts": 123,
+      "SecondaryContexts": 0,
+      "ObjectsCulledByVis": 1184,
+      "ObjectsCulledByScreenSize": 10,
+      "ObjectsCulledByOcclusion": 0,
+      "ObjectsCulledByFade": 10,
+      "ObjectsFading": 0,
+      "ShadowedLightsInView": 0,
+      "UnshadowedLightsInView": 48,
+      "ShadowMaps": 0,
+      "GpuStatsSummary": "Checked pending presents 37,352 times; waited 1 times; abandoned 0 times\nTexture memory: 6,158 / 10,150 MB; in 7,944 textures (600 MB non-evictable)\nTextures created overall: 9,766; textures evicted: 0\nCommand stream pools: 749,568 bytes in base, 0 bytes in medium, 0 bytes in large (0 extra data fallbacks)\nVulkan Total Mem: 8,707.43 MB; Fragmentation: 344.81 MB; PMB mem: 141.56 MB; command buffers: 4,776\nVulkan pipelines: 577; pipeline layouts: 373\n",
+      "PendingStreamingRequests": 0,
+      "TexturePoolUsedBytes": 6458166836,
+      "TexturePoolLimitBytes": 10643046400,
+      "TexturePoolNonEvictableBytes": 629424328
+    },
+    "ManagedRenderer": null,
+    "PostProcessing": [
+      {
+        "Name": "Ambient Occlusion",
+        "Stage": "AfterDepthPrepass",
+        "Order": 0,
+        "RanEarly": false,
+        "EarlyQueue": "AsyncCompute",
+        "NeedsDepthNormals": true
+      },
+      {
+        "Name": "Highlight",
+        "Stage": "AfterTransparent",
+        "Order": 1000,
+        "RanEarly": false,
+        "EarlyQueue": null,
+        "NeedsDepthNormals": false
+      },
+      {
+        "Name": "Bloom",
+        "Stage": "BeforePostProcess",
+        "Order": 100,
+        "RanEarly": false,
+        "EarlyQueue": null,
+        "NeedsDepthNormals": false
+      },
+      {
+        "Name": "Vignette",
+        "Stage": "BeforePostProcess",
+        "Order": 5000,
+        "RanEarly": false,
+        "EarlyQueue": null,
+        "NeedsDepthNormals": false
+      },
+      {
+        "Name": "Tonemapping",
+        "Stage": "Tonemapping",
+        "Order": 0,
+        "RanEarly": false,
+        "EarlyQueue": null,
+        "NeedsDepthNormals": false
+      },
+      {
+        "Name": "Sharpen",
+        "Stage": "AfterPostProcess",
+        "Order": 1,
+        "RanEarly": false,
+        "EarlyQueue": null,
+        "NeedsDepthNormals": false
+      },
+      {
+        "Name": "Photographic Response",
+        "Stage": "AfterPostProcess",
+        "Order": 1000,
+        "RanEarly": false,
+        "EarlyQueue": null,
+        "NeedsDepthNormals": false
+      }
+    ]
+  }
+}

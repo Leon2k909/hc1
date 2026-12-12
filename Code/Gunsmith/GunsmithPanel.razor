@@ -8,6 +8,7 @@
 
 @{
     var equip = GetEquipment();
+    var currentKnife = EquipmentSkins.SelectedKnife;
     var inMatch = InMatch;
     var activeClass = GunsmithLoadoutManager.GetActiveClassIndex();
     var activeClassIndices = GunsmithLoadoutManager.GetActiveClassIndices();
@@ -179,6 +180,22 @@
                                     <label class="gs-choice-desc">@Tr( p.Description )</label>
                                 </div>
                                 @if ( perkEquipped ) { <i class="gs-choice-check">check</i> }
+                            </div>
+                        }
+                    }
+                    else if ( SelectedSlot == EquipmentSlot.Melee )
+                    {
+                        @foreach ( var option in EquipmentSkins.Knives )
+                        {
+                            var knife = option;
+                            var chosen = knife == currentKnife;
+                            <div @key="knife.Id" class="gs-choice knife @(chosen ? "equipped pad-first" : "")" @onclick=@(() => PickKnife( knife ))>
+                                <div class="gs-choice-img"><div class="gs-img-square" style="background-image: url( '@knife.Picture' )" /></div>
+                                <div class="gs-choice-copy">
+                                    <label class="gs-choice-name">@KnifeTitle( knife )</label>
+                                    <label class="gs-choice-desc">@KnifeType( knife )</label>
+                                </div>
+                                @if ( chosen ) { <i class="gs-choice-check">check</i> }
                             </div>
                         }
                     }
@@ -387,6 +404,13 @@
                         <div class="gs-card-chevron pad-target" @onclick=@(( PanelEvent e ) => ClickInside( e, () => SelectSlot( EquipmentSlot.Secondary ) ))><i>chevron_right</i></div>
                     </div>
 
+                    <label class="gs-section-label">@Tr( "KNIVES" )</label>
+                    <div class="gs-gear-row knife @(PadReturn( EquipmentSlot.Melee.ToString() ))" @onclick=@(() => SelectSlot( EquipmentSlot.Melee ))>
+                        <div class="gs-choice-img"><div class="gs-img-square" style="background-image: url( '@currentKnife.Picture' )" /></div>
+                        <label class="gs-gear-name">@KnifeTitle( currentKnife )</label>
+                        <div class="gs-card-chevron"><i>chevron_right</i></div>
+                    </div>
+
                     @foreach ( var gearSlot in GearSlots )
                     {
                         var gs = gearSlot;
@@ -425,6 +449,31 @@
             }
         </div>
 
+        @if ( IsKnifePickerOpen )
+        {
+            <div class="gs-col gs-center knife-stage">
+                <div class="gs-hero-main knife-title">
+                    <label class="gs-hero-category">@KnifeType( currentKnife )</label>
+                    <label class="gs-hero-name">@KnifeTitle( currentKnife )</label>
+                    <label class="gs-hero-desc">@Tr( "EQUIPPED FOR BOTH TEAMS" )</label>
+                </div>
+                <div class="gs-stage" @ref="KnifeStageRef">
+                    <label class="gs-stage-hint">@Tr( "DRAG TO ROTATE · RIGHT-DRAG TO PAN · SCROLL TO ZOOM" )</label>
+                </div>
+                <div class="gs-actions">
+                    <div class="gs-action range @(OpeningRange ? "loading" : "")" @onclick=@OpenFiringRange>
+                        <i class="gs-action-icon">visibility</i>
+                        <div class="gs-action-copy">
+                            <label class="gs-action-title">@Tr( OpeningRange ? "LOADING" : InMatch ? "LEAVE MATCH & TEST KNIFE" : "TEST KNIFE IN RANGE" )</label>
+                            <label class="gs-action-sub">@Tr( "FIRST-PERSON VIEW" )</label>
+                        </div>
+                        <i class="gs-action-lock">arrow_forward</i>
+                    </div>
+                </div>
+            </div>
+        }
+        else
+        {
         @* ===================== CENTRE: the weapon ===================== *@
         <div class="gs-col gs-center">
             <div class="gs-hero">
@@ -806,20 +855,27 @@
                 </div>
             }
         </div>
+        }
     </div>
 
     @* ===================== FOOTER ===================== *@
     <div class="gs-footer">
         <label class="gs-footer-brand">RAZED</label>
+        @if ( !IsKnifePickerOpen )
+        {
         <div class="gs-footer-actions gnav-round-btns">
             <div class="gnav-round-btn @(IsShareBuildOpen ? "open" : "")" @onclick=@OpenShareBuild>
                 <i>ios_share</i>
                 <label class="gnav-tip">@Tr( "SHARE BUILD" )</label>
             </div>
         </div>
+        }
     </div>
 
-    <GunEmblemOverlay @ref=EmblemOverlayRef System=@System />
+    @if ( !IsKnifePickerOpen )
+    {
+        <GunEmblemOverlay @ref=EmblemOverlayRef System=@System />
+    }
 
     @if ( _notice is not null )
     {
@@ -1048,14 +1104,23 @@
     private const int MaxClasses = 10;
 
     public bool IsCustomizing => Mode == GunsmithViewMode.Customize;
+    public bool IsKnifePickerOpen => IsPickerOpen && SelectedPerkCategory == 0 && SelectedSlot == EquipmentSlot.Melee;
     public bool IsReticleTabOpen => IsCustomizing && ActiveCustomizeTab == CustomizeTab.Reticle;
     private bool IsFirstPerson => System.IsValid() && System.FPS;
 
     private Panel StageRef { get; set; }
+    private Panel KnifeStageRef { get; set; }
     private GunsmithAttachmentBrowser BrowserRef { get; set; }
 
     /// <summary> The empty middle of the screen, in screen pixels, that GunsmithController frames the gun in. </summary>
-    public Rect? StageRect => StageRef.IsValid() && StageRef.Box.Rect.Width > 1f ? StageRef.Box.Rect : null;
+    public Rect? StageRect
+    {
+        get
+        {
+            var stage = IsKnifePickerOpen ? KnifeStageRef : StageRef;
+            return stage.IsValid() && stage.Box.Rect.Width > 1f ? stage.Box.Rect : null;
+        }
+    }
 
     /// <summary> Only the stage turns and zooms the gun: everywhere else is the gunsmith's UI. </summary>
     public bool IsPointerOverControls()
@@ -1087,6 +1152,7 @@
         {
             SelectedSlot = initialEquipment.Slot;
             InitialSlotApplied = true;
+            if ( GunsmithRangeSession.TakeKnifePicker() ) SelectSlot( EquipmentSlot.Melee );
         }
         ApplyDevPickerRequest();
         UpdateStats();
@@ -1295,6 +1361,7 @@
 
     private bool PadSwitchMode( int direction )
     {
+        if ( IsKnifePickerOpen ) return false;
         Sound.Play( NavSound );
         SetMode( IsCustomizing ? GunsmithViewMode.Build : GunsmithViewMode.Customize );
         return true;
@@ -1334,7 +1401,8 @@
 
     private async System.Threading.Tasks.Task OpenFiringRange()
     {
-        if ( OpeningRange || GetEquipment() is not { } equipment ) return;
+        var equipment = IsKnifePickerOpen ? EquipmentSkins.RangeKnife : GetEquipment();
+        if ( OpeningRange || !equipment.IsValid() ) return;
         OpeningRange = true;
         StateHasChanged();
         var entered = await GunsmithRangeSession.Enter( equipment );
@@ -1902,6 +1970,7 @@
     {
         EquipmentSlot.Primary => "PRIMARY WEAPON",
         EquipmentSlot.Secondary => "SECONDARY WEAPON",
+        EquipmentSlot.Melee => "KNIVES",
         _ => slot.ToString().ToUpperInvariant(),
     };
 
@@ -1974,6 +2043,22 @@
 
         EquipmentSkins.Equip( skin );
         GunsmithLoadoutManager.SetSlot( resource.Slot, resource.ResourcePath );
+        StateHasChanged();
+    }
+
+    private static string KnifeTitle( EquipmentSkin skin ) => skin.ModelPath is null ? Tr( "TEAM DEFAULT" ) : skin.Name.ToUpperInvariant();
+
+    private static string KnifeType( EquipmentSkin skin ) => skin.ModelPath switch
+    {
+        null => Tr( "TRENCHKNIFE / M9 BAYONET" ),
+        KnifeAppearance.Flutter => Tr( "BUTTERFLY" ),
+        _ => Tr( "KARAMBIT" )
+    };
+
+    private void PickKnife( EquipmentSkin skin )
+    {
+        if ( !EquipmentSkins.EquipKnife( skin ) )
+            Notify( "KNIVES", "This finish could not load.", "error_outline" );
         StateHasChanged();
     }
 
@@ -2050,7 +2135,7 @@
 
     private static int _devPickerRequest = -1;
 
-    /// <summary>Test helper: open the picker for a slot (1 primary, 2 secondary, 6 tactical, 7 lethal, 0 the loadout).</summary>
+    /// <summary>Open a picker by slot (1 primary, 2 secondary, 3 knives, 6 tactical, 7 lethal, 0 loadout).</summary>
     [ConCmd( "dev_armory_picker" )]
     private static void DevArmoryPicker( int slot )
     {
@@ -2683,6 +2768,7 @@
 
         hash.Add( IsPickerOpen );
         hash.Add( SelectedSlot );
+        hash.Add( EquipmentSkins.SelectedKnife.Id );
         hash.Add( SelectedWeaponCategory );
         hash.Add( SelectedPerkCategory );
         hash.Add( IsClassListOpen );

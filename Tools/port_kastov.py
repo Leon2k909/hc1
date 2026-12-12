@@ -542,7 +542,12 @@ class Kastov:
                         continue
                     parent = self.hc1_parent[bone]
                     local = np.linalg.inv(solved[parent]) @ solved[bone]
-                    arms[bone] = arms[parent] @ matrix(local[:3, 3], scale_rotation(local[:3, :3], 1.0 - opening))
+                    rotation = scale_rotation(local[:3, :3], 1.0 - opening)
+                    if bone == "finger_thumb_0_L" and fit.thumb_rotation is not None:
+                        # Preserve the glove's joint lengths and the animated curl.
+                        correction = euler_to_mat(*np.radians(fit.thumb_rotation))
+                        rotation = scale_rotation(correction, weight) @ rotation
+                    arms[bone] = arms[parent] @ matrix(local[:3, 3], rotation)
         world: list[np.ndarray] = []
         for name, parent in self.nodes:
             if name == "camera":
@@ -755,8 +760,21 @@ class Kastov:
 
     def optional_triangles(self) -> dict[str, list[tuple[str, list]]]:
         """The bodygroup pieces' meshes, by piece name; other barrels' tips are muzzle_tip_<name>."""
-        pieces = {name: self.part_triangles(path, reference_path)
-                  for name, (path, reference_path) in self.weapon.optional_meshes.items()}
+        import hc1_sight_art
+        pieces = {}
+        for name, (path, reference_path) in self.weapon.optional_meshes.items():
+            if name == hc1_sight_art.GROUPS.get(self.weapon.model):
+                # Authored in the shared presentation frame. Convert to the
+                # bind pose expected by both existing exporters.
+                back = np.linalg.inv(self.world_frame())
+                drawn = hc1_sight_art.triangles(self.weapon.model, self.index)
+                pieces[name] = [
+                    (material, [(back[:3, :3] @ p + back[:3, 3], back[:3, :3] @ n, uv, links)
+                                for p, n, uv, links in tri])
+                    for material, tri in drawn
+                ]
+            else:
+                pieces[name] = self.part_triangles(path, reference_path)
         pieces.update({f"muzzle_tip_{name}": self.part_triangles(path, reference_path)
                        for name, (path, reference_path) in self.weapon.tip_choices.items()})
         pieces.update({f"{group}_{name}": self.part_triangles(path, reference_path)

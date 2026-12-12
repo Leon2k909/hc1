@@ -1,0 +1,126 @@
+{
+  "label": "veridant-9bots-r3-cafe-baseline",
+  "map": "veridant",
+  "bots": 9,
+  "repeat": 3,
+  "view": "cafe",
+  "variant": "baseline",
+  "valid": true,
+  "configured": {
+    "scene": "scenes/maps/veridant/veridant.scene",
+    "targetBots": 9,
+    "Enabled": true
+  },
+  "start": {
+    "Utc": "2026-11-11T19:28:49.5926088Z",
+    "Scene": "scenes/maps/veridant/veridant.scene",
+    "Screen": "1920,1080",
+    "GameAssembly": "package.verarp.razedtest, Version=0.0.116.0, Culture=neutral, PublicKeyToken=null",
+    "CameraPosition": "-76.1536,642.3207,60.0413",
+    "CameraAngles": "Pitch = -0.00, Yaw = -180.00, Roll = 0.00",
+    "Fov": 60,
+    "PlayerPosition": "-67.1536,642.3207,0.0413",
+    "Bots": 9,
+    "NoDamage": true,
+    "Mode": "tdm",
+    "Weather": [
+      "Clear"
+    ]
+  },
+  "summary": {
+    "Utc": "2026-11-11T19:29:04.8383049Z",
+    "Frames": 600,
+    "FrameMs": {
+      "Average": 20.349077,
+      "P50": 17.446001,
+      "P95": 36.5131,
+      "P99": 56.3661,
+      "Max": 97.322205,
+      "Over33Ms": 43,
+      "Over50Ms": 14
+    },
+    "GameAssembly": "package.verarp.razedtest, Version=0.0.116.0, Culture=neutral, PublicKeyToken=null",
+    "BotMs": {
+      "Average": 0.60216117,
+      "Max": 6.694,
+      "Thinking": 0.4171635
+    },
+    "BytesPerFrame": 93737.06666666667,
+    "MinBots": 9,
+    "MaxBots": 9,
+    "Gc": {
+      "Gen0": 7,
+      "Gen1": 1,
+      "Gen2": 0
+    },
+    "Screen": "1920,1080",
+    "CameraPosition": "-76.1494,642.5956,60.0413",
+    "CameraAngles": "Pitch = -1.75, Yaw = 178.25, Roll = 0.00",
+    "PlayerPosition": "-67.1536,642.3207,0.0413"
+  },
+  "source_changes": [],
+  "compile_activity": [],
+  "process_activity": [
+    {
+      "pid": 0,
+      "name": "System Idle Process",
+      "one_core_percent": 654.8
+    },
+    {
+      "pid": 30632,
+      "name": "sbox-dev.exe",
+      "one_core_percent": 367.35
+    },
+    {
+      "pid": 4,
+      "name": "System",
+      "one_core_percent": 73.77
+    },
+    {
+      "pid": 4608,
+      "name": "MsMpEng.exe",
+      "one_core_percent": 66.36
+    },
+    {
+      "pid": 1900,
+      "name": "dwm.exe",
+      "one_core_percent": 64.95
+    },
+    {
+      "pid": 19016,
+      "name": "Discord.exe",
+      "one_core_percent": 34.48
+    },
+    {
+      "pid": 25052,
+      "name": "ChatGPT.exe",
+      "one_core_percent": 25.42
+    },
+    {
+      "pid": 26696,
+      "name": "brave.exe",
+      "one_core_percent": 24.94
+    },
+    {
+      "pid": 4272,
+      "name": "Discord.exe",
+      "one_core_percent": 24.59
+    },
+    {
+      "pid": 25928,
+      "name": "brave.exe",
+      "one_core_percent": 23.53
+    },
+    {
+      "pid": 8328,
+      "name": "SearchIndexer.exe",
+      "one_core_percent": 12.94
+    },
+    {
+      "pid": 29900,
+      "name": "Fetflix.exe",
+      "one_core_percent": 12.71
+    }
+  ],
+  "detail_file": "veridant-9bots-r3-cafe-baseline-details.json"
+}

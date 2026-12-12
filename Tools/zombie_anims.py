@@ -988,6 +988,48 @@ def made(clip: Clip, cit: Skeleton) -> Ported:
     return Ported(clip, zombie_walk.WALK.fps, frames, zombie_walk.WALK.speed, 0.0)
 
 
+def upper_body_accents(name: str, phase: float, hit_phase: float) -> dict[str, np.ndarray]:
+    """Small additive turns in each bone's local frame. Keep the root and feet unchanged."""
+    if phase <= 0 or phase >= 1 or name == "walk_a":
+        return {}
+
+    def turn(twist, lean, nod):
+        return euler_matrix(*np.radians([twist, lean, nod]))
+
+    t = phase * (2 * np.pi)
+    if name == "idle":
+        # One shoulder rises before the head catches up. The return takes longer.
+        weight = np.sin(t * .5) ** 2
+        lift = weight * (1 + .38 * np.sin(t + .35))
+        drift = weight * np.sin(t - .42)
+        return {
+            "spine_2": turn(-3.2 * drift, 3.3 * lift, 1.9 * weight),
+            "clavicle_L": turn(0, 4.8 * lift, 2.4 * drift),
+            "clavicle_R": turn(0, -2.1 * lift, -1.6 * drift),
+            "neck_0": turn(5.8 * drift, 5.6 * lift, -2.6 * drift),
+            "head": turn(3.1 * drift, 1.7 * lift, 3.8 * weight * np.sin(2 * t - .7)),
+        }
+    if name == "run":
+        # Shoulder counter-swing once per stride, smaller head movement twice per stride.
+        shift, lift = np.sin(t), .5 * (1 - np.cos(2 * t))
+        return {
+            "spine_2": turn(3.4 * shift, 2.3 * shift, 1.2 * lift),
+            "neck_0": turn(-2.4 * shift, -1.4 * shift, -1.1 * np.sin(2 * t)),
+            "head": turn(-.8 * shift, 1.6 * shift, 1.9 * lift),
+        }
+    if name.startswith("attack_") and hit_phase < phase:
+        # Begin after the existing contact frame. Settle back to the authored end pose.
+        recovery = (phase - hit_phase) / (1 - hit_phase)
+        side = -1 if name[-1] in "bdf" else 1
+        drop = np.sin(np.pi * recovery) ** 2
+        lag = side * drop * np.sin(2 * np.pi * recovery - .56)
+        return {
+            "neck_0": turn(4.1 * lag, 2.9 * side * drop, 2.6 * drop),
+            "head": turn(1.7 * lag, -1.6 * lag, -1.4 * drop),
+        }
+    return {}
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--walk-pack", default=str(WORK / "decompiled/nmrih_3255961963"))
@@ -999,6 +1041,11 @@ def main() -> None:
     nodes = list(zip(cit.names, cit.parents))
     for p in ported:
         frames = [local_frames(cit, w) for w in p.world]
+        last = len(frames) - 1
+        for i in range(1, last):
+            for bone, delta in upper_body_accents(p.clip.name, i / last, p.hit * p.fps / last).items():
+                local = frames[i][cit.index[bone]]
+                local[:3, :3] = local[:3, :3] @ delta
         dmx.write_animation(ROOT / "Assets" / ASSET_DIR / "anims" / f"{p.clip.name}.dmx", p.clip.name, nodes, frames, p.fps)
         print(f"{p.clip.name:10} {p.clip.source or p.clip.pack:9} {len(frames):4} frames @ {p.fps:g} fps"
               + (f"  speed {p.speed:.1f}" if p.speed else "") + (f"  hit {p.hit:.2f}s" if p.clip.kind == "attack" else ""))

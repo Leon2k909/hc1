@@ -1,21 +1,15 @@
-HEADER
-{
-    Description = "First-person sleeves with separately authored close-up UV regions";
-    Version = 1;
-}
-FEATURES
-{
+// viewmodel_fabric_v3: a standalone module, the whole shader for Borealis.Vulkan (docs/reference/borealis-standalone-modules.md).
+// HEADER: Description = "First-person sleeves with separately authored close-up UV regions";
+// HEADER: Version = 1;
+
+#include "sbox/pass.slangh"
+
+Mode( Forward );
+Mode( Depth );
     #include "common/features.hlsl"
-}
-MODES
-{
-    Forward();
-    Depth();
-}
-COMMON
-{
+
     #include "common/shared.hlsl"
-}
+
 struct VertexInput
 {
     #include "common/vertexinput.hlsl"
@@ -24,13 +18,13 @@ struct PixelInput
 {
     #include "common/pixelinput.hlsl"
 };
-VS
-{
+#if ( PROGRAM == VFX_PROGRAM_VS )
     #include "common/vertex.hlsl"
-    PixelInput MainVs( VertexInput i ) { return FinalizeVertex( ProcessVertex( i ) ); }
-}
-PS
-{
+    [shader( "vertex" )] PixelInput MainVs( VertexInput i ) { return FinalizeVertex( ProcessVertex( i ) ); }
+
+#endif // VS
+
+#if ( PROGRAM == VFX_PROGRAM_PS )
     #define CUSTOM_TEXTURE_FILTERING
     SamplerState TextureFiltering < Filter( ANISOTROPIC ); MaxAniso( 16 ); >;
     #include "common/utils/Material.CommonInputs.hlsl"
@@ -66,7 +60,7 @@ PS
         return lerp( previous, colour, weight );
     }
 
-    float4 MainPs( PixelInput i ) : SV_Target0
+    [shader( "pixel" )] float4 MainPs( PixelInput i ) : SV_Target0
     {
         Material m = Material::From( i );
         float2 uv = i.vTextureCoords.xy;
@@ -89,4 +83,6 @@ PS
         m.Metalness = 0.0;
         return ShadingModelStandard::Shade( i, m );
     }
-}
+
+#endif // PS
+
