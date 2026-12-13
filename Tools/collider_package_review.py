@@ -16,7 +16,7 @@ ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/"output/collider"
 DETAIL=OUT/"detail-v2"
 STAGE=OUT/"stage"
-SCENE=ROOT/"Assets/scenes/maps/Collider/collider.scene"
+SCENE=ROOT/"Assets/maps/Collider/collider.scene"
 BUILD="detail-v2-review"
 
 
@@ -66,7 +66,7 @@ def main():
         textures.append(texture_path(probe["Texture"]))
     assert len(textures)==7 and all("v2" in t for t in textures), "Saved lighting changed; review its evidence first"
 
-    files={"Assets/scenes/maps/Collider/collider.scene":SCENE}
+    files={"Assets/maps/Collider/collider.scene":SCENE}
     for path in sorted(STAGE.rglob("*")):
         if not path.is_file() or path.name=="collider.scene.json":
             continue

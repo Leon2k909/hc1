@@ -1,6 +1,6 @@
 var root=Sandbox.Project.Current.GetRootPath();
 var session=Editor.SceneEditorSession.Active;
-if(Game.IsPlaying||session.Scene.Source?.ResourcePath?.Equals("scenes/maps/collider/collider.scene",StringComparison.OrdinalIgnoreCase)!=true)throw new InvalidOperationException("Collider must be active and stopped.");
+if(Game.IsPlaying||session.Scene.Source?.ResourcePath?.Equals("maps/collider/collider.scene",StringComparison.OrdinalIgnoreCase)!=true)throw new InvalidOperationException("Collider must be active and stopped.");
 var config=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(root,"output/collider/automatic-door/authoring.json")));
 var scene=session.Scene;var obj=scene.Directory.FindByGuid(Guid.Parse(config["root"].GetValue<string>()));
 var door=obj.GetComponent<Facepunch.AutomaticSlidingDoor>();

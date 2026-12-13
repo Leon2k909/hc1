@@ -77,7 +77,7 @@ def main():
         if p.is_file():
             rel=p.relative_to(OUT).as_posix();live=ROOT/rel
             files[rel]={'before':sha(live) if live.exists() else None,'after':sha(p)}
-    scene=ROOT/'Assets/scenes/maps/Belltower/belltower.scene'
+    scene=ROOT/'Assets/maps/Belltower/belltower.scene'
     manifest={'revision':'shop-displays-v1','displays':18,'west_apertures':records,
         'triangles':model.triangle_count(),'new_colliders':0,'town_models_rebuilt':False,
         'model_path':RESOURCE+'/'+NAME+'.vmdl','files':files,

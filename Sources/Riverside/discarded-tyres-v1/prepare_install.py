@@ -8,7 +8,7 @@ import tyres,layout
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def put(rel,text):
  p=STAGE/rel;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(text,encoding='utf-8',newline='')
-inputs=['Tools/riverside_parts.py','Assets/scenes/maps/riverside/riverside.scene']
+inputs=['Tools/riverside_parts.py','Assets/maps/riverside/riverside.scene']
 for name in ('pad','dressing'):
  inputs += [f'Assets/models/maps/riverside/riverside_{name}.{ext}' for ext in ('obj','mtl','vmdl')]
 inputs += [p.relative_to(ROOT).as_posix() for p in (ROOT/'Assets/models/maps/riverside').glob('*hulls*.obj')]

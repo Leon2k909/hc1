@@ -3,7 +3,7 @@
 var root=Sandbox.Project.Current.GetRootPath();
 var config=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(root,"output/spillway/realism-capture.json")));
 var selected=Editor.SceneEditorSession.Active;
-var session=Editor.SceneEditorSession.All.Single(s=>s.Scene.IsEditor && s.Scene.Source?.ResourcePath?.Equals("scenes/maps/spillway/spillway.scene",StringComparison.OrdinalIgnoreCase)==true);
+var session=Editor.SceneEditorSession.All.Single(s=>s.Scene.IsEditor && s.Scene.Source?.ResourcePath?.Equals("maps/spillway/spillway.scene",StringComparison.OrdinalIgnoreCase)==true);
 if(Game.IsPlaying && config["preserve_running_session"]?.GetValue<bool>()!=true)
     throw new InvalidOperationException("Stop play or explicitly select a capture in the separate editor scene that preserves the running session.");
 var scene=session.Scene;var dirty=session.HasUnsavedChanges;var gameId=Game.ActiveScene?.Id;var playing=Game.IsPlaying;

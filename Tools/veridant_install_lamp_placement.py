@@ -37,7 +37,7 @@ def main():
     hook = inspect.getsource(P.lantern_post)
     assert 'b = v( *placed_base( name, base ) )' in hook
     no_editor()
-    allowed = {'Assets/scenes/maps/Veridant/veridant.scene',
+    allowed = {'Assets/maps/Veridant/veridant.scene',
                'Assets/models/maps/veridant/lounger-v2/veridant_buildings-base.obj',
                'Assets/models/maps/veridant/chair-v2/dress-base.obj',
                'Assets/models/maps/veridant/veridant_buildings_hulls_metal.obj',

@@ -121,7 +121,7 @@ def audit(scene, radius=0, height=64):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
-    parser.add_argument('--scene', type=Path, default=ROOT/'Assets/scenes/maps/forestbase/forestbase.scene')
+    parser.add_argument('--scene', type=Path, default=ROOT/'Assets/maps/forestbase/forestbase.scene')
     parser.add_argument('--output', type=Path, default=ROOT/'output/forestbase/boundary-source-audit.json')
     args = parser.parse_args()
     source = json.loads(args.scene.read_text(encoding='utf-8-sig'))

@@ -13,7 +13,7 @@ System.IO.Directory.CreateDirectory(destination);
 var previous = Editor.SceneEditorSession.Active;
 var gameId = Game.ActiveScene?.Id;
 var playing = Game.IsPlaying;
-var session = Editor.SceneEditorSession.All.Single(s => s.Scene.IsEditor && s.Scene.Source?.ResourcePath?.Equals("scenes/maps/belltower/belltower.scene",StringComparison.OrdinalIgnoreCase)==true);
+var session = Editor.SceneEditorSession.All.Single(s => s.Scene.IsEditor && s.Scene.Source?.ResourcePath?.Equals("maps/belltower/belltower.scene",StringComparison.OrdinalIgnoreCase)==true);
 var scene = session.Scene;
 var flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic;
 Vector3 oldPosition = default;

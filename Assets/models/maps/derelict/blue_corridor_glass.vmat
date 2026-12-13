@@ -1,0 +1,14 @@
+"Layer0"
+{
+    shader "shaders/complex.shader"
+    F_SPECULAR "1"
+    F_RENDER_BACKFACES "1"
+    F_SELF_ILLUM "1"
+    TextureColor "[0.21 0.25 0.28 1]"
+    TextureRoughness "models/maps/derelict/glass_rough.png"
+    TextureSelfIllumMask "models/maps/derelict/blue_glass_transmission.png"
+    g_flSelfIllumBrightness "2.72"
+    g_flSelfIllumAlbedoFactor "0"
+    g_vSelfIllumTint "[0.87 0.94 1 0]"
+    g_vTexCoordScale "[1 1]"
+}

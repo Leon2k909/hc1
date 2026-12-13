@@ -37,7 +37,7 @@ put('Tools/ares_map.py',a)
 for p in STAGE.glob('Tools/*.py'):compile(p.read_text(),str(p),'exec')
 plan=dict(old)
 plan.update(files={p.relative_to(STAGE).as_posix():sha(p) for p in STAGE.rglob('*') if p.is_file()},
-    approved=False,requires_active_scene='scenes/maps/ares/ares.scene',
+    approved=False,requires_active_scene='maps/ares/ares.scene',
     review=['gallery-after.png','ground-after.png','hero-after.png'],
     floor=dict(gallery_tile_inches=80,retiled_faces=manifest['floor_uv_faces'],physics_changed=False))
 (OUT/'install-plan.json').write_text(json.dumps(plan,indent=2))

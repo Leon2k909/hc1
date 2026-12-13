@@ -72,6 +72,6 @@ bindings=dict(re.findall(r'\{ from = "([^"]+)\.vmat" to = "([^"]+)" \}',doc));m.
 m.material_overrides['ar_gunmetal']='materials/ares/interior-v1/alloy.vmat'
 assert not m.boxes and not m.hulls
 K.write_obj(DEST/'rail.obj',m,'rail');K.write_vmdl(DEST/'rail.vmdl',RES,'rail',m)
-protected=[docpath,ROOT/'Assets/scenes/maps/Ares/ares.scene',*[ROOT/'Assets'/p for p in imports],ROOT/'Tools/riverdale_parts.py']
+protected=[docpath,ROOT/'Assets/maps/Ares/ares.scene',*[ROOT/'Assets'/p for p in imports],ROOT/'Tools/riverdale_parts.py']
 manifest=dict(preview_only=True,reused_approved_closed_tee_fittings=True,original_faces=len(cut),triangles=m.triangle_count(),active_base=rel,cut=cut,protected={p.relative_to(ROOT).as_posix():sha(p) for p in protected},files={p.relative_to(STAGE).as_posix():sha(p) for p in STAGE.rglob('*') if p.is_file()})
 (OUT/'manifest.json').write_text(json.dumps(manifest,indent=2));print('CANDIDATE',len(cut),m.triangle_count())

@@ -41,8 +41,8 @@ def main():
         path=file.relative_to(stage).as_posix();assert not (ROOT/path).exists()
         files[path]=dict(source=file.relative_to(ROOT).as_posix(),sha256=sha(file))
     protected={p:sha(ROOT/p) for p in ('Assets/models/maps/ares/ares_hall.vmdl','Assets/models/maps/ares/ares_hall.obj',
-        'Assets/models/maps/ares/pressure-doors-v2/hall_base.obj','Assets/scenes/maps/Ares/ares.scene')}
-    scene=ROOT/'Assets/scenes/maps/Ares/ares.scene';shutil.copy2(scene,OUT/'scene-before.scene')
+        'Assets/models/maps/ares/pressure-doors-v2/hall_base.obj','Assets/maps/Ares/ares.scene')}
+    scene=ROOT/'Assets/maps/Ares/ares.scene';shutil.copy2(scene,OUT/'scene-before.scene')
     manifest=dict(files=files,protected=protected,parts=parts,triangles=model.triangle_count(),
         source_sha256={p:sha(ROOT/p) for p in ('Tools/ares_stair_cladding.py','Tools/ares_stage_stair_cladding.py')},
         stair_source=inspect.getsource(A.stair),model=resource+'/'+name+'.vmdl')

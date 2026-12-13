@@ -84,7 +84,7 @@ def main():
     new_files={relative:{'source':str(p),'after':sha(p)}}
     group=Boards.group(B.ids,placements);assert len(group['Children'])==6
     (STAGE/'boards.json').write_text(json.dumps(group,indent=2))
-    report={'revision':'belltower-menu-board-v2-install','files':files,'new_files':new_files,'deleted':deleted,'protected':protected,'scene_before':sha(ROOT/'Assets/scenes/maps/Belltower/belltower.scene'),'group_sha256':sha(STAGE/'boards.json'),'boards':6,'old_triangles_removed':264,'retired_imports':sorted(removed)}
+    report={'revision':'belltower-menu-board-v2-install','files':files,'new_files':new_files,'deleted':deleted,'protected':protected,'scene_before':sha(ROOT/'Assets/maps/Belltower/belltower.scene'),'group_sha256':sha(STAGE/'boards.json'),'boards':6,'old_triangles_removed':264,'retired_imports':sorted(removed)}
     (STAGE/'manifest.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps({'boards':6,'targets':len(files),'new_models':1,'deleted_files':len(deleted),'old_triangles_removed':264,'other_geometry_and_physics_preserved':True}))
 

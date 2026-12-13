@@ -1,8 +1,8 @@
 // Capture ordinary views of the persistent, lit scene; never call runtime GGX filtering.
 var root=Sandbox.Project.Current.GetRootPath();
 var gameId=Game.ActiveScene?.Id;var playing=Game.IsPlaying;var selected=Editor.SceneEditorSession.Active;
-var session=Editor.SceneEditorSession.All.Single(s=>s.Scene.IsEditor && s.Scene.Source?.ResourcePath?.Equals("scenes/maps/spillway/spillway.scene",StringComparison.OrdinalIgnoreCase)==true);
-if(session?.Scene?.Source?.ResourcePath?.Equals("scenes/maps/spillway/spillway.scene",StringComparison.OrdinalIgnoreCase)!=true)throw new InvalidOperationException("Spillway must be active");
+var session=Editor.SceneEditorSession.All.Single(s=>s.Scene.IsEditor && s.Scene.Source?.ResourcePath?.Equals("maps/spillway/spillway.scene",StringComparison.OrdinalIgnoreCase)==true);
+if(session?.Scene?.Source?.ResourcePath?.Equals("maps/spillway/spillway.scene",StringComparison.OrdinalIgnoreCase)!=true)throw new InvalidOperationException("Spillway must be active");
 var scene=session.Scene;
 var camera=scene.GetAllComponents<CameraComponent>().Single(c=>c.GameObject.Name=="editor_camera" && c.GameObject.Flags.HasFlag(GameObjectFlags.EditorOnly));
 var oldPosition=camera.WorldPosition;var oldRotation=camera.WorldRotation;var oldFov=camera.FieldOfView;

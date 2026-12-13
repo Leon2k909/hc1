@@ -55,7 +55,7 @@ def main():
     assert not +remaining
     ids=K.SceneIds('5f1c9a72-8e34-4b6d-a2c7-91e0d4b36f85');group=E.scene_group(ids)
     (OUT/'phone-group.json').write_text(json.dumps(group,indent=2)+'\n')
-    scene=ROOT/'Assets/scenes/maps/Riverdale/riverdale.scene';backup=OUT/'before/Assets/scenes/maps/Riverdale/riverdale.scene';backup.parent.mkdir(parents=True,exist_ok=True);backup.write_bytes(scene.read_bytes())
+    scene=ROOT/'Assets/maps/Riverdale/riverdale.scene';backup=OUT/'before/Assets/maps/Riverdale/riverdale.scene';backup.parent.mkdir(parents=True,exist_ok=True);backup.write_bytes(scene.read_bytes())
     report=dict(userApproved=True,phoneCount=8,removedTriangles=1008,files=records,placements=PLACEMENTS,group=group,
         sceneSHA256=sha(scene),proposalSourceSHA256=review['proposalSourceSHA256'],publishedMapModelDocsUnchanged={str(p.relative_to(ROOT)).replace(chr(92),'/'):sha(p) for p in (ROOT/'Assets/models/maps/riverdale').glob('*.vmdl')},
         note='Phone bodies are shared scene instances; no render-geometry duplication in packed map models.')

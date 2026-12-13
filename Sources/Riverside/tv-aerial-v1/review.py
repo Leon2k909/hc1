@@ -10,7 +10,7 @@ with Editor() as e:
     if mode=='import':
         m=json.loads((OUT/'manifest.json').read_text())
         sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
-        scene='Assets/scenes/maps/Riverside/riverside.scene'
+        scene='Assets/maps/Riverside/riverside.scene'
         # Other chats may save unrelated scene work. This import never writes the scene; geometry guards stay strict.
         assert all(sha(ROOT/p)==h for p,h in m['protected'].items() if p!=scene),'Store source changed; rebuild the review.'
         m['protected'][scene]=sha(ROOT/scene)

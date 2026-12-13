@@ -280,7 +280,7 @@ def stage(out):
         rows = collect(L)
         layout_path.write_text(json.dumps(dict(map_source_sha256=sha(L.__file__), models=rows), indent=2)+'\n')
     protected = {p.relative_to(K.ROOT).as_posix(): sha(p)
-                 for folder in ('Assets/models/maps/lowtide', 'Assets/materials/lowtide', 'Assets/scenes/maps/Lowtide')
+                 for folder in ('Assets/models/maps/lowtide', 'Assets/materials/lowtide', 'Assets/maps/Lowtide')
                  for p in (K.ROOT/folder).rglob('*') if p.is_file() and not p.name.endswith('_c')}
     available = {name: len(items) for name, items in rows.items()}
     rows = {name: [row for row in items if selected(row, L)] for name, items in rows.items()}

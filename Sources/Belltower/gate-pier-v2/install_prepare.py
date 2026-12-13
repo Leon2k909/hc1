@@ -22,7 +22,7 @@ for p in public.iterdir():
     if not (p.name.startswith('base_') or p.name.startswith('west_baseline') or p.name.startswith('west_without_lantern') or p.name=='materials.mtl'):continue
     rel=p.relative_to(ROOT).as_posix();backup=STAGE/'deleted-backups'/rel;backup.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(p,backup);deleted[rel]={'before':sha(p),'backup':str(backup)}
 (STAGE/'piers.json').write_text(json.dumps(P.group(B.ids,placements),indent=2))
-m={'revision':'belltower-gate-pier-v2-install','files':files,'protected':protected,'deleted':deleted,'compile_models':docs,'scene_before':sha(ROOT/'Assets/scenes/maps/Belltower/belltower.scene'),'group_sha256':sha(STAGE/'piers.json'),'piers':8,'old_triangles_removed':928,'placements':placements};(STAGE/'manifest.json').write_text(json.dumps(m,indent=2))
+m={'revision':'belltower-gate-pier-v2-install','files':files,'protected':protected,'deleted':deleted,'compile_models':docs,'scene_before':sha(ROOT/'Assets/maps/Belltower/belltower.scene'),'group_sha256':sha(STAGE/'piers.json'),'piers':8,'old_triangles_removed':928,'placements':placements};(STAGE/'manifest.json').write_text(json.dumps(m,indent=2))
 for name in ('install.cs.txt','delete-old.cs.txt','finish_install.py'):
     s=(ROOT/'Sources/Belltower/bistro-table-v2'/name).read_text().replace('bistro-table-v2','gate-pier-v2').replace('bistro_table.vmdl','gate_pier.vmdl').replace('Bistro tables','Churchyard gate piers').replace('tables','piers').replace('Tables','Piers').replace('table','pier').replace('Table','Pier').replace('!=7','!=8').replace('all 7','all 8').replace('Installed=7','Installed=8').replace('3038','928');(HERE/name).write_text(s)
 print({'piers':8,'source_meshes':len(files),'old_triangles':928,'retired_files':len(deleted)})

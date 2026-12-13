@@ -66,7 +66,7 @@ vmdl = open(os.path.join(NEW, "bench.vmdl"), encoding="utf-8").read()
 for path in re.findall(r'"(models/props/cerroblanco/bench_v2/[^"]+)"', vmdl):
     check(os.path.exists(os.path.join(ASSETS, path)), f"the vmdl names {path}, which is missing")
 check(vmdl.count('_class = "LODGroup"') == 4, "the vmdl should have four LOD groups")
-scene = open(os.path.join(ASSETS, "scenes", "maps", "cerroblanco", "cerroblanco.scene"), encoding="utf-8", errors="ignore").read()
+scene = open(os.path.join(ASSETS, "maps", "cerroblanco", "cerroblanco.scene"), encoding="utf-8", errors="ignore").read()
 check("bench_v2" not in scene, "the map already uses v2")
 report["failures"] = failures
 print(json.dumps(report, indent=1))

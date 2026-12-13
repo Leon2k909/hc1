@@ -1,4 +1,4 @@
-if(!Game.IsPlaying || Game.ActiveScene?.Source?.ResourcePath!="scenes/maps/riverside/riverside.scene" || Networking.IsActive)
+if(!Game.IsPlaying || Game.ActiveScene?.Source?.ResourcePath!="maps/riverside/riverside.scene" || Networking.IsActive)
  throw new Exception("Requires offline Riverside play");
 var scene=Game.ActiveScene;
 var editor=Editor.SceneEditorSession.Active;

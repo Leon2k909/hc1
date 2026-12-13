@@ -22,7 +22,7 @@ import ridgeback_buildings as RB  # noqa: E402
 NAME = "town_house"
 OBJ = os.path.join(ROOT, "Assets/models/buildings/town_house/town_house.obj")
 PREFAB = os.path.join(ROOT, "Assets/prefabs/buildings/town_house.prefab")
-SCENE = os.path.join(ROOT, "Assets/scenes/maps/Ridgeback/ridgeback.scene")
+SCENE = os.path.join(ROOT, "Assets/maps/Ridgeback/ridgeback.scene")
 BACKUP = os.path.join(ROOT, "output/asset-improvement-20261030/shutter/before-install")
 LEAF = (1.5, 25.0, 64.0)
 

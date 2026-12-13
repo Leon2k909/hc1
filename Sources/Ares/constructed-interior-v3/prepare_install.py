@@ -105,7 +105,7 @@ assert old in a;a=a.replace(old,'''LightColor="3.57,3.57,3.57,1" if name.startsw
 put('Tools/ares_map.py',a)
 for file in STAGE.glob('Tools/*.py'):compile(file.read_text(),str(file),'exec')
 
-scene=json.loads((ROOT/'Assets/scenes/maps/Ares/ares.scene').read_text())
+scene=json.loads((ROOT/'Assets/maps/Ares/ares.scene').read_text())
 lights=next(g for g in scene['GameObjects'] if g.get('Name')=='Lights')
 mutations=[]
 for light in lights['Children']:

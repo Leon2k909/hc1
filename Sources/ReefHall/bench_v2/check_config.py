@@ -11,8 +11,8 @@ ROOT, MAP = sys.argv[1], sys.argv[2]
 FOLDER = os.path.join(ROOT, "output/asset-improvement-20261030/bench-bollard-check")
 os.makedirs(FOLDER, exist_ok=True)
 SETUP = {
-    "reefhall": dict(scene="Assets/scenes/maps/ReefHall/reefhall.scene", visual=["Ambient", "Fog", "Aquarium", "Lights", "Reflection Probes"], exposure=1.0),
-    "lowtide": dict(scene="Assets/scenes/maps/Lowtide/lowtide.scene", visual=["Sun", "Sky", "Fog", "Look", "Lowtide", "Trees", "Lights", "Reflection Probes"], exposure=2.4),
+    "reefhall": dict(scene="Assets/maps/ReefHall/reefhall.scene", visual=["Ambient", "Fog", "Aquarium", "Lights", "Reflection Probes"], exposure=1.0),
+    "lowtide": dict(scene="Assets/maps/Lowtide/lowtide.scene", visual=["Sun", "Sky", "Fog", "Look", "Lowtide", "Trees", "Lights", "Reflection Probes"], exposure=2.4),
 }[MAP]
 KIND = {"reefhall": "bench_v2/bench.vmdl", "lowtide": "mooring_bollard_v2/mooring_bollard.vmdl"}[MAP]
 

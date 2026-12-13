@@ -1,11 +1,11 @@
 var session=Editor.SceneEditorSession.Active;
 if (Game.IsPlaying || session is null || session.HasUnsavedChanges ||
-    !session.Scene.Source.ResourcePath.Equals("scenes/maps/belltower/belltower.scene",StringComparison.OrdinalIgnoreCase))
+    !session.Scene.Source.ResourcePath.Equals("maps/belltower/belltower.scene",StringComparison.OrdinalIgnoreCase))
     throw new InvalidOperationException("Requires active, stopped, saved Belltower.");
 var root=Sandbox.Project.Current.GetRootPath();
 var directory=System.IO.Path.Combine(root,"output/belltower/long-bed");
 var plan=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(directory,"plant-plan.json")));
-var hash=Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.IO.File.ReadAllBytes(System.IO.Path.Combine(root,"Assets/scenes/maps/Belltower/belltower.scene")))).ToLowerInvariant();
+var hash=Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.IO.File.ReadAllBytes(System.IO.Path.Combine(root,"Assets/maps/Belltower/belltower.scene")))).ToLowerInvariant();
 if(hash!=plan["before_scene_sha256"].GetValue<string>()) throw new InvalidOperationException("Shared scene changed since planning.");
 var objects=session.Scene.GetAllObjects(true).ToDictionary(o=>o.Id);
 foreach(var row in plan["objects"].AsArray())

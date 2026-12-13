@@ -29,7 +29,7 @@ for line in source.open():
 count=sum(map(len,groups.values()));assert count==28,(count,{k:len(v) for k,v in groups.items()})
 assert set(groups)=={'oa_wall_dark'}
 (HERE/'before.json').write_text(json.dumps(groups,indent=2))
-scene=ROOT/'Assets/scenes/maps/Orion/orion.scene';data=json.loads(scene.read_text())
+scene=ROOT/'Assets/maps/Orion/orion.scene';data=json.loads(scene.read_text())
 def walk(go,enabled=True):
     enabled=enabled and go.get('Enabled',True)
     if enabled:

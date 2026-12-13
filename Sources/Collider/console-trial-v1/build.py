@@ -331,7 +331,7 @@ def materials():
 def protected():
     paths=[ROOT/'Assets/models/maps/collider'/f'collider_{name}{ext}'
            for name in ('structure','detail','machine','glass') for ext in ('.obj','.mtl','.vmdl')]
-    paths.append(ROOT/'Assets/scenes/maps/Collider/collider.scene')
+    paths.append(ROOT/'Assets/maps/Collider/collider.scene')
     # Prevent inadvertently changing any of the previous approved private assets.
     for kind in ('models/props','materials'):
         paths.extend(p for p in (ROOT/'Assets'/kind/'collider').rglob('*')

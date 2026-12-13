@@ -81,7 +81,7 @@ def stage():
         for path in (ROOT/'Assets'/directory).rglob('*'):
             if path.is_file() and not path.name.endswith(('_c','.meta')) and path != source:
                 protected[path.relative_to(ROOT/'Assets').as_posix()] = sha(path)
-    protected['scenes/maps/Collider/collider.scene'] = sha(ROOT/'Assets/scenes/maps/Collider/collider.scene')
+    protected['maps/Collider/collider.scene'] = sha(ROOT/'Assets/maps/Collider/collider.scene')
     manifest = {'revision':'collider-wall-seams-v1','relative':RELATIVE,'before':sha(source),'after':sha(destination),
         'removedFaces':removed,'addedTriangles':added,'beforeTriangles':sum(s.startswith('f ') for s in lines),
         'afterTriangles':sum(s.startswith('f ') for s in retained)+added,

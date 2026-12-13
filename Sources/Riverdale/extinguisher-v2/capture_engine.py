@@ -58,7 +58,7 @@ def view(name, place, dist, side, height, aim, fov=55):
 views = [view("upper", find(1300, -1000), 92, -18, 34, 21), view("deck", find(1621, -640), 84, 14, 30, 21), view("close", find(1090, -1000), 42, 8, 20, 12, 52)]
 outside = ["Ground", "Fuel Pool", "Pool Water", "Glass", "Yard Middle", "West", "East", "North Lane", "Boundary", "Backdrop", "Backdrop Near", "Backdrop Land East", "Backdrop Land West",
            "Backdrop Trees", "Backdrop Trees Near", "Yard Ground Detail", "Yard Props"]
-common = dict(scene="Assets/scenes/maps/Riverdale/riverdale.scene", roots=["Sun", "Sky", "Fog", "Look", "Riverdale", "Lights", "Reflection Probes", "Indirect Light"], exposure=2.0)
+common = dict(scene="Assets/maps/Riverdale/riverdale.scene", roots=["Sun", "Sky", "Fog", "Look", "Riverdale", "Lights", "Reflection Probes", "Indirect Light"], exposure=2.0)
 jobs = [
     dict(common, name="before", drop_children=outside + ["Extinguishers"], swap={f"models/maps/riverdale/{n}.vmdl": f"{TEMP_REL}/{n}_before.vmdl" for n in NAMES}),
     dict(common, name="after", drop_children=outside),

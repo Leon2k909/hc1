@@ -101,7 +101,7 @@ def main():
         'mtl_appended':extra_mtl.decode(),'files':{},'source_sha256':{p:sha(ROOT/p) for p in inputs},
         'texture_sha256':{p:sha(ROOT/p) for p in textures},'physics_byte_identical':True,
         'other_mesh_lines_preserved':True,'roof_frame_and_clocks_preserved':True,
-        'scene_info_only_sha256':sha(ROOT/'Assets/scenes/maps/Belltower/belltower.scene')}
+        'scene_info_only_sha256':sha(ROOT/'Assets/maps/Belltower/belltower.scene')}
     for path in sorted((OUT/'Assets').rglob('*')):
         if path.is_file():
             rel=path.relative_to(OUT).as_posix();installed=ROOT/rel

@@ -9,7 +9,7 @@ foreach(var input in manifest["source_sha256"].AsObject())
 var game=Game.ActiveScene?.Id;
 var playing=Game.IsPlaying;
 var selected=Editor.SceneEditorSession.Active;
-var session=Editor.SceneEditorSession.All.Single(s=>s.Scene.IsEditor && s.Scene.Source?.ResourcePath?.Equals("scenes/maps/belltower/belltower.scene",StringComparison.OrdinalIgnoreCase)==true);
+var session=Editor.SceneEditorSession.All.Single(s=>s.Scene.IsEditor && s.Scene.Source?.ResourcePath?.Equals("maps/belltower/belltower.scene",StringComparison.OrdinalIgnoreCase)==true);
 if(session.HasUnsavedChanges) throw new InvalidOperationException("The Belltower document must be saved.");
 var scene=session.Scene;
 var ids=scene.GetAllObjects(true).Select(o=>o.Id).ToHashSet();

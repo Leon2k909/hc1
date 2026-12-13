@@ -5,7 +5,7 @@ starting scene. Heights are in world units (inches); north is +X, as on the batt
 
     python Tools/ridgeback_map.py [--scene] [--preview <png>]
 
-- Writes Assets/scenes/maps/Ridgeback/ridgeback.terrain, a TerrainStorage in the pre-blob JSON form ("Maps" holding
+- Writes Assets/maps/Ridgeback/ridgeback.terrain, a TerrainStorage in the pre-blob JSON form ("Maps" holding
   base64 of raw-deflated arrays, __version 2), which the engine's own upgrader turns into its blob on load. Saving the
   terrain or the scene in the editor writes the new form (a header, with the maps in ridgeback.terrain_d). Hand edits
   made in the editor's terrain tools are lost if this script runs again.
@@ -34,11 +34,11 @@ from scipy import ndimage
 
 ROOT = Path( __file__ ).resolve().parent.parent
 ASSETS = ROOT / "Assets"
-MAP_DIR = ASSETS / "scenes/maps/Ridgeback"
+MAP_DIR = ASSETS / "maps/Ridgeback"
 TERRAIN_FILE = MAP_DIR / "ridgeback.terrain"
 SCENE_FILE = MAP_DIR / "ridgeback.scene"
-TERRAIN_RESOURCE = "scenes/maps/ridgeback/ridgeback.terrain"
-GRASS_RESOURCE = "scenes/maps/ridgeback/ridgeback_grass.clutter"     # Tools/ridgeback_grass.py
+TERRAIN_RESOURCE = "maps/ridgeback/ridgeback.terrain"
+GRASS_RESOURCE = "maps/ridgeback/ridgeback_grass.clutter"     # Tools/ridgeback_grass.py
 
 TITLE = "Ridgeback"
 RES = 2048                     # heightmap samples per side
@@ -676,7 +676,7 @@ def write_scene( z, pads ):
                        MinSpawnDistanceFromPlayers=900 ),
         ] ),
         prefab_instance( "prefabs/game_modes/battle_royale.prefab" ),
-        prefab_instance( "scenes/maps/defusemap_01/game_setup.prefab" ),
+        prefab_instance( "maps/defusemap_01/game_setup.prefab" ),
     ]
 
     scene = {

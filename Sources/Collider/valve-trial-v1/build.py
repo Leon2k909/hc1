@@ -204,7 +204,7 @@ def main():
         for ext in ('.obj','.mtl','.vmdl'):
             p=ROOT/'Assets/models/maps/collider'/('collider_'+n+ext)
             guards[p.relative_to(ROOT).as_posix()]=sha(p)
-    p=ROOT/'Assets/scenes/maps/Collider/collider.scene';guards[p.relative_to(ROOT).as_posix()]=sha(p)
+    p=ROOT/'Assets/maps/Collider/collider.scene';guards[p.relative_to(ROOT).as_posix()]=sha(p)
     before,provenance=baseline();after=candidate();materials();surface_stats=V.create_surfaces(MD,MAT,AM,write_material)
     DEST.mkdir(parents=True,exist_ok=True);OUT.mkdir(parents=True,exist_ok=True)
     models={}

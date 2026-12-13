@@ -128,7 +128,7 @@ def main():
     for source in ['Tools/belltower_open_windows.py', 'Tools/belltower_stage_open_windows.py',
                    'Tools/belltower_map.py']:
         manifest['source_sha256'][source] = sha(ROOT/source)
-    scene = 'Assets/scenes/maps/Belltower/belltower.scene'
+    scene = 'Assets/maps/Belltower/belltower.scene'
     manifest['protected_sha256'][scene] = sha(ROOT/scene)
     for i in range(3):
         rel = f'Assets/materials/belltower/church-windows-v1/church_window_glass_{i}.vmat'

@@ -10,7 +10,7 @@ call=native.call
 status=call('editor_status')
 assert not status['SceneHasUnsavedChanges'],'Do not disturb an unsaved scene'
 assert Path(status['Paths']['ProjectRoot']).resolve()==ROOT.resolve()
-target='scenes/maps/riverside/riverside.scene'
+target='maps/riverside/riverside.scene'
 changed=False
 try:
     if status['IsPlaying']:call('play_stop')

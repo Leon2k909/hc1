@@ -17,7 +17,7 @@ sys.path.insert(0, str(ROOT / "Tools"))
 import map_kit as K  # noqa: E402
 
 OBJ = ROOT / "Assets/models/maps/sewage/sewage_details.obj"
-SCENE = ROOT / "Assets/scenes/maps/sewage/sewage.scene"
+SCENE = ROOT / "Assets/maps/sewage/sewage.scene"
 META = ROOT / "Assets/models/maps/sewage/power_cabinet_v2/power_cabinet.vmdl.meta"
 MODEL = "models/maps/sewage/power_cabinet_v2/power_cabinet.vmdl"
 IDS = K.SceneIds("d6ab2592-265b-48f5-8afe-97c5206e0c43")

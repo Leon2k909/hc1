@@ -61,7 +61,7 @@ for name, paint, per_board in (("riverdale_hall_detail.obj", "rv_frame", 10), ("
     if bad or left or changed != {paint: -5 * per_board}:
         problems.append(name)
 
-scene = json.loads(open(os.path.join(ROOT, "Assets", "scenes", "maps", "Riverdale", "riverdale.scene"), encoding="utf-8").read())
+scene = json.loads(open(os.path.join(ROOT, "Assets", "maps", "Riverdale", "riverdale.scene"), encoding="utf-8").read())
 world = next(o for o in scene["GameObjects"] if o.get("Name") == "Riverdale")
 group = next(c for c in world["Children"] if c.get("Name") == "Notice Boards")
 guids = []

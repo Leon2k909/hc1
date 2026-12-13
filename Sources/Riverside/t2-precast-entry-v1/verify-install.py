@@ -3,7 +3,7 @@ from collections import Counter
 import hashlib,json,sys
 import numpy as np
 ROOT=Path(sys.argv[1]).resolve();OUT=ROOT/'output/riverside/t2-precast-entry-v1/installed'
-plan=json.loads((OUT/'plan.json').read_text());before=json.loads((OUT/'before-install/riverside.scene').read_text());live=json.loads((OUT/'session-before.json').read_text());scene=json.loads((ROOT/'Assets/scenes/maps/Riverside/riverside.scene').read_text())
+plan=json.loads((OUT/'plan.json').read_text());before=json.loads((OUT/'before-install/riverside.scene').read_text());live=json.loads((OUT/'session-before.json').read_text());scene=json.loads((ROOT/'Assets/maps/Riverside/riverside.scene').read_text())
 group=next(g for g in scene['GameObjects'] if g.get('Name')=='Precast Entry Steps');assert len(group['Children'])==1
 a=group['Children'][0];b=plan['group']['Children'][0]
 def vec(v):return np.array([float(x) for x in v.split(',')])

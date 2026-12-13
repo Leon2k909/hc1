@@ -14,12 +14,12 @@ PROFILE = dict(FlamesPerSecond=24,SmokePerSecond=2,SmokeSize=48,SmokeLife=4.5,Em
 if sys.argv[1] == 'apply':
     with Editor() as editor:
         state = editor.script('''var scene=Editor.SceneEditorSession.Active.Scene;
-if (scene.Source?.ResourcePath?.Equals("scenes/maps/riverside/riverside.scene",StringComparison.OrdinalIgnoreCase)!=true)
+if (scene.Source?.ResourcePath?.Equals("maps/riverside/riverside.scene",StringComparison.OrdinalIgnoreCase)!=true)
     throw new InvalidOperationException("Riverside must be the edited document.");
 object Fires(Scene s)=>s?.GetAllComponents<Facepunch.MapFire>().Where(f=>f.OpeningRadius>0)
     .Select(f=>new { Component=f.Id,Object=f.GameObject.Id,f.GameObject.Name }).ToArray();
 var backup=System.IO.Path.Combine(Sandbox.Project.Current.GetRootPath(),"output/riverside/drum-fire-realism/riverside.before.scene");
-if (!System.IO.File.Exists(backup)) System.IO.File.Copy(System.IO.Path.Combine(Sandbox.Project.Current.GetRootPath(),"Assets/scenes/maps/Riverside/riverside.scene"),backup,false);
+if (!System.IO.File.Exists(backup)) System.IO.File.Copy(System.IO.Path.Combine(Sandbox.Project.Current.GetRootPath(),"Assets/maps/Riverside/riverside.scene"),backup,false);
 return new { Edited=Fires(scene),Runtime=Game.IsPlaying ? Fires(Game.ActiveScene):null,Game.IsPlaying };''','drum-realism-state.cs')
         assert len(state['Edited']) == 12
         (WORK / 'apply-before.json').write_text(json.dumps(state,indent=2))
@@ -39,7 +39,7 @@ return new { Edited=Fires(scene),Runtime=Game.IsPlaying ? Fires(Game.ActiveScene
         print('Saved the realistic profile on 12 burning drums.',flush=True)
 elif sys.argv[1] == 'verify':
     before=json.loads((WORK / 'riverside.before.scene').read_text())
-    after=json.loads((ROOT / 'Assets/scenes/maps/Riverside/riverside.scene').read_text())
+    after=json.loads((ROOT / 'Assets/maps/Riverside/riverside.scene').read_text())
     def walk(node):
         if isinstance(node,dict):
             yield node

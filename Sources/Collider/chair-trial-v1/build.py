@@ -65,7 +65,7 @@ def main():
     before,provenance=baseline()
     OUT.mkdir(parents=True,exist_ok=True);DEST.mkdir(parents=True,exist_ok=True);MD.mkdir(parents=True,exist_ok=True)
     paths=[ROOT/'Assets/models/maps/collider'/f'collider_{n}{ext}' for n in ('structure','detail') for ext in ('.obj','.mtl','.vmdl')]
-    paths.append(ROOT/'Assets/scenes/maps/Collider/collider.scene')
+    paths.append(ROOT/'Assets/maps/Collider/collider.scene')
     guards={p.relative_to(ROOT).as_posix():sha(p) for p in paths}
     # Reuse the project's uninstalled ergonomic furniture draft in a private scope.
     O.MATERIAL_DIR=MAT

@@ -11,7 +11,7 @@ foreach (var path in paths)
 var newModel = Model.Load(paths[1]);
 var reviewPad = Model.Load(paths[2]);
 if (newModel is null || newModel.IsError || reviewPad is null || reviewPad.IsError) throw new Exception("Model failed to load");
-var root = System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(projectRoot, "Assets/scenes/maps/Riverside/riverside.scene"))).AsObject();
+var root = System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(projectRoot, "Assets/maps/Riverside/riverside.scene"))).AsObject();
 var visual = new System.Collections.Generic.HashSet<string>(new[] { "Moon", "Sky", "Fog", "Look", "Riverside", "Lights" }, StringComparer.OrdinalIgnoreCase);
 var nodes = new System.Text.Json.Nodes.JsonArray();
 foreach (var node in root["GameObjects"].AsArray())

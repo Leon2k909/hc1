@@ -8,7 +8,7 @@ if sys.argv[1]=='stage':
  m=json.loads((OUT/'manifest.json').read_text())
  for p,h in m['protected'].items():assert sha(ROOT/p)==h,p
  stage=OUT/'install-stage';stage.mkdir(exist_ok=True);before=OUT/'install-before';before.mkdir(exist_ok=True)
- for src,dest in ((ROOT/'Assets'/m['active_base'],before/'original-hall.obj'),(ROOT/'Assets/scenes/maps/Ares/ares.scene',before/'ares.scene')):
+ for src,dest in ((ROOT/'Assets'/m['active_base'],before/'original-hall.obj'),(ROOT/'Assets/maps/Ares/ares.scene',before/'ares.scene')):
   assert not dest.exists(),'Already staged; inspect current installation';shutil.copyfile(src,dest)
  shutil.copyfile(OUT/'stage/Assets/models/props/ares/west_operator_console_v1/preview.obj',stage/'hall_without_console.obj')
  (stage/'node.json').write_text(json.dumps(D.scene_object(K.SceneIds('b03a691a-6728-42bf-8e1c-ff749c62aa61'))))

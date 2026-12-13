@@ -4,7 +4,7 @@ from native import call,script,OUT
 HERE=Path(__file__).parent
 status=call('editor_status')
 assert not status['SceneHasUnsavedChanges'],'Preserve unsaved scenes'
-target='scenes/maps/riverside/riverside.scene'
+target='maps/riverside/riverside.scene'
 assert not status['IsPlaying'],'Preserve an existing play session during the preview'
 changed=False
 try:
@@ -18,8 +18,8 @@ finally:
     if changed:
         assert current['ActiveScenePath']==target,'Scene changed externally; leave it untouched'
         if current['IsPlaying']:call('play_stop')
-        call('open_scene',dict(path='scenes/maps/sewage/sewage.scene'))
+        call('open_scene',dict(path='maps/sewage/sewage.scene'))
     final=call('editor_status')
-    restored=all(final[k]==dict(status,ActiveScenePath='scenes/maps/sewage/sewage.scene')[k] for k in ('ActiveScenePath','IsPlaying','SceneHasUnsavedChanges'))
+    restored=all(final[k]==dict(status,ActiveScenePath='maps/sewage/sewage.scene')[k] for k in ('ActiveScenePath','IsPlaying','SceneHasUnsavedChanges'))
     (OUT/'installed-state-restored.json').write_text(json.dumps(dict(restored=restored,before=status,after=final),indent=2))
     assert restored

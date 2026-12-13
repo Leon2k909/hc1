@@ -150,7 +150,7 @@ def build(stage,baseline=None,previous=None):
         if p.is_file():
             relative=p.relative_to(stage/'assets').as_posix()
             files.append(dict(relative=relative,before=sha(ROOT/'Assets'/relative),after=sha(p)))
-    protected=['scenes/maps/Collider/collider.scene','ui/Minimaps/minimap_collider.png',
+    protected=['maps/Collider/collider.scene','ui/Minimaps/minimap_collider.png',
         'models/maps/collider/collider_structure_hulls_metal.obj','models/maps/collider/collider_detail.obj',
         'models/maps/collider/collider_detail.vmdl','models/maps/collider/collider_glass.obj','models/maps/collider/collider_glass.vmdl']
     protected += [p.relative_to(ROOT/'Assets').as_posix() for p in (ROOT/'Assets/models/maps/collider').rglob('*') if p.is_file() and 'automatic' in p.as_posix() and not p.name.endswith('_c') and '.meta' not in p.name]

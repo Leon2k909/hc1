@@ -60,7 +60,7 @@ def main():
     status = json.loads((OUT/'status-final/editor_status.json').read_text())['structuredContent']
     assert status['LastCompileSucceeded'] and status['LastCompileErrors'] == 0 and not status['IsCompiling']
     assert not status['IsPlaying'] and not status['SceneHasUnsavedChanges']
-    assert status['ActiveScenePath'] == 'scenes/maps/belltower/belltower.scene'
+    assert status['ActiveScenePath'] == 'maps/belltower/belltower.scene'
     result = {'revision': 'fountain-ornaments-v2', 'published_stage': 'revision4', 'installed': True,
               'ornaments': manifest['ornaments'], 'preservation': manifest['preservation'],
               'bounded_imports': len(manifest['imports']['parts']),

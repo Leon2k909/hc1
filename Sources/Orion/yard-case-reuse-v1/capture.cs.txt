@@ -1,7 +1,7 @@
 var project=Sandbox.Project.Current.GetRootPath();var output=System.IO.Path.Combine(project,"output/orion/yard-case-reuse-v1/native");System.IO.Directory.CreateDirectory(output);
 var plan=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(project,"output/orion/yard-case-reuse-v1/manifest.json")));
 var active=Editor.SceneEditorSession.Active?.Scene?.Id;var playing=Game.IsPlaying;
-var data=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(project,"Assets/scenes/maps/Orion/orion.scene"))).AsObject();
+var data=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(project,"Assets/maps/Orion/orion.scene"))).AsObject();
 var visual=new[]{"Sun","Sky","Fog","Look","Orion","Lights","Reflection Probes","Orion Launch Vehicle"}.ToHashSet(StringComparer.OrdinalIgnoreCase);
 var roots=new System.Text.Json.Nodes.JsonArray();foreach(var item in data["GameObjects"].AsArray())if(visual.Contains(item["Name"]?.GetValue<string>()??""))roots.Add(item.DeepClone());data["GameObjects"]=roots;
 data["SceneProperties"]["NavMesh"]["Enabled"]=false;data["SceneProperties"]["WantsSystemScene"]=false;

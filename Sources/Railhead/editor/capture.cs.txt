@@ -1,5 +1,5 @@
 // Railhead's offscreen views without touching the open scene or the play state: run with the native s&box MCP's
-// run_csharp. Loads the scene file's visual roots (Assets/scenes/maps/Railhead/railhead.scene, or "scene" in the
+// run_csharp. Loads the scene file's visual roots (Assets/maps/Railhead/railhead.scene, or "scene" in the
 // config) into an isolated editor scene, renders the views in output/railhead/captures/config.json to PNGs in its
 // "folder", then destroys that scene. Adapted from Cerro Blanco's capture-isolated.
 // - Railhead's reflection probes are realtime; they're left as they are (no forced cubemap renders).
@@ -23,7 +23,7 @@ var before = new { Game.IsPlaying, Scene = source?.Name, SceneId = source?.Id, G
 var visual = new System.Collections.Generic.HashSet<string>(StringComparer.OrdinalIgnoreCase) {
     "Sun", "Sky", "Fog", "Look", "Station", "Trees", "Lights", "Reflection Probes", "Station Indirect Light", "Haze"
 };
-var scenePath = configuration["scene"]?.GetValue<string>() ?? "Assets/scenes/maps/Railhead/railhead.scene";
+var scenePath = configuration["scene"]?.GetValue<string>() ?? "Assets/maps/Railhead/railhead.scene";
 var root = System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(projectRoot, scenePath))).AsObject();
 var objects = new System.Text.Json.Nodes.JsonArray();
 foreach (var item in root["GameObjects"].AsArray())

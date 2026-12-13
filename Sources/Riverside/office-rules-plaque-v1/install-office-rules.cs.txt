@@ -14,7 +14,7 @@ void Guard()
 }
 void GuardScene()
 {
-    var scenePath=System.IO.Path.Combine(project,"Assets/scenes/maps/Riverside/riverside.scene");
+    var scenePath=System.IO.Path.Combine(project,"Assets/maps/Riverside/riverside.scene");
     if(Hash(System.IO.File.ReadAllBytes(scenePath))!=plan["scene_sha256"].GetValue<string>())throw new Exception("Saved scene changed after staging");
     var previous=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(folder,"session-before.json")));
     void Normalize(System.Text.Json.Nodes.JsonNode node)

@@ -12,7 +12,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-SCENE = "Assets/scenes/maps/Boxyard/boxyard.scene"
+SCENE = "Assets/maps/Boxyard/boxyard.scene"
 GROUP = "Perimeter Wall"
 ROOT_OBJECT = "Boxyard"
 

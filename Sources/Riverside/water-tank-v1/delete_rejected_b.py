@@ -19,7 +19,7 @@ for p in psutil.process_iter(['name']):
     if p.pid==os.getpid():continue
     if p.info['name'].lower() in ('python.exe','blender.exe'):
         assert not any(str(REVIEW).lower() in a.lower().replace('/','\\') for a in p.cmdline()),'B still has an active renderer/builder.'
-scene=ROOT/'Assets/scenes/maps/Riverside/riverside.scene'
+scene=ROOT/'Assets/maps/Riverside/riverside.scene'
 assert 'water-tower-v1' not in scene.read_text()
 sys.path.insert(0,str(ROOT/'Sources/Spillway/hose-coil-v2'));from native import Editor
 with Editor() as e:

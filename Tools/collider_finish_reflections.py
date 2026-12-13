@@ -27,7 +27,7 @@ def main():
         relative=path.relative_to(OUT).as_posix();target=ROOT/'Assets'/relative
         assert not target.exists(),f'Refusing to replace reflection authoring source: {target}'
         entries.append({'relative':relative,'sha256':hashlib.sha256(path.read_bytes()).hexdigest()})
-    manifest={'files':entries,'scene_sha256':hashlib.sha256((ROOT/'Assets/scenes/maps/Collider/collider.scene').read_bytes()).hexdigest()}
+    manifest={'files':entries,'scene_sha256':hashlib.sha256((ROOT/'Assets/maps/Collider/collider.scene').read_bytes()).hexdigest()}
     (OUT/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
 
 

@@ -1,9 +1,7 @@
 # Project location
 
-The canonical checkout is `C:\sbox-projects\hc1\forked-shooter-main`.
-Use that C: path for shell working directories, editor connections and project work.
-A separate folder also exists at `D:\Documents\s&box projects\hc1\forked-shooter-main`;
-it is not a link to the C: checkout.
+The canonical checkout is `D:\Documents\s&box projects\hc1\forked-shooter-main`.
+Use this D: path for shell working directories, editor connections and project work.
 
 # Editor control
 

@@ -67,7 +67,7 @@ def capture(directory, view, manifest_sha, strength=None):
     assert exposure['MainMinimumExposure'] == exposure['MainMaximumExposure'] == 2
     assert read(folder / f'{view}-look-restore.json') == dict(ToneRestored=True)
     assert metadata['CaptureHelperSha256'] == sha(ROOT / 'Sources/Belltower/editor/capture-viewport.cs.txt')
-    assert metadata['SourceSceneSha256'] == sha(ROOT / 'Assets/scenes/maps/Belltower/belltower.scene')
+    assert metadata['SourceSceneSha256'] == sha(ROOT / 'Assets/maps/Belltower/belltower.scene')
     if strength is None:
         assert metadata['TrialForestCoverageSlots'] == 0
         assert metadata['ForestCoverageParameters'] is None
@@ -100,7 +100,7 @@ def main():
     material_compile = read(TRIAL / 'asset_compile.json')['structuredContent']
     assert material_compile['Success']
     assert material_compile['Path'] == 'materials/belltower/forest/trials/forest_coverage_v1.vmat'
-    scene_text = (ROOT / 'Assets/scenes/maps/Belltower/belltower.scene').read_text(encoding='utf-8')
+    scene_text = (ROOT / 'Assets/maps/Belltower/belltower.scene').read_text(encoding='utf-8')
     assert 'forest_coverage_v1.vmat' not in scene_text
     views = []
     for view, regions in VIEWS.items():

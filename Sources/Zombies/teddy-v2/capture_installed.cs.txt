@@ -6,7 +6,7 @@ var destination = System.IO.Path.Combine(projectRoot, "output/asset-improvement-
 var source = Editor.SceneEditorSession.Active?.Scene;
 var before = new { Game.IsPlaying, Scene = source?.Name, SceneId = source?.Id, GameSceneId = Game.ActiveScene?.Id };
 var visual = new System.Collections.Generic.HashSet<string>(StringComparer.OrdinalIgnoreCase) { "Moon", "Sky", "Fog", "Wind", "Look", "Riverside", "Lights", "Fires", "Burn Drums", "Cooler", "Teddy", "Reflection Probes", "Volumetric Fog" };
-var root = System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(projectRoot, "Assets/scenes/maps/Riverside/riverside.scene"))).AsObject();
+var root = System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(projectRoot, "Assets/maps/Riverside/riverside.scene"))).AsObject();
 var objects = new System.Text.Json.Nodes.JsonArray();
 foreach (var item in root["GameObjects"].AsArray())
     if (visual.Contains(item["Name"]?.GetValue<string>() ?? "")) objects.Add(item.DeepClone());

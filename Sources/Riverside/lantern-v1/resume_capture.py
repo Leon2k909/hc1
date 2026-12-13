@@ -5,14 +5,14 @@ from native import OUT,call,script
 HERE=Path(__file__).parent
 status=json.loads((OUT/'play-state-restored.json').read_text())['before']
 current=call('editor_status')
-assert status['ActiveScenePath']==current['ActiveScenePath']=='scenes/maps/riverside/riverside.scene'
+assert status['ActiveScenePath']==current['ActiveScenePath']=='maps/riverside/riverside.scene'
 assert not status['IsPlaying'] and current['IsPlaying'] and not current['SceneHasUnsavedChanges']
 try:
  result=script(HERE/'runtime_review.cs.txt');print(json.dumps(result,indent=2),flush=True)
  assert result['ActualPlayMode'] and result['PlayerCount']>0 and not result['ErrorModels']
 finally:
  current=call('editor_status')
- if current['ActiveScenePath']!='scenes/maps/riverside/riverside.scene':
+ if current['ActiveScenePath']!='maps/riverside/riverside.scene':
   raise RuntimeError('Another editor user changed scene; leave it untouched')
  if current['IsPlaying']:print(json.dumps(call('play_stop')),flush=True)
  print(json.dumps(call('open_scene',dict(path=status['ActiveScenePath']))),flush=True)

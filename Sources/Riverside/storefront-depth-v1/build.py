@@ -86,7 +86,7 @@ for lod,model in enumerate(models):counts.append(K.write_obj(DEST/f'windows_lod{
 K.write_vmdl(DEST/'windows.vmdl',RES,'windows_lod0',models[0]);vdoc=(DEST/'windows.vmdl').read_text();a=vdoc.index('\t\t\t{\n\t\t\t\t_class = "RenderMeshList"');b=vdoc.index('\n\t\t\t},',a)+len('\n\t\t\t},')
 meshes='\n'.join(f'{{ _class = "RenderMeshFile" name = "lod{i}" filename = "{RES}/windows_lod{i}.obj" import_scale = 1 align_origin_x_type = "None" align_origin_y_type = "None" align_origin_z_type = "None" import_filter = {{ exclude_by_default = false exception_list = [] }} }},' for i in range(3));groups='\n'.join(f'{{ _class = "LODGroup" switch_threshold = {d} meshes = ["lod{i}"] }},' for i,d in enumerate((0,25,70)))
 (DEST/'windows.vmdl').write_text(vdoc[:a]+f'{{ _class = "RenderMeshList" children = [ {meshes} ] }},\n{{ _class = "LODGroupList" children = [ {groups} ] }},'+vdoc[b:])
-protected=[docpath,ROOT/'Assets/scenes/maps/Riverside/riverside.scene',frame_source,*[ROOT/'Assets'/p for p in re.findall(r'filename\s*=\s*"([^\"]+\.obj)"',doc)]]
+protected=[docpath,ROOT/'Assets/maps/Riverside/riverside.scene',frame_source,*[ROOT/'Assets'/p for p in re.findall(r'filename\s*=\s*"([^\"]+\.obj)"',doc)]]
 for path in set(models[0].material_overrides.values()):
  p=ROOT/'Assets'/path;protected.append(p)
  for texture in re.findall(r'Texture\w+\s+"([^\"]+)"',p.read_text()):

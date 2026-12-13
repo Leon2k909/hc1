@@ -76,7 +76,7 @@ for i,e in sorted(placements.items()):
     key=f'porch_light/{i}';w,d,h=e['size']
     obj=K.game_object(M.ids,'Porch Light '+e['name'],key,e['position'],K.yaw_rotation(e['yaw']),scale=(d/4,w/5,h/6),components=[K.component(M.ids,'Sandbox.ModelRenderer',key+'/renderer',BodyGroups=18446744073709551615,Model='models/props/riverside/porch_light_v2/porch_light.vmdl',RenderType='On',Tint='1,1,1,1')])
     obj['Position']=','.join(f'{v:.6f}' for v in e['position']);objects.append(obj)
-scene=ROOT/'Assets/scenes/maps/Riverside/riverside.scene'
+scene=ROOT/'Assets/maps/Riverside/riverside.scene'
 (OUT/'before-install/riverside.scene').write_bytes(scene.read_bytes())
 manifest=dict(placements=[e for _,e in sorted(placements.items())],cuts=cuts,public_models=public,scene_sha256=hashlib.sha256(scene.read_bytes()).hexdigest(),group=K.game_object(M.ids,'Porch Lights','porch_lights',children=objects))
 (OUT/'plan.json').write_text(json.dumps(manifest,indent=2))

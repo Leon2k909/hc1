@@ -1,7 +1,7 @@
 from pathlib import Path
 ROOT=Path(__file__).absolute().parents[3];HERE=Path(__file__).absolute().parent;OLD=ROOT/'Sources/Riverside/yard-fence-v1'
 def convert(s):
- for a,b in [('riverside/yard-fence-v1','riverdale/hydrant-v1'),('yard_fence_v1','hydrant_v1'),('models/props/riverside/','models/props/riverdale/'),('materials/riverside/hydrant_v1/','materials/riverdale/hydrant_v1/'),('legacy_fence','legacy_hydrant'),('dressing_without_fence','yard_without_hydrant'),('fence.vmdl','hydrant.vmdl'),('fence_lod','hydrant_lod'),('Assets/scenes/maps/Riverside/riverside.scene','Assets/scenes/maps/Riverdale/riverdale.scene'),('models/maps/riverside/riverside_dressing.vmdl','models/maps/riverdale/riverdale_yard_props.vmdl')]:s=s.replace(a,b)
+ for a,b in [('riverside/yard-fence-v1','riverdale/hydrant-v1'),('yard_fence_v1','hydrant_v1'),('models/props/riverside/','models/props/riverdale/'),('materials/riverside/hydrant_v1/','materials/riverdale/hydrant_v1/'),('legacy_fence','legacy_hydrant'),('dressing_without_fence','yard_without_hydrant'),('fence.vmdl','hydrant.vmdl'),('fence_lod','hydrant_lod'),('Assets/maps/Riverside/riverside.scene','Assets/maps/Riverdale/riverdale.scene'),('models/maps/riverside/riverside_dressing.vmdl','models/maps/riverdale/riverdale_yard_props.vmdl')]:s=s.replace(a,b)
  return s
 for name in ('review.py','verify.py','import.cs.txt'):
  s=convert((OLD/name).read_text())

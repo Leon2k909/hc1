@@ -147,6 +147,7 @@ public sealed partial class CameraController : PawnCameraController, IGameEventH
 
 		ApplyAimBreathing();
 		Update( eyeHeight );
+		if ( Mode == CameraMode.FirstPerson ) Player.ApplyMountView( Camera );
 	}
 
 	float walkBob = 0;

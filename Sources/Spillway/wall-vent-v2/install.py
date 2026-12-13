@@ -26,7 +26,7 @@ Sessions = Editor.SceneEditorSession.All.Select(s => new { s.Scene.Name, Path = 
         print(json.dumps([t for t in catalog['tools'] if t['name'] in ('save_scene','list_scenes')], indent=2))
 elif MODE == 'prepare':
     mesh = ROOT / 'Assets/models/maps/spillway/spillway_west.obj'
-    scene = ROOT / 'Assets/scenes/maps/spillway/spillway.scene'
+    scene = ROOT / 'Assets/maps/spillway/spillway.scene'
     generator = ROOT / 'Tools/spillway_map.py'
     review = json.loads((WORK / 'review_manifest.json').read_text())
     for path in (mesh, scene):
@@ -93,7 +93,7 @@ elif MODE == 'apply':
     with Editor() as editor:
         for name in ('spillway_west.obj','spillway.scene','spillway_map.py'):
             shutil.copy2(WORK / 'install-stage' / name, editor.exchange / name)
-        code = '''const string relative = "scenes/maps/spillway/spillway.scene";
+        code = '''const string relative = "maps/spillway/spillway.scene";
 var project = Sandbox.Project.Current.GetRootPath();
 if (Game.IsPlaying && Game.ActiveScene?.Source?.ResourcePath == relative) throw new InvalidOperationException("Spillway is playing.");
 if (Editor.SceneEditorSession.All.Any(s => s.Scene.Source?.ResourcePath == relative)) throw new InvalidOperationException("Spillway is now open; inspect it before installing.");
@@ -140,7 +140,7 @@ return new { Installed = "Turbine Wall Vent 1", Position = "220,1328,25", Collid
 elif MODE == 'validate':
     plan = json.loads((WORK / 'install-plan.json').read_text())
     before = json.loads((WORK / 'retired/spillway.scene').read_text())
-    after = json.loads((ROOT / 'Assets/scenes/maps/spillway/spillway.scene').read_text())
+    after = json.loads((ROOT / 'Assets/maps/spillway/spillway.scene').read_text())
     root = next(g for g in after['GameObjects'] if g.get('Name') == 'Spillway')
     placed = [g for g in root['Children'] if g.get('__guid') == plan['ObjectGuid']]
     assert len(placed) == 1

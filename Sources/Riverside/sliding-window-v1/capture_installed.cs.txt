@@ -1,7 +1,7 @@
 var project=Sandbox.Project.Current.GetRootPath();var output=System.IO.Path.Combine(project,"output/riverside/sliding-window-v1/installed");System.IO.Directory.CreateDirectory(output);
 var plan=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(project,"output/riverside/sliding-window-v1/build-manifest.json")));
 var active=Editor.SceneEditorSession.Active?.Scene?.Id;var playing=Game.IsPlaying;
-var data=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(project,"Assets/scenes/maps/Riverside/riverside.scene"))).AsObject();
+var data=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(project,"Assets/maps/Riverside/riverside.scene"))).AsObject();
 var visual=new[]{"Moon","Sky","Fog","Look","Riverside","Lights","Reflection Probes","Porch Lights","Roof TV Aerials","Trailer Entry Doors","Trailer Hitches","Passive Roof Vents","Precast Entry Steps","T2 Sliding Window Frame"}.ToHashSet(StringComparer.OrdinalIgnoreCase);
 var roots=new System.Text.Json.Nodes.JsonArray();foreach(var item in data["GameObjects"].AsArray())if(visual.Contains(item["Name"]?.GetValue<string>()??"")){
  var clone=item.DeepClone();

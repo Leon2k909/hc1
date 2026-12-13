@@ -12,7 +12,7 @@ old=source.read_text().splitlines();new=(ROOT/'Assets/models/maps/railhead/pa-sp
 assert [l for l in old if l.startswith(('v ','vt ','vn '))]==[l for l in new if l.startswith(('v ','vt ','vn '))]
 a=collections.Counter(l for l in old if l.startswith('f '));b=collections.Counter(l for l in new if l.startswith('f '));assert not b-a and sum((a-b).values())==36
 public=(ROOT/'Assets/models/maps/railhead/railhead_dress_centre.vmdl').read_text();preview=(ROOT/'Assets/models/maps/railhead/pa-speaker-v2/centre_without_speaker.vmdl').read_text();assert preview.replace('models/maps/railhead/pa-speaker-v2/centre_without_speaker.obj','models/maps/railhead/clock-v1/dressing_without_clock.obj')==public
-paths=[source,ROOT/'Assets/models/maps/railhead/railhead_dress_centre.vmdl',ROOT/'Assets/scenes/maps/Railhead/railhead.scene']
+paths=[source,ROOT/'Assets/models/maps/railhead/railhead_dress_centre.vmdl',ROOT/'Assets/maps/Railhead/railhead.scene']
 guard={p.relative_to(ROOT).as_posix():sha(p) for p in paths};(CURRENT/'guard.json').write_text(json.dumps(guard,indent=2))
 text=(base/'capture.cs.txt').read_text().replace('output/railhead/help-point-v1/native','output/railhead/pa-speaker-v2/current-native').replace('models/maps/railhead/railhead_dress_west.vmdl','models/maps/railhead/railhead_dress_centre.vmdl').replace('models/props/railhead/help_point_v1/preview.vmdl','models/maps/railhead/pa-speaker-v2/centre_without_speaker.vmdl').replace('models/props/railhead/help_point_v1/help_point.vmdl','models/maps/railhead/pa-speaker-v2/pa_speaker.vmdl').replace('"East Taxi Rank Head Post"','"East Taxi Rank Head Post","West Platform Help Point"')
 start=text.index(' var views=');end=text.index('\n foreach(var after',start)

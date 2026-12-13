@@ -3,7 +3,7 @@ if(!string.Equals(System.IO.Path.GetFullPath(root).TrimEnd('\\'),@"C:\sbox-proje
 var manifest=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(root,"output/veridant/remove-cases-20261105/manifest.json")));
 string Hash(string path)=>Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.IO.File.ReadAllBytes(path))).ToLowerInvariant();
 foreach(var kv in manifest["protected"].AsObject()) if(Hash(System.IO.Path.Combine(root,kv.Key))!=kv.Value.GetValue<string>()) throw new InvalidOperationException("Protected input changed: "+kv.Key);
-foreach(var session in Editor.SceneEditorSession.All.Where(s=>s.Scene.Source?.ResourcePath?.Equals("scenes/maps/veridant/veridant.scene",StringComparison.OrdinalIgnoreCase)==true))
+foreach(var session in Editor.SceneEditorSession.All.Where(s=>s.Scene.Source?.ResourcePath?.Equals("maps/veridant/veridant.scene",StringComparison.OrdinalIgnoreCase)==true))
     if(session.HasUnsavedChanges || Game.IsPlaying) throw new InvalidOperationException("Veridant document is busy");
 foreach(var kv in manifest["files"].AsObject()) {
     if(Hash(System.IO.Path.Combine(root,kv.Key))!=kv.Value["before"].GetValue<string>() || Hash(kv.Value["source"].GetValue<string>())!=kv.Value["after"].GetValue<string>()) throw new InvalidOperationException("Publication input changed: "+kv.Key);

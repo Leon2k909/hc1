@@ -1,6 +1,6 @@
 if(Game.IsPlaying)throw new InvalidOperationException("Stop play before assigning static reflections.");
 var session=Editor.SceneEditorSession.Active;
-if(session?.Scene.Source?.ResourcePath?.Equals("scenes/maps/cerroblanco/cerroblanco.scene",StringComparison.OrdinalIgnoreCase)!=true)
+if(session?.Scene.Source?.ResourcePath?.Equals("maps/cerroblanco/cerroblanco.scene",StringComparison.OrdinalIgnoreCase)!=true)
     throw new InvalidOperationException("Cerro Blanco must own the editor window.");
 var root=Sandbox.Project.Current.GetRootPath();
 var config=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(root,"Sources/CerroBlanco/lighting/config.json")));

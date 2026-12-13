@@ -151,13 +151,113 @@ def forecourt():
     sign.slab(-389,-287,165,170,-.1,3.75,"vr_stone_light",.23)
     planting(sign,-340,94,171,37,993,4.5)
     export("arrival",m)
+    entrance_gates()
 
+
+def gate_ivy(wall, centre, width, seed):
+    """Trailing ivy growing over the two flat coping stones by the entrance."""
+    import veridant_ivy as ivy
+
+    m, along, out = wall.m, wall.right, face(wall)
+    rng = np.random.default_rng(seed)
+    rand = rng.uniform
+    m.material_overrides.update(ivy.MATERIALS)
+    top = point(wall,centre,120.2,0)
+    # Keep the tips and notches of the existing ivy texture. A folded fan is
+    # enough for these small leaves, with separate faces visible from below.
+    outline = [2,6,10,11,14,16,22,25,27,28,32,33,35]
+    uv = ivy.leaf_template()[0]
+    ring = uv[outline] - uv[36]  # first point on the central vein
+    assert all(ivy.cross(a,b)>0 for a,b in zip(ring,np.roll(ring,-1,axis=0)))
+    tex = ivy.texture_coordinates()[outline]
+    mid = ivy.texture_coordinates()[36]
+    x, y = ring.T
+    curl = -.38*x*x - .11*y*y
+    sides = [(i,(i+1)%len(x)) for i in range(len(x))]
+
+    def leaf(node, direction, size, tilt, fresh=False):
+        normal = parts.unit(out + along*rand(-1.22,1.22) + UP*tilt)
+        axis = parts.unit(direction - normal*np.dot(direction,normal))
+        cross = np.cross(axis,normal)
+        base = node + axis*rand(.72,1.55) + out*rand(.28,1.15)
+        w = size*rand(.78,1.17)
+        fold = rand(.7,1.66)
+        root = base + axis*(size*.12)
+        rim = root + np.outer(x*w,cross) + np.outer(y*size,axis) + np.outer(curl*size*fold,normal)
+        # Turn the petiole to keep the entire blade clear of the wall and
+        # the projecting stone lip. Use the closest face at either corner.
+        offset = rim-top
+        depth = (offset @ out).min()
+        height = offset[:,2]
+        gap = np.array([4.35-depth, -height.min(), height.max()+4.2])
+        shift = out*max(0,.12-depth)
+        if gap.min()>-.12:
+            shift += (out,UP,-UP)[gap.argmin()]*(gap.min()+.12)
+        root += shift
+        rim += shift
+        parts.rod(m,node,base+shift,.063,"vr_ivy_stem",3)
+        normals = normal + np.outer(x*.76*fold,cross) + np.outer(y*.22*fold,axis)
+        paint = "vr_ivy_fresh" if fresh else "vr_ivy_leaf"
+        for i,j in sides:
+            m.polygon(paint,[root,rim[i],rim[j]],normal,
+                      normals=[normal,normals[i],normals[j]],uv=[mid,tex[i],tex[j]])
+            m.polygon("vr_ivy_back",[root,rim[j],rim[i]],-normal,
+                      normals=[-normal,-normals[j],-normals[i]],uv=[mid,tex[j],tex[i]])
+
+    # Stems crest the coping in irregular groups. Depth decreases as they
+    # descend, so the longest tendrils rest close to the face of the wall.
+    start = -width/2
+    while start < width/2:
+        spread = rand(26,49)
+        length = rand(29,59)
+        shoots = round(spread/7.3)
+        for k in range(shoots):
+            u = start + (k+.5)*spread/shoots + rand(-1.8,1.8)
+            if u>width/2:
+                break
+            at = top + along*u
+            phase = rand(0,math.tau)
+            sweep = rand(-12,12)
+            drop = length*rand(.54,1.12)*(.40+.60*math.sin(math.pi*(k+.5)/shoots))
+            reach = rand(6,8.7)
+            crest = at + UP*rand(.8,3.2) + out*rand(2.8,4.2)
+            lip = at + out*reach + UP*rand(.2,1.4)
+            path = [at+out*.6-UP*.15,crest,lip]
+            for t in np.linspace(.12,1,max(4,round(drop/5))):
+                sway = sweep*t + math.sin(t*5.5+phase)*t*4
+                depth = reach*(1-t)+t*3.15+math.sin(t*8+phase)*1.1
+                path.append(at+along*sway+out*max(depth,6 if t*drop<6 else 3)-UP*t*drop)
+            parts.tube(m,path,.106,"vr_ivy_stem",sides=3,bend_radius=0,caps=False)
+            side = 1 if math.sin(phase)>0 else -1
+            leaf(crest,along*side+UP*rand(.05,1.25),rand(4.1,6.4),rand(.3,1.8),rng.random()<.25)
+            leaf((crest+lip)*.5,-along*side-UP*rand(-.6,.85),rand(5,7.1),rand(.1,1.45),rng.random()<.15)
+            leaf(lip,-UP+along*rand(-1,1),rand(5,7.6),rand(.1,1.2))
+            # Uneven internodes, tapering leaf size and an occasional side shoot.
+            t = .4
+            sign = rng.choice([-1,1])
+            while t<drop:
+                f = t/drop
+                node = parts._along(path[2:],f)[0]
+                direction = along*sign*rand(.35,1.2)-UP*rand(.2,1.3)
+                leaf(node,direction,rand(4.6,7.5)*(1-.39*f*f),rand(-.7,.92),f>.75)
+                if f<.74 and rng.random()<.22:
+                    tip = node + along*sign*rand(4.4,8.2) - UP*rand(3.1,7.3) + out*rand(.2,2)
+                    parts.rod(m,node,tip,.078,"vr_ivy_stem",4)
+                    leaf((node+tip)*.5,along*sign-UP*.08,rand(4.2,5.9),rand(.05,.74))
+                    leaf(tip,-UP+along*sign*.38,rand(3.6,5.3),rand(-.25,.57),True)
+                sign *= -1
+                t += rand(2.9,4.7)
+            leaf(path[-1],-UP+along*rand(-.5,.5),rand(3,4.4),rand(-.36,.6),True)
+        start += spread+rand(1.5,7.8)
+
+
+def entrance_gates():
     gates=kit.Model()
     gate=Wall(gates,"y",-1900,1)
     garden_wall(gate,-185,385,120,(-106,104,306),(-10,215),87)
     for a,b in ((-696,-415),(615,997)):
         gate.slab(a,b,116,120.2,0,4.35,"vr_stone_light")
-        planting(gate,(a+b)/2,(b-a)*.8,121,65,abs(a),4.4)
+        gate_ivy(gate,(a+b)/2,(b-a)*.8,abs(a))
     export("gates",gates)
 
 def awning(m,centre,width,reach):

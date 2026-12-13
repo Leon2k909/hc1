@@ -25,7 +25,7 @@ if (Hash(source) != after || Hash(backup) != before)
 var current = Hash(target);
 if (current != before && current != after)
     throw new InvalidOperationException("A newer display revision is installed; preserve it.");
-var scenePath = System.IO.Path.Combine(root, "Assets/scenes/maps/Belltower/belltower.scene");
+var scenePath = System.IO.Path.Combine(root, "Assets/maps/Belltower/belltower.scene");
 var sceneHash = Hash(scenePath);
 var states = Editor.SceneEditorSession.All.Select(s => (Session: s, Unsaved: s.HasUnsavedChanges)).ToArray();
 if (current != after)

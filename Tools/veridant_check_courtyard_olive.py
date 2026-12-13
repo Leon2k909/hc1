@@ -57,7 +57,7 @@ def main():
     assert final_before[x:y] == new_doc[p:q]
     assert 'PhysicsShapeList' not in new_doc and 'PhysicsShapeList' not in old_doc
     before = json.loads((OUT/'immediate-before-tree.scene').read_text())
-    scene_file = ROOT/'Assets/scenes/maps/Veridant/veridant.scene'
+    scene_file = ROOT/'Assets/maps/Veridant/veridant.scene'
     after = json.loads(scene_file.read_text()); a, b = flatten(before), flatten(after)
     assert set(a).issubset(b)
     added = set(b)-set(a); assert len(added) == 1

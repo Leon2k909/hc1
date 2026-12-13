@@ -4,7 +4,7 @@ ROOT=Path(__file__).resolve().parents[3];OUT=ROOT/'output/riverdale/sand-bin-v1'
 m=json.loads((OUT/'manifest.json').read_text());old=(OUT/'install-before/original-yard.obj').read_text().splitlines();new=(ROOT/m['source']).read_text().splitlines()
 assert [l for l in old if not l.startswith('f ')]==[l for l in new if not l.startswith('f ')]
 a=collections.Counter(l for l in old if l.startswith('f '));b=collections.Counter(l for l in new if l.startswith('f '));assert not b-a and sum((a-b).values())==38
-scene=json.loads((ROOT/'Assets/scenes/maps/Riverdale/riverdale.scene').read_text());before=json.loads((OUT/'install-before/riverdale.scene').read_text());nodes=[n for n in scene['GameObjects'] if n.get('Name')=='Court Sand Bin'];assert len(nodes)==1
+scene=json.loads((ROOT/'Assets/maps/Riverdale/riverdale.scene').read_text());before=json.loads((OUT/'install-before/riverdale.scene').read_text());nodes=[n for n in scene['GameObjects'] if n.get('Name')=='Court Sand Bin'];assert len(nodes)==1
 scene['GameObjects']=[n for n in scene['GameObjects'] if n not in nodes];assert scene==before
 guard=json.loads((OUT/'current-native/guard.json').read_text());assert sha(ROOT/'Assets/models/maps/riverdale/riverdale_yard_props.vmdl')==guard['Assets/models/maps/riverdale/riverdale_yard_props.vmdl']
 sys.path.insert(0,str(ROOT/'Tools'));import map_kit as K,riverdale_yard as Y,riverdale_sand_bin as S

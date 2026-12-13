@@ -253,7 +253,7 @@ def build(out=OUT, baseline_audit=None):
         rebase = dict(audit=baseline_audit.relative_to(ROOT).as_posix(), audit_sha256=sha(baseline_audit),
                       drainage_manifest_sha256=sha(JUNCTIONS), drainage_geometry_revalidated=True,
                       drainage_native_accepted=False, detected_changes=baseline['changed_paths'])
-        for folder in ('Assets/models/maps/lowtide', 'Assets/materials/lowtide', 'Assets/scenes/maps/Lowtide'):
+        for folder in ('Assets/models/maps/lowtide', 'Assets/materials/lowtide', 'Assets/maps/Lowtide'):
             for path in (ROOT/folder).rglob('*'):
                 if path.is_file() and not path.name.endswith('_c'):
                     protected.setdefault(path.relative_to(ROOT).as_posix(), sha(path))

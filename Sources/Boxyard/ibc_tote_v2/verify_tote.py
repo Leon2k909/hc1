@@ -64,7 +64,7 @@ for tex in re.findall(r'"(materials/[^"]+\.png)"', vmat):
     check(os.path.exists(os.path.join(ASSETS, tex)), f"missing {tex}")
 
 tool = open(os.path.join(ROOT, "Tools/boxyard_map.py"), encoding="utf-8").read()
-scene = open(os.path.join(ASSETS, "scenes/maps/Boxyard/boxyard.scene"), encoding="utf-8").read()
+scene = open(os.path.join(ASSETS, "maps/Boxyard/boxyard.scene"), encoding="utf-8").read()
 if INSTALLED:
     check("ibc_tote_v2" in tool and "ibc_tote_v2" in scene, "Boxyard doesn't use it")
 else:

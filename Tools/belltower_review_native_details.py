@@ -24,7 +24,7 @@ def pair(before, after, view, slots=0, models=0):
     a = read(f'output/belltower/quality/{before}/{view}-camera.json')
     b = read(f'output/belltower/quality/{after}/{view}-camera.json')
     assert all(a[key] == b[key] for key in SHARED), f'Unmatched capture inputs: {view}'
-    assert a['SourceSceneSha256'] == sha(ROOT / 'Assets/scenes/maps/Belltower/belltower.scene')
+    assert a['SourceSceneSha256'] == sha(ROOT / 'Assets/maps/Belltower/belltower.scene')
     for capture in (a, b):
         assert capture['GamePreserved'] and capture['SelectedDocumentPreserved']
         assert not capture['SceneHasUnsavedChanges']

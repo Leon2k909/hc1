@@ -37,7 +37,7 @@ SHAPES=[];WHEELS=[]
 
 def protected():
     paths=list((ROOT/'Assets/models/maps/collider').glob('*'))
-    paths+=[ROOT/'Assets/scenes/maps/Collider/collider.scene']
+    paths+=[ROOT/'Assets/maps/Collider/collider.scene']
     paths+=list((ROOT/'Tools').glob('collider*.py'))
     for kind in ('models/props','materials'):
         paths += [p for p in (ROOT/'Assets'/kind/'collider').rglob('*')

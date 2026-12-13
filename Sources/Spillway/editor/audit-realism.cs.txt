@@ -1,4 +1,4 @@
-var scene=Editor.SceneEditorSession.All.Single(s=>s.Scene.Source?.ResourcePath?.Equals("scenes/maps/spillway/spillway.scene",StringComparison.OrdinalIgnoreCase)==true).Scene;
+var scene=Editor.SceneEditorSession.All.Single(s=>s.Scene.Source?.ResourcePath?.Equals("maps/spillway/spillway.scene",StringComparison.OrdinalIgnoreCase)==true).Scene;
 var materials=scene.GetAllComponents<ModelRenderer>().Where(r=>r.Model is not null).SelectMany(r=>r.Model.Materials)
     .Concat(new[]{Material.Load("materials/spillway/sky/spillway_overcast.vmat")}).Distinct().ToArray();
 var result=new {

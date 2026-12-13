@@ -145,7 +145,7 @@ def main():
                                    mesh=mesh(STAGE/f'{name}.obj'), samples=samples)
     hashes = json.loads((OUT/'sheds-before/model-hashes.json').read_text())
     report['unrelatedModelsUnchanged'] = {n: sha(MODELS/f'{n}.vmdl') == v for n, v in hashes.items() if n not in HALLS}
-    report['sceneUnchanged'] = sha(ROOT/'Assets/scenes/maps/ForestBase/forestbase.scene') == sha(OUT/'sheds-before/Assets/scenes/maps/ForestBase/forestbase.scene')
+    report['sceneUnchanged'] = sha(ROOT/'Assets/maps/ForestBase/forestbase.scene') == sha(OUT/'sheds-before/Assets/maps/ForestBase/forestbase.scene')
     assert report['sceneUnchanged'] and all(report['unrelatedModelsUnchanged'].values())
     report['limitations'] = ['New solid roofs, workshop gables and the removal of the garage center post with a new lintel change physics. Native traversal, navigation, roof access and spawn visibility must be checked again.',
                              'Motor side panels were visual-only and are now removed; existing posts and their physical boxes remain.',

@@ -5,7 +5,7 @@ var directory=System.IO.Path.Combine(root,"output/collider/wall-removal");
 var manifest=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(directory,"stage-v1/manifest.json")));
 if(manifest["revision"].GetValue<string>()!="collider-west-spawn-wall-removal-v1"||manifest["walls_removed"].GetValue<int>()!=1)throw new InvalidOperationException("Unexpected repair.");
 var session=Editor.SceneEditorSession.Active;
-if(Game.IsPlaying||session is null||session.HasUnsavedChanges||session.Scene.Source?.ResourcePath?.Equals("scenes/maps/collider/collider.scene",StringComparison.OrdinalIgnoreCase)!=true)throw new InvalidOperationException("Requires the saved, stopped Collider document.");
+if(Game.IsPlaying||session is null||session.HasUnsavedChanges||session.Scene.Source?.ResourcePath?.Equals("maps/collider/collider.scene",StringComparison.OrdinalIgnoreCase)!=true)throw new InvalidOperationException("Requires the saved, stopped Collider document.");
 var game=Game.ActiveScene?.Id;var ids=session.Scene.GetAllObjects(true).Select(o=>o.Id).ToHashSet();
 string Hash(string path)=>Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.IO.File.ReadAllBytes(path))).ToLowerInvariant();
 foreach(var group in new[]{"source_sha256","protected_sha256"})

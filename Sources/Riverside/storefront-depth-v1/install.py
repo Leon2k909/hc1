@@ -9,7 +9,7 @@ if sys.argv[1]=='stage':
  for p,h in m['protected'].items():assert sha(ROOT/p)==h,p
  for p,h in m['files'].items():assert sha(ROOT/'Assets'/p)==h,p
  stage=OUT/'install-stage';stage.mkdir(exist_ok=True);before=OUT/'install-before';before.mkdir(exist_ok=True)
- for src,dest in ((ROOT/'Assets'/m['active_base'],before/'original-store.obj'),(ROOT/'Assets/scenes/maps/Riverside/riverside.scene',before/'riverside.scene')):
+ for src,dest in ((ROOT/'Assets'/m['active_base'],before/'original-store.obj'),(ROOT/'Assets/maps/Riverside/riverside.scene',before/'riverside.scene')):
   if dest.exists():assert sha(src)==sha(dest),'Staged backup differs; inspect installation'
   else:shutil.copyfile(src,dest)
  shutil.copyfile(ROOT/'Assets/models/props/riverside/storefront_depth_v1/preview.obj',stage/'store_without_flat_windows.obj')

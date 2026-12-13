@@ -17,7 +17,7 @@ import lowtide_forklift as F
 
 # Built by Sources/Lowtide/lpg_canister_v2/; this tool only places them.
 MODEL_RESOURCE = "models/props/lowtide/lpg_canister_v2"
-SCENE = K.ASSETS / "scenes/maps/Lowtide/lowtide.scene"
+SCENE = K.ASSETS / "maps/Lowtide/lowtide.scene"
 IDS = K.SceneIds("42831158-c0ca-45b1-a99e-b3b3f5f2d624")
 
 

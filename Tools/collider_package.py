@@ -19,7 +19,7 @@ def main():
     for path in STAGE.rglob("*"):
         if not path.is_file(): continue
         relative=path.relative_to(STAGE).as_posix()
-        target=("Assets/scenes/maps/Collider/collider.scene" if relative=="collider.scene.json" else "Assets/"+relative)
+        target=("Assets/maps/Collider/collider.scene" if relative=="collider.scene.json" else "Assets/"+relative)
         files[target]=path
     for path in (ROOT/"Tools").glob("collider_*.py"): files[path.relative_to(ROOT).as_posix()]=path
     for path in (ROOT/"Sources/Collider").rglob("*"):

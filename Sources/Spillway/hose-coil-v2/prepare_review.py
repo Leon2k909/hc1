@@ -42,7 +42,7 @@ write('old_hose', old)
 write('cargo_dark_rest', rest)
 manifest = dict(old_triangles=len(old), other_dark_triangles=len(rest),
                 unchanged={p: hashlib.sha256((ROOT / p).read_bytes()).hexdigest() for p in
-                           ['Assets/models/maps/spillway/spillway_cargo.obj', 'Assets/scenes/maps/spillway/spillway.scene', 'Tools/spillway_map.py']})
+                           ['Assets/models/maps/spillway/spillway_cargo.obj', 'Assets/maps/spillway/spillway.scene', 'Tools/spillway_map.py']})
 WORK.mkdir(parents=True, exist_ok=True)
 (WORK / 'review_manifest.json').write_text(json.dumps(manifest, indent=2))
 print(json.dumps(manifest, indent=2))

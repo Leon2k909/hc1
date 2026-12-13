@@ -48,7 +48,7 @@ def build(stage_name):
     assert 'ivy-v2' not in base.as_posix(),'Use a fresh revision against the preserved pre-ivy baseline.'
     # Retain every other model import, the old atlas and the source scene.
     protected_paths=[Path('Assets')/p for p in imports]
-    protected_paths += [Path('Assets/scenes/maps/Veridant/veridant.scene'),
+    protected_paths += [Path('Assets/maps/Veridant/veridant.scene'),
         Path('Assets/models/maps/veridant/veridant_foliage.obj'),
         Path('Assets/materials/veridant/vr_foliage.vmat'),Path('Assets/materials/veridant/vr_foliage_color.png'),
         Path('Assets/materials/veridant/vr_foliage_trans.png')]

@@ -9,7 +9,7 @@ import map_kit as K,ares_map as A,ares_interior as I,riverdale_splice as S
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def put(rel,text):
     p=STAGE/rel;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(text,encoding='utf-8',newline='');return p
-paths=['Assets/models/maps/ares/pressure-doors-v2/hall_base.obj','Assets/models/maps/ares/ares_hall.vmdl','Tools/ares_interior.py','Tools/ares_map.py','Assets/scenes/maps/Ares/ares.scene']
+paths=['Assets/models/maps/ares/pressure-doors-v2/hall_base.obj','Assets/models/maps/ares/ares_hall.vmdl','Tools/ares_interior.py','Tools/ares_map.py','Assets/maps/Ares/ares.scene']
 guards={}
 for rel in paths:
     p=ROOT/rel;backup=OUT/'before'/rel;backup.parent.mkdir(parents=True,exist_ok=True)

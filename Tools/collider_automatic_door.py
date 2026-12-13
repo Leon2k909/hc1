@@ -64,11 +64,11 @@ def main():
         'leaf_model':RESOURCE+'/lab_door_leaf.vmdl','door_world_position':[0,1412,0],'door_world_yaw':90,
         'width':176,'height':192,'materials':model.material_overrides,
         'source_sha256':{p:sha(ROOT/p) for p in ('Tools/collider_automatic_door.py','Code/World/AutomaticSlidingDoor.cs')},
-        'scene_sha256_before':sha(ROOT/'Assets/scenes/maps/Collider/collider.scene')}
+        'scene_sha256_before':sha(ROOT/'Assets/maps/Collider/collider.scene')}
     (stage/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
     # Preserve the pre-task map before any editor scene operation.
     if not (OUT/'before-collider.scene').exists():
-        (OUT/'before-collider.scene').write_bytes((ROOT/'Assets/scenes/maps/Collider/collider.scene').read_bytes())
+        (OUT/'before-collider.scene').write_bytes((ROOT/'Assets/maps/Collider/collider.scene').read_bytes())
     (OUT/'import-request.json').write_text(json.dumps({'stage':args.stage}))
     (OUT/'compile-model.json').write_text(json.dumps({'path':manifest['leaf_model'],'full':False}))
     print(json.dumps({'triangles_per_leaf':triangles,'new_assets':len(files),'world_position':manifest['door_world_position']}))

@@ -18,7 +18,7 @@ foreach (var vmdl in System.IO.Directory.GetFiles(System.IO.Path.Combine(assets,
     var objs = System.IO.Directory.GetFiles(System.IO.Path.GetDirectoryName(vmdl), stem + "*.obj");
     if (Newest(objs.Append(vmdl).ToArray()) > Compiled(vmdl)) stale.Add(vmdl);
 }
-var scenePath = System.IO.Path.Combine(assets, "scenes/maps/Veridant/veridant.scene");
+var scenePath = System.IO.Path.Combine(assets, "maps/Veridant/veridant.scene");
 if (Newest(scenePath) > Compiled(scenePath)) stale.Add(scenePath);
 var results = new System.Collections.Generic.List<object>();
 foreach (var file in stale)

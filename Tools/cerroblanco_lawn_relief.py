@@ -34,7 +34,7 @@ def normal(e, n):
 
 
 def main():
-    source = ROOT / 'Assets/scenes/maps/CerroBlanco/cerroblanco.scene'
+    source = ROOT / 'Assets/maps/CerroBlanco/cerroblanco.scene'
     baseline = hashlib.sha256(source.read_bytes()).hexdigest()
     original = K.Model()
     for a in (0, 90, 180, 270):

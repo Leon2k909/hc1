@@ -4,12 +4,12 @@ var directory = System.IO.Path.Combine(root,"output/belltower/street-sign-cleara
 var manifest = System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(directory,"stage/manifest.json")));
 if (Game.IsPlaying) throw new InvalidOperationException("Requires the saved editor document outside play.");
 var session = Editor.SceneEditorSession.Active;
-if (session is null || session.HasUnsavedChanges || session.Scene.Source?.ResourcePath?.Equals("scenes/maps/belltower/belltower.scene",StringComparison.OrdinalIgnoreCase)!=true)
+if (session is null || session.HasUnsavedChanges || session.Scene.Source?.ResourcePath?.Equals("maps/belltower/belltower.scene",StringComparison.OrdinalIgnoreCase)!=true)
     throw new InvalidOperationException("Requires the existing saved Belltower document.");
 var gameId = Game.ActiveScene?.Id;
 var ids = session.Scene.GetAllObjects(true).Select(o=>o.Id).ToHashSet();
 string Hash(string path) => Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.IO.File.ReadAllBytes(path))).ToLowerInvariant();
-var scenePath = System.IO.Path.Combine(root,"Assets/scenes/maps/Belltower/belltower.scene");
+var scenePath = System.IO.Path.Combine(root,"Assets/maps/Belltower/belltower.scene");
 var sceneHash = Hash(scenePath);
 foreach (var group in new[] {"source_sha256","protected_sha256"})
     foreach (var pair in manifest[group].AsObject())

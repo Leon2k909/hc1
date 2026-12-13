@@ -4,9 +4,9 @@ var root=Sandbox.Project.Current.GetRootPath();
 var stage=System.IO.Path.Combine(root,"output/belltower/quality/parcel-v4-production");
 var manifest=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(stage,"publish-manifest.json")));
 if(manifest["revision"].GetValue<string>()!="parcel-v4") throw new InvalidOperationException("Wrong parcel revision");
-if(Game.IsPlaying && Game.ActiveScene?.Source?.ResourcePath?.Equals("scenes/maps/belltower/belltower.scene",StringComparison.OrdinalIgnoreCase)==true)
+if(Game.IsPlaying && Game.ActiveScene?.Source?.ResourcePath?.Equals("maps/belltower/belltower.scene",StringComparison.OrdinalIgnoreCase)==true)
     throw new InvalidOperationException("Cannot replace live Belltower match");
-if(Editor.SceneEditorSession.All.Any(s=>s.Scene.IsEditor && s.Scene.Source?.ResourcePath?.Equals("scenes/maps/belltower/belltower.scene",StringComparison.OrdinalIgnoreCase)==true))
+if(Editor.SceneEditorSession.All.Any(s=>s.Scene.IsEditor && s.Scene.Source?.ResourcePath?.Equals("maps/belltower/belltower.scene",StringComparison.OrdinalIgnoreCase)==true))
     throw new InvalidOperationException("Close the Belltower document before updating the source scene");
 string Hash(string path) { using var stream=System.IO.File.OpenRead(path);return Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(stream)).ToLowerInvariant(); }
 var staged=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(stage,"native-trial-manifest.json")));
@@ -29,7 +29,7 @@ foreach(var item in uploads)
 {
     var relative=item["target"].GetValue<string>();
     if(relative.Contains("..") || !(relative.StartsWith("Assets/materials/belltower/vista/",StringComparison.Ordinal)
-        || relative=="Assets/scenes/maps/Belltower/belltower.scene" || relative=="Sources/Belltower/landscape/trees.json" || relative=="Sources/Belltower/landscape/forest.json"))
+        || relative=="Assets/maps/Belltower/belltower.scene" || relative=="Sources/Belltower/landscape/trees.json" || relative=="Sources/Belltower/landscape/forest.json"))
         throw new InvalidOperationException("Unexpected output path: "+relative);
     var source=System.IO.Path.Combine(root,item["source"].GetValue<string>());
     var target=System.IO.Path.Combine(root,relative);

@@ -7,7 +7,7 @@ import map_kit as K,riverdale_splice as S,boxyard_map as R
 import stack as G
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 base='Assets/models/maps/boxyard/boxyard_props'
-inputs=['Tools/boxyard_map.py','Assets/scenes/maps/Boxyard/boxyard.scene']+[base+'.'+e for e in ('obj','mtl','vmdl')]
+inputs=['Tools/boxyard_map.py','Assets/maps/Boxyard/boxyard.scene']+[base+'.'+e for e in ('obj','mtl','vmdl')]
 inputs += [p.relative_to(ROOT).as_posix() for p in (ROOT/'Assets/models/maps/boxyard').glob('boxyard_props*hulls*.obj')]
 inputs += [p.relative_to(ROOT).as_posix() for p in G.SOURCE.parent.glob('*') if p.is_file() and not p.name.endswith(('.meta','_c'))]
 guards={k:sha(ROOT/k) for k in inputs}
@@ -39,7 +39,7 @@ plan=dict(guards=guards,removed=sum(removed.values()),added=len(added),preserved
 for file in ('native.py','import_preview.cs.txt'):
  s=(ROOT/'Sources/ReefHall/office-desk-v1'/file).read_text().replace('Sources/ReefHall/office-desk-v1','Sources/Boxyard/pallet-stack-v1').replace('reefhall/office-desk-v1','boxyard/pallet-stack-v1');(HERE/file).write_text(s)
 s=(ROOT/'Sources/ReefHall/office-desk-v1/capture.cs.txt').read_text().replace('Sources/ReefHall/office-desk-v1','Sources/Boxyard/pallet-stack-v1').replace('reefhall/office-desk-v1','boxyard/pallet-stack-v1').replace('"before","desk"','"before","stack"').replace('W(95,-125,90)','W(60,-85,57)').replace('W(0,0,26)','W(0,0,8)').replace('FieldOfView=42','FieldOfView=38');(HERE/'capture.cs.txt').write_text(s)
-s=(ROOT/'Sources/Orion/yard-lamp-v1/context.cs.txt').read_text().replace('output/orion/yard-lamp-v1/context','Sources/Boxyard/pallet-stack-v1/review/context').replace('Assets/scenes/maps/Orion/orion.scene','Assets/scenes/maps/Boxyard/boxyard.scene').replace('"Orion"','"Boxyard"')
+s=(ROOT/'Sources/Orion/yard-lamp-v1/context.cs.txt').read_text().replace('output/orion/yard-lamp-v1/context','Sources/Boxyard/pallet-stack-v1/review/context').replace('Assets/maps/Orion/orion.scene','Assets/maps/Boxyard/boxyard.scene').replace('"Orion"','"Boxyard"')
 s=s.replace('scene.Deserialize(root);','''scene.Deserialize(root);
         foreach(var renderer in scene.GetAllComponents<ModelRenderer>().Where(r=>r.Model?.ResourcePath=="models/maps/boxyard/boxyard_props.vmdl"))renderer.Model=Model.Load("models/maps/boxyard/pallet-stack-v1/props_preview.vmdl");''')
 s=s.replace('new Vector3(215f,116f,74f)','new Vector3(-545f,-720f,90f)').replace('new Vector3(181f,166f,95f)','new Vector3(-632f,-589f,12f)').replace('Fov: 37f','Fov: 48f')

@@ -69,7 +69,7 @@ vmdl = open(os.path.join(NEW, "bin.vmdl"), encoding="utf-8").read()
 for path in re.findall(r'"(models/props/railhead/station_bin_v2/[^"]+)"', vmdl):
     check(os.path.exists(os.path.join(ASSETS, path)), f"the vmdl names {path}, which is missing")
 check(vmdl.count('_class = "LODGroup"') == 4, "the vmdl should have four LOD groups")
-text = open(os.path.join(ASSETS, "scenes", "maps", "Railhead", "railhead.scene"), encoding="utf-8", errors="ignore").read()
+text = open(os.path.join(ASSETS, "maps", "Railhead", "railhead.scene"), encoding="utf-8", errors="ignore").read()
 check("station_bin_v2" not in text, "railhead already uses v2")
 report["failures"] = failures
 print(json.dumps(report, indent=1))

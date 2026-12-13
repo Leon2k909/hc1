@@ -15,7 +15,7 @@ foreach(var input in manifest["engine_source_sha256"].AsObject())
     if(Hash(System.IO.Path.Combine(engine,input.Key))!=input.Value.GetValue<string>())
         throw new InvalidOperationException("The engine decal implementation changed.");
 var session=Editor.SceneEditorSession.All.Single(s=>s.Scene.IsEditor
-    && s.Scene.Source?.ResourcePath?.Equals("scenes/maps/belltower/belltower.scene",StringComparison.OrdinalIgnoreCase)==true);
+    && s.Scene.Source?.ResourcePath?.Equals("maps/belltower/belltower.scene",StringComparison.OrdinalIgnoreCase)==true);
 if(session.HasUnsavedChanges) throw new InvalidOperationException("The Belltower document must be saved before this study.");
 var files=manifest["files"].AsArray();
 var expected=Enumerable.Range(0,4).Select(i=>"decals/belltower/ground-edge-v2/ground_"+i+".decal").ToHashSet();

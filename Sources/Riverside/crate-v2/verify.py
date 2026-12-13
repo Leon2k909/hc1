@@ -10,7 +10,7 @@ ROOT = Path(sys.argv[1]).resolve()
 OUT = ROOT / "output/asset-improvement-20261030/riverside-crate"
 plan = json.loads((OUT / "review-config.json").read_text())
 for relative, key in (("Assets/models/maps/riverside/riverside_pad.obj", "pad_sha256"),
-                      ("Assets/scenes/maps/Riverside/riverside.scene", "scene_sha256")):
+                      ("Assets/maps/Riverside/riverside.scene", "scene_sha256")):
     assert hashlib.sha256((ROOT / relative).read_bytes()).hexdigest() == plan[key], relative + " changed since the review snapshot"
 
 report = []

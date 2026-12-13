@@ -1,6 +1,6 @@
 if(Game.IsPlaying)throw new InvalidOperationException("Stop play before assigning static reflections.");
 var root=Sandbox.Project.Current.GetRootPath();
-var session=Editor.SceneEditorSession.All.Single(s=>s.Scene.Source?.ResourcePath?.Equals("scenes/maps/sewage/sewage.scene",StringComparison.OrdinalIgnoreCase)==true);
+var session=Editor.SceneEditorSession.All.Single(s=>s.Scene.Source?.ResourcePath?.Equals("maps/sewage/sewage.scene",StringComparison.OrdinalIgnoreCase)==true);
 var directory=System.IO.Path.Combine(root,"Assets/materials/sewage/reflections");
 var destination=System.IO.Path.Combine(root,"Assets/lighting/sewage");
 System.IO.Directory.CreateDirectory(destination);

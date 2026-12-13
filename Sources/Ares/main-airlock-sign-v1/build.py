@@ -69,7 +69,7 @@ image.save(MD/'face_color.png');mask.save(MD/'face_illum.png')
  g_vSelfIllumTint "[1 0.98 0.92 0]"
 }
 ''')
-protected=[docpath,ROOT/'Assets/scenes/maps/Ares/ares.scene',*[ROOT/'Assets'/p for p in imports],ROOT/'Tools/ares_observation_sign.py',font_path]
+protected=[docpath,ROOT/'Assets/maps/Ares/ares.scene',*[ROOT/'Assets'/p for p in imports],ROOT/'Tools/ares_observation_sign.py',font_path]
 for path in set(source.material_overrides.values())|{'materials/ares/ar_signs_lit.vmat'}:
  p=ROOT/'Assets'/path;protected.append(p)
  for texture in re.findall(r'Texture\w+\s+"([^\"]+)"',p.read_text()):

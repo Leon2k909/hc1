@@ -1,5 +1,5 @@
 var scene = Editor.SceneEditorSession.Active?.Scene;
-if (scene?.Source?.ResourcePath?.Equals("scenes/maps/cerroblanco/cerroblanco.scene", StringComparison.OrdinalIgnoreCase) != true)
+if (scene?.Source?.ResourcePath?.Equals("maps/cerroblanco/cerroblanco.scene", StringComparison.OrdinalIgnoreCase) != true)
     throw new InvalidOperationException("Cerro Blanco must be the active editor scene.");
 var report = new {
     Scene = scene.Name,

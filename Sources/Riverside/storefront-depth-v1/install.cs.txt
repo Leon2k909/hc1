@@ -3,7 +3,7 @@ string Hash(string p)=>Convert.ToHexString(System.Security.Cryptography.SHA256.H
 foreach(var p in plan["protected"].AsObject())if(Hash(System.IO.Path.Combine(root,p.Key))!=p.Value.GetValue<string>())throw new Exception("Input changed: "+p.Key);
 foreach(var p in plan["files"].AsObject())if(Hash(System.IO.Path.Combine(output,"install-stage",p.Key))!=p.Value.GetValue<string>())throw new Exception("Stage changed");
 var active=Editor.SceneEditorSession.Active;var activeId=active?.Scene?.Id;var playing=Game.IsPlaying;
-var target=Editor.SceneEditorSession.All.Single(s=>s.Scene?.Source?.ResourcePath?.Equals("scenes/maps/riverside/riverside.scene",StringComparison.OrdinalIgnoreCase)==true);
+var target=Editor.SceneEditorSession.All.Single(s=>s.Scene?.Source?.ResourcePath?.Equals("maps/riverside/riverside.scene",StringComparison.OrdinalIgnoreCase)==true);
 if(target.IsPlaying||target.HasUnsavedChanges)throw new Exception("Riverside session changed");
 void Normalize(System.Text.Json.Nodes.JsonNode node){if(node is System.Text.Json.Nodes.JsonObject o){o.Remove("__PrefabIdToInstanceId");foreach(var p in o.ToArray())if(p.Value is not null)Normalize(p.Value);}else if(node is System.Text.Json.Nodes.JsonArray a)foreach(var n in a)if(n is not null)Normalize(n);}
 var prior=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(output,"install-stage/live-before.json")));

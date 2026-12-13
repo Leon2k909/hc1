@@ -2,7 +2,7 @@ var project=Sandbox.Project.Current.GetRootPath();
 var output=System.IO.Path.Combine(project,"output/sewage/gate-shed-lock-v1");
 var editor=Editor.SceneEditorSession.Active;
 var state=new{Scene=editor.Scene.Id,Runtime=Game.ActiveScene?.Id,Game.IsPlaying,Dirty=editor.HasUnsavedChanges};
-var root=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(project,"Assets/scenes/maps/sewage/sewage.scene"))).AsObject();
+var root=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(project,"Assets/maps/sewage/sewage.scene"))).AsObject();
 var visual=new System.Collections.Generic.HashSet<string>{"Waterworks shell","Waterworks tower","Waterworks catwalks","Waterworks pipework","Waterworks details","Power cabinet 1","Power cabinet 2","Power cabinet 3","Waterworks signage","Waterworks water","Waterworks cascades","Practical work lights","Ambient reflected green","Chamber atmosphere","Basin mist","Chamber reflection 0","Chamber reflection 1","Chamber reflection 2","Skylight shaft 0","Skylight shaft 1","Skylight shaft 2","Chamber suspended moisture","Waterworks caged work lamps","Waterworks valve wheels","Waterworks bolted flanges"};
 var objects=new System.Text.Json.Nodes.JsonArray();
 foreach(var go in root["GameObjects"].AsArray())if(visual.Contains(go["Name"]?.GetValue<string>()??""))objects.Add(go.DeepClone());

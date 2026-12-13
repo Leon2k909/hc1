@@ -40,8 +40,8 @@ def main():
         assert sha(ROOT / item['backup']) == item['before'], relative
     for relative, digest in manifest['protected_sha256'].items():
         assert sha(ROOT / relative) == digest, relative
-    scene = json.loads(active('Assets/scenes/maps/Veridant/veridant.scene').read_text())
-    scene_key = 'Assets/scenes/maps/Veridant/veridant.scene'
+    scene = json.loads(active('Assets/maps/Veridant/veridant.scene').read_text())
+    scene_key = 'Assets/maps/Veridant/veridant.scene'
     before = json.loads((ROOT / manifest['files'][scene_key]['backup']).read_text())
     expected = copy.deepcopy(before)
     expected_nodes = {n['Name']: n for n in walk(expected) if n.get('Name') in MOVES}

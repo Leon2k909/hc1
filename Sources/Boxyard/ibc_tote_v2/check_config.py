@@ -20,8 +20,8 @@ BOXES = {
     "tarp_pile": (32.0, 44.0, 62.4, 0.0),
 }
 SETUP = {
-    "boxyard": dict(scene="Assets/scenes/maps/Boxyard/boxyard.scene", visual=["Sun", "Sky", "Fog", "Look", "Boxyard", "Lights", "Reflection Probes"], exposure=1.4),
-    "orion": dict(scene="Assets/scenes/maps/Orion/orion.scene", visual=["Sun", "Sky", "Fog", "Look", "Orion", "Lights", "Volumetric Fog", "Steam", "Reflection Probes"], exposure=1.1),
+    "boxyard": dict(scene="Assets/maps/Boxyard/boxyard.scene", visual=["Sun", "Sky", "Fog", "Look", "Boxyard", "Lights", "Reflection Probes"], exposure=1.4),
+    "orion": dict(scene="Assets/maps/Orion/orion.scene", visual=["Sun", "Sky", "Fog", "Look", "Orion", "Lights", "Volumetric Fog", "Steam", "Reflection Probes"], exposure=1.1),
 }[MAP]
 
 

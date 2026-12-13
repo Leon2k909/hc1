@@ -6,6 +6,6 @@ var light=scene.GetAllComponents<PointLight>().Single(l=>l.GameObject.Name.Start
 if(MathF.Abs(light.Intensity-.2f)>.0001f)throw new Exception("Saved light was not toned down");''')
 (p/'runtime-installed.cs.txt').write_text(s,encoding='utf-8')
 s=(root/'Sources/Riverside/shelving-v1/capture_installed.py').read_text(encoding='utf-8')
-s=s.replace("call('open_scene',dict(path=status['ActiveScenePath']))","call('open_scene',dict(path='scenes/maps/sewage/sewage.scene'))")
-s=s.replace("final[k]==status[k]", "final[k]==dict(status,ActiveScenePath='scenes/maps/sewage/sewage.scene')[k]")
+s=s.replace("call('open_scene',dict(path=status['ActiveScenePath']))","call('open_scene',dict(path='maps/sewage/sewage.scene'))")
+s=s.replace("final[k]==status[k]", "final[k]==dict(status,ActiveScenePath='maps/sewage/sewage.scene')[k]")
 (p/'capture_installed.py').write_text(s,encoding='utf-8')

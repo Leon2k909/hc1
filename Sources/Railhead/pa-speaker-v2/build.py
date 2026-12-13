@@ -13,7 +13,7 @@ RES='models/maps/railhead/pa-speaker-v2';MAT='materials/railhead/pa-speaker-v2'
 MODEL=STAGE/'Assets'/RES;MATERIAL=STAGE/'Assets'/MAT
 MODEL.mkdir(parents=True,exist_ok=True);MATERIAL.mkdir(parents=True,exist_ok=True)
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
-paths=list((ROOT/'Assets/models/maps/railhead').rglob('*'))+list((ROOT/'Assets/materials/railhead').rglob('*'))+[ROOT/'Assets/scenes/maps/Railhead/railhead.scene',ROOT/'Tools/railhead_map.py',ROOT/'Tools/railhead_dress_detail.py']
+paths=list((ROOT/'Assets/models/maps/railhead').rglob('*'))+list((ROOT/'Assets/materials/railhead').rglob('*'))+[ROOT/'Assets/maps/Railhead/railhead.scene',ROOT/'Tools/railhead_map.py',ROOT/'Tools/railhead_dress_detail.py']
 guard={str(p.relative_to(ROOT)).replace('\\','/'):sha(p) for p in paths if p.is_file() and p.suffix!='.meta' and not p.name.endswith('_c') and 'pa-speaker-v2' not in p.parts}
 if not (OUT/'source-guard.json').exists():(OUT/'source-guard.json').write_text(json.dumps(guard,indent=2))
 for name,colour,rough,metal in [('housing',(.66,.68,.65),.50,0.),('grille',(.105,.12,.125),.48,.25),('rubber',(.022,.027,.030),.8,0.),('bracket',(.14,.16,.17),.46,.35),('steel',(.45,.48,.48),.30,.85)]:

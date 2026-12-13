@@ -216,7 +216,7 @@ def stage(out):
     assert not out.is_relative_to(K.ASSETS.resolve()), 'Offline outputs only'
     out.mkdir(parents=True, exist_ok=True)
     protected = {p.relative_to(K.ROOT).as_posix(): sha(p)
-                 for folder in ('Assets/models/maps/lowtide', 'Assets/materials/lowtide', 'Assets/scenes/maps/Lowtide')
+                 for folder in ('Assets/models/maps/lowtide', 'Assets/materials/lowtide', 'Assets/maps/Lowtide')
                  for p in (K.ROOT/folder).rglob('*') if p.is_file() and not p.name.endswith('_c')}
     manifest = dict(revision=REVISION, production_changed=False, collision_changed=False,
                     materials_changed=False, new_material_slots=0, sources={}, protected=protected,

@@ -108,7 +108,7 @@ def main():
                                      'source':(STAGE/relative).relative_to(ROOT).as_posix()}
     a,b = span(original,'_class = "RenderMeshList"')
     imports = [ROOT/'Assets'/p for p in re.findall(r'filename\s*=\s*"([^"]+\.obj)"',original[a:b])]
-    protected_paths = [ROOT/'Assets/scenes/maps/Veridant/veridant.scene',
+    protected_paths = [ROOT/'Assets/maps/Veridant/veridant.scene',
                        ROOT/'Assets/materials/veridant/vr_wicker.vmat',*imports,
                        *(ROOT/'Assets/models/maps/veridant').glob('veridant_dress_hulls_*.obj')]
     protected = {p.relative_to(ROOT).as_posix():sha(p) for p in protected_paths}

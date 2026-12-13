@@ -2,7 +2,7 @@
 var root=Sandbox.Project.Current.GetRootPath();
 var source=Editor.SceneEditorSession.Active?.Scene;
 var beforeScene=source?.Id;var beforeGame=Game.ActiveScene?.Id;var beforePlay=Game.IsPlaying;
-var data=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(root,"Assets/scenes/maps/spillway/spillway.scene"))).AsObject();
+var data=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(root,"Assets/maps/spillway/spillway.scene"))).AsObject();
 var probes=data["GameObjects"].AsArray().First(o=>o["Name"]?.GetValue<string>()=="Reflection Probes")["Children"].AsArray()
     .Select(o=>new {Name=o["Name"].GetValue<string>(),Position=Vector3.Parse(o["Position"].GetValue<string>())}).ToArray();
 var keep=new[]{"Sun","Sky","Sky Fill","Fog","Look","Spillway","Lights","Volumetric Fog"};

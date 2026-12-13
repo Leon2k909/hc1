@@ -9,7 +9,7 @@ var allowed=new System.Collections.Generic.HashSet<string>{"Assets/shaders/bellt
 if (!allowed.SetEquals(entries.Select(e=>e["target"].GetValue<string>()))) throw new InvalidOperationException("Unexpected door import.");
 var selected=Editor.SceneEditorSession.Active;var game=Game.ActiveScene?.Id;var playing=Game.IsPlaying;
 var unsaved=selected?.HasUnsavedChanges;
-var scenePath=System.IO.Path.Combine(root,"Assets/scenes/maps/Belltower/belltower.scene");
+var scenePath=System.IO.Path.Combine(root,"Assets/maps/Belltower/belltower.scene");
 var sceneHash=Hash(scenePath);
 foreach(var entry in entries)
 {

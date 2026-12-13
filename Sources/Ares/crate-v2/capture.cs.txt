@@ -22,14 +22,14 @@ var destination = System.IO.Path.Combine(root, "output/ares/crate-v2/captures", 
 if (System.IO.File.Exists(System.IO.Path.Combine(destination, name + ".png")))
     throw new InvalidOperationException("Choose a fresh capture name; existing evidence is preserved.");
 string Hash(string path) => Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.IO.File.ReadAllBytes(path))).ToLowerInvariant();
-var scenePath = System.IO.Path.Combine(root, "Assets/scenes/maps/Ares/ares.scene");
+var scenePath = System.IO.Path.Combine(root, "Assets/maps/Ares/ares.scene");
 var sourceHash = Hash(scenePath);
 if (sourceHash != config["expected_scene_sha256"].GetValue<string>())
     throw new InvalidOperationException("The saved Veridant scene changed; review it before capture.");
 var previous = Editor.SceneEditorSession.Active;
 var gameId = Game.ActiveScene?.Id;
 var playing = Game.IsPlaying;
-var session = Editor.SceneEditorSession.All.Single(s => s.Scene.IsEditor && s.Scene.Source?.ResourcePath?.Equals("scenes/maps/ares/ares.scene", StringComparison.OrdinalIgnoreCase) == true);
+var session = Editor.SceneEditorSession.All.Single(s => s.Scene.IsEditor && s.Scene.Source?.ResourcePath?.Equals("maps/ares/ares.scene", StringComparison.OrdinalIgnoreCase) == true);
 if (session.HasUnsavedChanges) throw new InvalidOperationException("This diagnostic requires the saved Veridant document.");
 if (settleMilliseconds > 0 && (!ReferenceEquals(previous, session) || playing))
     throw new InvalidOperationException("Exposure settling requires the active, stopped Veridant document.");

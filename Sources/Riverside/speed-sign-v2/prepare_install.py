@@ -29,7 +29,7 @@ assert len(P.SPEED_SIGNS)==1 and not m.polygons and len(m.boxes)==1
 group=K.game_object(M.ids,'Speed-Limit Signs','speed_signs',children=M.speed_sign_objects())
 target=OUT/'pad-without-old-sign.obj';target.write_bytes(''.join(kept).encode())
 backup=OUT/'before-install';backup.mkdir(exist_ok=True)
-for p in (path,path.with_suffix('.vmdl'),ROOT/'Assets/scenes/maps/Riverside/riverside.scene'):
+for p in (path,path.with_suffix('.vmdl'),ROOT/'Assets/maps/Riverside/riverside.scene'):
     q=backup/p.name
     if q.exists():assert q.read_bytes()==p.read_bytes(),str(q)+' already exists with another baseline'
     else:q.write_bytes(p.read_bytes())

@@ -8,7 +8,7 @@ spec=layout.placements()[1];c=spec['centre'];f=spec['facing'];r=np.cross(f,(0,0,
 def v(a):return 'new Vector3('+','.join(f'{x:.5f}f' for x in a)+')'
 views=[('pole',c-r*100-f*120+np.array((0,0,35)),c+np.array((0,0,20)),62),('tank',c+r*44-f*74+np.array((0,0,20)),c+np.array((0,0,6)),64)]
 s=(ROOT/'Sources/Spillway/editor/capture.cs.txt').read_text()
-s=s.replace('output/spillway/captures','output/riverside/pole-transformer-v1/context').replace('Assets/scenes/maps/Spillway/spillway.scene','Assets/scenes/maps/riverside/riverside.scene')
+s=s.replace('output/spillway/captures','output/riverside/pole-transformer-v1/context').replace('Assets/maps/Spillway/spillway.scene','Assets/maps/riverside/riverside.scene')
 s=s.replace('"Sun", "Sky", "Sky Fill", "Fog", "Look", "Spillway", "Lights", "Reflection Probes", "Volumetric Fog"','"Moon", "Sky", "Sky Fill", "Fog", "Look", "Riverside", "Lights", "Reflection Probes", "Volumetric Fog"')
 start=s.index('    var views = new[] {');end=s.index('    var wanted =',start)
 s=s[:start]+'    var views = new[] {\n'+''.join(f'        (Name: "{name}", Eye: {v(eye)}, Target: {v(target)}, Fov: {fov}f),\n' for name,eye,target,fov in views)+'    };\n'+s[end:]

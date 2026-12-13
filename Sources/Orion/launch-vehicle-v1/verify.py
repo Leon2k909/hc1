@@ -7,7 +7,7 @@ proof=json.loads((OUT/'installed-verification.json').read_text());assert proof['
 plan=json.loads((OUT/'install-plan.json').read_text());assert sha(ROOT/'Assets/models/maps/orion/orion_pad.vmdl')==plan['protected']['Assets/models/maps/orion/orion_pad.vmdl']
 for p,h in manifest['files'].items():assert sha(OUT/'stage/Assets'/p)==h and sha(ROOT/'Assets'/p)==h,p
 assert not (ROOT/'Assets/models/props/orion/launch_vehicle_v1/review').exists()
-scene=json.loads((ROOT/'Assets/scenes/maps/Orion/orion.scene').read_text());nodes=[n for n in scene['GameObjects'] if n.get('Name')=='Orion Launch Vehicle'];assert len(nodes)==1
+scene=json.loads((ROOT/'Assets/maps/Orion/orion.scene').read_text());nodes=[n for n in scene['GameObjects'] if n.get('Name')=='Orion Launch Vehicle'];assert len(nodes)==1
 node=nodes[0];assert node['Position']=='2800,-694,240' and len(node['Components'])==1 and node['Components'][0]['Model']=='models/props/orion/launch_vehicle_v1/vehicle.vmdl'
 sys.path.insert(0,str(ROOT/'Tools'));import orion_parts as O;import orion_launch_vehicle as V;import orion_map as R;import map_kit as K
 O.reset();old=K.Model();O.rocket(old,(*R.ROCKET,R.ROCKET_Z),R.ROCKET_H,R.ROCKET_R,32,(-.25,-1));assert not old.polygons and len(O.LAUNCH_VEHICLES)==1

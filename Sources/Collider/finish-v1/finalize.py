@@ -55,7 +55,7 @@ def verify_scene_changes(scene):
     assert before==after,'Unexpected scene changes beyond lighting references and recorded native prefab normalization.'
     report={'other_scene_content_preserved':True,'indirect_texture_changes':3,
         'reflection_texture_changes':4,'native_prefab_mapping_deltas':normalization,
-        'baseline':'output/collider/lighting-v5/visual-scene.json','final_scene_sha256':sha(ROOT/'Assets/scenes/maps/Collider/collider.scene')}
+        'baseline':'output/collider/lighting-v5/visual-scene.json','final_scene_sha256':sha(ROOT/'Assets/maps/Collider/collider.scene')}
     write_json(OUT/'scene-owned-changes.json',report)
     return report
 
@@ -70,8 +70,8 @@ def main():
         assert sha(ROOT/'Assets'/entry['relative'])==entry['after'],entry['relative']
     for relative,value in manifest['sources'].items():assert sha(ROOT/relative)==value,relative
     for relative,value in manifest['protected'].items():
-        if relative!='scenes/maps/Collider/collider.scene':assert sha(ROOT/'Assets'/relative)==value,relative
-    scene_path=ROOT/'Assets/scenes/maps/Collider/collider.scene'
+        if relative!='maps/Collider/collider.scene':assert sha(ROOT/'Assets'/relative)==value,relative
+    scene_path=ROOT/'Assets/maps/Collider/collider.scene'
     scene=json.loads(scene_path.read_text())
     capture=json.loads((OUT/'captures/capture-report.json').read_text())
     assert sha(scene_path)==capture['SavedSceneSha256']
@@ -98,7 +98,7 @@ def main():
     assert bake['Passes']==2 and bake['SavedFinalIrradiance']
     inputs=json.loads((ROOT/'output/collider/lighting-v6/input-assets.json').read_text())
     for relative,value in inputs.items():
-        if relative!='Assets/scenes/maps/Collider/collider.scene':assert sha(ROOT/relative)==value,relative
+        if relative!='Assets/maps/Collider/collider.scene':assert sha(ROOT/relative)==value,relative
     cache=ROOT/'Sources/Collider/lighting';backup=OUT/'lighting-cache-before'
     backup.mkdir(exist_ok=True)
     for name in ['indirect-light.json','reflections.json','bake-result.json']:
@@ -132,7 +132,7 @@ def main():
     # the actual saved scene separately for the next package/rebuild operation.
     shutil.copyfile(scene_path,OUT/'reviewed-collider.scene.json')
     primary_scene=primary/'collider.scene.json'
-    scene_synchronized=sha(primary_scene) in {None,sha(scene_path),manifest['protected']['scenes/maps/Collider/collider.scene']}
+    scene_synchronized=sha(primary_scene) in {None,sha(scene_path),manifest['protected']['maps/Collider/collider.scene']}
     if scene_synchronized:shutil.copyfile(scene_path,primary_scene)
     result={'revision':manifest['revision'],'installed_stage':manifest['stage'],
         'scene_sha256':sha(scene_path),'lighting':'lighting-v6','static_reflections':'v4',

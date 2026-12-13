@@ -14,7 +14,7 @@ foreach (var path in bagPaths.Concat(backgroundPaths))
 var models = bagPaths.Select(Model.Load).ToArray();
 var backgrounds = backgroundPaths.Select(Model.Load).ToArray();
 if (models.Concat(backgrounds).Any(m => m is null || m.IsError)) throw new Exception("A review model failed to load");
-var root = System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(project, "Assets/scenes/maps/Riverside/riverside.scene"))).AsObject();
+var root = System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(project, "Assets/maps/Riverside/riverside.scene"))).AsObject();
 var keep = new System.Collections.Generic.HashSet<string>(new[] { "Moon", "Sky", "Fog", "Look", "Riverside", "Lights", "Supply Crates" });
 var roots = new System.Text.Json.Nodes.JsonArray();
 foreach (var item in root["GameObjects"].AsArray())

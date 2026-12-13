@@ -56,7 +56,7 @@ public static class Hc1RailheadQa
 		Directory.CreateDirectory( folder );
 		try
 		{
-			var root = JsonNode.Parse( File.ReadAllText( Path.Combine( Project.Current.GetRootPath(), "Assets/scenes/maps/Railhead/railhead.scene" ) ) ).AsObject();
+			var root = JsonNode.Parse( File.ReadAllText( Path.Combine( Project.Current.GetRootPath(), "Assets/maps/Railhead/railhead.scene" ) ) ).AsObject();
 			var objects = new JsonArray();
 			foreach ( var item in root["GameObjects"].AsArray() )
 				if ( item["Name"] is { } name && Visual.Contains( name.GetValue<string>() ) ) objects.Add( item.DeepClone() );

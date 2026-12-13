@@ -1,4 +1,4 @@
-var session=Editor.SceneEditorSession.All.Single(s=>s.Scene.IsEditor && s.Scene.Source?.ResourcePath?.Equals("scenes/maps/collider/collider.scene",StringComparison.OrdinalIgnoreCase)==true);
+var session=Editor.SceneEditorSession.All.Single(s=>s.Scene.IsEditor && s.Scene.Source?.ResourcePath?.Equals("maps/collider/collider.scene",StringComparison.OrdinalIgnoreCase)==true);
 var scene=session.Scene;
 if(scene.NavMesh.IsGenerating) return new {WaitingForNavMesh=true};
 Vector3 World(float e,float n,float z)=>new(n,-e,z);

@@ -145,6 +145,6 @@ audit=dict(checked=['Sources/Orion','all Sources/Tools radar/radome/geodesic ref
            related_unsuitable=['small Stillhouse boat radar housing','Forest Base open satellite-dish materials'])
 (OUT/'existing-model-audit.json').write_text(json.dumps(audit,indent=2))
 manifest=dict(preview_only=True,triangles=counts,before_triangles=sum(l.startswith('f ') for l in (MODEL/'review/before.obj').read_text().splitlines()),
-              protected={p.relative_to(ROOT).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in (ROOT/'Assets/scenes/maps/Orion/orion.scene',ROOT/'Assets/models/maps/orion/orion_vista.obj',ROOT/'Assets/models/maps/orion/orion_vista.vmdl')},
+              protected={p.relative_to(ROOT).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in (ROOT/'Assets/maps/Orion/orion.scene',ROOT/'Assets/models/maps/orion/orion_vista.obj',ROOT/'Assets/models/maps/orion/orion_vista.vmdl')},
               files={p.relative_to(STAGE).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in STAGE.rglob('*') if p.is_file()})
 (OUT/'manifest.json').write_text(json.dumps(manifest,indent=2));print(json.dumps({k:v for k,v in manifest.items() if k!='files'},indent=2))

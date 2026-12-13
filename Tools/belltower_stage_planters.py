@@ -75,7 +75,7 @@ def main():
               'source_sha256':{p:sha(ROOT/p) for p in ('Tools/belltower_planters.py','Tools/belltower_stage_planters.py',
                                 'Tools/map_kit.py','Tools/belltower_furniture.py','Tools/belltower_detail.py',
                                 'Sources/Belltower/planters/planter-stone-v1.shader')},
-              'texture_sha256':{},'scene_sha256':sha(ROOT/'Assets/scenes/maps/Belltower/belltower.scene'),
+              'texture_sha256':{},'scene_sha256':sha(ROOT/'Assets/maps/Belltower/belltower.scene'),
               'physics_unchanged':True,'foliage_placements_unchanged':True}
     for side in ('west','east'):
         name='belltower_'+side;relative=f'Assets/models/maps/belltower/{name}.obj'

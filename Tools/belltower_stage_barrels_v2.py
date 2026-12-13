@@ -158,7 +158,7 @@ def main():
     for path in ['Tools/belltower_barrels_v2.py','Tools/belltower_stage_barrels_v2.py',
                  'Tools/belltower_map.py','Tools/belltower_detail.py',V.SOURCE.relative_to(ROOT).as_posix()]:
         manifest['source_sha256'][path]=sha(ROOT/path)
-    path='Assets/scenes/maps/Belltower/belltower.scene';manifest['protected_sha256'][path]=sha(ROOT/path)
+    path='Assets/maps/Belltower/belltower.scene';manifest['protected_sha256'][path]=sha(ROOT/path)
     for path in V.MATERIALS.values():manifest['protected_sha256']['Assets/'+path]=sha(ROOT/'Assets'/path)
     (stage/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
     print(json.dumps({'files':len(manifest['files']),'new_triangles_per_pair':new.triangle_count(),

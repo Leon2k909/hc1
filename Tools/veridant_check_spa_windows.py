@@ -12,7 +12,7 @@ from railhead_stage_extinguisher import sha
 
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'output/veridant/spa-windows-v2'
-SCENE=ROOT/'Assets/scenes/maps/Veridant/veridant.scene'
+SCENE=ROOT/'Assets/maps/Veridant/veridant.scene'
 
 
 def objects(scene):
@@ -30,7 +30,7 @@ def results(path):
 
 def prepare():
     manifest=json.loads((OUT/'stage-v4/manifest.json').read_text())
-    assert sha(SCENE)==manifest['protected_sha256']['Assets/scenes/maps/Veridant/veridant.scene']
+    assert sha(SCENE)==manifest['protected_sha256']['Assets/maps/Veridant/veridant.scene']
     backup=OUT/'before-light-relocation.scene'
     if backup.exists():assert sha(backup)==sha(SCENE)
     else:shutil.copy2(SCENE,backup)
@@ -68,7 +68,7 @@ def verify():
     for p,item in manifest['files'].items():assert sha(ROOT/p)==item['after'],p
     for group in ('source_sha256','protected_sha256'):
         for p,h in manifest[group].items():
-            if p!='Assets/scenes/maps/Veridant/veridant.scene':assert sha(ROOT/p)==h,p
+            if p!='Assets/maps/Veridant/veridant.scene':assert sha(ROOT/p)==h,p
     for p,parts in manifest['required_source_snippets'].items():
         text=(ROOT/p).read_text();assert all(part in text for part in parts),p
     # Model collision definition stays byte-identical throughout both publications.

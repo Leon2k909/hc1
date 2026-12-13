@@ -21,5 +21,5 @@ using(session.Scene.Push())
 }
 session.HasUnsavedChanges=true;
 session.Save(false);
-var disk=System.IO.File.ReadAllText(System.IO.Path.Combine(root,"Assets/scenes/maps/sewage/sewage.scene"));
+var disk=System.IO.File.ReadAllText(System.IO.Path.Combine(root,"Assets/maps/sewage/sewage.scene"));
 return new{Saved=!session.HasUnsavedChanges,OnDisk=disk.Contains("Waterworks louvred vent housings")&&disk.Contains("models/maps/sewage/tower-vents-v1/base_tower.vmdl"),OldAssetRetained=System.IO.File.Exists(System.IO.Path.Combine(root,"Assets/models/maps/sewage/sewage_tower.vmdl")),ActiveScene=Editor.SceneEditorSession.Active.Scene.Name};

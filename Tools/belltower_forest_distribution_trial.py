@@ -111,7 +111,7 @@ def main():
                  (np.full_like(probe, -48000), probe), (np.zeros_like(probe), probe)):
         assert np.all(retention(e, n) == 1)
     inputs = [Path(__file__), CACHE, ROOT / 'Tools/belltower_quality_forest.py',
-              ROOT / 'Sources/Belltower/landscape/forest.json', ROOT / 'Assets/scenes/maps/Belltower/belltower.scene',
+              ROOT / 'Sources/Belltower/landscape/forest.json', ROOT / 'Assets/maps/Belltower/belltower.scene',
               ROOT / 'Assets/shaders/belltower_forest.shader', ROOT / 'Assets/materials/belltower/forest/forest_trees.vmat',
               ROOT / 'Sources/Belltower/generated/forest-trees-v1.png']
     manifest = dict(revision='forest-distribution-v1', files=files, model_overrides=overrides, sectors=counts,

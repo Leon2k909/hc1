@@ -32,5 +32,5 @@ for name in ('west_baseline.vmdl','west_without_lantern.vmdl','base_canvas_plain
         if not p.exists():continue
         rel=p.relative_to(ROOT).as_posix();backup=STAGE/'deleted-backups'/rel;backup.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(p,backup);deleted[rel]={'before':sha(p),'backup':str(backup)}
 placements=[('west',(-1215,730,0)),('east',(1215,730,0))];(STAGE/'piles.json').write_text(json.dumps(P.group(B.ids,placements),indent=2))
-m={'revision':'belltower-sack-pile-v2-install','files':files,'protected':protected,'imports':imports,'deleted':deleted,'compile_models':C.DOCUMENTS,'scene_before':sha(ROOT/'Assets/scenes/maps/Belltower/belltower.scene'),'group_sha256':sha(STAGE/'piles.json'),'piles':2,'old_triangles_removed':168,'placements':placements}
+m={'revision':'belltower-sack-pile-v2-install','files':files,'protected':protected,'imports':imports,'deleted':deleted,'compile_models':C.DOCUMENTS,'scene_before':sha(ROOT/'Assets/maps/Belltower/belltower.scene'),'group_sha256':sha(STAGE/'piles.json'),'piles':2,'old_triangles_removed':168,'placements':placements}
 (STAGE/'manifest.json').write_text(json.dumps(m,indent=2));print({'piles':2,'sacks':14,'targets':len(files),'old_triangles':168,'retired_files':len(deleted)})

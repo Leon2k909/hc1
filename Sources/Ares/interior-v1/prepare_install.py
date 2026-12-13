@@ -30,7 +30,7 @@ for model in manifest['models']:
     (stage/model['document']).write_bytes(document.encode('utf-8'))
     add(model['primary']);add(str(Path(model['primary']).with_suffix('.mtl')).replace('\\','/'));add(model['document'])
 add('Tools/ares_map.py')
-assert sha(ROOT/'Assets/scenes/maps/Ares/ares.scene')==manifest['scene_sha256'],'Scene changed since snapshot'
+assert sha(ROOT/'Assets/maps/Ares/ares.scene')==manifest['scene_sha256'],'Scene changed since snapshot'
 
 # Check the generator's solid shapes independently of the published ModelDoc.
 # These source edits must not silently alter the next generated collision mesh.

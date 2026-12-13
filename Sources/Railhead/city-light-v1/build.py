@@ -64,7 +64,7 @@ for docpath in (ROOT/'Assets/models/maps/railhead').glob('railhead_dress_*.vmdl'
     if remaining[k]:remaining[k]-=1;cut.append(i)
    if len(cut)==sum(target.values()) and not +remaining:matches.append((part,docpath,doc,imports,rel,lines,cut))
 assert len(matches)==2 and {r[0] for r in matches}=={'opaque','glass'},'Saved lightbox differs from original helper'
-parts=[];protected=[ROOT/'Assets/scenes/maps/Railhead/railhead.scene']
+parts=[];protected=[ROOT/'Assets/maps/Railhead/railhead.scene']
 for part,docpath,doc,imports,rel,lines,cut in matches:
  name='preview_glass' if part=='glass' else 'preview';removed=set(cut);(DEST/f'{name}.obj').write_text(''.join(l for i,l in enumerate(lines) if i not in removed))
  for library in re.findall(r'^mtllib (.+)$',''.join(lines),re.M):shutil.copyfile((ROOT/'Assets'/rel).parent/library.strip(),DEST/library.strip())

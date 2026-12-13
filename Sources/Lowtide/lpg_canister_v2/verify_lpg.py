@@ -125,7 +125,7 @@ for name in ("lpg_canister_ruptured", "lpg_canister_cap"):
     check("PhysicsShapeList" not in open(os.path.join(NEW, name + ".vmdl"), encoding="utf-8").read(), f"{name} gained physics the old one doesn't have")
 
 # The game uses it, nothing asks for the old models, and the generator won't bring them back.
-scene = json.load(open(os.path.join(ASSETS, "scenes/maps/Lowtide/lowtide.scene"), encoding="utf-8"))
+scene = json.load(open(os.path.join(ASSETS, "maps/Lowtide/lowtide.scene"), encoding="utf-8"))
 bottles = [o for o in scene["GameObjects"] if any(c.get("__type") == "Facepunch.LpgCanister" for c in o.get("Components", []))]
 check(len(bottles) == 4, f"{len(bottles)} bottles in the scene, not 4")
 for bottle in bottles:
@@ -135,7 +135,7 @@ for bottle in bottles:
     check(parts["Sandbox.ModelCollider"]["Model"] == intact, f"{bottle['Name']}: collider")
     check(parts["Facepunch.LpgCanister"]["IntactModel"] == intact, f"{bottle['Name']}: intact model")
     check(parts["Facepunch.LpgCanister"]["RupturedModel"] == "models/props/lowtide/lpg_canister_v2/lpg_canister_ruptured.vmdl", f"{bottle['Name']}: ruptured model")
-text = open(os.path.join(ASSETS, "scenes/maps/Lowtide/lowtide.scene"), encoding="utf-8").read()
+text = open(os.path.join(ASSETS, "maps/Lowtide/lowtide.scene"), encoding="utf-8").read()
 check("3cbebf27-bb54-4157-92d2-217de25af549" not in text, "the scene still names the old model's guid")
 code = open(os.path.join(ROOT, "Code/World/LpgCanister.Visuals.cs"), encoding="utf-8").read()
 check('"models/props/lowtide/lpg_canister_v2/lpg_canister_cap.vmdl"' in code, "the code doesn't load v2's cap")

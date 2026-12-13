@@ -17,7 +17,7 @@ for path,digest in manifest['source_sha256'].items():assert sha(ROOT/path)==dige
 for path,parts in manifest['required_source_snippets'].items():
     current=(ROOT/path).read_text().replace('\r\n','\n')
     assert all(part.replace('\r\n','\n') in current for part in parts)
-scene='Assets/scenes/maps/Ares/ares.scene'
+scene='Assets/maps/Ares/ares.scene'
 for path,digest in manifest['protected_sha256'].items():
     if path!=scene:assert sha(ROOT/path)==digest,path
 document='Assets/models/maps/ares/ares_hall.vmdl'

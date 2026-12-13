@@ -53,7 +53,7 @@ assert boxes(old_model)==boxes(new_model)
 assert [(values(p),s) for p,s in old_model.hulls]==[(values(p),s) for p,s in new_model.hulls]
 assert OG.scene_object()==instance
 # Preserve the accepted reel and all other files protected during the generator review.
-guard=json.loads((HERE/'source-guard.json').read_text());allowed={'Assets/models/maps/orion/orion_launch_deck.obj','Assets/scenes/maps/Orion/orion.scene','Tools/orion_map.py'}
+guard=json.loads((HERE/'source-guard.json').read_text());allowed={'Assets/models/maps/orion/orion_launch_deck.obj','Assets/maps/Orion/orion.scene','Tools/orion_map.py'}
 unchanged=[p for p in guard if p not in allowed]
 for p in unchanged:assert sha(ROOT/p)==guard[p],p
 settings=json.loads((ROOT/'.sbox/project.json').read_text());saved=json.loads((OUT/'editor-scene-preferences-before.json').read_text())

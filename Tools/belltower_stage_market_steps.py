@@ -77,7 +77,7 @@ def main():
     path.write_text(text);record(material)
     imports=re.findall(r'filename\s*=\s*"([^"]+\.obj)"',raw)
     protected=['Assets/'+p for p in imports if 'Assets/'+p!=EDGE]
-    protected+=['Assets/scenes/maps/Belltower/belltower.scene','Assets/materials/belltower/well-v1/well_cut_stone.vmat',
+    protected+=['Assets/maps/Belltower/belltower.scene','Assets/materials/belltower/well-v1/well_cut_stone.vmat',
         'Assets/materials/belltower/well-v1/well_mortar.vmat']
     protected+=[p.relative_to(ROOT).as_posix() for p in (ROOT/'Assets/materials/belltower/scans').glob('medieval_blocks_03*')]
     sources=['Tools/belltower_market_steps.py','Tools/belltower_stage_market_steps.py','Tools/belltower_stone_wear.py',

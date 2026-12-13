@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path( __file__ ).resolve().parent.parent
 MODELS = ROOT / "Assets/models/maps/riverdale"
 SECTORS = ROOT / "Assets/models/maps/riverdale_sectors"
-SCENE = ROOT / "Assets/scenes/maps/Riverdale/riverdale.scene"
+SCENE = ROOT / "Assets/maps/Riverdale/riverdale.scene"
 
 
 def mesh_stats( path ):

@@ -267,7 +267,7 @@ def main():
     assert not DEST.exists() or not any(DEST.iterdir()), 'Refuse to overwrite a previous candidate'
     OUT.mkdir(parents=True,exist_ok=True);DEST.mkdir(parents=True,exist_ok=True)
     protected=[ROOT/'Assets/models/maps/collider'/f'collider_detail{ext}' for ext in ('.obj','.mtl','.vmdl')]
-    protected.append(ROOT/'Assets/scenes/maps/Collider/collider.scene')
+    protected.append(ROOT/'Assets/maps/Collider/collider.scene')
     guards={p.relative_to(ROOT).as_posix():sha(p) for p in protected}
     before,provenance=baseline();after=candidate();materials()
     report={'status':'candidate-only-not-used-by-map','editorAvailable':False,'engineCompilation':'pending',

@@ -10,7 +10,7 @@ if(!System.Text.RegularExpressions.Regex.IsMatch(stageRelative,"^output/depot-fi
 var stage=System.IO.Path.Combine(root,stageRelative);
 var manifest=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(stage,"manifest.json")));
 var session=Editor.SceneEditorSession.Active;
-if(Game.IsPlaying || session?.Scene.Source?.ResourcePath!="scenes/maps/collider/collider.scene")
+if(Game.IsPlaying || session?.Scene.Source?.ResourcePath!="maps/collider/collider.scene")
     throw new InvalidOperationException("Expected stopped Collider document");
 var beforeScene=session.Scene.Id;var beforeGame=Game.ActiveScene?.Id;var beforeDirty=session.HasUnsavedChanges;
 string Hash(string path)=>System.IO.File.Exists(path)?Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.IO.File.ReadAllBytes(path))).ToLowerInvariant():null;

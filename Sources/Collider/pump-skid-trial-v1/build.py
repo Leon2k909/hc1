@@ -334,7 +334,7 @@ def materials():
 def protected():
     paths=[ROOT/'Assets/models/maps/collider'/f'collider_{name}{ext}'
            for name in ('structure','detail','machine','glass') for ext in ('.obj','.mtl','.vmdl')]
-    paths+=[ROOT/'Assets/scenes/maps/Collider/collider.scene',ROOT/'Tools/collider_map.py',ROOT/'Tools/collider_machinery.py']
+    paths+=[ROOT/'Assets/maps/Collider/collider.scene',ROOT/'Tools/collider_map.py',ROOT/'Tools/collider_machinery.py']
     for kind in ('models/props','materials'):
         paths.extend(p for p in (ROOT/'Assets'/kind/'collider').rglob('*')
                      if p.is_file() and 'trial-v1' in p.as_posix() and 'pump-skid-trial-v1' not in p.as_posix()

@@ -75,6 +75,6 @@ assert len(matches)==1,[(x[0],len(x[2])) for x in matches]
 relative,raw,cut=matches[0];(MODEL/'preview.obj').write_text(''.join(line for i,line in enumerate(raw) if i not in cut))
 for name in re.findall(r'^mtllib (.+)$',''.join(raw),re.M):shutil.copyfile((ROOT/'Assets'/relative).parent/name.strip(),MODEL/name.strip())
 (MODEL/'preview.vmdl').write_text(doc.replace(relative,f'{RES}/preview.obj'))
-protected=[docpath,ROOT/'Assets/scenes/maps/Ares/ares.scene',*[ROOT/'Assets'/p for p in imports],LEGACY/'bulkhead_lamp_after.obj',LEGACY/'bulkhead_lamp_after.mtl']
+protected=[docpath,ROOT/'Assets/maps/Ares/ares.scene',*[ROOT/'Assets'/p for p in imports],LEGACY/'bulkhead_lamp_after.obj',LEGACY/'bulkhead_lamp_after.mtl']
 manifest=dict(preview_only=True,reused_existing_candidate=True,triangles=triangles,original_faces=24,active_base=relative,cut=sorted(cut),world_position=[-300,1100,120],local_bounds=[np.min(verts,0).tolist(),np.max(verts,0).tolist()],protected={p.relative_to(ROOT).as_posix():sha(p) for p in protected},files={p.relative_to(STAGE).as_posix():sha(p) for p in STAGE.rglob('*') if p.is_file()})
 (OUT/'manifest.json').write_text(json.dumps(manifest,indent=2));print(json.dumps({k:v for k,v in manifest.items() if k not in ('files','protected','cut')}))

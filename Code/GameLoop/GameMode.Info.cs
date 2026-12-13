@@ -25,6 +25,9 @@ partial class GameMode
 			}
 		}
 
+		if ( string.Equals( scene.GetMetadata( "UseListedGameModesOnly", "" ), "True", StringComparison.OrdinalIgnoreCase ) )
+			return list;
+
 		if ( GameUtils.IsMainMenuMap( scene ) )
 		{
 			AddGameMode( list, "prefabs/game_modes/deathmatch.prefab" );

@@ -5,7 +5,7 @@ if (!string.Equals(System.IO.Path.GetFullPath(project).TrimEnd('\\', '/'), @"C:\
 var active = Editor.SceneEditorSession.Active;
 var game = Game.ActiveScene?.Id;
 var playing = Game.IsPlaying;
-var session = Editor.SceneEditorSession.All.Single(s => s.Scene.IsEditor && s.Scene.Source?.ResourcePath?.Equals("scenes/maps/veridant/veridant.scene", StringComparison.OrdinalIgnoreCase) == true);
+var session = Editor.SceneEditorSession.All.Single(s => s.Scene.IsEditor && s.Scene.Source?.ResourcePath?.Equals("maps/veridant/veridant.scene", StringComparison.OrdinalIgnoreCase) == true);
 var dirty = session.HasUnsavedChanges;
 var rows = new System.Collections.Generic.List<object>();
 var found = new System.Collections.Generic.HashSet<string>(StringComparer.OrdinalIgnoreCase);

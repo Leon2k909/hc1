@@ -19,7 +19,7 @@ import map_kit as K  # noqa: E402
 import riverdale_huts as HUTS  # noqa: E402
 
 LIVE = ROOT / "Assets" / "models" / "maps" / "riverdale"
-SCENE = ROOT / "Assets" / "scenes" / "maps" / "Riverdale" / "riverdale.scene"
+SCENE = ROOT / "Assets" / "maps" / "Riverdale" / "riverdale.scene"
 AREAS = ("riverdale_west", "riverdale_east")
 STATE = HERE / "install_state.json"
 SEED = "9c41e7d2-3b58-4f0a-b6d1-27a8e5c04f93"

@@ -1,6 +1,6 @@
 if(!Game.IsPlaying) throw new InvalidOperationException("Start Spillway before the live check");
 var scene=Game.ActiveScene;
-if(scene.Source?.ResourcePath?.Equals("scenes/maps/spillway/spillway.scene",StringComparison.OrdinalIgnoreCase)!=true)
+if(scene.Source?.ResourcePath?.Equals("maps/spillway/spillway.scene",StringComparison.OrdinalIgnoreCase)!=true)
     throw new InvalidOperationException("The running scene is not Spillway");
 var pawn=Facepunch.Client.Local?.PlayerPawn;
 if(pawn is null) throw new InvalidOperationException("The local player has not spawned");
@@ -13,7 +13,7 @@ var bots=scene.GetAllComponents<Facepunch.LightweightCombatBot>().Select(b=>new 
     Move=b.CurrentMove.ToString() }).ToArray();
 var result=new { Scene=scene.Source.ResourcePath, CheckedAt=DateTime.UtcNow,
     SceneSha256=Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.IO.File.ReadAllBytes(
-        System.IO.Path.Combine(Sandbox.Project.Current.GetRootPath(),"Assets/scenes/maps/Spillway/spillway.scene")))).ToLowerInvariant(),
+        System.IO.Path.Combine(Sandbox.Project.Current.GetRootPath(),"Assets/maps/Spillway/spillway.scene")))).ToLowerInvariant(),
     GameMode=Facepunch.GameMode.ActiveIdent, Hardcore=Facepunch.GameMode.ActiveHardcore,
     Player=new {Position=pawn.WorldPosition.ToString(),Health=pawn.HealthComponent?.Health},
     Camera=scene.Camera?.GameObject.Name, PlayerCameraSelected=scene.Camera==pawn.CameraController?.Camera,

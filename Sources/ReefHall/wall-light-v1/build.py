@@ -9,7 +9,7 @@ import riverdale_parts as G
 import railhead_dress_detail as D
 OUT=ROOT/'output/reefhall/wall-light-v1';STAGE=OUT/'stage';RES='models/maps/reefhall/wall-light-v1';MODEL=STAGE/'Assets'/RES
 MODEL.mkdir(parents=True,exist_ok=True);sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
-paths=list((ROOT/'Assets/models/maps/reefhall').rglob('*'))+list((ROOT/'Assets/materials/reefhall').rglob('*'))+[ROOT/'Assets/scenes/maps/ReefHall/reefhall.scene',ROOT/'Tools/reefhall_map.py',ROOT/'Tools/reefhall_materials.py']
+paths=list((ROOT/'Assets/models/maps/reefhall').rglob('*'))+list((ROOT/'Assets/materials/reefhall').rglob('*'))+[ROOT/'Assets/maps/ReefHall/reefhall.scene',ROOT/'Tools/reefhall_map.py',ROOT/'Tools/reefhall_materials.py']
 if not (OUT/'source-guard.json').exists():
  guard={str(p.relative_to(ROOT)).replace('\\','/'):sha(p) for p in paths if p.is_file() and p.suffix!='.meta' and not p.name.endswith('_c') and 'wall-light-v1' not in p.parts};(OUT/'source-guard.json').write_text(json.dumps(guard,indent=2))
 m=K.Model();X,Y,Z=np.eye(3);O=np.array((760.,1100.,110.))

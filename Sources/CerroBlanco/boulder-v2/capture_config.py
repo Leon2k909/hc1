@@ -38,7 +38,7 @@ for name, angle, radius, shape, yaw, gap in (("a", 45, 320, "a", 30.0, 92.0), ("
         views.append(dict(name="new_a_crouched", eye=[nx + back[0] * 46 - right[0] * 22, ny + back[1] * 46 - right[1] * 22, 34.0], target=[nx, ny, 22.0], fov=60.0))
 config = dict(
     out=os.path.relpath(os.path.join(WORK, folder), ROOT).replace("\\", "/"),
-    scene="Assets/scenes/maps/CerroBlanco/cerroblanco.scene",
+    scene="Assets/maps/CerroBlanco/cerroblanco.scene",
     roots=["Sun", "Sky", "Fog", "Look", "Cerro Blanco", "Trees", "Lights", "Reflection Probes", "Cerro Blanco construction details", "Museum indirect light"],
     exposure=3.0, width=1100, height=720, stone_texels=texels, stones=stones, views=views,
 )

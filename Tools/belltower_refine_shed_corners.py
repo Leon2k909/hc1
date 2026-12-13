@@ -46,7 +46,7 @@ def main():
     report['stage_revision']='r5'; report['files']={}; report['input_guards']={}
     report['source_sha256']={p:S.sha(S.ROOT/p) for p in report['source_sha256']}
     report['source_sha256']['Tools/belltower_refine_shed_corners.py']=S.sha(Path(__file__))
-    report['scene_sha256']=S.sha(S.ROOT/'Assets/scenes/maps/Belltower/belltower.scene')
+    report['scene_sha256']=S.sha(S.ROOT/'Assets/maps/Belltower/belltower.scene')
     report['refinement']='Correct narrow-edge grain and soften the exposed trim arrises; topology unchanged.'
     for side in ('west','east'):
         model=piece if side=='west' else piece.mirrored(); name='belltower_'+side

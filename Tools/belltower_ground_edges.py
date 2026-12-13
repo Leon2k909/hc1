@@ -302,7 +302,7 @@ def main():
     shutil.copy2(SOURCE, assets / TEXTURE)
     sources = [Path(__file__), ROOT / 'Tools/belltower_map.py', ROOT / 'Tools/map_kit.py',
                SOURCE, SOURCE.with_suffix('.json'), ROOT / 'Assets/shaders/belltower_forest.shader',
-               ROOT / 'Assets/scenes/maps/Belltower/belltower.scene']
+               ROOT / 'Assets/maps/Belltower/belltower.scene']
     files = []
     for path in sorted(p for p in assets.rglob('*') if p.is_file()):
         relative = path.relative_to(assets).as_posix()

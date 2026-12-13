@@ -3,10 +3,10 @@ import json,hashlib,sys,collections
 ROOT=Path(__file__).resolve().parents[3];OUT=ROOT/'output/railhead/help-point-v1';sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 m=json.loads((OUT/'manifest.json').read_text());old=(OUT/'install-before/original-west.obj').read_text().splitlines(keepends=True);new=(ROOT/'Assets'/m['active_base']).read_text();cut=set(m['cut'])
 assert new==''.join(l for i,l in enumerate(old) if i not in cut) and len(cut)==360
-scene=json.loads((ROOT/'Assets/scenes/maps/Railhead/railhead.scene').read_text());before=json.loads((OUT/'install-before/railhead.scene').read_text());nodes=[n for n in scene['GameObjects'] if n.get('Name')=='West Platform Help Point'];assert len(nodes)==1
+scene=json.loads((ROOT/'Assets/maps/Railhead/railhead.scene').read_text());before=json.loads((OUT/'install-before/railhead.scene').read_text());nodes=[n for n in scene['GameObjects'] if n.get('Name')=='West Platform Help Point'];assert len(nodes)==1
 scene['GameObjects']=[n for n in scene['GameObjects'] if n not in nodes];assert scene==before
 for p,h in m['protected'].items():
- if p not in ('Assets/'+m['active_base'],'Assets/scenes/maps/Railhead/railhead.scene'):assert sha(ROOT/p)==h,p
+ if p not in ('Assets/'+m['active_base'],'Assets/maps/Railhead/railhead.scene'):assert sha(ROOT/p)==h,p
 sys.path.insert(0,str(ROOT/'Tools'));import map_kit as K,railhead_props as P,railhead_help_point as H,railhead_furniture as FU
 model=K.Model();P.sos_pillar(model,-1154.,378.,'+e');legacy=K.Model();FU.sos_pillar(legacy,P.frame_for(-1154.,378.,0.,'+e'))
 assert model.triangle_count()==0 and len(model.boxes)==len(legacy.boxes)==1

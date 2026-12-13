@@ -16,7 +16,7 @@ plan=json.loads((OUT/'install-plan.json').read_text());assert json.loads((OUT/'i
 base=ROOT/'Assets'/plan['active_base'];assert base.read_bytes()==(OUT/'install-stage/dressing_without_console.obj').read_bytes()
 # Native SceneFile serialization may normalize resource references; compare semantic previous roots.
 before=json.loads((ROOT/'Sources/Ares/control-console-trial-v1/source-guard.json').read_text()) if False else None
-scene=json.loads((ROOT/'Assets/scenes/maps/Ares/ares.scene').read_text());assert len([n for n in scene['GameObjects'] if n.get('Name')=='Core Process Console'])==1
+scene=json.loads((ROOT/'Assets/maps/Ares/ares.scene').read_text());assert len([n for n in scene['GameObjects'] if n.get('Name')=='Core Process Console'])==1
 assert hashlib.sha256((ROOT/'Assets/models/maps/ares/ares_dressing.vmdl').read_bytes()).hexdigest()==plan['protected']['Assets/models/maps/ares/ares_dressing.vmdl']
 (OUT/'install-verification.json').write_text(json.dumps(dict(installed=True,old_faces_removed=40,modeldoc_and_physics_unchanged=True,active_base_matches_exact_cut=True,lod_triangles=json.loads((OUT/'lods.json').read_text())['triangles']),indent=2))
 print('Installed scope verified; capture source prepared')

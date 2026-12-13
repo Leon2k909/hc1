@@ -44,7 +44,7 @@ def stats( a ):
 def main():
     parser = argparse.ArgumentParser( description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter )
     parser.add_argument( "name", nargs="?", default="reference" )
-    parser.add_argument( "--scene", default="Assets/scenes/maps/Orion/orion.scene" )
+    parser.add_argument( "--scene", default="Assets/maps/Orion/orion.scene" )
     parser.add_argument( "--disable", nargs="*", default=[] )
     parser.add_argument( "--exposure", type=float, help="a fixed exposure instead of the scene's automatic one" )
     parser.add_argument( "--settle", type=int, default=160, help="frames rendered before the capture (default 160)" )

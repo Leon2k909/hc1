@@ -53,7 +53,7 @@ public static class Hc1BelltowerQa
 		var scene = new Scene();
 		try
 		{
-			var root = JsonNode.Parse( File.ReadAllText( Path.Combine( Project.Current.GetRootPath(), "Assets/scenes/maps/Belltower/belltower.scene" ) ) ).AsObject();
+			var root = JsonNode.Parse( File.ReadAllText( Path.Combine( Project.Current.GetRootPath(), "Assets/maps/Belltower/belltower.scene" ) ) ).AsObject();
 			var objects = new JsonArray();
 			foreach ( var item in root["GameObjects"].AsArray() )
 			{
@@ -130,7 +130,7 @@ public static class Hc1BelltowerQa
 		var scene = new Scene();
 		try
 		{
-			var root = JsonNode.Parse( File.ReadAllText( Path.Combine( Project.Current.GetRootPath(), "Assets/scenes/maps/Belltower/belltower.scene" ) ) ).AsObject();
+			var root = JsonNode.Parse( File.ReadAllText( Path.Combine( Project.Current.GetRootPath(), "Assets/maps/Belltower/belltower.scene" ) ) ).AsObject();
 			var objects = new JsonArray();
 			foreach ( var item in root["GameObjects"].AsArray() )
 				if ( new[] { "Town", "Trees and planting", "Sun", "Sky", "Fog", "Lights" }.Contains( item["Name"]?.GetValue<string>() ) ) objects.Add( item.DeepClone() );

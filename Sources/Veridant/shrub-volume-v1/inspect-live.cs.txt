@@ -1,6 +1,6 @@
 // Read the installed renderer and material group; do not alter editor state.
 var session=Editor.SceneEditorSession.Active;
-if(session?.Scene.Source?.ResourcePath?.Equals("scenes/maps/veridant/veridant.scene",StringComparison.OrdinalIgnoreCase)!=true)
+if(session?.Scene.Source?.ResourcePath?.Equals("maps/veridant/veridant.scene",StringComparison.OrdinalIgnoreCase)!=true)
     throw new InvalidOperationException("Keep the existing Veridant document active.");
 var renderers=session.Scene.GetAllComponents<ModelRenderer>()
     .Where(r=>r.Model?.ResourcePath?.Equals("models/maps/veridant/veridant_foliage.vmdl",StringComparison.OrdinalIgnoreCase)==true).ToArray();

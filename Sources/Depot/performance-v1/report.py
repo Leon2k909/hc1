@@ -44,7 +44,7 @@ def main():
             'first_sample_utc':before['start']['Utc'],'last_sample_utc':after['end']['Utc']
         })
     original=load('Depot.before.scene')
-    saved=json.loads((ROOT/'Assets/scenes/maps/Depot/Depot.scene').read_text(encoding='utf-8'))
+    saved=json.loads((ROOT/'Assets/maps/Depot/Depot.scene').read_text(encoding='utf-8'))
     stripped=json.loads(json.dumps(saved))
     additions=[]
     for obj in stripped['GameObjects']:
@@ -75,7 +75,7 @@ def main():
             'renderers_in_disabled_objects':183,'colliders_in_disabled_objects':69,'visible_error_models_before':16,'visible_error_models_after':0,
             'per_frame_cleanup_work_added':False,'all_original_scene_fields_and_identities_preserved':True},
         'preservation_checks':checks,'native_compile_errors':0,
-        'sha256':{str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in [ROOT/'Code/World/DepotMapCleanup.cs',ROOT/'Assets/scenes/maps/Depot/Depot.scene']},
+        'sha256':{str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in [ROOT/'Code/World/DepotMapCleanup.cs',ROOT/'Assets/maps/Depot/Depot.scene']},
         'limits':[
             'Editor measurements include editor overhead and other desktop applications; these are not standalone or remote-client results.',
             'One 900-frame before/after pair per view; active bot combat is stochastic, so small FPS differences are not a statistically established gain.',

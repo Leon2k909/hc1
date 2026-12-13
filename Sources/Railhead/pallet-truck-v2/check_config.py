@@ -14,7 +14,7 @@ for name, y, side in (("east", -1935.0, -1.0), ("west", 1935.0, 1.0)):
     views.append(dict(name=f"installed_{name}", eye=[-2290.0 - 66.0, y + side * 44.0, 56.0], target=[-2290.0 + 12.0, y, 12.0], fov=55.0))
 config = dict(
     out=os.path.relpath(os.path.join(WORK, sys.argv[1]), ROOT).replace("\\", "/"),
-    scene="Assets/scenes/maps/Railhead/railhead.scene",
+    scene="Assets/maps/Railhead/railhead.scene",
     roots=["Sun", "Sky", "Fog", "Look", "Station", "Trees", "Lights", "Reflection Probes", "Station Indirect Light"],
     exposure=1.9, width=1100, height=720, stone_texels=2048, stones=[], views=views,
 )

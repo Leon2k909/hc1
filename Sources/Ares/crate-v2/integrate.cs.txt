@@ -7,7 +7,7 @@ var manifest=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(Sy
 var checkedProps=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(folder,"prop-validation.json")));
 if(manifest["revision"].GetValue<string>()!="ares-cargo-case-v2"||checkedProps["Instances"].GetValue<int>()!=132)throw new InvalidOperationException("Missing case validation.");
 var session=Editor.SceneEditorSession.Active;var scene=session.Scene;var playing=Game.IsPlaying;var game=Game.ActiveScene?.Id;
-if(playing||session.HasUnsavedChanges||!string.Equals(scene.Source?.ResourcePath,"scenes/maps/ares/ares.scene",StringComparison.OrdinalIgnoreCase))throw new InvalidOperationException("Inspect changed scene/play state before integration.");
+if(playing||session.HasUnsavedChanges||!string.Equals(scene.Source?.ResourcePath,"maps/ares/ares.scene",StringComparison.OrdinalIgnoreCase))throw new InvalidOperationException("Inspect changed scene/play state before integration.");
 string Hash(string p)=>Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.IO.File.ReadAllBytes(p))).ToLowerInvariant();
 foreach(var item in manifest["source_sha256"].AsObject())if(Hash(System.IO.Path.Combine(root,item.Key))!=item.Value.GetValue<string>())throw new InvalidOperationException("Case source changed: "+item.Key);
 foreach(var item in manifest["required_source_snippets"].AsObject())
@@ -17,7 +17,7 @@ foreach(var item in manifest["required_source_snippets"].AsObject())
 }
 // Independent hall work may continue. Lock the actual case inputs to staging,
 // and preserve the current state of unrelated resources over this operation.
-foreach(var path in new[]{"Assets/scenes/maps/Ares/ares.scene","Assets/models/maps/ares/ares_dressing.obj"})
+foreach(var path in new[]{"Assets/maps/Ares/ares.scene","Assets/models/maps/ares/ares_dressing.obj"})
     if(Hash(System.IO.Path.Combine(root,path))!=manifest["protected_sha256"][path].GetValue<string>())throw new InvalidOperationException("Case input changed: "+path);
 var preservedInputs=manifest["protected_sha256"].AsObject().ToDictionary(p=>p.Key,p=>Hash(System.IO.Path.Combine(root,p.Key)));
 foreach(var item in manifest["files"].AsObject().Where(p=>p.Value["phase"].GetValue<string>()=="assets"))
@@ -38,8 +38,8 @@ if(parent.WorldPosition.Length>.001f||Vector3.DistanceBetween(parent.WorldScale,
 string Shallow(GameObject go){var json=go.Serialize();if(json is null)return null;json.Remove("Children");json.Remove("GameObjects");return json.ToJsonString();}
 var snapshots=all.ToDictionary(o=>o.Id,o=>Shallow(o));
 var colliderCount=scene.GetAllComponents<Collider>().Count();
-var scenePath=System.IO.Path.Combine(root,"Assets/scenes/maps/Ares/ares.scene");
-var backup=System.IO.Path.Combine(folder,stage,"before/Assets/scenes/maps/Ares/ares.scene");
+var scenePath=System.IO.Path.Combine(root,"Assets/maps/Ares/ares.scene");
+var backup=System.IO.Path.Combine(folder,stage,"before/Assets/maps/Ares/ares.scene");
 System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(backup));
 if(System.IO.File.Exists(backup)&&Hash(backup)!=manifest["original_scene_sha256"].GetValue<string>())throw new InvalidOperationException("Scene backup differs.");
 if(!System.IO.File.Exists(backup))System.IO.File.Copy(scenePath,backup,false);

@@ -160,7 +160,7 @@ __SHAPES__
         stage(f'{MATERIALS}/{name}.vmat',text)
     inputs=[Path(__file__),record_path,atlas,template_path,material_path,
             ROOT/'output/belltower/quality/forest-shapes-v1/manifest.json',
-            ROOT/'Assets/scenes/maps/Belltower/belltower.scene']
+            ROOT/'Assets/maps/Belltower/belltower.scene']
     manifest={'revision':'forest-volume-v1','state':'staged; native compiler and appearance review pending',
               'files':files,'source_sha256':{p.relative_to(ROOT).as_posix():sha(p) for p in inputs},
               'engine_source_sha256':{p:sha(engine/p) for p in engine_inputs},

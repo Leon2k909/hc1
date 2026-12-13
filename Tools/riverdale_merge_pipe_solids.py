@@ -12,7 +12,7 @@ import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SAVED = ROOT / "Assets/scenes/maps/Riverdale/riverdale.scene"
+SAVED = ROOT / "Assets/maps/Riverdale/riverdale.scene"
 GROUP = "Pipe Solids"
 
 
@@ -21,7 +21,7 @@ def main():
     parser.add_argument("--stage", required=True)
     parser.add_argument("--write", action="store_true")
     args = parser.parse_args()
-    staged = json.loads((Path(args.stage) / "scenes/maps/Riverdale/riverdale.scene").read_text(encoding="utf-8"))
+    staged = json.loads((Path(args.stage) / "maps/Riverdale/riverdale.scene").read_text(encoding="utf-8"))
     raw = SAVED.read_bytes()
     crlf = b"\r\n" in raw
     saved = json.loads(raw.decode("utf-8"))

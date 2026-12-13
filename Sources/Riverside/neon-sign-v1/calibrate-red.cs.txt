@@ -10,7 +10,7 @@ foreach(var path in paths)
 var models=paths.Select(Model.Load).ToArray();
 var emission=Material.Load("materials/riverside/neon_sign_v1/neon.vmat");
 if(models.Any(m=>m is null || m.IsError))throw new Exception("Review model failed to load");
-var root=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(project,"Assets/scenes/maps/Riverside/riverside.scene"))).AsObject();
+var root=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(project,"Assets/maps/Riverside/riverside.scene"))).AsObject();
 var roots=new System.Text.Json.Nodes.JsonArray();
 foreach(var item in root["GameObjects"].AsArray())
 {

@@ -1,4 +1,4 @@
-var session=Editor.SceneEditorSession.All.Single(s=>s.Scene.IsEditor && s.Scene.Source?.ResourcePath?.Equals("scenes/maps/sewage/sewage.scene",StringComparison.OrdinalIgnoreCase)==true);
+var session=Editor.SceneEditorSession.All.Single(s=>s.Scene.IsEditor && s.Scene.Source?.ResourcePath?.Equals("maps/sewage/sewage.scene",StringComparison.OrdinalIgnoreCase)==true);
 var scene=session.Scene;
 var root=Sandbox.Project.Current.GetRootPath();
 var route=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(root,"output/sewage/route-checks.json")));

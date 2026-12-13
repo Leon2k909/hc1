@@ -1,7 +1,7 @@
 // Apply only the staged light group to the existing, clean Collider document.
 if(Game.IsPlaying)throw new InvalidOperationException("Stop play before adjusting Collider lighting");
 var root=Sandbox.Project.Current.GetRootPath();
-var session=Editor.SceneEditorSession.All.Single(s=>s.Scene.Source?.ResourcePath?.Equals("scenes/maps/collider/collider.scene",StringComparison.OrdinalIgnoreCase)==true);
+var session=Editor.SceneEditorSession.All.Single(s=>s.Scene.Source?.ResourcePath?.Equals("maps/collider/collider.scene",StringComparison.OrdinalIgnoreCase)==true);
 if(session.HasUnsavedChanges)throw new InvalidOperationException("Collider has unrelated unsaved edits");
 var scene=session.Scene;
 var output=System.IO.Path.Combine(root,"output/collider/art-v3");

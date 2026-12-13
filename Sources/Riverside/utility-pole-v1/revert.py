@@ -26,7 +26,7 @@ import editor as E  # noqa: E402
 
 OUT = E.ROOT / 'output/riverside/utility-pole-v1'
 ASSET_DIRS = [E.ROOT / 'Assets/models/props/riverside/utility_pole_v1', E.ROOT / 'Assets/materials/riverside/utility_pole_v1']
-SCENE = E.ROOT / 'Assets/scenes/maps/Riverside/riverside.scene'
+SCENE = E.ROOT / 'Assets/maps/Riverside/riverside.scene'
 DUMP = OUT / 'snippets/riverside_memory.json'
 
 CODE = r'''var apply = @APPLY@;

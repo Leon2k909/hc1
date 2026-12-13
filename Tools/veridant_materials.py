@@ -926,8 +926,10 @@ def save_rgb( path, a, quality=92 ):
 
 
 def vmat( colour, normal, rough, metalness=0.0, alpha=None, illum=None, illum_brightness=0.0, illum_tint=( 1, 1, 1 ),
-          tint=( 1.0, 1.0, 1.0 ), rough_exp=1.0 ):
+          tint=( 1.0, 1.0, 1.0 ), rough_exp=1.0, normal_scale=1.0 ):
     lines = [ "// Tools/veridant_materials.py", '"Layer0"', "{", '    shader "shaders/complex.shader"', '    F_SPECULAR "1"' ]
+    if normal_scale != 1.0:
+        lines += [ '    F_SCALE_NORMAL_MAP "1"', f'    g_flNormalMapScaleFactor "{normal_scale:g}"' ]
     if alpha:
         lines += [ '    F_ALPHA_TEST "1"', f'    TextureTranslucency "{alpha}"', '    g_flAlphaTestReference "0.5"',
                    '    g_flAntiAliasedEdgeStrength "1"' ]
@@ -1015,7 +1017,7 @@ def write_surface_vmat( out, name, metalness=0.0, alpha_path=None, illum_path=No
     write_text( out / f"{name}.vmat", vmat( f"{RESOURCE_DIR}/{name}_color.jpg", f"{RESOURCE_DIR}/{name}_normal.jpg",
                                             f"{RESOURCE_DIR}/{name}_rough.png", metalness, alpha_path, illum_path,
                                             illum_brightness, illum_tint, tint=SURFACE_TINT.get( name, ( 1.0, 1.0, 1.0 ) ),
-                                            rough_exp=ROUGH_EXP.get( name, 1.0 ) ) )
+                                            rough_exp=ROUGH_EXP.get( name, 1.0 ), normal_scale=NORMAL_SCALE.get( name, 1.0 ) ) )
 
 
 SURFACES = {
@@ -1047,7 +1049,9 @@ METALNESS = { "vr_grate": 0.6 }
 # Tints and roughness exponents written into a surface's vmat (so they change without redrawing its maps:
 # `python Tools/veridant_materials.py tints`). g_flRoughnessScaleFactor is an exponent: over 1 is glossier.
 SURFACE_TINT = { "vr_stone": ( 0.76, 0.76, 0.78 ), "vr_stone_light": ( 0.78, 0.78, 0.8 ), "vr_stone_dark": ( 0.88, 0.88, 0.9 ) }
-ROUGH_EXP = { "vr_paving": 1.45 }
+# Broaden small highlights on wet granite and soften the grout normals at grazing angles.
+ROUGH_EXP = { "vr_paving": 1.05 }
+NORMAL_SCALE = { "vr_paving": 0.78 }
 NORMAL_SIZE = { "vr_paving": 2048, "vr_cliff": 1024 }
 # Text-only materials over another surface's maps, tinted: the backdrop's distant cliffs.
 DERIVED = { "vr_soil": ( "vr_gravel", ( .60, .55, .48 ) ),
@@ -1112,9 +1116,10 @@ def build( name, out ):
         write_text( out / "vr_glass_clear.vmat", glass_vmat( ( 0.90, 0.95, 0.93 ), blur=0.0, absorption=0.08, rough=0.03 ) )
         print( "wrote vr_glass, vr_glass_clear" )
     elif name == "tints":
-        for p in sorted( set( SURFACE_TINT ) | set( ROUGH_EXP ) ):
+        surfaces = SURFACE_TINT.keys() | ROUGH_EXP.keys() | NORMAL_SCALE.keys()
+        for p in sorted( surfaces ):
             write_surface_vmat( out, p, METALNESS.get( p, 0.0 ) )
-        print( f"rewrote {len( set( SURFACE_TINT ) | set( ROUGH_EXP ) )} surface vmats" )
+        print( f"rewrote {len( surfaces )} surface vmats" )
     elif name == "derived":
         for p, ( base, tint ) in DERIVED.items():
             if p == "vr_palm_mulch":

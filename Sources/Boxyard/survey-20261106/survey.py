@@ -16,7 +16,7 @@ import capture_set as cs     # noqa: E402
 import window_state as WS    # noqa: E402
 
 eh.SCENE_NAME = "boxyard"
-eh.SCENE_PATH = "scenes/maps/Boxyard/boxyard.scene"
+eh.SCENE_PATH = "maps/Boxyard/boxyard.scene"
 HERE = Path(__file__).resolve().parent
 OUT = ROOT / "output/model-trial-20261106/boxyard_survey"
 POSES = {k: v for k, v in json.loads((HERE / "poses.json").read_text()).items() if not k.startswith("_")}

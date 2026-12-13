@@ -10,6 +10,8 @@ public partial class PlayerPawn
 	/// </summary>
 	private const float MountNearest = 12f;
 	private const float MountReach = 40f;
+	// The practice bench starts 57 units from the spawn camera.
+	private const float PracticeMountReach = 60f;
 	private const float MountStep = 3f;
 	/// <summary> How far a support's top has to rise from the floor in front of it: a stair tread or a ramp isn't one. </summary>
 	private const float MountMinRise = 14f;
@@ -27,6 +29,29 @@ public partial class PlayerPawn
 	private Equipment _mountedEquipment;
 	private float _mountProbeCooldown;
 	private bool _mountAvailable;
+	private float _mountViewDrop;
+
+	// Keep the ADS pose centered. Lower the view and its model together, using
+	// the original eye height for detection throughout both transitions.
+	internal void ApplyMountView( CameraComponent camera )
+	{
+		if ( !IsLocallyControlled ) return;
+		var target = 0f;
+		var eye = camera.WorldPosition;
+		if ( IsWeaponMounted )
+		{
+			const float modelClearance = 4.5f;
+			var direction = EyeAngles.ToRotation().Forward;
+			var depth = (_mountContact - eye).WithZ( 0 ).Length.Clamp( 12f, 20f );
+			var rise = depth * direction.z / MathF.Max( 0.5f, direction.WithZ( 0 ).Length );
+			var height = _mountContact.z + MathF.Max( 3f, modelClearance - rise );
+			target = (eye.z - height).Clamp( 0f, 25f );
+		}
+		if ( target == 0f && _mountViewDrop == 0f ) return;
+		_mountViewDrop += (target - _mountViewDrop) * (1f - MathF.Exp( -16f * Time.Delta ));
+		if ( _mountViewDrop < 0.01f ) _mountViewDrop = 0f;
+		camera.WorldPosition = eye - Vector3.Up * _mountViewDrop;
+	}
 
 	[Sync] public bool IsWeaponMounted { get; private set; }
 	public bool CanMountWeapon => IsWeaponMounted || _mountAvailable;
@@ -51,7 +76,8 @@ public partial class PlayerPawn
 		if ( !Camera.IsValid() ) return false;
 
 		forward = keepMountDirection ? _mountForward : EyeAngles.WithPitch( 0f ).ToRotation().Forward;
-		return FindMountTop( Scene, GameObject.Root, Camera.WorldPosition, forward, WorldPosition.z, out contact, out support );
+		var eye = Camera.WorldPosition + Vector3.Up * _mountViewDrop;
+		return FindMountTop( Scene, GameObject.Root, eye, forward, WorldPosition.z, out contact, out support );
 	}
 
 	/// <summary>
@@ -68,7 +94,8 @@ public partial class PlayerPawn
 		// The nearest top in reach that the gun can rest on. Surfaces lower than that (the floor, steps) are what it
 		// has to rise from: a top only a step above the last one is a stair or a slope going up.
 		var floor = ground;
-		for ( var distance = MountNearest; distance <= MountReach; distance += MountStep )
+		var reach = Gunsmith.FiringRangeSystem.Current?.Scene == scene ? PracticeMountReach : MountReach;
+		for ( var distance = MountNearest; distance <= reach; distance += MountStep )
 		{
 			var at = eye + forward * distance;
 			var down = scene.Trace.Ray( at.WithZ( maxTop + 5f ), at.WithZ( ground - 4f ) )

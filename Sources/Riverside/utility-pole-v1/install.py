@@ -38,7 +38,7 @@ if ( relative.Contains( ".." ) || !relative.StartsWith( "Assets/models/maps/rive
 var target = System.IO.Path.Combine( project, relative );
 var staged = System.IO.Path.Combine( project, plan["staged"].GetValue<string>() );
 if ( Hash( target ) != plan["source_before"].GetValue<string>() || Hash( staged ) != plan["source_after"].GetValue<string>() ) throw new Exception( "The dressing mesh changed since it was staged" );
-var sceneHash = Hash( System.IO.Path.Combine( project, "Assets/scenes/maps/Riverside/riverside.scene" ) );
+var sceneHash = Hash( System.IO.Path.Combine( project, "Assets/maps/Riverside/riverside.scene" ) );
 if ( sceneHash != plan["scene_before"].GetValue<string>() && ( plan["scene_reverted"] == null || sceneHash != plan["scene_reverted"].GetValue<string>() ) ) throw new Exception( "The Riverside scene file changed since it was staged (or since revert.py saved it)" );
 var dressing = Model.Load( "models/maps/riverside/riverside_dressing.vmdl" );
 if ( dressing.IsError ) throw new Exception( "The dressing model does not load" );

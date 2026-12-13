@@ -8,7 +8,7 @@ from native import Editor
 OUT=ROOT/'output/riverside/roof-ac-v1';plan=json.loads((OUT/'install-plan.json').read_text())
 with Editor() as e:
     status=e.call('editor_status')
-    assert status['ActiveScenePath'].lower()=='scenes/maps/riverside/riverside.scene' and not status['IsPlaying']
+    assert status['ActiveScenePath'].lower()=='maps/riverside/riverside.scene' and not status['IsPlaying']
     state=e.script('''var scene=Editor.SceneEditorSession.Active.Scene;
 return scene.GetAllObjects(false).Where(g=>g.Name=="Office Rooftop AC"||g.Name=="Roof Air Conditioners").Select(g=>new{g.Id,g.Name,Components=g.Components.GetAll().Count()}).ToArray();''','check-ac-install.cs')
     if state:

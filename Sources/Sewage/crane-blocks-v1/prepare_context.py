@@ -2,7 +2,7 @@ from pathlib import Path
 import json
 ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
 text=(ROOT/'Sources/Boxyard/pipe-stacks-v1/context.cs.txt').read_text().replace('boxyard/pipe-stacks-v1','sewage/crane-blocks-v1').replace('maps/Boxyard/boxyard.scene','maps/sewage/sewage.scene').replace('"Boxyard"','"Sewage"')
-scene=json.loads((ROOT/'Assets/scenes/maps/sewage/sewage.scene').read_text())
+scene=json.loads((ROOT/'Assets/maps/sewage/sewage.scene').read_text())
 names=[g['Name'] for g in scene['GameObjects'] if 'Name' in g and any(t in json.dumps(g) for t in ('Sandbox.ModelRenderer','Sandbox.SkyBox2D','Sandbox.DirectionalLight','Sandbox.EnvmapProbe','Sandbox.Tonemapping','Sandbox.GradientFog','Sandbox.PointLight','Sandbox.SpotLight'))]
 start=text.index('var visual =');end=text.index('var root =',start)
 text=text[:start]+'var visual = new System.Collections.Generic.HashSet<string>(StringComparer.OrdinalIgnoreCase) {'+','.join(json.dumps(n) for n in names)+'};\n'+text[end:]

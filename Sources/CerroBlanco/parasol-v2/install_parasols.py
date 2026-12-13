@@ -19,7 +19,7 @@ import map_kit as K  # noqa: E402
 import cerroblanco_parasols as PARASOLS  # noqa: E402
 
 OBJ = os.path.join(ROOT, "Assets", "models", "maps", "cerroblanco", "quality-v1", "cerroblanco_dressing_v2.obj")
-SCENE = os.path.join(ROOT, "Assets", "scenes", "maps", "CerroBlanco", "cerroblanco.scene")
+SCENE = os.path.join(ROOT, "Assets", "maps", "CerroBlanco", "cerroblanco.scene")
 IDS = K.SceneIds("7d2e9b41-3c58-4a6f-b1e0-5f93c8a2d714")  # cerroblanco_map's own, so a later rebuild makes the same objects.
 SITES = [(-540.0, 870.0), (-420.0, 940.0), (-540.0, 990.0), (-300.0, 920.0)]  # Plan ( e, n ), in cerroblanco_map.courtyard's order.
 EXPECTED = {"canopy": 8, "pole": 12, "foot": 46}  # Faces at each table.

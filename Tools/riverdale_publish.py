@@ -22,7 +22,7 @@ ASSETS = ROOT / "Assets"
 STAGE = ROOT / "output/riverdale/aaa/stage"
 BACKUP = ROOT / "output/riverdale/aaa/before"
 ALLOWED = ( "materials/riverdale/", "models/maps/riverdale/", "models/maps/riverdale_sectors/",
-            "ui/minimaps/minimap_riverdale", "scenes/maps/Riverdale/riverdale.scene" )
+            "ui/minimaps/minimap_riverdale", "maps/Riverdale/riverdale.scene" )
 ORDER = ( ".png", ".jpg", ".tga", ".exr", ".vmat", ".obj", ".mtl", ".vmdl", ".scene" )
 
 
@@ -63,7 +63,7 @@ def main():
         if relative.endswith( ".scene" ) and not args.scene:
             continue
         if args.spatial_only and not ( relative.startswith( "models/maps/riverdale_sectors/" ) or
-                                        relative == "scenes/maps/Riverdale/riverdale.scene" ):
+                                        relative == "maps/Riverdale/riverdale.scene" ):
             continue
         chosen[relative] = source
     copied = []

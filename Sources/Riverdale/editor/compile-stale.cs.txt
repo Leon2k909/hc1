@@ -21,7 +21,7 @@ foreach (var vmdl in new[]{"models/maps/riverdale", "models/maps/riverdale_secto
     var objs = System.IO.Directory.GetFiles(System.IO.Path.GetDirectoryName(vmdl), stem + "*.obj");
     if (Newest(objs.Append(vmdl).ToArray()) > Compiled(vmdl)) stale.Add(vmdl);
 }
-var scenePath = System.IO.Path.Combine(assets, "scenes/maps/Riverdale/riverdale.scene");
+var scenePath = System.IO.Path.Combine(assets, "maps/Riverdale/riverdale.scene");
 if (Newest(scenePath) > Compiled(scenePath)) stale.Add(scenePath);
 var results = new System.Collections.Generic.List<object>();
 foreach (var file in stale)

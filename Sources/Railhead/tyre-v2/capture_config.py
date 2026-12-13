@@ -29,7 +29,7 @@ views = [
 ]
 config = dict(
     out=os.path.relpath(os.path.join(WORK, folder), ROOT).replace("\\", "/"),
-    scene="Assets/scenes/maps/Railhead/railhead.scene",
+    scene="Assets/maps/Railhead/railhead.scene",
     roots=["Sun", "Sky", "Fog", "Look", "Station", "Trees", "Lights", "Reflection Probes", "Station Indirect Light"],
     exposure=1.9, width=1100, height=720, stone_texels=2048, stones=stones, views=views,
 )

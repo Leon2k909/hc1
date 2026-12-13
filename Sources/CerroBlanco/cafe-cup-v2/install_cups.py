@@ -27,7 +27,7 @@ from chairs import COURTYARD, INSIDE  # noqa: E402
 EXPECTED = 84  # Faces at each cup.
 
 OBJ = os.path.join(ROOT, "Assets", "models", "maps", "cerroblanco", "cerroblanco_fitout_fine.obj")
-SCENE = os.path.join(ROOT, "Assets", "scenes", "maps", "CerroBlanco", "cerroblanco.scene")
+SCENE = os.path.join(ROOT, "Assets", "maps", "CerroBlanco", "cerroblanco.scene")
 IDS = K.SceneIds("7d2e9b41-3c58-4a6f-b1e0-5f93c8a2d714")  # cerroblanco_map's own, so a later rebuild makes the same objects.
 
 

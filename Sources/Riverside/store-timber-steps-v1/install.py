@@ -9,11 +9,11 @@ with Editor() as e:
     status=e.call('editor_status')
     assert Path(status['Paths']['ProjectRoot']).resolve()==ROOT.resolve()
     if status['IsPlaying']: e.call('play_stop')
-    if status['ActiveScenePath'].lower()!='scenes/maps/riverside/riverside.scene':
-        e.call('open_scene',dict(path='scenes/maps/Riverside/riverside.scene'))
+    if status['ActiveScenePath'].lower()!='maps/riverside/riverside.scene':
+        e.call('open_scene',dict(path='maps/Riverside/riverside.scene'))
     try:
         result=e.script(r'''var session=Editor.SceneEditorSession.Active;
-if(session.Scene.Source?.ResourcePath?.Equals("scenes/maps/riverside/riverside.scene",StringComparison.OrdinalIgnoreCase)!=true||session.HasUnsavedChanges||Game.IsPlaying)throw new Exception("Riverside must be a clean edited document");
+if(session.Scene.Source?.ResourcePath?.Equals("maps/riverside/riverside.scene",StringComparison.OrdinalIgnoreCase)!=true||session.HasUnsavedChanges||Game.IsPlaying)throw new Exception("Riverside must be a clean edited document");
 if(session.Scene.GetAllObjects(false).Any(g=>g.Name=="Store Timber Steps"))throw new Exception("Installation already started");
 var model=Model.Load("models/props/riverside/store_timber_steps_v1/steps.vmdl");
 if(model.IsError||!model.MeshInfo.Meshes.Select(m=>m.Triangles).SequenceEqual(new[]{5132,4364,236}))throw new Exception("Approved roof mesh differs");
@@ -35,7 +35,7 @@ return new{Group=group.Id,Object=item.Id,SceneSaved=true,RemovedOldTriangles=36,
         (OUT/'native-install.json').write_text(json.dumps(result,indent=2));print(json.dumps(result,indent=2),flush=True)
     finally:
         current=e.call('editor_status')
-        if status['ActiveScenePath'].lower()!='scenes/maps/riverside/riverside.scene' and current['ActiveScenePath'].lower()=='scenes/maps/riverside/riverside.scene' and not current['SceneHasUnsavedChanges'] and not current['IsPlaying']:
+        if status['ActiveScenePath'].lower()!='maps/riverside/riverside.scene' and current['ActiveScenePath'].lower()=='maps/riverside/riverside.scene' and not current['SceneHasUnsavedChanges'] and not current['IsPlaying']:
             e.call('switch_scene',dict(scene=status['ActiveScenePath']))
             if status['IsPlaying']: e.call('play_start')
     result=e.call('asset_compile',dict(path='models/maps/riverside/riverside_store.vmdl'))

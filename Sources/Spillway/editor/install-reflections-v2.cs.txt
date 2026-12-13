@@ -1,8 +1,8 @@
 var root=Sandbox.Project.Current.GetRootPath();
 var revision=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(root,"output/spillway/reflection-config.json")))["revision"].GetValue<int>();
 if(revision<2 || revision>99)throw new InvalidOperationException("Invalid reflection revision");
-var session=Editor.SceneEditorSession.All.Single(s=>s.Scene.IsEditor && s.Scene.Source?.ResourcePath?.Equals("scenes/maps/spillway/spillway.scene",StringComparison.OrdinalIgnoreCase)==true);
-if(session?.Scene?.Source?.ResourcePath?.Equals("scenes/maps/spillway/spillway.scene",StringComparison.OrdinalIgnoreCase)!=true)
+var session=Editor.SceneEditorSession.All.Single(s=>s.Scene.IsEditor && s.Scene.Source?.ResourcePath?.Equals("maps/spillway/spillway.scene",StringComparison.OrdinalIgnoreCase)==true);
+if(session?.Scene?.Source?.ResourcePath?.Equals("maps/spillway/spillway.scene",StringComparison.OrdinalIgnoreCase)!=true)
     throw new InvalidOperationException("Spillway must be active");
 var source=System.IO.Path.Combine(root,"Assets/materials/spillway/reflections");
 var probes=session.Scene.GetAllComponents<EnvmapProbe>().ToArray();

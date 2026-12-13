@@ -72,7 +72,7 @@ def stage(out):
     put(ATLAS, (SOURCE / 'oak-branch-candidate.png').read_bytes())
     put(MATERIAL, material_text().encode())
     protected = {}
-    for directory in ('Assets/materials/lowtide', 'Assets/models/maps/lowtide', 'Assets/scenes/maps/Lowtide'):
+    for directory in ('Assets/materials/lowtide', 'Assets/models/maps/lowtide', 'Assets/maps/Lowtide'):
         for path in (ROOT / directory).rglob('*'):
             if path.is_file() and not path.name.endswith('_c'):
                 protected[path.relative_to(ROOT).as_posix()] = hashlib.sha256(path.read_bytes()).hexdigest()

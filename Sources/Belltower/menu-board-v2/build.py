@@ -109,7 +109,7 @@ def main():
         m=build(i);lods.append(K.write_obj(MODEL/f'menu_board_lod{i}.obj',m,f'menu_board_lod{i}'))
     (MODEL/'menu_board.vmdl').write_text(modeldoc())
     (MODEL/'menu_board_b.vmdl').write_text(modeldoc('chalkboard_b'))
-    guard=[ROOT/'Assets/scenes/maps/Belltower/belltower.scene',ROOT/'Assets/materials/belltower/chalkboard_a.vmat',ROOT/'Assets/materials/belltower/chalkboard_b.vmat',ROOT/'Assets/materials/belltower/furniture_wood_dark.vmat']
+    guard=[ROOT/'Assets/maps/Belltower/belltower.scene',ROOT/'Assets/materials/belltower/chalkboard_a.vmat',ROOT/'Assets/materials/belltower/chalkboard_b.vmat',ROOT/'Assets/materials/belltower/furniture_wood_dark.vmat']
     guards={p.relative_to(ROOT).as_posix():sha(p) for p in guard}
     retained=[MODEL/f'menu_board_lod{i}.{ext}' for i in range(3) for ext in ('obj','mtl')]+[MODEL/'menu_board.vmdl',MODEL/'menu_board_b.vmdl']
     report={'revision':'belltower-menu-board-v2','review_only':False,'files':{p.relative_to(STAGE).as_posix():sha(p) for p in retained},'previous_files':previous,'guards':guards,'source_sha256':sha(Path(__file__)),'lod_triangles':lods,'old_triangles':264,'world_position':[-218,628,0]}

@@ -4,7 +4,7 @@ var folder=System.IO.Path.Combine(root,"output/belltower/canopy-cloth-v1/stage")
 var manifest=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(folder,"manifest.json")));
 var selected=Editor.SceneEditorSession.Active;
 if (Game.IsPlaying || selected is null || selected.HasUnsavedChanges ||
-    !selected.Scene.Source.ResourcePath.Equals("scenes/maps/belltower/belltower.scene",StringComparison.OrdinalIgnoreCase))
+    !selected.Scene.Source.ResourcePath.Equals("maps/belltower/belltower.scene",StringComparison.OrdinalIgnoreCase))
     throw new InvalidOperationException("Requires the active, stopped, saved Belltower document.");
 string Hash(string path) {
     using var stream=System.IO.File.OpenRead(path);
@@ -17,7 +17,7 @@ foreach(var group in new[]{"guards","source_sha256"})
 var allow=new System.Collections.Generic.HashSet<string>{
     "Assets/models/maps/belltower/belltower_west.obj","Assets/models/maps/belltower/belltower_east.obj"};
 if(!allow.SetEquals(manifest["files"].AsObject().Select(p=>p.Key))) throw new InvalidOperationException("Unexpected canopy asset set.");
-var scenePath=System.IO.Path.Combine(root,"Assets/scenes/maps/Belltower/belltower.scene");
+var scenePath=System.IO.Path.Combine(root,"Assets/maps/Belltower/belltower.scene");
 var sceneHash=Hash(scenePath);var gameId=Game.ActiveScene?.Id;
 var ids=selected.Scene.GetAllObjects(true).Select(o=>o.Id).ToHashSet();
 var plan=new System.Collections.Generic.List<(string Target,string Source,string Backup,string After)>();

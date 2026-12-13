@@ -12,7 +12,7 @@ RES='models/maps/railhead/clock-v1';MAT='materials/railhead/clock-v1'
 MODEL=STAGE/'Assets'/RES;MATERIAL=STAGE/'Assets'/MAT
 MODEL.mkdir(parents=True,exist_ok=True);MATERIAL.mkdir(parents=True,exist_ok=True)
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
-paths=list((ROOT/'Assets/models/maps/railhead').rglob('*'))+list((ROOT/'Assets/materials/railhead').rglob('*'))+[ROOT/'Assets/scenes/maps/Railhead/railhead.scene',ROOT/'Tools/railhead_map.py',ROOT/'Tools/railhead_props.py']
+paths=list((ROOT/'Assets/models/maps/railhead').rglob('*'))+list((ROOT/'Assets/materials/railhead').rglob('*'))+[ROOT/'Assets/maps/Railhead/railhead.scene',ROOT/'Tools/railhead_map.py',ROOT/'Tools/railhead_props.py']
 guard={str(p.relative_to(ROOT)).replace('\\','/'):sha(p) for p in paths if p.is_file() and p.suffix!='.meta' and not p.name.endswith('_c') and 'clock-v1' not in p.parts}
 if not (OUT/'source-guard.json').exists():(OUT/'source-guard.json').write_text(json.dumps(guard,indent=2))
 for name,colour,rough,metal in [('housing',(.075,.085,.09),.5,0.0),('dial',(.84,.83,.77),.62,0.0),('ink',(.012,.014,.015),.45,0.0),('steel',(.43,.46,.47),.32,.8),('seal',(.018,.02,.02),.86,0.0)]:

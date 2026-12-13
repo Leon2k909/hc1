@@ -38,6 +38,6 @@ background='models/props/riverside/roof_vent_v1/review/low_without_vent.vmdl'
 {rootNode={_class="RootNode" children=[{_class="MaterialGroupList" children=[{_class="DefaultMaterialGroup" remaps=[%R%] use_global_default=false global_default_material=""}]},{_class="RenderMeshList" children=[{_class="RenderMeshFile" name="background" filename="models/props/riverside/roof_vent_v1/review/low_without_vent.obj" import_translation=[0,0,0] import_rotation=[0,0,0] import_scale=1 align_origin_x_type="None" align_origin_y_type="None" align_origin_z_type="None" import_filter={exclude_by_default=false exception_list=[]}}]}]}}
 '''.replace('%R%',','.join(remaps)))
 base=c-np.array((0,0,2));roof_center=P.FLOOR+P.WALL+5-abs(c[1])*5.5/(W/2+2.5)
-protected=[path,path.with_suffix('.vmdl'),ROOT/'Assets/scenes/maps/Riverside/riverside.scene']
+protected=[path,path.with_suffix('.vmdl'),ROOT/'Assets/maps/Riverside/riverside.scene']
 plan=dict(position=K.to_world(P.local_to_world(base,(*origin,0),yaw)).tolist(),yaw=0,old_triangles=12,background=background,roof_intercept=float(roof_center-base[2]),roof_slope=float(-np.sign(c[1])*5.5/(W/2+2.5)),local_center=c.tolist(),protected={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in protected})
 (OUT/'review.json').write_text(json.dumps(plan,indent=2));print(json.dumps(plan,indent=2))

@@ -1,4 +1,4 @@
-var session=Editor.SceneEditorSession.All.Single(s=>s.Scene.IsEditor && s.Scene.Source?.ResourcePath?.Equals("scenes/maps/spillway/spillway.scene",StringComparison.OrdinalIgnoreCase)==true);
+var session=Editor.SceneEditorSession.All.Single(s=>s.Scene.IsEditor && s.Scene.Source?.ResourcePath?.Equals("maps/spillway/spillway.scene",StringComparison.OrdinalIgnoreCase)==true);
 var scene=session.Scene;
 var root=Sandbox.Project.Current.GetRootPath();
 if(scene.NavMesh.IsGenerating) return new { WaitingForNavMesh=true };
@@ -29,7 +29,7 @@ var missingMaterials=materials.Where(m=>m is null||m.IsError).Select(m=>m?.Resou
 var result=new { Scene=scene.Source.ResourcePath, Checked=checks.Length, CheckedAt=DateTime.UtcNow,
     ModelCount=models.Length,
     SceneSha256=Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.IO.File.ReadAllBytes(
-        System.IO.Path.Combine(root,"Assets/scenes/maps/Spillway/spillway.scene")))).ToLowerInvariant(),
+        System.IO.Path.Combine(root,"Assets/maps/Spillway/spillway.scene")))).ToLowerInvariant(),
     MissingModels=missingModels, MissingMaterials=missingMaterials,
     Failed=checks.Where(c=>!c.Floor||!c.Clear||c.PathStatus!="Complete"||c.EndError>4).ToArray(),
     Checks=checks, NavEnabled=scene.NavMesh.IsEnabled, scene.NavMesh.IsGenerating,

@@ -47,8 +47,8 @@ System.IO.File.WriteAllText( installedPath, System.Text.Json.JsonSerializer.Seri
     path => path.Replace( '\\', '/' ), path => Hash( System.IO.Path.Combine( project, path ) ) ),
     new System.Text.Json.JsonSerializerOptions { WriteIndented = true } ) );
 var report = new { Imported = imported, Scene = scene.Name, SceneUnchanged = scene == Editor.SceneEditorSession.Active?.Scene,
-    Game.IsPlaying, SceneFileUnchanged = Hash( System.IO.Path.Combine( project, "Assets/scenes/maps/Ares/ares.scene" ) )
-        == before["Assets/scenes/maps/Ares/ares.scene"].GetValue<string>() };
+    Game.IsPlaying, SceneFileUnchanged = Hash( System.IO.Path.Combine( project, "Assets/maps/Ares/ares.scene" ) )
+        == before["Assets/maps/Ares/ares.scene"].GetValue<string>() };
 System.IO.File.WriteAllText( System.IO.Path.Combine( directory, "import.json" ),
     System.Text.Json.JsonSerializer.Serialize( report, new System.Text.Json.JsonSerializerOptions { WriteIndented = true } ) );
 return report;

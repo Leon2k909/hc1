@@ -1,5 +1,5 @@
 if(Game.IsPlaying)throw new InvalidOperationException("Stop play before scene refinement.");
-var scene=Editor.SceneEditorSession.All.Single(s=>s.Scene.Source?.ResourcePath?.Equals("scenes/maps/sewage/sewage.scene",StringComparison.OrdinalIgnoreCase)==true).Scene;
+var scene=Editor.SceneEditorSession.All.Single(s=>s.Scene.Source?.ResourcePath?.Equals("maps/sewage/sewage.scene",StringComparison.OrdinalIgnoreCase)==true).Scene;
 var mist=scene.GetAllComponents<VolumetricFogVolume>().Single(p=>p.GameObject.Name=="Basin mist");
 mist.Strength=.065f;
 mist.Bounds=new BBox(new Vector3(-650,-640,-80),new Vector3(650,640,80));

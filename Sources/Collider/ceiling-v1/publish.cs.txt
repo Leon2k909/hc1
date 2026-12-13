@@ -12,7 +12,7 @@ if(nav["Checked"].GetValue<int>()!=68 || nav["Failed"].AsArray().Count!=0 || nav
 foreach(var key in new[]{"NativeEngineCapture","FullTextureCapture","SceneDirtyStatePreserved","GamePreserved","SelectedDocumentPreserved"})
     if(!capture[key].GetValue<bool>())throw new InvalidOperationException("Capture guard failed: "+key);
 string Hash(string p)=>System.IO.File.Exists(p)?Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.IO.File.ReadAllBytes(p))).ToLowerInvariant():null;
-var scenePath=System.IO.Path.Combine(root,"Assets/scenes/maps/Collider/collider.scene");
+var scenePath=System.IO.Path.Combine(root,"Assets/maps/Collider/collider.scene");
 var sceneHash=Hash(scenePath);
 if(sceneHash!=manifest["scene_sha256"].GetValue<string>() || sceneHash!=capture["SavedSceneSha256"].GetValue<string>() || sceneHash!=nav["SceneSha256"].GetValue<string>())
     throw new InvalidOperationException("Source scene changed since review");

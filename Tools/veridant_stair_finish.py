@@ -14,6 +14,7 @@ from scipy import ndimage
 
 import map_kit as kit
 import veridant_materials as vm
+import veridant_garden_seating as garden
 from riverdale_parts import UP, card, rod, tube, unit, v
 
 ROOT = Path(__file__).resolve().parents[1] / "Assets"
@@ -155,6 +156,16 @@ def finish(model, remove, foot, head, width, z0, z1, closed):
     a, b = v(*foot,0), v(*head,0)
     d = unit(b-a)
     side = np.cross(UP,d)
+    # The forecourt retains its original stone, UVs and full-width LED strips.
+    # Only the black railing hardware is added to the existing entrance flight.
+    if foot!=(1486,460):
+        finish_steps(model,remove,foot,a,b,d,side,width,z0,z1,closed)
+    glass = {(420,-654):[32], (284,680):[-62,62], (1486,460):[-82,82], (-780,340):[61]}
+    for offset in glass.get(foot,[]):
+        rail_hardware(model,a+side*offset+UP*(z0+7),b+side*offset+UP*z1,d,side)
+
+
+def finish_steps(model,remove,foot,a,b,d,side,width,z0,z1,closed):
     half = width*.5
     steps = round((z1-z0)/7.4)
     rise, go = (z1-z0)/steps, np.linalg.norm(b-a)/steps
@@ -183,7 +194,6 @@ def finish(model, remove, foot, head, width, z0, z1, closed):
         replace("vr_stone_light",(-half,-1,-1.5),(half,-1,0))
         replace("vr_stone_light",(-half,-1,-1.5),(half,0,-1.5))
         replace("vr_stone",(-half,0,-rise),(half,0,-1.5))
-        replace("vr_led",(-half*.98,-.05,-2.6),(half*.98,-.05,-1.6))
 
         def band(mat, lo, hi, start, stop, uv=None):
             # The profile goes from bottom to top along the visible face.
@@ -234,6 +244,7 @@ def finish(model, remove, foot, head, width, z0, z1, closed):
             y = .23*i
             band(METAL,-half,half,r,s,[(0,y+r[0]/8),(width/32,y+r[0]/8),
                                       (width/32,y+s[0]/8),(0,y+s[0]/8)])
+        replace("vr_led",(-half*.98,-.05,-2.6),(half*.98,-.05,-1.6))
         # Point the opal diffuser down. The night light is deliberately set
         # back from the nosing so little of the source shows from above.
         end = half-min(8,width*.085)
@@ -250,9 +261,6 @@ def finish(model, remove, foot, head, width, z0, z1, closed):
                               [lip,sill,(0,-2.13),(0,-1.5)]],sign*side)
     if foot==(300,280):
         grand_rail(model,a,d,side,half,go,rise,steps)
-    glass = {(420,-654):[32], (284,680):[-62,62], (1486,460):[-82,82], (-780,340):[61]}
-    for offset in glass.get(foot,[]):
-        rail_hardware(model,a+side*offset+UP*(z0+7),b+side*offset+UP*z1,d,side)
 
 
 def rail_hardware(m,start,end,d,side):
@@ -326,6 +334,8 @@ def repack(dest, source, flights):
         finish(extra,remove,*flight)
     if source=="resort-interiors-v1/shell":
         rail_feet(extra)
+    elif source=="route-clearance-snd-v1/mesh-a31c92232696":
+        garden.add_detail(extra)
     assert not extra.hulls and not extra.boxes
     vertices, faces, offsets = [], [], [0,0,0]
     xyz = [None]
@@ -377,6 +387,8 @@ def repack(dest, source, flights):
         else:
             assert op in ("o","mtllib","#"), line
             vertices.append(line)
+    if source=="route-clearance-snd-v1/mesh-a31c92232696":
+        garden.move_table(vertices)
     missing = [(k,n) for k,n in remove.items() if n]
     if missing:
         raise ValueError(f"{src}: unmatched stair faces: {len(missing)}. First: {missing[0]}")
@@ -485,6 +497,7 @@ def main():
     redirect(dest,HOTEL,list(FLIGHTS)[:2])
     redirect(dest,DRESSING,list(FLIGHTS)[2:])
     balcony(dest)
+    garden.stage(dest,DRESSING)
 
 
 if __name__=="__main__":

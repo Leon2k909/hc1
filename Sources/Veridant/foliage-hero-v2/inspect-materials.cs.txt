@@ -1,5 +1,5 @@
 var session=Editor.SceneEditorSession.Active;
-if(session.Scene.Source?.ResourcePath?.Equals("scenes/maps/veridant/veridant.scene",StringComparison.OrdinalIgnoreCase)!=true)
+if(session.Scene.Source?.ResourcePath?.Equals("maps/veridant/veridant.scene",StringComparison.OrdinalIgnoreCase)!=true)
     throw new InvalidOperationException("Veridant is no longer active.");
 var renderers=session.Scene.GetAllComponents<ModelRenderer>()
     .Where(r=>r.Model?.ResourcePath=="models/maps/veridant/veridant_foliage.vmdl").ToArray();

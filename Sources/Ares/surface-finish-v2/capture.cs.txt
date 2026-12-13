@@ -4,7 +4,7 @@ var folder=System.IO.Path.Combine(project,"output/ares/surface-finish-v2");
 var config=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(folder,"capture-config.json")));
 var editor=Editor.SceneEditorSession.Active;
 var before=new { SceneId=editor.Scene.Id, RuntimeId=Game.ActiveScene?.Id, Game.IsPlaying, Dirty=editor.HasUnsavedChanges };
-var source=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(project,"Assets/scenes/maps/Ares/ares.scene")));
+var source=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(project,"Assets/maps/Ares/ares.scene")));
 Vector3 World(System.Text.Json.Nodes.JsonNode n)=>new(n[1].GetValue<float>(),-n[0].GetValue<float>(),n[2].GetValue<float>());
 var flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.Public|System.Reflection.BindingFlags.NonPublic;
 var preRender=typeof(Scene).GetMethod("PreRender",flags,null,Type.EmptyTypes,null);

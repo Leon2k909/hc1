@@ -201,7 +201,7 @@ def main():
     relative = Path('Assets/models/maps/belltower/belltower_centre.obj')
     source = ROOT/relative; destination = stage/relative
     guarded = [source, source.with_suffix('.vmdl'), source.with_suffix('.mtl'),
-               ROOT/'Assets/scenes/maps/Belltower/belltower.scene']
+               ROOT/'Assets/maps/Belltower/belltower.scene']
     guards = {p.relative_to(ROOT).as_posix(): sha(p) for p in guarded}
     preservation = patch(source, destination, keys(old), piece)
     shutil.copyfile(source.with_suffix('.mtl'), destination.with_suffix('.mtl'))

@@ -8,7 +8,7 @@ if sys.argv[1]=='stage':
  m=json.loads((OUT/'manifest.json').read_text())
  for p,h in m['protected'].items():assert sha(ROOT/p)==h,p
  stage=OUT/'install-stage';stage.mkdir(exist_ok=True);before=OUT/'install-before';before.mkdir(exist_ok=True)
- for src,dest in ((ROOT/'Assets'/m['active_base'],before/'original-hall.obj'),(ROOT/'Assets/scenes/maps/Ares/ares.scene',before/'ares.scene')):
+ for src,dest in ((ROOT/'Assets'/m['active_base'],before/'original-hall.obj'),(ROOT/'Assets/maps/Ares/ares.scene',before/'ares.scene')):
   assert not dest.exists(),'Already staged; inspect installation';shutil.copyfile(src,dest)
  shutil.copyfile(OUT/'stage/Assets/models/props/ares/main_airlock_sign_v1/preview.obj',stage/'hall_without_sign.obj')
  (stage/'node.json').write_text(json.dumps(D.scene_object(K.SceneIds('7dffbb93-8cc1-4b8a-b28c-d66c4ef3c591'))))

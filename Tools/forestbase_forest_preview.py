@@ -113,7 +113,7 @@ def mesh(model):
     return data,basis
 
 
-scene_path=STAGE/'forestbase.scene' if args.state=='after' else OUT/f'{args.revision}-before/Assets/scenes/maps/ForestBase/forestbase.scene'
+scene_path=STAGE/'forestbase.scene' if args.state=='after' else OUT/f'{args.revision}-before/Assets/maps/ForestBase/forestbase.scene'
 scene_bytes=scene_path.read_bytes();document=json.loads(scene_bytes);instances=[]
 def visit(nodes):
     for node in nodes:

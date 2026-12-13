@@ -75,7 +75,7 @@ imports=imports.replace('await Editor.EditorUtility.CompileShader(relative,new()
 (EDITOR/"import-assets.cs.txt").write_text(imports)
 assemble=(ROOT/"Sources/Sewage/editor/import-scene.cs.txt").read_text().replace('sewage','spillway').replace('Sewage','Spillway')
 assemble=assemble.replace('if(Game.IsPlaying) throw new InvalidOperationException("Stop play before assembling the scene.");\n','')
-assemble=assemble.replace('const string relative="scenes/maps/spillway/spillway.scene";', '''const string relative="scenes/maps/spillway/spillway.scene";
+assemble=assemble.replace('const string relative="maps/spillway/spillway.scene";', '''const string relative="maps/spillway/spillway.scene";
 if(Game.IsPlaying && Game.ActiveScene?.Source?.ResourcePath?.Equals(relative,StringComparison.OrdinalIgnoreCase)==true)
     throw new InvalidOperationException("Stop the running Spillway match before updating its scene resource.");''')
 (EDITOR/"import-scene.cs.txt").write_text(assemble)
@@ -110,7 +110,7 @@ isolated='''var root=Sandbox.Project.Current.GetRootPath();
 var before=Editor.SceneEditorSession.Active?.Scene?.Id;
 var scene=Scene.CreateEditorScene();
 try {
-var json=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(root,"Assets/scenes/maps/spillway/spillway.scene"))).AsObject();
+var json=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(root,"Assets/maps/spillway/spillway.scene"))).AsObject();
 var keep=new[]{"Spillway","Player Clips","Catch Floor"};
 var roots=new System.Text.Json.Nodes.JsonArray();
 foreach(var item in json["GameObjects"].AsArray()) if(keep.Contains(item["Name"]?.GetValue<string>()))roots.Add(item.DeepClone());
@@ -123,8 +123,8 @@ using(scene.Push())build=scene.NavMesh.Generate(scene.PhysicsWorld);
 if(!await build)throw new InvalidOperationException("Navigation generation failed");
 '''
 body=validate[validate.index('var requested='):]
-body=body.replace('scene.Source.ResourcePath','"scenes/maps/spillway/spillway.scene"')
-body=body.replace('Facepunch.GameMode.GetAll((SceneFile)scene.Source)','Facepunch.GameMode.GetAll(Editor.AssetSystem.FindByPath("scenes/maps/spillway/spillway.scene").LoadResource<SceneFile>())')
+body=body.replace('scene.Source.ResourcePath','"maps/spillway/spillway.scene"')
+body=body.replace('Facepunch.GameMode.GetAll((SceneFile)scene.Source)','Facepunch.GameMode.GetAll(Editor.AssetSystem.FindByPath("maps/spillway/spillway.scene").LoadResource<SceneFile>())')
 body=body.replace('var models=', '''Vector3 World(Vector3 p)=>new(p.y,-p.x,p.z);
 var stairPairs=new[] {
     (Name:"Control west stair",Start:new Vector3(-275,145,0),End:new Vector3(-275,720,236)),

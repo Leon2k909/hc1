@@ -21,7 +21,7 @@ def plan(node):
 
 
 def main():
-    before=json.loads((BEFORE/'Assets/scenes/maps/ForestBase/forestbase.scene').read_text())
+    before=json.loads((BEFORE/'Assets/maps/ForestBase/forestbase.scene').read_text())
     after=json.loads((STAGE/'forestbase.scene').read_text())
     old,new=G.nodes(before),G.nodes(after);assert old.keys()==new.keys() and len(old)==752
     moved=[];trees_before={};trees_after={};models={};horizon=[]

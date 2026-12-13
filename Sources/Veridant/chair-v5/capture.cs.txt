@@ -6,7 +6,7 @@ var config = System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(Sy
 var manifest = System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(output, "capture-manifest.json")));
 var source = Editor.SceneEditorSession.Active;
 var before = new { Scene = source?.Scene?.Id, Unsaved = source?.HasUnsavedChanges, Game.IsPlaying };
-var document = System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(root, "Assets/scenes/maps/Veridant/veridant.scene"))).AsObject();
+var document = System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(root, "Assets/maps/Veridant/veridant.scene"))).AsObject();
 var visual = new[] { "Sun", "Sky", "Fog", "Look", "Veridant", "Lights", "Reflection Probes", "Volumetric Fog" };
 var objects = new System.Text.Json.Nodes.JsonArray();
 foreach (var go in document["GameObjects"].AsArray())

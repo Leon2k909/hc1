@@ -9,7 +9,7 @@ if sys.argv[1]=='stage':
  for p,h in guard.items():assert sha(ROOT/p)==h,p
  for p,h in m['files'].items():assert sha(ROOT/p)==h,p
  stage=OUT/'install-stage';stage.mkdir(exist_ok=True);before=OUT/'install-before';before.mkdir(exist_ok=True)
- for src,dest in ((ROOT/m['source'],before/'original-centre.obj'),(ROOT/'Assets/scenes/maps/Railhead/railhead.scene',before/'railhead.scene')):
+ for src,dest in ((ROOT/m['source'],before/'original-centre.obj'),(ROOT/'Assets/maps/Railhead/railhead.scene',before/'railhead.scene')):
   assert not dest.exists(),'Already staged; inspect installation';shutil.copyfile(src,dest)
  old=(ROOT/m['source']).read_text();new=(ROOT/'Assets/models/maps/railhead/pa-speaker-v2/centre_without_speaker.obj').read_text()
  new=re.sub(r'(?m)^mtllib .+$',re.search(r'(?m)^mtllib .+$',old).group(),new)

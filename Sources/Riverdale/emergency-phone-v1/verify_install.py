@@ -14,8 +14,8 @@ def main():
         drops=set(item['removedFaceLines']);assert all(before[i].startswith('f ') for i in drops)
         expected=''.join(line for i,line in enumerate(before) if i not in drops).encode()
         assert p.read_bytes()==expected,'Unrelated attribute/face lines changed'
-    scene=ROOT/'Assets/scenes/maps/Riverdale/riverdale.scene';current=json.loads(scene.read_text())
-    old=json.loads((OUT/'before/Assets/scenes/maps/Riverdale/riverdale.scene').read_text())
+    scene=ROOT/'Assets/maps/Riverdale/riverdale.scene';current=json.loads(scene.read_text())
+    old=json.loads((OUT/'before/Assets/maps/Riverdale/riverdale.scene').read_text())
     world=next(o for o in current['GameObjects'] if o.get('Name')=='Riverdale')
     group=world['Children'].pop();assert group==plan['group'] and current==old
     assert len(group['Children'])==8

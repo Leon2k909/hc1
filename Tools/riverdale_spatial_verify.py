@@ -18,7 +18,7 @@ import map_kit as K
 
 ROOT = K.ROOT
 TREE_BASES = ( "riverdale_backdrop_trees", "riverdale_backdrop_trees_near" )
-SCENE_REL = Path( "scenes/maps/Riverdale/riverdale.scene" )
+SCENE_REL = Path( "maps/Riverdale/riverdale.scene" )
 MASK = ( 1 << 128 ) - 1
 
 

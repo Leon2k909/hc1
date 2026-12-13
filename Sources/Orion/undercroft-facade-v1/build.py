@@ -120,7 +120,7 @@ for p in ('door','frame','rubber','alloy'):m.tile_overrides[p]=36.
 image=Image.new('RGB',(1024,256),(35,43,45));d=ImageDraw.Draw(image);font=ROOT/'Assets/fonts/Dinish-Bold.ttf';d.text((512,128),'PLANT / SERVICE',font=ImageFont.truetype(str(font),95),fill=(202,208,200),anchor='mm');image.save(MD/'label.png')
 (MD/'label.vmat').write_text('Layer0\n{\n shader "shaders/complex.shader"\n TextureColor "'+MAT+'/label.png"\n TextureNormal "materials/default/default_normal.tga"\n TextureRoughness "[0.65 0.65 0.65 0]"\n g_flMetalness "0"\n}\n')
 K.write_obj(DEST/'facade.obj',m,'facade');K.write_vmdl(DEST/'facade.vmdl',RES,'facade',m)
-protected=[source,docpath,ROOT/'Assets/scenes/maps/Orion/orion.scene',font]
+protected=[source,docpath,ROOT/'Assets/maps/Orion/orion.scene',font]
 protected.extend(ROOT/'Assets'/p for p in re.findall(r'filename\s*=\s*"([^\"]+\.obj)"',doc))
 for path in set(m.material_overrides.values()):
  p=ROOT/'Assets'/path

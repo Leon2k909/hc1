@@ -440,7 +440,7 @@ public static partial class GameUtils
 		return Team.Unassigned;
 	}
 
-	private static readonly string[] MainMenuMapOrder = { "Refinery", "Flatgrass", "Depot", "Innocent Hotel", "Belltower", "Reef Hall", "Railhead", "Lowtide", "Boxyard", "Cerro Blanco", "Riverdale", "Ares", "Collider", "Veridant", "Aesthetic Mall", "Orion", "Forest Base" };
+	private static readonly string[] MainMenuMapOrder = { "Refinery", "Flatgrass", "Depot", "Innocent Hotel", "Belltower", "Reef Hall", "Railhead", "Lowtide", "Boxyard", "Cerro Blanco", "Riverdale", "Ares", "Collider", "Veridant", "Aesthetic Mall", "Orion", "Forest Base", "Derelict" };
 
 	/// <summary>Maps currently excluded from quick play / lobby selection (work in progress).</summary>
 	private static readonly HashSet<string> DisabledMaps = new( StringComparer.OrdinalIgnoreCase )
@@ -465,23 +465,23 @@ public static partial class GameUtils
 		}
 
 		var path = map.ResourcePath ?? "";
-		return path.Contains( "scenes/maps/refinery/refinery.scene", StringComparison.OrdinalIgnoreCase )
-			|| path.Contains( "scenes/maps/flatgrass/flatgrass.scene", StringComparison.OrdinalIgnoreCase )
-			|| path.Contains( "scenes/maps/depot/depot.scene", StringComparison.OrdinalIgnoreCase )
-			|| path.Contains( "scenes/maps/innocenthotel/innocent_hotel.scene", StringComparison.OrdinalIgnoreCase )
-			|| path.Contains( "scenes/maps/belltower/belltower.scene", StringComparison.OrdinalIgnoreCase )
-			|| path.Contains( "scenes/maps/reefhall/reefhall.scene", StringComparison.OrdinalIgnoreCase )
-			|| path.Contains( "scenes/maps/railhead/railhead.scene", StringComparison.OrdinalIgnoreCase )
-			|| path.Contains( "scenes/maps/lowtide/lowtide.scene", StringComparison.OrdinalIgnoreCase )
-			|| path.Contains( "scenes/maps/boxyard/boxyard.scene", StringComparison.OrdinalIgnoreCase )
-			|| path.Contains( "scenes/maps/cerroblanco/cerroblanco.scene", StringComparison.OrdinalIgnoreCase )
-			|| path.Contains( "scenes/maps/riverdale/riverdale.scene", StringComparison.OrdinalIgnoreCase )
-			|| path.Contains( "scenes/maps/spillway/spillway.scene", StringComparison.OrdinalIgnoreCase )
-			|| path.Contains( "scenes/maps/ares/ares.scene", StringComparison.OrdinalIgnoreCase )
-			|| path.Contains( "scenes/maps/collider/collider.scene", StringComparison.OrdinalIgnoreCase )
-			|| path.Contains( "scenes/maps/veridant/veridant.scene", StringComparison.OrdinalIgnoreCase )
-			|| path.Contains( "scenes/maps/orion/orion.scene", StringComparison.OrdinalIgnoreCase )
-			|| path.Contains( "scenes/maps/forestbase/forestbase.scene", StringComparison.OrdinalIgnoreCase );
+		return path.Contains( "maps/refinery/refinery.scene", StringComparison.OrdinalIgnoreCase )
+			|| path.Contains( "maps/hc1flatgrass/flatgrass.scene", StringComparison.OrdinalIgnoreCase )
+			|| path.Contains( "maps/depot/depot.scene", StringComparison.OrdinalIgnoreCase )
+			|| path.Contains( "maps/innocenthotel/innocent_hotel.scene", StringComparison.OrdinalIgnoreCase )
+			|| path.Contains( "maps/belltower/belltower.scene", StringComparison.OrdinalIgnoreCase )
+			|| path.Contains( "maps/reefhall/reefhall.scene", StringComparison.OrdinalIgnoreCase )
+			|| path.Contains( "maps/railhead/railhead.scene", StringComparison.OrdinalIgnoreCase )
+			|| path.Contains( "maps/lowtide/lowtide.scene", StringComparison.OrdinalIgnoreCase )
+			|| path.Contains( "maps/boxyard/boxyard.scene", StringComparison.OrdinalIgnoreCase )
+			|| path.Contains( "maps/cerroblanco/cerroblanco.scene", StringComparison.OrdinalIgnoreCase )
+			|| path.Contains( "maps/riverdale/riverdale.scene", StringComparison.OrdinalIgnoreCase )
+			|| path.Contains( "maps/spillway/spillway.scene", StringComparison.OrdinalIgnoreCase )
+			|| path.Contains( "maps/ares/ares.scene", StringComparison.OrdinalIgnoreCase )
+			|| path.Contains( "maps/collider/collider.scene", StringComparison.OrdinalIgnoreCase )
+			|| path.Contains( "maps/veridant/veridant.scene", StringComparison.OrdinalIgnoreCase )
+			|| path.Contains( "maps/orion/orion.scene", StringComparison.OrdinalIgnoreCase )
+			|| path.Contains( "maps/forestbase/forestbase.scene", StringComparison.OrdinalIgnoreCase );
 	}
 
 	/// <summary>
@@ -492,21 +492,22 @@ public static partial class GameUtils
 	public static bool IsMatchReadyMap( SceneFile map )
 	{
 		var path = map?.ResourcePath ?? "";
-		return path.Contains( "scenes/maps/spillway/spillway.scene", StringComparison.OrdinalIgnoreCase )
-			|| path.Contains( "scenes/maps/flatgrass/flatgrass.scene", StringComparison.OrdinalIgnoreCase )
-			|| path.Contains( "scenes/maps/innocenthotel/innocent_hotel.scene", StringComparison.OrdinalIgnoreCase )
-			|| path.Contains( "scenes/maps/belltower/belltower.scene", StringComparison.OrdinalIgnoreCase )
-			|| path.Contains( "scenes/maps/reefhall/reefhall.scene", StringComparison.OrdinalIgnoreCase )
-			|| path.Contains( "scenes/maps/railhead/railhead.scene", StringComparison.OrdinalIgnoreCase )
-			|| path.Contains( "scenes/maps/lowtide/lowtide.scene", StringComparison.OrdinalIgnoreCase )
-			|| path.Contains( "scenes/maps/boxyard/boxyard.scene", StringComparison.OrdinalIgnoreCase )
-			|| path.Contains( "scenes/maps/cerroblanco/cerroblanco.scene", StringComparison.OrdinalIgnoreCase )
-			|| path.Contains( "scenes/maps/riverdale/riverdale.scene", StringComparison.OrdinalIgnoreCase )
-			|| path.Contains( "scenes/maps/ares/ares.scene", StringComparison.OrdinalIgnoreCase )
-			|| path.Contains( "scenes/maps/collider/collider.scene", StringComparison.OrdinalIgnoreCase )
-			|| path.Contains( "scenes/maps/veridant/veridant.scene", StringComparison.OrdinalIgnoreCase )
-			|| path.Contains( "scenes/maps/orion/orion.scene", StringComparison.OrdinalIgnoreCase )
-			|| path.Contains( "scenes/maps/forestbase/forestbase.scene", StringComparison.OrdinalIgnoreCase );
+		return path.Contains( "maps/spillway/spillway.scene", StringComparison.OrdinalIgnoreCase )
+			|| path.Contains( "maps/derelict/derelict.scene", StringComparison.OrdinalIgnoreCase )
+			|| path.Contains( "maps/hc1flatgrass/flatgrass.scene", StringComparison.OrdinalIgnoreCase )
+			|| path.Contains( "maps/innocenthotel/innocent_hotel.scene", StringComparison.OrdinalIgnoreCase )
+			|| path.Contains( "maps/belltower/belltower.scene", StringComparison.OrdinalIgnoreCase )
+			|| path.Contains( "maps/reefhall/reefhall.scene", StringComparison.OrdinalIgnoreCase )
+			|| path.Contains( "maps/railhead/railhead.scene", StringComparison.OrdinalIgnoreCase )
+			|| path.Contains( "maps/lowtide/lowtide.scene", StringComparison.OrdinalIgnoreCase )
+			|| path.Contains( "maps/boxyard/boxyard.scene", StringComparison.OrdinalIgnoreCase )
+			|| path.Contains( "maps/cerroblanco/cerroblanco.scene", StringComparison.OrdinalIgnoreCase )
+			|| path.Contains( "maps/riverdale/riverdale.scene", StringComparison.OrdinalIgnoreCase )
+			|| path.Contains( "maps/ares/ares.scene", StringComparison.OrdinalIgnoreCase )
+			|| path.Contains( "maps/collider/collider.scene", StringComparison.OrdinalIgnoreCase )
+			|| path.Contains( "maps/veridant/veridant.scene", StringComparison.OrdinalIgnoreCase )
+			|| path.Contains( "maps/orion/orion.scene", StringComparison.OrdinalIgnoreCase )
+			|| path.Contains( "maps/forestbase/forestbase.scene", StringComparison.OrdinalIgnoreCase );
 	}
 
 	private static int GetMainMenuMapOrder( SceneFile map )

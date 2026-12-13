@@ -96,7 +96,7 @@ def main():
         old=TRIAL/('before'+ext)
         backup=OUT/'retired-before-resources'/old.name;backup.parent.mkdir(parents=True,exist_ok=True)
         backup.write_bytes(old.read_bytes());old.unlink();retired.append(old.relative_to(ROOT).as_posix())
-    assert sha(ROOT/'Assets/scenes/maps/Collider/collider.scene')==review['originalAssetsSHA256']['Assets/scenes/maps/Collider/collider.scene']
+    assert sha(ROOT/'Assets/maps/Collider/collider.scene')==review['originalAssetsSHA256']['Assets/maps/Collider/collider.scene']
     result={'status':'accepted-installed-in-map-sources','userApproved':True,'editorUsed':False,'engineCompilation':'pending',
         'placementPlan':ORIGIN.tolist(),'removedOldTriangles':2420,'addedApprovedTriangles':15568,
         'detailTrianglesBefore':before_count,'detailTrianglesAfter':before_count-2420+15568,

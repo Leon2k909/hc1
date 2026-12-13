@@ -28,7 +28,7 @@ assert len(cut)==24 and not +wanted
 backup=OUT/'install-before';backup.mkdir(exist_ok=True)
 assert not (backup/'source.obj').exists(),'Install preparation already exists; inspect the existing plan.'
 (backup/'source.obj').write_bytes(source.read_bytes());(backup/'pad.vmdl').write_bytes(vmdl.read_bytes())
-(backup/'riverside.scene').write_bytes((ROOT/'Assets/scenes/maps/Riverside/riverside.scene').read_bytes())
+(backup/'riverside.scene').write_bytes((ROOT/'Assets/maps/Riverside/riverside.scene').read_bytes())
 target=OUT/'install-stage/pad.obj';target.parent.mkdir(exist_ok=True)
 target.write_text(''.join(l for i,l in enumerate(lines) if i not in cut))
 plan=dict(source=source.relative_to(ROOT).as_posix(),source_before=sha(source),source_after=sha(target),staged=target.relative_to(ROOT).as_posix(),

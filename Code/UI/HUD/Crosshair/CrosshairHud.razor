@@ -46,15 +46,11 @@
     }
 }
 
-@{ var mount = MountState(); }
-@if ( mount != 0 )
+@if ( ShowMountPrompt() )
 {
     <div class="mount-indicator">
-        <span>@(mount == 2 ? "MOUNTED" : "MOUNT")</span>
-        @if ( mount == 1 )
-        {
-            <InputHint class="small" Action="WeaponMount" />
-        }
+        <span>MOUNT</span>
+        <InputHint class="small" Action="WeaponMount" />
     </div>
 }
 
@@ -74,14 +70,11 @@
         return false;
     }
 
-    /// <summary> 0 nothing, 1 a mount is in reach, 2 mounted. </summary>
-    static int MountState()
+    static bool ShowMountPrompt()
     {
-        if ( !MainHUD.IsHudEnabled ) return 0;
+        if ( !MainHUD.IsHudEnabled ) return false;
         var pawn = Client.Viewer.PlayerPawn;
-        if ( !pawn.IsValid() ) return 0;
-        if ( pawn.IsWeaponMounted ) return 2;
-        return pawn.CanMountWeapon ? 1 : 0;
+        return pawn.IsValid() && !pawn.IsWeaponMounted && pawn.CanMountWeapon;
     }
 
     static (int r, int g, int b) HexToRgb( string hex )
@@ -127,7 +120,7 @@
         // The mount prompt wasn't in the hash, so it stayed as it was at the last rebuild: up at the hip, gone when
         // mounted (the user's report, 2026-10-25).
         h.Add( MainHUD.IsHudEnabled );
-        h.Add( MountState() );
+        h.Add( ShowMountPrompt() );
         return h.ToHashCode();
     }
 }

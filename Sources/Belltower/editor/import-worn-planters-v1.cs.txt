@@ -5,10 +5,10 @@ var stage=System.IO.Path.Combine(root,"output/belltower/planter-v1/stage");
 var manifest=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(stage,"manifest.json")));
 var session=Editor.SceneEditorSession.Active;
 if (Game.IsPlaying || session is null || session.HasUnsavedChanges
-    || !session.Scene.Source.ResourcePath.Equals("scenes/maps/belltower/belltower.scene",StringComparison.OrdinalIgnoreCase))
+    || !session.Scene.Source.ResourcePath.Equals("maps/belltower/belltower.scene",StringComparison.OrdinalIgnoreCase))
     throw new InvalidOperationException("Requires the active, stopped, saved Belltower document.");
 string Hash(string path)=>Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.IO.File.ReadAllBytes(path))).ToLowerInvariant();
-var scenePath=System.IO.Path.Combine(root,"Assets/scenes/maps/Belltower/belltower.scene");
+var scenePath=System.IO.Path.Combine(root,"Assets/maps/Belltower/belltower.scene");
 var sceneHash=Hash(scenePath);
 if (sceneHash!=manifest["scene_sha256"].GetValue<string>()) throw new InvalidOperationException("Saved scene changed since staging.");
 foreach (var group in new[]{"source_sha256","texture_sha256"})

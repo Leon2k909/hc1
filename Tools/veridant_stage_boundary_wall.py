@@ -32,7 +32,7 @@ def main():
              'Tools/riverdale_parts.py','Tools/railhead_stage_extinguisher.py')}
     snippets={'Tools/veridant_map.py':[inspect.getsource(V.forecourt),
         'if paint.startswith( "vr_gate_" ) and paint in model.material_overrides:']}
-    protected={p:Patch.sha(ROOT/p) for p in ('Assets/scenes/maps/Veridant/veridant.scene',
+    protected={p:Patch.sha(ROOT/p) for p in ('Assets/maps/Veridant/veridant.scene',
         'Assets/models/maps/veridant/veridant_dress.obj',
         'Assets/models/maps/veridant/veridant_buildings.vmdl',
         'Assets/models/maps/veridant/veridant_foliage.vmdl')}

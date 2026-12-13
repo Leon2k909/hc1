@@ -59,7 +59,7 @@ for place in places:
         paint, index = rows[k]
         if paint in model.polygons and tree.query(vertices[index])[0].max() < 0.03:
             left += 1
-scene = json.load(open(os.path.join(ROOT, "Assets/scenes/maps/CerroBlanco/cerroblanco.scene"), encoding="utf-8"))
+scene = json.load(open(os.path.join(ROOT, "Assets/maps/CerroBlanco/cerroblanco.scene"), encoding="utf-8"))
 world = next(o for o in scene["GameObjects"] if o.get("Name") == "Cerro Blanco")
 group = [c for c in world["Children"] if c.get("Name") == "Extinguishers"]
 children = group[0]["Children"] if group else []

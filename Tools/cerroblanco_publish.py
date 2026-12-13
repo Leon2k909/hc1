@@ -27,7 +27,7 @@ SKIP = { "materials/cerroblanco/cb_glass.vmat", "models/maps/cerroblanco/cerrobl
          "models/maps/cerroblanco/cerroblanco_glass.obj", "models/maps/cerroblanco/cerroblanco_glass.vmdl",
          "models/maps/cerroblanco/cerroblanco_glass.mtl", "models/maps/cerroblanco/cerroblanco_glass_hulls_glass.obj" }
 ALLOWED = ( "materials/cerroblanco/", "models/maps/cerroblanco/", "shaders/cerroblanco_", "ui/Minimaps/minimap_cerroblanco",
-            "scenes/maps/CerroBlanco/cerroblanco.scene" )
+            "maps/CerroBlanco/cerroblanco.scene" )
 ORDER = ( ".shader", ".png", ".jpg", ".vmat", ".obj", ".mtl", ".vmdl", ".scene" )
 
 

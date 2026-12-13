@@ -34,7 +34,7 @@ def main():
     for key in ('Position','Angles','FieldOfView','FovAxis','Width','Height','RequestedExposure','SourceSceneSha256'):
         assert before['Capture'][key]==final['Capture'][key],key
     assert all(final['Restoration'].values()) and sha(image)!=sha(original)
-    assert sha(ROOT/'Assets/scenes/maps/Veridant/veridant.scene')==final['Capture']['SourceSceneSha256']
+    assert sha(ROOT/'Assets/maps/Veridant/veridant.scene')==final['Capture']['SourceSceneSha256']
     status,camera=results(OUT/'final-status/call_tools.json')
     assert Path(status['Paths']['ProjectRoot']).resolve()==ROOT
     assert status['LastCompileSucceeded'] and status['LastCompileErrors']==0 and not status['IsCompiling']

@@ -48,7 +48,7 @@ def main():
     imports=re.findall(r'filename\s*=\s*"([^"]+\.obj)"',render)
     assert 'backbar-v1/' not in render
     base=Path('Assets')/next(p for p in imports if p.endswith('-base.obj'))
-    protected={p:Patch.sha(ROOT/p) for p in ('Assets/scenes/maps/Veridant/veridant.scene',
+    protected={p:Patch.sha(ROOT/p) for p in ('Assets/maps/Veridant/veridant.scene',
                 'Assets/models/maps/veridant/veridant_buildings.obj')}
     for p in imports:
         if 'Assets/'+p!=base.as_posix():protected['Assets/'+p]=Patch.sha(ROOT/'Assets'/p)

@@ -132,7 +132,7 @@ if "--apply" in sys.argv:
         incoming = path.with_suffix(".crate-incoming")
         incoming.write_bytes(after)
         incoming.replace(path)
-    scene = ROOT / "Assets/scenes/maps/Riverside/riverside.scene"
+    scene = ROOT / "Assets/maps/Riverside/riverside.scene"
     if not (BACKUP / "riverside.scene").exists():
         shutil.copy2(scene, BACKUP / "riverside.scene")
 (OUT / "mesh-cuts.json").write_text(json.dumps(report, indent=2))

@@ -43,7 +43,7 @@ def walk(value):
 
 
 def lamps():
-    data = json.loads((ROOT / 'Assets/scenes/maps/Veridant/veridant.scene').read_text())
+    data = json.loads((ROOT / 'Assets/maps/Veridant/veridant.scene').read_text())
     return {node['Name']: node for node in walk(data)
             if node.get('Name') and any(c.get('__type') == 'Sandbox.PointLight'
                                       for c in node.get('Components', []))}
@@ -189,7 +189,7 @@ def main():
         record(hull)
         geometry[model_name] = {**detail, **hull_detail, 'lamps': len(subset),
                                 'added_triangles': new.triangle_count(), 'base_import': base.as_posix()}
-    relative = Path('Assets/scenes/maps/Veridant/veridant.scene')
+    relative = Path('Assets/maps/Veridant/veridant.scene')
     before_text = (ROOT / relative).read_text()
     before_json = json.loads(before_text)
     expected = copy.deepcopy(before_json)

@@ -11,7 +11,7 @@ var resourceDirectory = "lighting/cerroblanco/"+revision;
 var nativeDirectory = System.IO.Path.Combine(root,"Assets",resourceDirectory);
 if (System.IO.Directory.Exists(nativeDirectory) && System.IO.Directory.EnumerateFiles(nativeDirectory).Any())
     throw new InvalidOperationException("This lighting revision already has output; inspect it instead of overwriting it");
-var session = Editor.SceneEditorSession.All.Single(s => s.Scene.IsEditor && s.Scene.Source?.ResourcePath?.Equals("scenes/maps/cerroblanco/cerroblanco.scene",StringComparison.OrdinalIgnoreCase)==true);
+var session = Editor.SceneEditorSession.All.Single(s => s.Scene.IsEditor && s.Scene.Source?.ResourcePath?.Equals("maps/cerroblanco/cerroblanco.scene",StringComparison.OrdinalIgnoreCase)==true);
 if (session.HasUnsavedChanges) throw new InvalidOperationException("Cerro Blanco has unsaved edits; inspect them before baking");
 if(Editor.SceneEditorSession.Active!=session)throw new InvalidOperationException("Cerro Blanco must own the editor window.");
 var scene = session.Scene;
@@ -30,7 +30,7 @@ var originalGenerated = (Texture)generatedProperty.GetValue(indirect);
 var originalTextures = (indirect.IrradianceTexture,indirect.DistanceTexture,indirect.RelocationTexture,indirect.BakeVersion);
 System.IO.Directory.CreateDirectory(destination);
 System.IO.Directory.CreateDirectory(nativeDirectory);
-var sourcePath = System.IO.Path.Combine(root,"Assets/scenes/maps/CerroBlanco/cerroblanco.scene");
+var sourcePath = System.IO.Path.Combine(root,"Assets/maps/CerroBlanco/cerroblanco.scene");
 System.IO.File.Copy(sourcePath,System.IO.Path.Combine(destination,"visual-scene.json"),false);
 void Status(string value) => System.IO.File.WriteAllText(System.IO.Path.Combine(destination,"bake-status.txt"),value);
 using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);

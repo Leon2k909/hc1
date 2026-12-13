@@ -17,7 +17,7 @@ ROOT = sys.argv[1]
 APPLY = "--apply" in sys.argv
 MODEL = "models/maps/spillway/canvas_cover_v2/canvas_cover.vmdl"
 OBJ = os.path.join(ROOT, "Assets/models/maps/spillway/spillway_east.obj")
-SCENE = os.path.join(ROOT, "Assets/scenes/maps/spillway/spillway.scene")
+SCENE = os.path.join(ROOT, "Assets/maps/spillway/spillway.scene")
 RETIRED = os.path.join(ROOT, "output/asset-improvement-20261030/spillway-canvas/retired")
 # Engine position: plan (e 1550, n -1705) on the B2 deck at z 128. Its X is the map's n and its Y the map's -e, so no turn.
 POSITION, ROTATION = "-1705,-1550,128", "0,0,0,1"

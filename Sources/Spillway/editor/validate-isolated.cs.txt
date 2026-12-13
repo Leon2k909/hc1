@@ -2,7 +2,7 @@ var root=Sandbox.Project.Current.GetRootPath();
 var before=Editor.SceneEditorSession.Active?.Scene?.Id;
 var scene=Scene.CreateEditorScene();
 try {
-var json=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(root,"Assets/scenes/maps/spillway/spillway.scene"))).AsObject();
+var json=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(root,"Assets/maps/spillway/spillway.scene"))).AsObject();
 var keep=new[]{"Spillway","Player Clips","Catch Floor"};
 var roots=new System.Text.Json.Nodes.JsonArray();
 foreach(var item in json["GameObjects"].AsArray()) if(keep.Contains(item["Name"]?.GetValue<string>()))roots.Add(item.DeepClone());
@@ -53,15 +53,15 @@ var models=scene.GetAllComponents<ModelRenderer>().Where(r=>r.Model?.ResourcePat
 var materials=models.SelectMany(r=>Enumerable.Range(0,r.Materials.Count).Select(i=>r.Materials.GetOverride(i)??r.Materials.GetOriginal(i))).Distinct().ToArray();
 var missingModels=models.Where(r=>r.Model is null||r.Model.IsError).Select(r=>r.GameObject.Name).ToArray();
 var missingMaterials=materials.Where(m=>m is null||m.IsError||m.ShaderName=="shaders/error.shader").Select(m=>m?.ResourcePath??"null").ToArray();
-var result=new { Scene="scenes/maps/spillway/spillway.scene", Checked=checks.Length, CheckedAt=DateTime.UtcNow,
+var result=new { Scene="maps/spillway/spillway.scene", Checked=checks.Length, CheckedAt=DateTime.UtcNow,
     ModelCount=models.Length,
     SceneSha256=Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.IO.File.ReadAllBytes(
-        System.IO.Path.Combine(root,"Assets/scenes/maps/Spillway/spillway.scene")))).ToLowerInvariant(),
+        System.IO.Path.Combine(root,"Assets/maps/Spillway/spillway.scene")))).ToLowerInvariant(),
     MissingModels=missingModels, MissingMaterials=missingMaterials, Stairs=stairs,
     Failed=checks.Where(c=>!c.Floor||!c.Clear||c.PathStatus!="Complete"||c.EndError>4).ToArray(),
     Checks=checks, NavEnabled=scene.NavMesh.IsEnabled, scene.NavMesh.IsGenerating,
     scene.NavMesh.AgentRadius, scene.NavMesh.AgentHeight, scene.NavMesh.AgentStepSize,
-    Modes=Facepunch.GameMode.GetAll(Editor.AssetSystem.FindByPath("scenes/maps/spillway/spillway.scene").LoadResource<SceneFile>()).Select(m=>m.Ident).ToArray() };
+    Modes=Facepunch.GameMode.GetAll(Editor.AssetSystem.FindByPath("maps/spillway/spillway.scene").LoadResource<SceneFile>()).Select(m=>m.Ident).ToArray() };
 System.IO.File.WriteAllText(System.IO.Path.Combine(root,"output/spillway/native-validation.json"),System.Text.Json.JsonSerializer.Serialize(result,new System.Text.Json.JsonSerializerOptions{WriteIndented=true}));
 return new { result.Scene, result.Checked, result.MissingModels, result.MissingMaterials, result.Failed, result.Stairs, result.NavEnabled, result.IsGenerating, result.Modes };
 

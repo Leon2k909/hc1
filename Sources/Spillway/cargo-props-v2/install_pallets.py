@@ -18,7 +18,7 @@ ROOT = sys.argv[1]
 APPLY = "--apply" in sys.argv
 MODEL = "models/maps/spillway/pallet_v2/pallet.vmdl"
 OBJ = os.path.join(ROOT, "Assets/models/maps/spillway/spillway_cargo.obj")
-SCENE = os.path.join(ROOT, "Assets/scenes/maps/spillway/spillway.scene")
+SCENE = os.path.join(ROOT, "Assets/maps/spillway/spillway.scene")
 RETIRED = os.path.join(ROOT, "output/asset-improvement-20261030/spillway-cargo/retired")
 HEIGHT = 4.75
 # Plan (e, n, z) and engine yaw, as compare2.py's LAYOUT about the slabs' middle (e -197, n -688). Plan (e, n, z) is engine (n, -e, z).

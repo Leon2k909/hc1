@@ -22,7 +22,7 @@ def main():
         ("obstructed_or_unsupported","unreachable","exposed_retakes_pairs"))
     scene=read("scene-validation.json")
     assert scene["success"] and scene["scene_sha256"]==digest(STAGE/"collider.scene.json"),"Scene validation is stale"
-    assert (STAGE/"collider.scene.json").read_bytes()==(ROOT/"Assets/scenes/maps/Collider/collider.scene").read_bytes(),"Stage differs from the saved document"
+    assert (STAGE/"collider.scene.json").read_bytes()==(ROOT/"Assets/maps/Collider/collider.scene").read_bytes(),"Stage differs from the saved document"
     native=read("native-validation.json")
     assert native["Checked"]==68 and not native["Failed"] and not native["MissingModels"] and not native["MissingMaterials"]
     assert native["ModelCount"]==4 and native["SceneSha256"]==scene["scene_sha256"],"Native validation is stale"
@@ -80,7 +80,7 @@ def main():
             if rel.startswith("lighting/") and rel not in {path+"_c" for path in textures}: continue
             if rel.startswith(("models/","materials/")) and not rel.endswith("_c"):
                 assert (ROOT/"Assets"/rel).is_file() and digest(p)==digest(ROOT/"Assets"/rel),"Stage asset differs from the editor build: "+rel
-            files["Assets/scenes/maps/Collider/collider.scene" if rel=="collider.scene.json" else "Assets/"+rel]=p
+            files["Assets/maps/Collider/collider.scene" if rel=="collider.scene.json" else "Assets/"+rel]=p
     for p in (ROOT/"Tools").glob("collider_*.py"): files[p.relative_to(ROOT).as_posix()]=p
     for p in (ROOT/"Sources/Collider").rglob("*"):
         if p.is_file() and p.suffix in (".py",".txt",".json"): files[p.relative_to(ROOT).as_posix()]=p

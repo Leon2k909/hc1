@@ -1,4 +1,4 @@
-if (!Game.IsPlaying || Game.ActiveScene?.Source?.ResourcePath != "scenes/maps/depot/depot.scene") throw new Exception("Expected running Depot.");
+if (!Game.IsPlaying || Game.ActiveScene?.Source?.ResourcePath != "maps/depot/depot.scene") throw new Exception("Expected running Depot.");
 var scene=Game.ActiveScene;
 var map=scene.GetAllComponents<MapInstance>().Single();
 var cleanup=map.GameObject.Components.Get<Facepunch.DepotMapCleanup>(FindMode.EverythingInSelf);

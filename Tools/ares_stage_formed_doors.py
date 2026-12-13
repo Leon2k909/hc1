@@ -35,7 +35,7 @@ def main():
         'Tools/riverdale_parts.py','Tools/boxyard_map.py','Sources/Ares/pressure-doors-v3/concept-v1.png')}
     protected={p:sha(ROOT/p) for p in ('Assets/models/maps/ares/ares_hall.obj','Assets/models/maps/ares/ares_hall.mtl',
         'Assets/models/maps/ares/ares_hall_hulls_metal.obj','Assets/models/maps/ares/ares_hall_hulls_default.obj',
-        'Assets/models/maps/ares/pressure-doors-v2/hall_base.obj','Assets/scenes/maps/Ares/ares.scene')}
+        'Assets/models/maps/ares/pressure-doors-v2/hall_base.obj','Assets/maps/Ares/ares.scene')}
     files={};details=[];raw=(ROOT/DOCUMENT).read_text();updated=raw
     reuse=None
     if args.geometry_from:

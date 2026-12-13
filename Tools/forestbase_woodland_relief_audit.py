@@ -46,7 +46,7 @@ def main():
     assert 'shader "shaders/complex.shader"' in material
     assert sha(ROOT/'output/forestbase/layout.json')==sha(BEFORE/'output/forestbase/layout.json')
 
-    before=json.loads((BEFORE/'Assets/scenes/maps/ForestBase/forestbase.scene').read_text())
+    before=json.loads((BEFORE/'Assets/maps/ForestBase/forestbase.scene').read_text())
     after=json.loads((STAGE/'forestbase.scene').read_text())
     old,new=G.nodes(before),G.nodes(after)
     assert old.keys()==new.keys() and len(old)==752

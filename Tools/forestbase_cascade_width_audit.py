@@ -40,7 +40,7 @@ def main():
     models=json.loads((BEFORE/'model-hashes.json').read_text())
     preserved={n:sha(ROOT/'Assets'/RES/f'{n}.vmdl')==h for n,h in models.items()}
     assert all(preserved.values())
-    assert sha(ROOT/'Assets/scenes/maps/ForestBase/forestbase.scene')==sha(BEFORE/'Assets/scenes/maps/ForestBase/forestbase.scene')
+    assert sha(ROOT/'Assets/maps/ForestBase/forestbase.scene')==sha(BEFORE/'Assets/maps/ForestBase/forestbase.scene')
     assert sha(STAGE/RES/'vista.vmdl')==sha(BEFORE/'Assets'/RES/'vista.vmdl')
     report=json.loads((STAGE/RES/'geometry-audit.json').read_text())
     assert report['overallWidthRange']==[640.,780.]

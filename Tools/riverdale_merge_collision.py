@@ -4,8 +4,8 @@ import uuid
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OLD = ROOT / 'Assets/scenes/maps/Riverdale/riverdale.scene'
-STAGE = ROOT / 'output/riverdale/aaa/fix-stage/scenes/maps/Riverdale/riverdale.scene'
+OLD = ROOT / 'Assets/maps/Riverdale/riverdale.scene'
+STAGE = ROOT / 'output/riverdale/aaa/fix-stage/maps/Riverdale/riverdale.scene'
 OUT = ROOT / 'output/riverdale/aaa/collision-merged.scene'
 
 def main():

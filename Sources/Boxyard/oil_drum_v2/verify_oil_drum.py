@@ -87,7 +87,7 @@ for hull in ("boxyard_props_hulls_metal.obj", "boxyard_props_hulls_plastic.obj")
 faces_now = sum(1 for line in now.splitlines() if line.startswith("f "))
 faces_was = sum(1 for line in committed.splitlines() if line.startswith("f "))
 report["merged_props_faces"] = [faces_was, faces_now]
-scene = json.load(open(os.path.join(ASSETS, "scenes/maps/Boxyard/boxyard.scene"), encoding="utf-8"))
+scene = json.load(open(os.path.join(ASSETS, "maps/Boxyard/boxyard.scene"), encoding="utf-8"))
 placed = []
 
 

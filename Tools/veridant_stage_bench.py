@@ -62,7 +62,7 @@ def main():
     imports=re.findall(r'filename\s*=\s*"([^"]+\.obj)"',render)
     base=Path('Assets')/next(p for p in imports if p.endswith('dress-base.obj'))
     assert base.as_posix()=='Assets/models/maps/veridant/chair-v2/dress-base.obj'
-    protected={p:Patch.sha(ROOT/p) for p in ('Assets/scenes/maps/Veridant/veridant.scene',
+    protected={p:Patch.sha(ROOT/p) for p in ('Assets/maps/Veridant/veridant.scene',
                  'Assets/models/maps/veridant/veridant_dress.obj')}
     for path in imports:
         if 'Assets/'+path!=base.as_posix() and 'bench-v2/' not in path:protected['Assets/'+path]=Patch.sha(ROOT/'Assets'/path)

@@ -65,7 +65,7 @@ def profile_samples(material):
 
 
 def main():
-    original=json.loads((BEFORE/'Assets/scenes/maps/ForestBase/forestbase.scene').read_text())
+    original=json.loads((BEFORE/'Assets/maps/ForestBase/forestbase.scene').read_text())
     candidate=json.loads((STAGE/'forestbase.scene').read_text())
     old=list(walk(original['GameObjects']));new=list(walk(candidate['GameObjects']))
     assert len(old)==len(new)==752

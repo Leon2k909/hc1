@@ -86,7 +86,7 @@ def main():
               'road_side_slope_preserved': True, 'buried_garden_faces_removed': True,
               'new_scene_objects': 0, 'new_materials': 0,
               'garden_face_area_before': old_area, 'garden_face_area_after': new_area,
-              'scene_sha256': Patch.sha(ROOT/'Assets/scenes/maps/Belltower/belltower.scene'),
+              'scene_sha256': Patch.sha(ROOT/'Assets/maps/Belltower/belltower.scene'),
               'models': {}}
     for relative in ('Tools/belltower_wall_cleanup.py', 'Tools/belltower_stage_ramp_gap.py',
                      'Tools/belltower_map.py', 'Tools/map_kit.py'):

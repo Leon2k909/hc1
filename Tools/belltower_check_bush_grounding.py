@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'output/belltower/bush-grounding'
-SCENE = ROOT / 'Assets/scenes/maps/Belltower/belltower.scene'
+SCENE = ROOT / 'Assets/maps/Belltower/belltower.scene'
 
 
 def sha(path):
@@ -42,7 +42,7 @@ def main():
     parser.add_argument('--input-root', type=Path, help='Explicit archived input overlay; every archived file must still match its recorded checksum.')
     args = parser.parse_args()
     plan = json.loads((OUT / 'plan.json').read_text())
-    original = OUT / 'before/Assets/scenes/maps/Belltower/belltower.scene'
+    original = OUT / 'before/Assets/maps/Belltower/belltower.scene'
     assert sha(original) == plan['before_scene_sha256']
     for path, expected in (plan['model_guards'] | plan['source_after']).items():
         archived = args.input_root / path if args.input_root else None

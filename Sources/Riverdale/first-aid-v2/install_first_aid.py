@@ -19,7 +19,7 @@ import map_kit as K  # noqa: E402
 import riverdale_first_aid as FIRST_AID  # noqa: E402
 
 BASE = os.path.join(ROOT, "Assets", "models", "maps", "riverdale")
-SCENE = os.path.join(ROOT, "Assets", "scenes", "maps", "Riverdale", "riverdale.scene")
+SCENE = os.path.join(ROOT, "Assets", "maps", "Riverdale", "riverdale.scene")
 IDS = K.SceneIds("5f1c9a72-8e34-4b6d-a2c7-91e0d4b36f85")  # riverdale_map's own, so a later rebuild makes the same objects.
 Z_FOOT = 54.0
 # Plan ( e, n ) on the wall's face, and the way the wall looks: the side walls at n 985, and the north wall at e -962 and -95.

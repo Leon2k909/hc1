@@ -80,7 +80,7 @@ def main():
     for view in ('west-ridge', 'west-ridge-detail', 'valley', 'terrace'):
         capture = ROOT / f'output/belltower/quality/forest-detail-v1-native-baseline-current/{view}-camera.json'
         metadata = json.loads(capture.read_text())
-        assert metadata['SourceSceneSha256'] == sha(ROOT / 'Assets/scenes/maps/Belltower/belltower.scene')
+        assert metadata['SourceSceneSha256'] == sha(ROOT / 'Assets/maps/Belltower/belltower.scene')
         results.append(dict(view=view, camera_metadata_sha256=sha(capture), **project(crowns, metadata, atlas)))
     report = dict(scope='Analytical projection at card centres, without terrain or building occlusion. Counts are not native visible-tree counts. Source atlas dimensions and rounded saved camera angles are used.',
                   crowns_sha256=sha(path), analyzer_sha256=sha(Path(__file__)), native_atlas_metadata_sha256=sha(atlas_path), views=results,

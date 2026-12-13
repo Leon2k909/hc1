@@ -2,7 +2,7 @@ var root=Sandbox.Project.Current.GetRootPath();
 var output=System.IO.Path.Combine(root,"output/boxyard/pipe-stacks-v1");
 var receipts=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(output,"retirement.json")));
 string Hash(string p)=>Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.IO.File.ReadAllBytes(p))).ToLowerInvariant();
-var protect=new[]{"Assets/models/maps/boxyard/boxyard_props.obj","Assets/models/maps/boxyard/boxyard_props.vmdl","Assets/models/maps/boxyard/boxyard_props.mtl","Assets/scenes/maps/Boxyard/boxyard.scene","Tools/boxyard_map.py","Tools/boxyard_pipe_stacks.py"};
+var protect=new[]{"Assets/models/maps/boxyard/boxyard_props.obj","Assets/models/maps/boxyard/boxyard_props.vmdl","Assets/models/maps/boxyard/boxyard_props.mtl","Assets/maps/Boxyard/boxyard.scene","Tools/boxyard_map.py","Tools/boxyard_pipe_stacks.py"};
 var hashes=protect.ToDictionary(p=>p,p=>Hash(System.IO.Path.Combine(root,p)));
 var targetFolder=System.IO.Path.Combine(root,"Assets/models/maps/boxyard/pipe-stacks-v1");
 var editor=Editor.SceneEditorSession.Active;

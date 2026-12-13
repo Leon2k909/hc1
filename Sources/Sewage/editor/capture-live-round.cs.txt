@@ -1,6 +1,6 @@
 if(!Game.IsPlaying)throw new InvalidOperationException("A live round is required.");
 var scene=Game.ActiveScene;
-if(scene.Source?.ResourcePath?.Equals("scenes/maps/sewage/sewage.scene",StringComparison.OrdinalIgnoreCase)!=true)throw new InvalidOperationException("The running map is not Sewage.");
+if(scene.Source?.ResourcePath?.Equals("maps/sewage/sewage.scene",StringComparison.OrdinalIgnoreCase)!=true)throw new InvalidOperationException("The running map is not Sewage.");
 var camera=scene.Camera;
 if(camera is null)throw new InvalidOperationException("No live player camera.");
 using var bitmap=new Bitmap(1600,900);

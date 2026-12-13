@@ -134,7 +134,7 @@ def main():
     for path in ('Tools/belltower_barrels_v3.py', 'Tools/belltower_stage_barrels_v3.py',
                  'Tools/belltower_stage_barrels_v3_nudge.py', 'Tools/belltower_furniture.py', 'Tools/map_kit.py'):
         manifest['source_sha256'][path] = sha(ROOT/path)
-    scene = 'Assets/scenes/maps/Belltower/belltower.scene'
+    scene = 'Assets/maps/Belltower/belltower.scene'
     manifest['protected_sha256'][scene] = sha(ROOT/scene)
     (stage.parent/'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
     print(json.dumps({'files': sorted(manifest['files']),

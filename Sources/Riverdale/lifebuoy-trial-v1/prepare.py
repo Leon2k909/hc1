@@ -35,7 +35,7 @@ for line in source.open():
             def local(p):return [float(p@right),float(-p@out),float(p[2])]
             groups[paint].append({'vertices':[local(v-origin) for v in points],'uv':[uv[t] for v,t,n in ids],'normals':[local(normals[n]) for v,t,n in ids]})
 assert matched==expected,(sum(expected.values()),sum(matched.values()),list((expected-matched).items())[:3])
-scene=ROOT/'Assets/scenes/maps/Riverdale/riverdale.scene';scene_json=json.loads(scene.read_text())
+scene=ROOT/'Assets/maps/Riverdale/riverdale.scene';scene_json=json.loads(scene.read_text())
 def walk(go,enabled=True):
     enabled=enabled and go.get('Enabled',True)
     if enabled:

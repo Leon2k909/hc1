@@ -128,7 +128,7 @@ def main():
         lods.append({'triangles':count,'segments':sides,'profile_rings':len(ids)})
     (MODEL/'terracotta_pot.vmdl').write_text(modeldoc())
     guards=remove_original_pot()
-    guards += [ROOT/'Assets/scenes/maps/Belltower/belltower.scene',ROOT/'Assets/materials/buildings/clay_pot.vmat',ROOT/'Tools/belltower_map.py',ROOT/'Tools/belltower_detail.py']
+    guards += [ROOT/'Assets/maps/Belltower/belltower.scene',ROOT/'Assets/materials/buildings/clay_pot.vmat',ROOT/'Tools/belltower_map.py',ROOT/'Tools/belltower_detail.py']
     guard={p.relative_to(ROOT).as_posix():sha(p) for p in guards}
     files={p.relative_to(STAGE).as_posix():sha(p) for p in STAGE.rglob('*') if p.is_file()}
     report={'revision':'belltower-terracotta-pot-v2','review_only':True,'stage':str(STAGE),'files':files,'guards':guard,'lods':lods,'world_position':CENTRE_WORLD,'original_triangles':140,'existing_clay_material_unchanged':True,'collision_unchanged':True,'envelope_inches':[20.6,20.6,18.04],'source_sha256':sha(Path(__file__))}

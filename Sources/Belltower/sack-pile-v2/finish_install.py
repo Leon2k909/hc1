@@ -13,9 +13,9 @@ command=command.replace('AddSeconds(45)','AddSeconds(180)')
 cleanup=subprocess.Popen(['powershell','-NoProfile','-Command',command],stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,creationflags=subprocess.CREATE_NO_WINDOW)
 try:
     status=native.call('editor_status');scenes=native.call('list_scenes')['Scenes']
-    if not any(r['ResourcePath']=='scenes/maps/belltower/belltower.scene' for r in scenes):
+    if not any(r['ResourcePath']=='maps/belltower/belltower.scene' for r in scenes):
         assert not status['IsPlaying']
-        native.call('open_scene',{'path':'scenes/maps/belltower/belltower.scene'})
+        native.call('open_scene',{'path':'maps/belltower/belltower.scene'})
         native.call('switch_scene',{'scene':status['ActiveScenePath']})
     print('Mirrored sources:',native.script(HERE/'import-mirrored.cs.txt','import-mirrored'),flush=True)
     assert native.call('asset_compile',{'path':'models/maps/belltower/sack-pile-v2/sack_pile_mirrored.vmdl'},'compile-mirrored')['Success']

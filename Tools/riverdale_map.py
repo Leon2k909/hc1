@@ -12,7 +12,7 @@ marking are the map's own. Writes:
   water, the control rooms' glass), the yard's middle (B1 and the turbine annex), each side's buildings and props
   (built in place, so their lettering reads the right way), the north lane, the boundary buildings, and the backdrop
   (Tools/riverdale_backdrop.py: the domes, cooling towers, mountains and forest; drawn only);
-- the scene, Assets/scenes/maps/Riverdale/riverdale.scene, rewritten whole on every run (change the layout here, not in
+- the scene, Assets/maps/Riverdale/riverdale.scene, rewritten whole on every run (change the layout here, not in
   the editor);
 - the radar picture, ui/minimaps/minimap_riverdale.png, and with --art a stand-in menu picture, ui/maps/riverdale.png.
 
@@ -65,7 +65,7 @@ SECTOR_RESOURCE_DIR = "models/maps/riverdale_sectors"
 TREE_SECTOR_COUNT = 8
 TREE_SOURCE_NAMES = ( "riverdale_backdrop_trees", "riverdale_backdrop_trees_near" )
 TREE_SECTORS = {}  # Generated from the same polygons, normals and UVs as the two unshadowed source models.
-SCENE_FILE = K.ASSETS / "scenes/maps/Riverdale/riverdale.scene"
+SCENE_FILE = K.ASSETS / "maps/Riverdale/riverdale.scene"
 MINIMAP_PATH = "ui/minimaps/minimap_riverdale.png"
 MINIMAP_FILE = K.asset_file( "ui/minimaps" ) / "minimap_riverdale.png"
 MAP_ART_PATH = "ui/maps/riverdale.png"
@@ -1779,7 +1779,7 @@ def write_scene( written, light_list, probe_list ):
         mode_group( "Cash Grab", "cash", ( "Cash Grab", ), cash ),
         K.prefab_instance( ids, "prefabs/game_modes/team_deathmatch.prefab" ),
         K.prefab_instance( ids, "prefabs/game_modes/bomb_defusal.prefab" ),
-        K.prefab_instance( ids, "scenes/maps/defusemap_01/game_setup.prefab" ),
+        K.prefab_instance( ids, "maps/defusemap_01/game_setup.prefab" ),
     ]
     from riverdale_sand_bin import scene_object as court_sand_bin_object
     objects.append(court_sand_bin_object(ids))
@@ -2001,7 +2001,7 @@ def main():
         global OUT_DIR, SCENE_FILE, MINIMAP_FILE, MAP_ART_FILE
         stage = Path( args.stage ).resolve()
         OUT_DIR = stage / RESOURCE_DIR
-        SCENE_FILE = stage / "scenes/maps/Riverdale/riverdale.scene"
+        SCENE_FILE = stage / "maps/Riverdale/riverdale.scene"
         MINIMAP_FILE = stage / MINIMAP_PATH
         MAP_ART_FILE = stage / MAP_ART_PATH
 

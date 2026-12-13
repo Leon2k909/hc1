@@ -79,7 +79,7 @@ def main():
                      key=lambda p: math.hypot(-p['position'][1] - centre[0], p['position'][0] - centre[1]))
         probes.append(choice['name'])
     source_paths = [Path(__file__), GROUND, GROUND.with_name('geometry-checks.json'),
-                    ROOT / 'Assets' / ATLAS, ROOT / 'Assets/scenes/maps/Belltower/belltower.scene']
+                    ROOT / 'Assets' / ATLAS, ROOT / 'Assets/maps/Belltower/belltower.scene']
     engine = Path('D:/SteamLibrary/steamapps/common/sbox')
     manifest = dict(revision='ground-edge-v2', method='Native Decal, Multiply albedo, inherited surface PBR',
                     files=files, regions=regions, placements=placements, probe_names=probes,

@@ -16,7 +16,7 @@ def results(path):
 assert not request['preview'],'The live hall has not been installed.'
 for path,item in manifest['files'].items():assert sha(ROOT/path)==item['after'],path
 for path,digest in manifest['source_sha256'].items():assert sha(ROOT/path)==digest,path
-scene='Assets/scenes/maps/Ares/ares.scene'
+scene='Assets/maps/Ares/ares.scene'
 for path,digest in manifest['protected_sha256'].items():
     if path!=scene:assert sha(ROOT/path)==digest,path
 for path,parts in manifest['required_source_snippets'].items():

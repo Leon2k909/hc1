@@ -4,7 +4,7 @@ var flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags
 var previous=Editor.SceneEditorSession.Active;
 var gameId=Game.ActiveScene?.Id;
 var playing=Game.IsPlaying;
-var session=Editor.SceneEditorSession.All.SingleOrDefault(s=>s.Scene.IsEditor && s.Scene.Source?.ResourcePath?.Equals("scenes/maps/belltower/belltower.scene",StringComparison.OrdinalIgnoreCase)==true);
+var session=Editor.SceneEditorSession.All.SingleOrDefault(s=>s.Scene.IsEditor && s.Scene.Source?.ResourcePath?.Equals("maps/belltower/belltower.scene",StringComparison.OrdinalIgnoreCase)==true);
 if(session is null)
     return new {
         ScenePresent=false, ActiveDocument=previous?.Scene.Source?.ResourcePath, Playing=playing,

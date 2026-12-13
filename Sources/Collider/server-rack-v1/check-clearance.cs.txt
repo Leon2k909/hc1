@@ -1,6 +1,6 @@
 var root=Sandbox.Project.Current.GetRootPath();
 var output=System.IO.Path.Combine(root,"output/collider-server-rack-20261027");
-var session=Editor.SceneEditorSession.All.Single(s=>s.Scene.Source?.ResourcePath?.Equals("scenes/maps/collider/collider.scene",StringComparison.OrdinalIgnoreCase)==true);
+var session=Editor.SceneEditorSession.All.Single(s=>s.Scene.Source?.ResourcePath?.Equals("maps/collider/collider.scene",StringComparison.OrdinalIgnoreCase)==true);
 var scene=session.Scene;
 Vector3 W(float e,float n,float z)=>new(n,-e,z);
 var checks=new System.Collections.Generic.List<object>();var failed=0;

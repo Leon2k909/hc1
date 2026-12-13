@@ -68,7 +68,7 @@ assert len(matches)==1,'Saved help point differs from generator'
 rel,lines,cut=matches[0];cutset=set(cut);(DEST/'preview.obj').write_text(''.join(l for i,l in enumerate(lines) if i not in cutset))
 for name in re.findall(r'^mtllib (.+)$',''.join(lines),re.M):shutil.copyfile((ROOT/'Assets'/rel).parent/name.strip(),DEST/name.strip())
 (DEST/'preview.vmdl').write_text(doc.replace(rel,RES+'/preview.obj'))
-protected=[docpath,ROOT/'Assets/scenes/maps/Railhead/railhead.scene',*[ROOT/'Assets'/p for p in imports]]
+protected=[docpath,ROOT/'Assets/maps/Railhead/railhead.scene',*[ROOT/'Assets'/p for p in imports]]
 for path in set(m.material_overrides.values()):
  p=ROOT/'Assets'/path;protected.append(p)
  for texture in re.findall(r'Texture\w+\s+"([^\"]+)"',p.read_text()):

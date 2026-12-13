@@ -10,11 +10,11 @@ var playing = Game.IsPlaying;
 var gameId = Game.ActiveScene?.Id;
 var dirty = session?.HasUnsavedChanges;
 if (session is null) throw new InvalidOperationException("No active editor session.");
-if (playing && (Game.ActiveScene?.Source?.ResourcePath?.Equals("scenes/maps/belltower/belltower.scene", StringComparison.OrdinalIgnoreCase) == true ||
+if (playing && (Game.ActiveScene?.Source?.ResourcePath?.Equals("maps/belltower/belltower.scene", StringComparison.OrdinalIgnoreCase) == true ||
     Game.ActiveScene.GetAllComponents<ModelRenderer>().Any(r => r.Model?.ResourcePath?.Contains("models/maps/belltower/", StringComparison.OrdinalIgnoreCase) == true)))
     throw new InvalidOperationException("Do not replace assets used by a running Belltower match.");
 string Hash(string path) => Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.IO.File.ReadAllBytes(path))).ToLowerInvariant();
-var scenePath = System.IO.Path.Combine(root, "Assets/scenes/maps/Belltower/belltower.scene");
+var scenePath = System.IO.Path.Combine(root, "Assets/maps/Belltower/belltower.scene");
 var sceneHash = Hash(scenePath);
 var ids = session.Scene.GetAllObjects(true).Select(o => o.Id).ToHashSet();
 foreach (var group in new[] { "source_sha256", "vmdl_guards" })

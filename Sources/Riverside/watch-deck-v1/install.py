@@ -27,7 +27,7 @@ if ( relative.Contains( ".." ) || !relative.StartsWith( "Assets/models/maps/rive
 var target = System.IO.Path.Combine( project, relative );
 var staged = System.IO.Path.Combine( project, plan["staged"].GetValue<string>() );
 if ( Hash( target ) != plan["source_before"].GetValue<string>() || Hash( staged ) != plan["source_after"].GetValue<string>() ) throw new Exception( "The Pad mesh changed since it was staged" );
-if ( Hash( System.IO.Path.Combine( project, "Assets/scenes/maps/Riverside/riverside.scene" ) ) != plan["scene_before"].GetValue<string>() ) throw new Exception( "The Riverside scene file changed since it was staged" );
+if ( Hash( System.IO.Path.Combine( project, "Assets/maps/Riverside/riverside.scene" ) ) != plan["scene_before"].GetValue<string>() ) throw new Exception( "The Riverside scene file changed since it was staged" );
 var group = Editor.Mcp.SceneTools.CreateGameObject( name: "Watch Deck" );
 var item = Editor.Mcp.SceneTools.CreateGameObject( name: "Timber Watch Deck", parent: group.Id.ToString(), position: "-445,-60,96", angles: "0,0,0" );
 Editor.Mcp.SceneTools.AddComponent( item.Id.ToString(), "ModelRenderer", new System.Text.Json.Nodes.JsonObject { ["Model"] = model.ResourcePath, ["Tint"] = "1,1,1,1", ["RenderType"] = "On" } );

@@ -71,7 +71,7 @@ report={"revision":"art-v3","stage":"output/collider/art-v3/stage","files":files
     "geometry_finite_and_nondegenerate":True,"window_render_rays":window_rays,
     "point_lights":len(C.LIGHTS),"spot_lights":len(C.SPOTLIGHTS),
     "shadow_lights":sum(l[-1] for l in C.LIGHTS)+sum(l[-1] for l in C.SPOTLIGHTS),
-    "baseline_scene_sha256":baseline["Assets/scenes/maps/Collider/collider.scene"],
+    "baseline_scene_sha256":baseline["Assets/maps/Collider/collider.scene"],
     "source_sha256":{p.relative_to(ROOT).as_posix():digest(p) for p in (ROOT/"Tools").glob("collider_*.py")}}
 (OUT/"manifest.json").write_text(json.dumps(report,indent=2)+"\n")
 print(json.dumps({k:report[k] for k in ("triangles","collision_identical","physics_definitions_identical","offline_positions_passed","point_lights","spot_lights","shadow_lights")},indent=2))

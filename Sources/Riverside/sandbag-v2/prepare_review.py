@@ -82,7 +82,7 @@ for name in zones:
 '''.replace("%REMAPS%", ',\n'.join(remaps)).replace("%FILENAME%", filename))
     manifest["backgrounds"][name] = dict(bags=count, removed_old_triangles=removed, model="models/props/riverside/sandbag_v2/review/" + name + "_without_bags.vmdl")
     print(name, count, "bags,", removed, "old triangles hidden only in the review copy", flush=True)
-scene = ROOT / "Assets/scenes/maps/Riverside/riverside.scene"
+scene = ROOT / "Assets/maps/Riverside/riverside.scene"
 manifest["protected"][str(scene.relative_to(ROOT))] = hashlib.sha256(scene.read_bytes()).hexdigest()
 (OUT / "review.json").write_text(json.dumps(manifest, indent=2))
 print("Recorded", len(bags), "bags in", len(walls), "barricades")

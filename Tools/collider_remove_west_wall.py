@@ -117,7 +117,7 @@ def main():
     C.STAGE=STAGE/'Assets';C.minimap(after_models)
     files={OBJ:record(OBJ,{'removed_face_lines':removed,'removed_triangles':12,'all_other_obj_bytes_exact':True}),
         DOC:record(DOC,{'removed_collision_boxes':1,'removed_node':match[0],'all_other_modeldoc_bytes_exact':True}),RADAR:record(RADAR)}
-    scene='Assets/scenes/maps/Collider/collider.scene'
+    scene='Assets/maps/Collider/collider.scene'
     protected=[scene,'Assets/models/maps/collider/collider_structure.mtl',
         'Assets/models/maps/collider/collider_structure_hulls_metal.obj']
     protected += [p.relative_to(ROOT).as_posix() for p in (ROOT/'Assets/models/maps/collider').iterdir()

@@ -38,7 +38,7 @@ foreach(var region in manifest["regions"].AsArray())
 var game=Game.ActiveScene?.Id;
 var playing=Game.IsPlaying;
 var selected=Editor.SceneEditorSession.Active;
-var session=Editor.SceneEditorSession.All.Single(s=>s.Scene.IsEditor && s.Scene.Source?.ResourcePath?.Equals("scenes/maps/belltower/belltower.scene",StringComparison.OrdinalIgnoreCase)==true);
+var session=Editor.SceneEditorSession.All.Single(s=>s.Scene.IsEditor && s.Scene.Source?.ResourcePath?.Equals("maps/belltower/belltower.scene",StringComparison.OrdinalIgnoreCase)==true);
 if(session.HasUnsavedChanges) throw new InvalidOperationException("The Belltower editor document must be saved.");
 var scene=session.Scene;
 var originalIds=scene.GetAllObjects(true).Select(o=>o.Id).ToHashSet();
@@ -143,7 +143,7 @@ try
         NativeExposure=exposure,TrialDecals=objects.Count,ColorMix=mix,AllPlacements=all,
         LoadedDefinitions=definitions.Select(p=>new {p.Key,p.Value.BlendMode,Width=p.Value.ColorTexture.Width,Height=p.Value.ColorTexture.Height,
             NormalOverride=p.Value.NormalTexture is not null,RmoOverride=p.Value.RoughMetalOcclusionTexture is not null}).ToArray(),
-        ManifestSha256=Hash(manifestPath),SourceSceneSha256=Hash(System.IO.Path.Combine(root,"Assets/scenes/maps/Belltower/belltower.scene")),
+        ManifestSha256=Hash(manifestPath),SourceSceneSha256=Hash(System.IO.Path.Combine(root,"Assets/maps/Belltower/belltower.scene")),
         HelperSha256=Hash(System.IO.Path.Combine(root,"Sources/Belltower/editor/capture-ground-decals.cs.txt")),
         GamePreserved=game==Game.ActiveScene?.Id && playing==Game.IsPlaying,SelectedDocumentPreserved=ReferenceEquals(selected,Editor.SceneEditorSession.Active),
         SceneHasUnsavedChanges=session.HasUnsavedChanges

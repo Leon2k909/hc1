@@ -1,12 +1,12 @@
 if(Game.IsPlaying) throw new InvalidOperationException("Stop play before the persistent quality pass.");
 var session=Editor.SceneEditorSession.Active;
 var scene=session?.Scene;
-if(scene?.Source?.ResourcePath?.Equals("scenes/maps/cerroblanco/cerroblanco.scene",StringComparison.OrdinalIgnoreCase)!=true)
+if(scene?.Source?.ResourcePath?.Equals("maps/cerroblanco/cerroblanco.scene",StringComparison.OrdinalIgnoreCase)!=true)
     throw new InvalidOperationException("Cerro Blanco must be active.");
 var root=Sandbox.Project.Current.GetRootPath();
 var materialReport=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(root,"output/cerroblanco/material-manifest.json")));
 var geometryReport=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(root,"output/cerroblanco/geometry-manifest.json")));
-var sceneFile=System.IO.Path.Combine(root,"Assets/scenes/maps/CerroBlanco/cerroblanco.scene");
+var sceneFile=System.IO.Path.Combine(root,"Assets/maps/CerroBlanco/cerroblanco.scene");
 var backup=System.IO.Path.Combine(root,"output/cerroblanco/before/cerroblanco.scene");
 System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(backup));
 if(!System.IO.File.Exists(backup))System.IO.File.Copy(sceneFile,backup);

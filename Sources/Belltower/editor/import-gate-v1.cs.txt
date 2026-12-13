@@ -5,10 +5,10 @@ var stage = System.IO.Path.Combine(root, "output/belltower/gate-v1/stage");
 var manifest = System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(stage,"manifest.json")));
 var session = Editor.SceneEditorSession.Active;
 if (Game.IsPlaying || session is null || session.HasUnsavedChanges
-    || !session.Scene.Source.ResourcePath.Equals("scenes/maps/belltower/belltower.scene",StringComparison.OrdinalIgnoreCase))
+    || !session.Scene.Source.ResourcePath.Equals("maps/belltower/belltower.scene",StringComparison.OrdinalIgnoreCase))
     throw new InvalidOperationException("Requires the active, stopped, saved Belltower document.");
 string Hash(string path) => Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.IO.File.ReadAllBytes(path))).ToLowerInvariant();
-var scenePath = System.IO.Path.Combine(root,"Assets/scenes/maps/Belltower/belltower.scene");
+var scenePath = System.IO.Path.Combine(root,"Assets/maps/Belltower/belltower.scene");
 var sceneHash = Hash(scenePath);
 foreach (var pair in manifest["sources"].AsObject())
     if (Hash(System.IO.Path.Combine(root,pair.Key)) != pair.Value.GetValue<string>())

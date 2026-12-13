@@ -2,7 +2,7 @@
 // that session, and refuse a live map that uses any Belltower model.
 var playing=Game.IsPlaying;
 var runtimePath=Game.ActiveScene?.Source?.ResourcePath?.ToLowerInvariant();
-if(playing && (runtimePath!="scenes/maps/collider/collider.scene" && runtimePath!="scenes/maps/sewage/sewage.scene"
+if(playing && (runtimePath!="maps/collider/collider.scene" && runtimePath!="maps/sewage/sewage.scene"
     || Game.ActiveScene.GetAllComponents<ModelRenderer>().Any(r=>r.Model?.ResourcePath?.StartsWith("models/maps/belltower/",StringComparison.OrdinalIgnoreCase)==true)))
     throw new InvalidOperationException("The current play session cannot safely hotload Belltower's models.");
 var root=Sandbox.Project.Current.GetRootPath();

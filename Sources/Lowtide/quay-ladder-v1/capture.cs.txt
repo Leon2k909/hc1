@@ -4,7 +4,7 @@ var folder=System.IO.Path.Combine(project,"output/lowtide/quay-ladder-v1");
 var config=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(folder,"capture-config.json")));
 var editor=Editor.SceneEditorSession.Active;
 var before=new { SceneId=editor.Scene.Id, RuntimeId=Game.ActiveScene?.Id, Game.IsPlaying, Dirty=editor.HasUnsavedChanges };
-var data=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(project,"Assets/scenes/maps/Lowtide/lowtide.scene"))).AsObject();
+var data=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(project,"Assets/maps/Lowtide/lowtide.scene"))).AsObject();
 var roots=new System.Text.Json.Nodes.JsonArray();
 foreach(var node in data["GameObjects"].AsArray()) {
  var name=node["Name"]?.GetValue<string>()??"";

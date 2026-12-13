@@ -33,7 +33,7 @@ ParticleEffectProperties=typeof(ParticleEffect).GetProperties().Select(p=>p.Name
                     print(json.dumps(tool,indent=2))
     elif MODE == 'verify':
         before = json.loads((WORK / 'riverside-before.scene').read_text())
-        after = json.loads((ROOT / 'Assets/scenes/maps/Riverside/riverside.scene').read_text())
+        after = json.loads((ROOT / 'Assets/maps/Riverside/riverside.scene').read_text())
         def walk(node):
             if isinstance(node,dict):
                 yield node
@@ -62,12 +62,12 @@ ParticleEffectProperties=typeof(ParticleEffect).GetProperties().Select(p=>p.Name
         print(json.dumps(report,indent=2))
     elif MODE == 'apply':
         state = editor.script('''var scene = Editor.SceneEditorSession.Active.Scene;
-if (scene.Source?.ResourcePath?.Equals("scenes/maps/riverside/riverside.scene",StringComparison.OrdinalIgnoreCase) != true)
+if (scene.Source?.ResourcePath?.Equals("maps/riverside/riverside.scene",StringComparison.OrdinalIgnoreCase) != true)
     throw new InvalidOperationException("Riverside must remain the edited document.");
 object Fires(Scene s) => s?.GetAllComponents<Facepunch.MapFire>().Where(f => f.Width <= 18 && f.FlameHeight <= 44)
     .Select(f => new { Component=f.Id, Object=f.GameObject.Id, f.GameObject.Name, f.WorldPosition, f.Width, f.FlameHeight, f.FlamesPerSecond, f.OpeningRadius, f.OpeningHeight }).ToArray();
 var backup = System.IO.Path.Combine(Sandbox.Project.Current.GetRootPath(),"output/riverside/drum-fire-fit/riverside-before.scene");
-if (!System.IO.File.Exists(backup)) System.IO.File.Copy(System.IO.Path.Combine(Sandbox.Project.Current.GetRootPath(),"Assets/scenes/maps/Riverside/riverside.scene"),backup,false);
+if (!System.IO.File.Exists(backup)) System.IO.File.Copy(System.IO.Path.Combine(Sandbox.Project.Current.GetRootPath(),"Assets/maps/Riverside/riverside.scene"),backup,false);
 return new { Edited=Fires(scene), Runtime=Game.IsPlaying ? Fires(Game.ActiveScene) : null, Game.IsPlaying };''','drum-fit-state.cs')
         (WORK / 'apply-before.json').write_text(json.dumps(state,indent=2))
         assert len(state['Edited']) == 12, 'Expected exactly 12 burning drums.'

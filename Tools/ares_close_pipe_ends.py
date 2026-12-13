@@ -90,7 +90,7 @@ def main():
     protected=['Assets/models/maps/ares/ares_hall.vmdl','Assets/models/maps/ares/ares_hall.obj',
         'Assets/models/maps/ares/ares_hall.mtl','Assets/models/maps/ares/pressure-doors-v2/ares_hall.mtl',
         'Assets/models/maps/ares/ares_hall_hulls_default.obj','Assets/models/maps/ares/ares_hall_hulls_metal.obj',
-        'Assets/scenes/maps/Ares/ares.scene']
+        'Assets/maps/Ares/ares.scene']
     protected+=[p.relative_to(ROOT).as_posix() for p in (ROOT/'Assets/models/maps/ares/pressure-doors-v3').glob('*.obj') if p.stem in ('wing_west','wing_east','cargo')]
     protected+=[p.relative_to(ROOT).as_posix() for p in (ROOT/'Assets/materials/ares/pipework-v1').iterdir() if p.suffix in ('.vmat','.png')]
     sources=['Tools/ares_pipework.py','Tools/ares_close_pipe_ends.py','Tools/map_kit.py','Tools/riverdale_parts.py']

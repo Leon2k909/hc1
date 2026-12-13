@@ -92,7 +92,7 @@ def main():
     for path,record in manifest['files'].items():assert sha(ROOT/path)==record['after'],path
     for group in ('source_sha256','texture_sha256'):
         for path,expected in manifest[group].items():assert sha(ROOT/path)==expected,path
-    scene_hash=sha(ROOT/'Assets/scenes/maps/Belltower/belltower.scene')
+    scene_hash=sha(ROOT/'Assets/maps/Belltower/belltower.scene')
     revision=None
     if scene_hash!=manifest['scene_sha256']:
         revision=scene_revision.verify(manifest['scene_sha256'])

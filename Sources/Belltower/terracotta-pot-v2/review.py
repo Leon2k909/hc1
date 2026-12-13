@@ -46,7 +46,7 @@ def capture(name,candidate,position=(554,1934,34),target=(514,1862,17),fov=50):
     manifest=json.loads((OUT/'manifest.json').read_text())
     x,y,z=[b-a for a,b in zip(position,target)]
     angles=(math.degrees(math.atan2(-z,math.hypot(x,y))),math.degrees(math.atan2(y,x)),0)
-    config={'directory':'review','name':name,'position':','.join(map(str,position)),'angles':','.join(map(str,angles)),'width':1280,'height':1024,'fov':fov,'exposure':1.5,'settle_ms':0,'candidate':candidate,'expected_scene_sha256':manifest['guards']['Assets/scenes/maps/Belltower/belltower.scene']}
+    config={'directory':'review','name':name,'position':','.join(map(str,position)),'angles':','.join(map(str,angles)),'width':1280,'height':1024,'fov':fov,'exposure':1.5,'settle_ms':0,'candidate':candidate,'expected_scene_sha256':manifest['guards']['Assets/maps/Belltower/belltower.scene']}
     (OUT/'capture.json').write_text(json.dumps(config))
     return script(prepare_capture(),name)
 

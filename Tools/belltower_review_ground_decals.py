@@ -58,7 +58,7 @@ def main():
     assert not audit['Errors'] and audit['MaximumPlanarErrorInches'] < .05
     assert audit['OriginalObjectIdentitiesRestored'] and not audit['SceneHasUnsavedChanges']
     assert audit['GamePreserved'] and audit['SelectedDocumentPreserved']
-    scene = ROOT / 'Assets/scenes/maps/Belltower/belltower.scene'
+    scene = ROOT / 'Assets/maps/Belltower/belltower.scene'
     assert 'ground-edge-v2' not in scene.read_text(encoding='utf-8')
     shared = ('Camera', 'NativeExposure', 'LoadedDefinitions', 'ManifestSha256', 'SourceSceneSha256', 'HelperSha256')
     reviewed = []

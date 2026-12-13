@@ -26,7 +26,7 @@ def main():
     inputs={p:Patch.sha(ROOT/p) for p in ('Tools/veridant_bougainvillea.py','Tools/veridant_stage_flowers.py',
         'Tools/map_kit.py','Tools/riverdale_parts.py','Tools/railhead_stage_extinguisher.py',
         'Sources/Veridant/pergola-flowers-v2/previous-bougainvillea.py')}
-    protected_paths=['Assets/scenes/maps/Veridant/veridant.scene',
+    protected_paths=['Assets/maps/Veridant/veridant.scene',
         'Assets/models/maps/veridant/veridant_foliage.obj','Assets/models/maps/veridant/veridant_foliage.mtl',
         'Assets/materials/veridant/vr_foliage.vmat','Assets/materials/veridant/vr_foliage_color.png']
     previous=None

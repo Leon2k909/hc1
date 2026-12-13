@@ -27,7 +27,7 @@ def walk(nodes):
 
 
 def main():
-    old=json.loads((BEFORE/'Assets/scenes/maps/ForestBase/forestbase.scene').read_text())
+    old=json.loads((BEFORE/'Assets/maps/ForestBase/forestbase.scene').read_text())
     new=json.loads((STAGE/'forestbase.scene').read_text());restored=json.loads(json.dumps(new))
     a=list(walk(old['GameObjects']));b=list(walk(restored['GameObjects']));assert len(a)==len(b)==752
     moved=[]

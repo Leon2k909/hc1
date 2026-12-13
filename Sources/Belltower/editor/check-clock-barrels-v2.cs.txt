@@ -3,7 +3,7 @@ var root=Sandbox.Project.Current.GetRootPath();
 var path=System.IO.Path.Combine(root,"output/belltower/barrels-v2/collision-request.json");
 var config=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(path));
 var relocated=config["relocated"].GetValue<bool>();
-var session=Editor.SceneEditorSession.All.Single(s=>s.Scene.IsEditor && s.Scene.Source?.ResourcePath?.Equals("scenes/maps/belltower/belltower.scene",StringComparison.OrdinalIgnoreCase)==true);
+var session=Editor.SceneEditorSession.All.Single(s=>s.Scene.IsEditor && s.Scene.Source?.ResourcePath?.Equals("maps/belltower/belltower.scene",StringComparison.OrdinalIgnoreCase)==true);
 var scene=session.Scene;
 var results=new System.Collections.Generic.List<object>();var passed=true;
 using(scene.Push())

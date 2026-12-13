@@ -48,7 +48,7 @@ doc=source.with_suffix('.vmdl').read_text()
 K.write_vmdl(MODEL/'before.vmdl',RES,'before',m)
 for name in ('generated.obj','generated.mtl'):(OUT/name).unlink()
 shared=[p for d in ('Assets/models/props/collider/equipment-case-trial-v1','Assets/materials/collider/equipment-case-trial-v1') for p in (ROOT/d).rglob('*') if p.is_file() and not p.name.endswith(('.meta','_c'))]
-public=[ROOT/'Assets/scenes/maps/Orion/orion.scene',source,source.with_suffix('.mtl'),source.with_suffix('.vmdl')]
+public=[ROOT/'Assets/maps/Orion/orion.scene',source,source.with_suffix('.mtl'),source.with_suffix('.vmdl')]
 manifest=dict(preview_only=True,existing_model_reused='models/props/collider/equipment-case-trial-v1/after.vmdl',
     audit=dict(checked=['Orion and Collider source/readme/acceptance records','Spillway control desk','project equipment-case/hardcase model and source filenames'],
                decision='Reuse the already approved Collider case; no duplicate upgraded mesh or materials',

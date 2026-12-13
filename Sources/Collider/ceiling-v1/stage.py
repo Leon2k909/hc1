@@ -113,7 +113,7 @@ def stage(number,baseline=None):
         exported_minimum_triangle_area=minimum,winding_errors=winding,fixtures=36,
         ceiling_planes=3,physics_preserved=True,unchanged_face_lines_preserved=True)
     report=dict(revision='collider-ceiling-v1',stage=dest.relative_to(ROOT).as_posix(),
-        files=files,geometry=stats,scene_sha256=sha(ROOT/'Assets/scenes/maps/Collider/collider.scene'),
+        files=files,geometry=stats,scene_sha256=sha(ROOT/'Assets/maps/Collider/collider.scene'),
         generators={p:sha(ROOT/p) for p in ('Tools/collider_ceiling.py','Tools/collider_map.py')})
     (dest/'manifest.json').write_text(json.dumps(report,indent=2)+'\n')
     (OUT/'import-request.json').write_text(json.dumps({'stage':report['stage']},indent=2))

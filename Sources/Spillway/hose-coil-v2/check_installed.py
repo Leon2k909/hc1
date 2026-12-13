@@ -13,7 +13,7 @@ WORK = ROOT / 'output/asset-improvement-20261030/spillway-hose'
 MODEL = 'models/maps/spillway/hose_coil_v2/hose_coil.vmdl'
 
 before = json.loads((WORK / 'retired/spillway.scene').read_text())
-after = json.loads((ROOT / 'Assets/scenes/maps/spillway/spillway.scene').read_text())
+after = json.loads((ROOT / 'Assets/maps/spillway/spillway.scene').read_text())
 root = next(o for o in after['GameObjects'] if o.get('Name') == 'Spillway')
 covers = [o for o in root['Children'] if o.get('Name') == 'Yard Hose']
 assert len(covers) == 1 and covers[0]['Position'] == '-1080,-90,0'

@@ -48,7 +48,7 @@ def main():
             assert value['DistributionVariant'] == variant and value['DistributionModels'] == models
             assert value['DistributionManifestSha256'] == manifest_sha
             assert value['CaptureHelperSha256'] == sha(ROOT / 'Sources/Belltower/editor/capture-forest-distribution.cs.txt')
-            assert value['SourceSceneSha256'] == sha(ROOT / 'Assets/scenes/maps/Belltower/belltower.scene')
+            assert value['SourceSceneSha256'] == sha(ROOT / 'Assets/maps/Belltower/belltower.scene')
             assert value['GamePreserved'] and value['SelectedDocumentPreserved'] and not value['SceneHasUnsavedChanges']
             assert value['TrialForestCoverageSlots'] == 88 and value['ForestCoverageParameters']['StrengthOverride'] == 0
             assert value['TrialLook'] == dict(minimum_exposure=2, maximum_exposure=2, compensation=0, mode='ACES')
@@ -82,7 +82,7 @@ def main():
                   accepted=False, visual_review='Provisional visual rejection: the new gaps show pale terrain between trees and read as patchy cutouts. The control exceeds the strict image gate, so these captures do not establish a fully isolated geometry comparison. Do not promote.',
                   next_visual_work='Resolve viewport exposure consistency before a new acceptance comparison. Investigate crown variation/shape and canopy-to-terrain continuity rather than adopting density-only thinning.',
                   performance_scope='Source triangle count is lower in the eight trial sectors. No gameplay timing or FPS improvement is established.',
-                  selected_scene_after_review='scenes/maps/lowtide/lowtide.scene', playing_after_review=False,
+                  selected_scene_after_review='maps/lowtide/lowtide.scene', playing_after_review=False,
                   accepted_scene_changed=False, accepted_shader_changed=False, trial_promoted=False,
                   overall_quality_goal_complete=False)
     target = STAGE / 'native-review.json'

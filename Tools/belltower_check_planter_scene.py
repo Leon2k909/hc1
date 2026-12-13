@@ -7,7 +7,7 @@ import struct
 
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / 'output/belltower/quality/oct20-continuation'
-SCENE = ROOT / 'Assets/scenes/maps/Belltower/belltower.scene'
+SCENE = ROOT / 'Assets/maps/Belltower/belltower.scene'
 PROOF = ROOT / 'output/belltower/planter-v2/scene-revision.json'
 
 

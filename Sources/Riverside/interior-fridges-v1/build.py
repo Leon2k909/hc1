@@ -29,7 +29,7 @@ assert len(cut)==42 and not +want
 (MODEL/'store_without_fridges.mtl').write_bytes(source.with_suffix('.mtl').read_bytes())
 (MODEL/'store_without_fridges.vmdl').write_text(vt.replace(source.relative_to(ROOT/'Assets').as_posix(),RES+'/store_without_fridges.obj'))
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
-protected=[source,vmdl,ROOT/'Assets/scenes/maps/Riverside/riverside.scene',ROOT/'Tools/riverside_drinks_fridge.py',ROOT/'Assets/models/maps/riverside/drinks-fridge-v1/drinks_fridge.obj']
+protected=[source,vmdl,ROOT/'Assets/maps/Riverside/riverside.scene',ROOT/'Tools/riverside_drinks_fridge.py',ROOT/'Assets/models/maps/riverside/drinks-fridge-v1/drinks_fridge.obj']
 external={('Assets/'+v):sha(ROOT/'Assets'/v) for v in local.material_overrides.values()}
 m=dict(preview_only=True,reuses_approved='Riverside porch drinks fridge v1',triangles=count,instances=3,positions=[K.to_world(p).tolist() for p in positions],yaw=-90,removed_old_triangles=42,resource=RES+'/fridge.vmdl',background=RES+'/store_without_fridges.vmdl',protected={p.relative_to(ROOT).as_posix():sha(p) for p in protected},external_files=external,files={p.relative_to(STAGE).as_posix():sha(p) for p in MODEL.iterdir() if p.is_file()})
 (OUT/'manifest.json').write_text(json.dumps(m,indent=2));print(json.dumps({k:v for k,v in m.items() if k not in ('files','external_files')},indent=2))

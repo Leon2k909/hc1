@@ -21,11 +21,11 @@ foreach(var entry in manifest["files"].AsArray())
 }
 var selected=Editor.SceneEditorSession.Active;
 var selectedDirty=selected?.HasUnsavedChanges;
-var session=Editor.SceneEditorSession.All.Single(s=>s.Scene.Source?.ResourcePath?.Equals("scenes/maps/collider/collider.scene",StringComparison.OrdinalIgnoreCase)==true);
+var session=Editor.SceneEditorSession.All.Single(s=>s.Scene.Source?.ResourcePath?.Equals("maps/collider/collider.scene",StringComparison.OrdinalIgnoreCase)==true);
 if(Game.IsPlaying)throw new InvalidOperationException("Expected stopped editor");
 var dirty=session.HasUnsavedChanges;
 var game=Game.ActiveScene?.Id;
-var sceneHash=Hash(System.IO.Path.Combine(root,"Assets/scenes/maps/Collider/collider.scene"));
+var sceneHash=Hash(System.IO.Path.Combine(root,"Assets/maps/Collider/collider.scene"));
 if(sceneHash!=imported["SourceSceneSHA256"].GetValue<string>())throw new InvalidOperationException("Saved scene changed since import");
 var renderer=session.Scene.GetAllComponents<ModelRenderer>().Single(r=>r.Model?.ResourcePath=="models/maps/collider/collider_detail.vmdl");
 if(renderer.Model.IsError)throw new InvalidOperationException("Detail model is missing");

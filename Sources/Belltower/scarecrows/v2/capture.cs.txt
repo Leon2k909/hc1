@@ -22,14 +22,14 @@ var destination = System.IO.Path.Combine(root, "output/belltower/quality", folde
 if (System.IO.File.Exists(System.IO.Path.Combine(destination, name + ".png")))
     throw new InvalidOperationException("Choose a fresh capture name; existing evidence is preserved.");
 string Hash(string path) => Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.IO.File.ReadAllBytes(path))).ToLowerInvariant();
-var scenePath = System.IO.Path.Combine(root, "Assets/scenes/maps/Belltower/belltower.scene");
+var scenePath = System.IO.Path.Combine(root, "Assets/maps/Belltower/belltower.scene");
 var sourceHash = Hash(scenePath);
 if (sourceHash != config["expected_scene_sha256"].GetValue<string>())
     throw new InvalidOperationException("The saved Ares scene changed; review it before capture.");
 var previous = Editor.SceneEditorSession.Active;
 var gameId = Game.ActiveScene?.Id;
 var playing = Game.IsPlaying;
-var session = Editor.SceneEditorSession.All.Single(s => s.Scene.IsEditor && s.Scene.Source?.ResourcePath?.Equals("scenes/maps/belltower/belltower.scene", StringComparison.OrdinalIgnoreCase) == true);
+var session = Editor.SceneEditorSession.All.Single(s => s.Scene.IsEditor && s.Scene.Source?.ResourcePath?.Equals("maps/belltower/belltower.scene", StringComparison.OrdinalIgnoreCase) == true);
 var initialDirty=session.HasUnsavedChanges;
 if(initialDirty&&config["preserve_unsaved"]?.GetValue<bool>()!=true)throw new InvalidOperationException("Explicit preservation of the existing unsaved document is required.");
 if (settleMilliseconds > 0 && (!ReferenceEquals(previous, session) || playing))

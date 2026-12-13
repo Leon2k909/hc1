@@ -1,7 +1,7 @@
 var output = System.IO.Path.Combine(Sandbox.Project.Current.GetRootPath(), "output/sewage/pipe-flanges-v1");
 var material = Material.Load("materials/sewage/pipe-texture-v1/pipe.vmat");
 if (material is null || material.IsError) throw new Exception("Pipe material has not compiled successfully.");
-var root = System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(Sandbox.Project.Current.GetRootPath(), "Assets/scenes/maps/sewage/sewage.scene"))).AsObject();
+var root = System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(Sandbox.Project.Current.GetRootPath(), "Assets/maps/sewage/sewage.scene"))).AsObject();
 var objects = root["GameObjects"].AsArray();
 foreach (var item in objects.ToArray())
 {

@@ -3,10 +3,10 @@ import json,hashlib
 from native import call,script,OUT,ROOT
 HERE=Path(__file__).parent
 status=call('editor_status')
-scene_file=ROOT/'Assets/scenes/maps/Riverside/riverside.scene'
+scene_file=ROOT/'Assets/maps/Riverside/riverside.scene'
 scene_before=hashlib.sha256(scene_file.read_bytes()).hexdigest()
 assert not status['SceneHasUnsavedChanges'],'Preserve unsaved scenes'
-target='scenes/maps/riverside/riverside.scene'
+target='maps/riverside/riverside.scene'
 assert not status['IsPlaying'],'Preserve an existing play session during the preview'
 changed=False
 try:

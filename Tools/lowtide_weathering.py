@@ -51,7 +51,7 @@ def stage():
             text = text.replace('\n}', '\n' + material_inputs(MATERIALS[relative.as_posix()],
                 relative.stem in ("lt_brick_glazed", "lt_brick_slime")) + '}')
         destination.write_text(text)
-    protected = [K.ASSETS / "scenes/maps/Lowtide/lowtide.scene"]
+    protected = [K.ASSETS / "maps/Lowtide/lowtide.scene"]
     protected += sorted((K.ASSETS / "models/maps/lowtide").glob("*.obj"))
     protected += sorted((K.ASSETS / "models/maps/lowtide").glob("*.vmdl"))
     manifest.update({p.relative_to(K.ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in protected})

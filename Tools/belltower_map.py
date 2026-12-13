@@ -23,7 +23,7 @@ square, the churchyards and the terrace.
 - Writes the models to Assets/models/maps/belltower/ (<name>.obj/.mtl, their collision hulls and <name>.vmdl): the
   centre, the west half and the east half, and through Tools/belltower_vista.py the land round the town (the hill
   falling away to fields, woods, farms and hills, painted by Tools/belltower_vista_paint.py, drawn only: no collision,
-  no shadows). Also the scene to Assets/scenes/maps/Belltower/belltower.scene (spawns for every
+  no shadows). Also the scene to Assets/maps/Belltower/belltower.scene (spawns for every
   mode, the bomb sites, buy zones, callouts, Cash Grab's points, the Domination and Hot Zone spots, light) and the radar
   picture to Assets/ui/minimaps/minimap_belltower.png. The scene is written whole every run: edit the layout here, not
   in the editor.
@@ -87,7 +87,7 @@ from map_kit import Model, Wall, arc, normalise
 TITLE = "Belltower"
 OUT_DIR = K.ASSETS / "models" / "maps" / "belltower"
 RESOURCE_DIR = "models/maps/belltower"
-SCENE_FILE = K.ASSETS / "scenes" / "maps" / "Belltower" / "belltower.scene"
+SCENE_FILE = K.ASSETS / "maps" / "Belltower" / "belltower.scene"
 MINIMAP_FILE = K.ASSETS / "ui" / "minimaps" / "minimap_belltower.png"
 MINIMAP_PATH = "ui/minimaps/minimap_belltower.png"
 MAP_ART_FILE = K.ASSETS / "ui" / "maps" / "belltower.png"
@@ -3109,7 +3109,7 @@ def write_scene( lights, models ):
         mode_group( "Cash Grab", "cash", ( "Cash Grab", ), cash ),
         K.prefab_instance( ids, "prefabs/game_modes/team_deathmatch.prefab" ),
         K.prefab_instance( ids, "prefabs/game_modes/bomb_defusal.prefab" ),
-        K.prefab_instance( ids, "scenes/maps/defusemap_01/game_setup.prefab" ),
+        K.prefab_instance( ids, "maps/defusemap_01/game_setup.prefab" ),
     ]
 
     indirect = indirect_light_object()

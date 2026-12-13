@@ -20,7 +20,7 @@ var revision = config["revision"].GetValue<string>();
 if(!System.Text.RegularExpressions.Regex.IsMatch(revision,"^daylight-v[0-9]+$")) throw new InvalidOperationException("Invalid lighting revision.");
 var resourceDirectory = "lighting/riverdale/"+revision;
 var nativeDirectory = System.IO.Path.Combine(root,"Assets",resourceDirectory);
-var session = Editor.SceneEditorSession.All.SingleOrDefault(s => s.Scene.IsEditor && s.Scene.Source?.ResourcePath?.Equals("scenes/maps/riverdale/riverdale.scene",StringComparison.OrdinalIgnoreCase)==true)
+var session = Editor.SceneEditorSession.All.SingleOrDefault(s => s.Scene.IsEditor && s.Scene.Source?.ResourcePath?.Equals("maps/riverdale/riverdale.scene",StringComparison.OrdinalIgnoreCase)==true)
     ?? throw new InvalidOperationException("Open Riverdale in the editor first.");
 if(Editor.SceneEditorSession.Active!=session) throw new InvalidOperationException("Riverdale must own the editor window.");
 if(session.HasUnsavedChanges) throw new InvalidOperationException("Riverdale has unsaved edits; inspect them before baking.");
@@ -72,7 +72,7 @@ void RequireContext()
     if(!ContextUnchanged()) throw new InvalidOperationException("Editor or game state changed during the bake; its result must not be adopted.");
 }
 string Hash(string path) => Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.IO.File.ReadAllBytes(path))).ToLowerInvariant();
-var scenePath = System.IO.Path.Combine(root,"Assets/scenes/maps/Riverdale/riverdale.scene");
+var scenePath = System.IO.Path.Combine(root,"Assets/maps/Riverdale/riverdale.scene");
 var inputs = System.IO.Directory.EnumerateFiles(System.IO.Path.Combine(root,"Assets/models/maps/riverdale"))
     .Concat(System.IO.Directory.EnumerateFiles(System.IO.Path.Combine(root,"Assets/materials/riverdale")))
     .Concat(System.IO.Directory.EnumerateFiles(System.IO.Path.Combine(root,"Assets/materials/riverdale/sky")))

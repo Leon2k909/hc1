@@ -9,7 +9,7 @@ if sys.argv[1]=='stage':
  for p,h in m['protected'].items():assert sha(ROOT/p)==h,p
  for p,h in m['files'].items():assert sha(ROOT/'Assets'/p)==h,p
  stage=OUT/'install-stage';stage.mkdir(exist_ok=True);before=OUT/'install-before';before.mkdir(exist_ok=True)
- dest=before/'railhead.scene';assert not dest.exists(),'Already staged; inspect installation';shutil.copyfile(ROOT/'Assets/scenes/maps/Railhead/railhead.scene',dest)
+ dest=before/'railhead.scene';assert not dest.exists(),'Already staged; inspect installation';shutil.copyfile(ROOT/'Assets/maps/Railhead/railhead.scene',dest)
  parts=[]
  for part in m['parts']:
   name=part['part']+'.obj';shutil.copyfile(ROOT/'Assets'/part['active_base'],before/name)

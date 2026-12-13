@@ -22,7 +22,7 @@ for ref in re.findall(r'filename\s*=\s*"([^"]+\.obj)"',text):
 assert not +remaining,sum((+remaining).values())
 (MODEL/'materials.mtl').write_bytes((ROOT/'Assets/models/maps/belltower/compiler-safe/west/materials.mtl').read_bytes())
 (MODEL/'west_without_lantern.vmdl').write_text(text);(MODEL/'west_baseline.vmdl').write_bytes(public.read_bytes())
-guards += [ROOT/'Assets/scenes/maps/Belltower/belltower.scene',*[ROOT/'Assets'/v for v in MAPS.values()]]
+guards += [ROOT/'Assets/maps/Belltower/belltower.scene',*[ROOT/'Assets'/v for v in MAPS.values()]]
 report={'revision':'belltower-garden-basin-v2','review_only':True,'files':{p.relative_to(STAGE).as_posix():sha(p) for p in STAGE.rglob('*') if p.is_file()},'guards':{p.relative_to(ROOT).as_posix():sha(p) for p in guards},'source_sha256':sha(Path(__file__)),'lod_triangles':lods,'old_triangles':removed}
 (OUT/'manifest.json').write_text(json.dumps(report,indent=2))
 (HERE/'import.cs.txt').write_text((ROOT/'Sources/Belltower/terracotta-pot-v2/import.cs.txt').read_text().replace('terracotta-pot-v2','garden-basin-v2'))

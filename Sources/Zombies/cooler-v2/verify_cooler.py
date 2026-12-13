@@ -52,7 +52,7 @@ check("PhysicsMeshFile" not in vmdl and "PhysicsHull" not in vmdl, "the vmdl has
 vmat = open(os.path.join(MATS, f"{NAME}.vmat"), encoding="utf-8").read()
 for tex in re.findall(r'"(materials/[^"]+\.png)"', vmat):
     check(os.path.exists(os.path.join(ASSETS, tex)), f"missing {tex}")
-scene = json.loads(open(os.path.join(ASSETS, "scenes/maps/Riverside/riverside.scene"), encoding="utf-8").read())
+scene = json.loads(open(os.path.join(ASSETS, "maps/Riverside/riverside.scene"), encoding="utf-8").read())
 placed = [o for o in scene["GameObjects"] if o.get("Name") == "Cooler"]
 def model_path(component):
     model = component.get("Model")

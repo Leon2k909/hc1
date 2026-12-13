@@ -13,7 +13,7 @@ string Hash(string path) { using var stream=System.IO.File.OpenRead(path);return
 foreach (var pair in manifest["source_sha256"].AsObject())
     if (Hash(System.IO.Path.Combine(root,pair.Key))!=pair.Value.GetValue<string>())
         throw new InvalidOperationException("Generator changed since staging: "+pair.Key);
-var sceneRelative = "scenes/maps/CerroBlanco/cerroblanco.scene";
+var sceneRelative = "maps/CerroBlanco/cerroblanco.scene";
 var session = Editor.SceneEditorSession.All.SingleOrDefault(s=>s.Scene?.Source?.ResourcePath?.Equals(sceneRelative,StringComparison.OrdinalIgnoreCase)==true);
 if (session is not null && session.HasUnsavedChanges) throw new InvalidOperationException("Cerro Blanco has unsaved edits: inspect them first.");
 var active = Editor.SceneEditorSession.Active;
@@ -21,7 +21,7 @@ var plan=new System.Collections.Generic.List<(string Relative,string Source,stri
 foreach (var pair in manifest["files"].AsObject())
 {
     var relative=pair.Key;
-    var allowed=System.Text.RegularExpressions.Regex.IsMatch(relative,@"^(models/maps/cerroblanco/(cerroblanco_buildings\.(obj|vmdl)|cerroblanco_fitout_fine\.obj|quality-v1/cerroblanco_detail_(north|south|interior)\.obj|glass/cb_glass_[0-9a-f]{12}\.(obj|vmdl|mtl|obj\.meta|vmdl\.meta))|scenes/maps/CerroBlanco/cerroblanco\.scene)$");
+    var allowed=System.Text.RegularExpressions.Regex.IsMatch(relative,@"^(models/maps/cerroblanco/(cerroblanco_buildings\.(obj|vmdl)|cerroblanco_fitout_fine\.obj|quality-v1/cerroblanco_detail_(north|south|interior)\.obj|glass/cb_glass_[0-9a-f]{12}\.(obj|vmdl|mtl|obj\.meta|vmdl\.meta))|maps/CerroBlanco/cerroblanco\.scene)$");
     if (!allowed || relative.Contains("..")) throw new InvalidOperationException("Unexpected target: "+relative);
     var source=System.IO.Path.Combine(root,pair.Value["source"].GetValue<string>());
     var target=System.IO.Path.Combine(root,"Assets",relative);

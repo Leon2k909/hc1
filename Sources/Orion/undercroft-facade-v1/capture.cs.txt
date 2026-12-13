@@ -1,6 +1,6 @@
 var root=Sandbox.Project.Current.GetRootPath();var output=System.IO.Path.Combine(root,"output/orion/undercroft-facade-v1/native");System.IO.Directory.CreateDirectory(output);
 var active=Editor.SceneEditorSession.Active?.Scene?.Id;var playing=Game.IsPlaying;
-var data=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(root,"Assets/scenes/maps/Orion/orion.scene"))).AsObject();
+var data=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(root,"Assets/maps/Orion/orion.scene"))).AsObject();
 var names=new[]{"Sun","Sky","Fog","Look","Orion","Lights","Volumetric Fog","Reflection Probes","Operator Chair","Orion Launch Vehicle"}.ToHashSet(StringComparer.OrdinalIgnoreCase);
 var roots=new System.Text.Json.Nodes.JsonArray();foreach(var n in data["GameObjects"].AsArray())if(names.Contains(n["Name"]?.GetValue<string>()??""))roots.Add(n.DeepClone());data["GameObjects"]=roots;
 data["SceneProperties"]["NavMesh"]["Enabled"]=false;data["SceneProperties"]["WantsSystemScene"]=false;

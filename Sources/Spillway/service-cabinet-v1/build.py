@@ -13,7 +13,7 @@ asset='Assets/models/maps/spillway/spillway_cargo.obj'
 doc='Assets/models/maps/spillway/spillway_cargo.vmdl'
 mtl='Assets/models/maps/spillway/spillway_cargo.mtl'
 tool='Tools/spillway_map.py'
-paths=[asset,doc,mtl,tool,'Assets/scenes/maps/spillway/spillway.scene',*['Assets/models/maps/spillway/'+p.name for p in (ROOT/'Assets/models/maps/spillway').glob('*hulls*.obj')]]
+paths=[asset,doc,mtl,tool,'Assets/maps/spillway/spillway.scene',*['Assets/models/maps/spillway/'+p.name for p in (ROOT/'Assets/models/maps/spillway').glob('*hulls*.obj')]]
 guards={rel:sha(ROOT/rel) for rel in paths}
 for rel in paths:
  b=OUT/'before'/rel;b.parent.mkdir(parents=True,exist_ok=True)

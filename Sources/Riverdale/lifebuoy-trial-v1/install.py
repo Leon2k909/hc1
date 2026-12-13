@@ -92,7 +92,7 @@ needle='    world["Children"].append( EYEWASHES.scene_group( ids ) )';assert tex
 text=text.replace(needle,needle+'\n    world["Children"].append( LIFEBUOYS.scene_group( ids ) )');ast.parse(text);stage(relative,text.encode())
 
 # Scene surgery changes only the added buoy group and the four rerouted pipe proxies.
-relative='Assets/scenes/maps/Riverdale/riverdale.scene';raw=(ROOT/relative).read_bytes();text=raw.decode();scene=json.loads(text);expected=copy.deepcopy(scene)
+relative='Assets/maps/Riverdale/riverdale.scene';raw=(ROOT/relative).read_bytes();text=raw.decode();scene=json.loads(text);expected=copy.deepcopy(scene)
 ids=K.SceneIds('5f1c9a72-8e34-4b6d-a2c7-91e0d4b36f85')
 world=next(g for g in expected['GameObjects'] if g.get('Name')=='Riverdale')
 assert not any(c.get('Name')=='Lifebuoys' for c in world['Children'])

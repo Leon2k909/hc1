@@ -12,7 +12,7 @@ var manifest=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(Sy
 var selected=Editor.SceneEditorSession.Active;
 var selectedDirty=selected?.HasUnsavedChanges;
 var session=Editor.SceneEditorSession.All.SingleOrDefault(s=>
-    s.Scene.Source?.ResourcePath?.Equals("scenes/maps/collider/collider.scene",StringComparison.OrdinalIgnoreCase)==true);
+    s.Scene.Source?.ResourcePath?.Equals("maps/collider/collider.scene",StringComparison.OrdinalIgnoreCase)==true);
 if(Game.IsPlaying || session is null)
     throw new InvalidOperationException("Expected an existing stopped Collider document");
 var beforeScene=session.Scene.Id;var beforeGame=Game.ActiveScene?.Id;var beforeDirty=session.HasUnsavedChanges;

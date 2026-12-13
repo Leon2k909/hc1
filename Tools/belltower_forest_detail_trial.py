@@ -232,7 +232,7 @@ def stage():
         files.append(dict(path=relative, source=path.relative_to(ROOT).as_posix(), sha256=sha(path)))
     dependencies = [Path(__file__), ATLAS, ACCEPTED_SHADER, ACCEPTED_MATERIAL,
                     ROOT / 'Tools/belltower_quality_forest.py', ROOT / 'Sources/Belltower/landscape/forest.json',
-                    ROOT / 'Assets/scenes/maps/Belltower/belltower.scene',
+                    ROOT / 'Assets/maps/Belltower/belltower.scene',
                     ROOT / 'output/belltower/quality/parcel-v4-forest/crowns.npy']
     dependencies += [ROOT / 'Assets' / path for path in re.findall(r'"(materials/[^"\n]+\.(?:png|jpg))"', ACCEPTED_MATERIAL.read_text())]
     dependencies = sorted(set(dependencies))

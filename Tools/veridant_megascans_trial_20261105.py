@@ -6,7 +6,7 @@ import native
 ROOT=Path.cwd(); OUT=ROOT/'output/veridant/megascans-concrete-trial-20261105'
 OUT.mkdir(parents=True,exist_ok=True);native.OUT=OUT
 phase=sys.argv[1]
-scene=ROOT/'Assets/scenes/maps/Veridant/veridant.scene'
+scene=ROOT/'Assets/maps/Veridant/veridant.scene'
 digest=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 if phase=='prepare':
     source=ROOT/'Sources/Veridant/megascans-concrete-trial-20261105'

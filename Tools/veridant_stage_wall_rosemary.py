@@ -41,7 +41,7 @@ def main():
     imports = re.findall(r'filename\s*=\s*"([^"]+\.obj)"', render)
     existing = 'shrub-volume-v1/' in render
     base = Path('Assets')/next(p for p in imports if p.endswith('foliage-base.obj'))
-    protected = {p: Patch.sha(ROOT/p) for p in ('Assets/scenes/maps/Veridant/veridant.scene',
+    protected = {p: Patch.sha(ROOT/p) for p in ('Assets/maps/Veridant/veridant.scene',
         'Assets/models/maps/veridant/veridant_foliage.obj')}
     for p in imports:
         if 'shrub-volume-v1/' not in p and ('Assets/'+p != base.as_posix() or existing):

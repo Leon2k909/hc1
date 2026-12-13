@@ -23,7 +23,7 @@ def put(rel,text):
 
 asset='Assets/models/maps/spillway/spillway_mountains.obj'
 tool='Tools/spillway_landscape.py'
-protected=[ROOT/'Assets/scenes/maps/spillway/spillway.scene',*sorted((ROOT/'Assets/models/maps/spillway').glob('*'))]
+protected=[ROOT/'Assets/maps/spillway/spillway.scene',*sorted((ROOT/'Assets/models/maps/spillway').glob('*'))]
 protected=[p for p in protected if p.is_file() and p.suffix in ('.scene','.obj','.vmdl','.mtl')]
 guards={p.relative_to(ROOT).as_posix():sha(p) for p in [ROOT/tool,*protected]}
 for rel in (asset,tool):

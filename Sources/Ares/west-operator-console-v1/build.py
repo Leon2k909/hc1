@@ -82,7 +82,7 @@ preview=DEST/'preview.obj';preview.write_text(''.join(l for i,l in enumerate(lin
 for name in re.findall(r'^mtllib (.+)$',''.join(lines),re.M):
  (DEST/name.strip()).write_bytes((ROOT/'Assets'/rel).parent.joinpath(name.strip()).read_bytes())
 (DEST/'preview.vmdl').write_text(doc.replace(rel,RES+'/preview.obj'))
-protected=[docpath,ROOT/'Assets/scenes/maps/Ares/ares.scene',ROOT/'Tools/ares_map.py',*[ROOT/'Assets'/p for p in imports],*source_dir.glob('console*')]
+protected=[docpath,ROOT/'Assets/maps/Ares/ares.scene',ROOT/'Tools/ares_map.py',*[ROOT/'Assets'/p for p in imports],*source_dir.glob('console*')]
 for path in set(before.material_overrides.values())|set(bindings.values()):
  p=ROOT/'Assets'/path;protected.append(p)
  for t in re.findall(r'Texture\w+\s+"([^\"]+)"',p.read_text()):

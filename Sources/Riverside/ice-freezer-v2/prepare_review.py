@@ -41,7 +41,7 @@ model = 'models/props/riverside/ice_freezer_v2/review/store_without_ice.vmdl'
  parent_bone = "" import_filter = { exclude_by_default = false exception_list = [] }
 } ] } ] } }
 '''.replace('%REMAPS%', ',\n'.join(remaps)))
-protected = [path, path.with_suffix('.vmdl'), ROOT/'Assets/scenes/maps/Riverside/riverside.scene']
+protected = [path, path.with_suffix('.vmdl'), ROOT/'Assets/maps/Riverside/riverside.scene']
 manifest = dict(position=centre.tolist(), yaw=180, removed_triangles=len(removed), background=model,
                 protected={str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in protected})
 (OUT/'review.json').write_text(json.dumps(manifest, indent=2))

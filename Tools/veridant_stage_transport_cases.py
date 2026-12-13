@@ -26,7 +26,7 @@ def main():
     rows=json.loads((OUT/'placements.json').read_text());assert len(rows)==82
     spec=importlib.util.spec_from_file_location('previous_case_parts',ROOT/'Sources/Veridant/cases-v3/previous-parts.py')
     legacy=importlib.util.module_from_spec(spec);spec.loader.exec_module(legacy)
-    protected={'Assets/scenes/maps/Veridant/veridant.scene':Patch.sha(ROOT/'Assets/scenes/maps/Veridant/veridant.scene')}
+    protected={'Assets/maps/Veridant/veridant.scene':Patch.sha(ROOT/'Assets/maps/Veridant/veridant.scene')}
     files={};models={};base_paths=[]
 
     def record(relative):

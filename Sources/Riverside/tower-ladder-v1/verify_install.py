@@ -14,7 +14,7 @@ removed=fa-fb;assert sum((len(pts)-2)*c for (paint,pts),c in removed.items())==4
 assert str(a.boxes)==str(b.boxes) and str(a.hulls)==str(b.hulls) and list(head0)==list(head1)
 p=json.loads((OUT/'install-plan.json').read_text());sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 assert sha(ROOT/p['source'])==p['source_after'] and sha(ROOT/'Assets/models/maps/riverside/riverside_dressing.vmdl')==p['dressing_vmdl_before']
-before=json.loads((OUT/'install-before/riverside.scene').read_text());after=json.loads((ROOT/'Assets/scenes/maps/Riverside/riverside.scene').read_text())
+before=json.loads((OUT/'install-before/riverside.scene').read_text());after=json.loads((ROOT/'Assets/maps/Riverside/riverside.scene').read_text())
 group=next(g for g in after['GameObjects'] if g.get('Name')=='Guard Tower Ladders');assert len(group['Children'])==1
 item=group['Children'][0];assert item['Name']=='Guard Tower Ladder' and len(item['Components'])==1
 ids={g['__guid'] for g in before['GameObjects']};trimmed=dict(after);trimmed['GameObjects']=[g for g in after['GameObjects'] if g['__guid'] in ids];assert trimmed==before,'Concurrent scene edit requires inspection'

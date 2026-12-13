@@ -18,7 +18,7 @@ import map_kit as K  # noqa: E402
 import belltower_pews as Pews  # noqa: E402
 
 DIR = os.path.join(ROOT, "Assets/models/maps/belltower/fountain-ornaments-v2/centre")
-SCENE = os.path.join(ROOT, "Assets/scenes/maps/Belltower/belltower.scene")
+SCENE = os.path.join(ROOT, "Assets/maps/Belltower/belltower.scene")
 BACKUP = os.path.join(ROOT, "output/asset-improvement-20261030/pew/before-install")
 EXPECTED = {"centre_013_planks.obj": 2, "centre_014_planks_dark.obj": 22}  # Triangles each pew loses from each file.
 

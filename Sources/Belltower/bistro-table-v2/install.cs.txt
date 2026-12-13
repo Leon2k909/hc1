@@ -4,10 +4,10 @@ var directory=System.IO.Path.Combine(System.IO.Path.GetTempPath(),"belltower-bis
 var manifest=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(directory,"manifest.json")));
 if(manifest["revision"].GetValue<string>()!="belltower-bistro-table-v2-install" || manifest["tables"].GetValue<int>()!=7)throw new InvalidOperationException("Wrong installation plan.");
 string Hash(string path) {using var s=System.IO.File.OpenRead(path);return Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(s)).ToLowerInvariant();}
-var session=Editor.SceneEditorSession.All.Single(s=>s.Scene.IsEditor && s.Scene.Source?.ResourcePath?.Equals("scenes/maps/belltower/belltower.scene",StringComparison.OrdinalIgnoreCase)==true);
+var session=Editor.SceneEditorSession.All.Single(s=>s.Scene.IsEditor && s.Scene.Source?.ResourcePath?.Equals("maps/belltower/belltower.scene",StringComparison.OrdinalIgnoreCase)==true);
 if(session.HasUnsavedChanges || session.IsPlaying)throw new InvalidOperationException("Requires the saved, stopped Belltower editor scene.");
 var previous=Editor.SceneEditorSession.Active;var game=Game.ActiveScene?.Id;var playing=Game.IsPlaying;
-var scene=session.Scene;var scenePath=System.IO.Path.Combine(root,"Assets/scenes/maps/Belltower/belltower.scene");
+var scene=session.Scene;var scenePath=System.IO.Path.Combine(root,"Assets/maps/Belltower/belltower.scene");
 if(Hash(scenePath)!=manifest["scene_before"].GetValue<string>())throw new InvalidOperationException("Scene changed since staging.");
 foreach(var p in manifest["protected"].AsObject())if(Hash(System.IO.Path.Combine(root,p.Key))!=p.Value.GetValue<string>())throw new InvalidOperationException("Protected source changed: "+p.Key);
 var groupPath=System.IO.Path.Combine(directory,"tables.json");

@@ -6,7 +6,7 @@ var config = System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(Sy
 Vector3 Vec(System.Text.Json.Nodes.JsonNode n) => new(n[0].GetValue<float>(), n[1].GetValue<float>(), n[2].GetValue<float>());
 var editor = Editor.SceneEditorSession.Active;
 var before = new { SceneId = editor.Scene.Id, GameId = Game.ActiveScene.Id, Game.IsPlaying };
-var sourcePath = System.IO.Path.Combine(projectRoot, "Assets/scenes/maps/Riverdale/riverdale.scene");
+var sourcePath = System.IO.Path.Combine(projectRoot, "Assets/maps/Riverdale/riverdale.scene");
 var root = System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(sourcePath)).AsObject();
 var visual = new System.Collections.Generic.HashSet<string>(StringComparer.OrdinalIgnoreCase) {
     "Sun", "Sky", "Fog", "Look", "Riverdale", "Lights", "Reflection Probes", "Volumetric Fog", "Indirect Light"

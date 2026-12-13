@@ -48,7 +48,7 @@ REFLECTIONS_CACHE = HERE / "reflections.json"
 MANIFEST = HERE / "manifest.json"
 RUNS = ROOT / "output/riverdale/lighting"                # what the editor scripts write
 AAA = ROOT / "output/riverdale/aaa/lighting"             # this pass's offline checks and previews
-SCENE = ASSETS / "scenes/maps/Riverdale/riverdale.scene"
+SCENE = ASSETS / "maps/Riverdale/riverdale.scene"
 SCENE_NAMESPACE = "5f1c9a72-8e34-4b6d-a2c7-91e0d4b36f85"   # Tools/riverdale_map.py's SceneIds, so the ids match its own
 REVISION = "daylight-v1"
 ENGINE = "26.10.13"
@@ -167,7 +167,7 @@ def build_config():
                               "bounds_min": fmt( mins ), "bounds_max": fmt( maxs ), "priority": r["priority"],
                               "exposure": r["exposure"], "fallback_tint": r["fallback_tint"], "tint": r["tint"],
                               "feathering": r["feathering"], "calibration": r["key"] == CALIBRATION } )
-    return { "revision": REVISION, "engine": ENGINE, "scene": "scenes/maps/riverdale/riverdale.scene",
+    return { "revision": REVISION, "engine": ENGINE, "scene": "maps/riverdale/riverdale.scene",
              "note": "Written by Sources/Riverdale/lighting/riverdale_lighting.py config; world = ( n, -e, z ).",
              "timeout_seconds": 900, "reflection_capture_size": 512, "volumes": volumes, "reflections": reflections }
 

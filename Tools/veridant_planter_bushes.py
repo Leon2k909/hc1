@@ -53,7 +53,7 @@ def stage(out):
         raise RuntimeError("Baseline already exists; inspect it before another stage.")
     mesh = Path("Assets/models/maps/veridant/veridant_foliage.obj")
     protected = [p for p in mesh.parent.iterdir() if p.is_file() and p != mesh and not p.name.endswith("_c")]
-    files = [mesh, Path("Assets/scenes/maps/veridant/veridant.scene"), Path("Tools/veridant_map.py"), *protected]
+    files = [mesh, Path("Assets/maps/veridant/veridant.scene"), Path("Tools/veridant_map.py"), *protected]
     hashes = {}
     for relative in files:
         dest = snapshot / relative

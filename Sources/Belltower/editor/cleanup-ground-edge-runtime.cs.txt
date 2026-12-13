@@ -16,7 +16,7 @@ if(owned is not null)
         removed=true;
     }
 }
-var editorObjects=Editor.SceneEditorSession.All.Where(s=>s.Scene.Source?.ResourcePath?.Equals("scenes/maps/belltower/belltower.scene",StringComparison.OrdinalIgnoreCase)==true)
+var editorObjects=Editor.SceneEditorSession.All.Where(s=>s.Scene.Source?.ResourcePath?.Equals("maps/belltower/belltower.scene",StringComparison.OrdinalIgnoreCase)==true)
     .SelectMany(s=>s.Scene.GetAllObjects(true)).Count(o=>o.Name=="Belltower ground-edge comparison" || o.Name=="Belltower ground-edge performance comparison");
 var result=new {OriginalRuntimeSceneStillActive=owned is not null,OwnedComparisonRootRemoved=removed,
     EditorComparisonObjectsRemaining=editorObjects,CurrentScene=Game.ActiveScene?.Name,

@@ -1,5 +1,5 @@
 if(Game.IsPlaying)throw new InvalidOperationException("Stop play before lighting changes.");
-var session=Editor.SceneEditorSession.All.Single(s=>s.Scene.Source?.ResourcePath?.Equals("scenes/maps/sewage/sewage.scene",StringComparison.OrdinalIgnoreCase)==true);
+var session=Editor.SceneEditorSession.All.Single(s=>s.Scene.Source?.ResourcePath?.Equals("maps/sewage/sewage.scene",StringComparison.OrdinalIgnoreCase)==true);
 var scene=session.Scene;
 var positions=new[]{new Vector3(255,460,1110),new Vector3(875,-145,1110),new Vector3(255,-730,1110)};
 for(var i=0;i<positions.Length;i++)

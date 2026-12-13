@@ -9,10 +9,10 @@ plan=json.loads((OUT/'install-plan.json').read_text())
 with Editor() as e:
     status=e.call('editor_status')
     assert not status['IsPlaying'],'Preserve active play mode.'
-    if status['ActiveScenePath'].lower()!='scenes/maps/riverside/riverside.scene':
-        e.call('open_scene',dict(path='scenes/maps/Riverside/riverside.scene'))
+    if status['ActiveScenePath'].lower()!='maps/riverside/riverside.scene':
+        e.call('open_scene',dict(path='maps/Riverside/riverside.scene'))
     created=e.script(r'''var session=Editor.SceneEditorSession.Active;
-if(session.Scene.Source?.ResourcePath?.Equals("scenes/maps/riverside/riverside.scene",StringComparison.OrdinalIgnoreCase)!=true||session.HasUnsavedChanges||Game.IsPlaying)throw new Exception("Riverside must be a clean edited document");
+if(session.Scene.Source?.ResourcePath?.Equals("maps/riverside/riverside.scene",StringComparison.OrdinalIgnoreCase)!=true||session.HasUnsavedChanges||Game.IsPlaying)throw new Exception("Riverside must be a clean edited document");
 if(session.Scene.GetAllObjects(false).Any(g=>g.Name=="Store Ceiling Lights"))throw new Exception("Installation already started");
 var group=Editor.Mcp.SceneTools.CreateGameObject(name:"Store Ceiling Lights");
 var items=new System.Collections.Generic.List<string>();
@@ -42,7 +42,7 @@ return new{RemovedOldTriangles=28,Source=relative,MatchesStaged=Hash(target)==pl
     compiled=e.call('asset_compile',dict(path='models/maps/riverside/riverside_store.vmdl',full=True));assert compiled['Success']
     report=dict(objects=objects,mesh=result,compile=compiled)
     current=e.call('editor_status')
-    if status['ActiveScenePath'].lower()!='scenes/maps/riverside/riverside.scene' and current['ActiveScenePath'].lower()=='scenes/maps/riverside/riverside.scene' and not current['SceneHasUnsavedChanges']:
+    if status['ActiveScenePath'].lower()!='maps/riverside/riverside.scene' and current['ActiveScenePath'].lower()=='maps/riverside/riverside.scene' and not current['SceneHasUnsavedChanges']:
         e.call('switch_scene',dict(scene=status['ActiveScenePath']))
     report['editor_before']=status
     report['editor_after']=e.call('editor_status')

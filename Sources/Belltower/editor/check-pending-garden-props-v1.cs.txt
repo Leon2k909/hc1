@@ -1,5 +1,5 @@
 var session=Editor.SceneEditorSession.Active;
-if(session is null || !session.Scene.Source.ResourcePath.Equals("scenes/maps/belltower/belltower.scene",StringComparison.OrdinalIgnoreCase))
+if(session is null || !session.Scene.Source.ResourcePath.Equals("maps/belltower/belltower.scene",StringComparison.OrdinalIgnoreCase))
     throw new InvalidOperationException("Requires the existing Belltower document.");
 var rows=new System.Collections.Generic.List<object>();
 foreach(var r in session.Scene.GetAllComponents<ModelRenderer>())

@@ -1,7 +1,7 @@
 // Run only after reviewing the forest_trial captures. This edits the persistent
 // Belltower document, adds one undo entry, and leaves the other game/tab alone.
 var root=Sandbox.Project.Current.GetRootPath();
-var session=Editor.SceneEditorSession.All.Single(s=>s.Scene.IsEditor && s.Scene.Source?.ResourcePath?.Equals("scenes/maps/belltower/belltower.scene",StringComparison.OrdinalIgnoreCase)==true);
+var session=Editor.SceneEditorSession.All.Single(s=>s.Scene.IsEditor && s.Scene.Source?.ResourcePath?.Equals("maps/belltower/belltower.scene",StringComparison.OrdinalIgnoreCase)==true);
 if(session.HasUnsavedChanges) throw new InvalidOperationException("Inspect existing Belltower edits before adding woodland.");
 if(session.IsPlaying) throw new InvalidOperationException("Do not edit a running Belltower session.");
 var scene=session.Scene;
@@ -23,7 +23,7 @@ foreach(var child in data["Children"].AsArray())
 }
 var backup=System.IO.Path.Combine(root,"output/belltower/quality/before-forest-v1/belltower.scene");
 System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(backup));
-if(!System.IO.File.Exists(backup)) System.IO.File.Copy(System.IO.Path.Combine(root,"Assets/scenes/maps/Belltower/belltower.scene"),backup);
+if(!System.IO.File.Exists(backup)) System.IO.File.Copy(System.IO.Path.Combine(root,"Assets/maps/Belltower/belltower.scene"),backup);
 GameObject added=null;
 void Add()
 {

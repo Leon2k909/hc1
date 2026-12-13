@@ -25,7 +25,7 @@ foreach (var name in names)
     var objs = System.IO.Directory.GetFiles(System.IO.Path.GetDirectoryName(vmdl), name + "*.obj");
     if (Newest(objs.Append(vmdl).ToArray()) > Compiled(vmdl)) stale.Add(vmdl);
 }
-foreach (var extra in new[] { "scenes/maps/Orion/orion.scene" })
+foreach (var extra in new[] { "maps/Orion/orion.scene" })
 {
     var file = System.IO.Path.Combine(assets, extra);
     if (System.IO.File.Exists(file) && Newest(file) > Compiled(file)) stale.Add(file);

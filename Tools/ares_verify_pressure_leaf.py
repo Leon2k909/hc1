@@ -6,7 +6,7 @@ ROOT=Path.cwd();sys.path.insert(0,str(ROOT/'Tools'));import ares_sliding_doors a
 OUT=ROOT/'output/ares/sliding-pressure-leaf-20261031';report=json.loads((OUT/'installation.json').read_text())
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 for path,h in report['afterSHA256'].items():assert sha(ROOT/path)==h,path
-for path in ('Assets/scenes/maps/Ares/ares.scene','Code/World/AutomaticSlidingDoor.cs','Tools/ares_pressure_formed.py'):
+for path in ('Assets/maps/Ares/ares.scene','Code/World/AutomaticSlidingDoor.cs','Tools/ares_pressure_formed.py'):
     key=next(k for k in report['beforeSHA256'] if k.replace('\\','/')==path)
     assert sha(ROOT/path)==report['beforeSHA256'][key],path
 obj=ROOT/'Assets/models/maps/ares/sliding-doors-v1/ares_sliding_leaf.obj';doc=obj.with_suffix('.vmdl');mtl=obj.with_suffix('.mtl')
@@ -27,7 +27,7 @@ p=np.array(vertices);f=p[np.array(faces)];areas=np.linalg.norm(np.cross(f[:,1]-f
 assert np.isfinite(p).all() and (areas>1e-8).all()
 # OBJ axes are (-east, height, north); all visible points fit the old moving box.
 assert np.all(p.min(axis=0)>=np.array((-56.448,-86,-4))-.001) and np.all(p.max(axis=0)<=np.array((56.448,86,4))+.001)
-scene=json.loads((ROOT/'Assets/scenes/maps/Ares/ares.scene').read_text());doors=D.scene_objects()
+scene=json.loads((ROOT/'Assets/maps/Ares/ares.scene').read_text());doors=D.scene_objects()
 for door in doors:assert sum(x==door for x in scene['GameObjects'])==1
 assert 56+114-112.896/2>112 and 56-112.896/2<0
 result={'doorInstances':len(doors),'trianglesPerLeaf':len(faces),'allNineMaterialBindingsValid':len(materials)==9,

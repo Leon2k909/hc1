@@ -29,7 +29,7 @@ public static class Hc1MuseoGlassQa
         try
         {
             var source = JsonNode.Parse( File.ReadAllText( Path.Combine( Project.Current.GetRootPath(),
-                "Assets/scenes/maps/CerroBlanco/cerroblanco.scene" ) ) ).AsObject();
+                "Assets/maps/CerroBlanco/cerroblanco.scene" ) ) ).AsObject();
             var objects = new JsonArray();
             foreach ( var item in source["GameObjects"].AsArray() )
                 if ( item["Name"]?.GetValue<string>() is "Cerro Blanco" or "Sun" or "Sky" or "Fog" or "Lights" or "Reflection Probes" )

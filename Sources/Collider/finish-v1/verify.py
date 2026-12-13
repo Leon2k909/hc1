@@ -65,7 +65,7 @@ def validate(stage,installed=False,geometry_baseline=None):
     if installed:
         publication=stage.parent/'published.json'
         for p,value in manifest['protected'].items():
-            if p=='scenes/maps/Collider/collider.scene' and publication.is_file():
+            if p=='maps/Collider/collider.scene' and publication.is_file():
                 # The asset import precedes the owned native GI/reflection save.
                 # Accept that scene only when both native checks and captures
                 # identify the exact saved file recorded by finalization.

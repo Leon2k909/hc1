@@ -56,7 +56,7 @@ doc = (MODEL / "power_cabinet.vmdl").read_text()
 for path in re.findall(r'(?:filename|to)\s*=\s*"([^"]+)"',doc): assert (ROOT/"Assets"/path).exists(),path
 for suffix, size in (("color",4096),("normal",4096),("rough",2048),("metal",2048),("ao",2048),("glow",2048)):
     with Image.open(MATS/f"power_cabinet_{suffix}.png") as texture: assert texture.size==(size,size)
-scene = json.loads((ROOT/"Assets/scenes/maps/sewage/sewage.scene").read_text())
+scene = json.loads((ROOT/"Assets/maps/sewage/sewage.scene").read_text())
 def walk(items):
     for item in items:
         yield item

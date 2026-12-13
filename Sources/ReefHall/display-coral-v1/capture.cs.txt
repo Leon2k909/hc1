@@ -1,7 +1,7 @@
 var project=Sandbox.Project.Current.GetRootPath();var output=System.IO.Path.Combine(project,"output/reefhall/display-coral-v1/native");System.IO.Directory.CreateDirectory(output);
 var plan=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(project,"output/reefhall/display-coral-v1/manifest.json")));
 var active=Editor.SceneEditorSession.Active?.Scene?.Id;var playing=Game.IsPlaying;
-var data=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(project,"Assets/scenes/maps/ReefHall/reefhall.scene"))).AsObject();
+var data=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(project,"Assets/maps/ReefHall/reefhall.scene"))).AsObject();
 var visual=new[]{"Ambient","Fog","Aquarium","Lights","Reflection Probes"}.ToHashSet(StringComparer.OrdinalIgnoreCase);
 var roots=new System.Text.Json.Nodes.JsonArray();foreach(var item in data["GameObjects"].AsArray())if(visual.Contains(item["Name"]?.GetValue<string>()??""))roots.Add(item.DeepClone());data["GameObjects"]=roots;
 data["SceneProperties"]["NavMesh"]["Enabled"]=false;data["SceneProperties"]["WantsSystemScene"]=false;

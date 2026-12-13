@@ -48,7 +48,7 @@ def main():
     STAGE.mkdir(parents=True)
     sources={p:sha(ROOT/p) for p in ('Tools/veridant_map.py','Tools/veridant_parts.py',
         'Tools/veridant_stage_door_clearance.py','Tools/map_kit.py','Tools/railhead_stage_extinguisher.py')}
-    protected={p:sha(ROOT/p) for p in ('Assets/scenes/maps/Veridant/veridant.scene',
+    protected={p:sha(ROOT/p) for p in ('Assets/maps/Veridant/veridant.scene',
         'Assets/models/maps/veridant/veridant_buildings.vmdl',
         'Assets/models/maps/veridant/veridant_buildings.mtl',
         'Assets/models/maps/veridant/veridant_buildings_hulls_default.obj',

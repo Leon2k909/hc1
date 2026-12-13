@@ -1,5 +1,5 @@
 // Riverdale's offscreen views: run with the native s&box MCP's run_csharp (sbox-cli --call run_csharp '{"path":...}').
-// Loads Assets/scenes/maps/Riverdale/riverdale.scene's visual roots into an isolated editor scene, renders the views
+// Loads Assets/maps/Riverdale/riverdale.scene's visual roots into an isolated editor scene, renders the views
 // listed in output/riverdale/radiation-monitor-v2/before/config.json (all when it has none) to PNGs there, then destroys that scene. The
 // user's open scene and play state are never touched.
 var projectRoot = Sandbox.Project.Current.GetRootPath();
@@ -14,7 +14,7 @@ var before = new { Game.IsPlaying, Scene = source?.Name, SceneId = source?.Id, G
 var visual = new System.Collections.Generic.HashSet<string>(StringComparer.OrdinalIgnoreCase) {
     "Sun", "Sky", "Fog", "Look", "Riverdale", "Lights", "Reflection Probes", "Volumetric Fog", "Indirect Light"
 };
-var root = System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(projectRoot, "Assets/scenes/maps/Riverdale/riverdale.scene"))).AsObject();
+var root = System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(projectRoot, "Assets/maps/Riverdale/riverdale.scene"))).AsObject();
 var objects = new System.Text.Json.Nodes.JsonArray();
 foreach (var item in root["GameObjects"].AsArray())
     if (visual.Contains(item["Name"]?.GetValue<string>() ?? "")) objects.Add(item.DeepClone());

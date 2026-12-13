@@ -12,9 +12,9 @@ old=source.read_text().splitlines();new=(ROOT/'Assets/models/maps/riverdale/sand
 assert [l for l in old if l.startswith(('v ','vt ','vn '))]==[l for l in new if l.startswith(('v ','vt ','vn '))]
 a=collections.Counter(l for l in old if l.startswith('f '));b=collections.Counter(l for l in new if l.startswith('f '));assert not b-a and sum((a-b).values())==38
 public=(ROOT/'Assets/models/maps/riverdale/riverdale_yard_props.vmdl').read_text();preview=(ROOT/'Assets/models/maps/riverdale/sand-bin-v1/yard_without_bin.vmdl').read_text();assert preview.replace('models/maps/riverdale/sand-bin-v1/yard_without_bin.obj','models/maps/riverdale/riverdale_yard_props.obj')==public
-paths=[source,ROOT/'Assets/models/maps/riverdale/riverdale_yard_props.vmdl',ROOT/'Assets/scenes/maps/Riverdale/riverdale.scene']
+paths=[source,ROOT/'Assets/models/maps/riverdale/riverdale_yard_props.vmdl',ROOT/'Assets/maps/Riverdale/riverdale.scene']
 guard={p.relative_to(ROOT).as_posix():sha(p) for p in paths};(CURRENT/'guard.json').write_text(json.dumps(guard,indent=2))
-text=(base/'capture.cs.txt').read_text().replace('output/railhead/help-point-v1/native','output/riverdale/sand-bin-v1/current-native').replace('Assets/scenes/maps/Railhead/railhead.scene','Assets/scenes/maps/Riverdale/riverdale.scene')
+text=(base/'capture.cs.txt').read_text().replace('output/railhead/help-point-v1/native','output/riverdale/sand-bin-v1/current-native').replace('Assets/maps/Railhead/railhead.scene','Assets/maps/Riverdale/riverdale.scene')
 start=text.index('var names=');end=text.index('\nvar roots=',start)
 text=text[:start]+'var names=new[]{"Sun","Sky","Fog","Look","Riverdale","Lights","Reflection Probes","Volumetric Fog","Indirect Light","Pipe Solids","Yard Prop Solids"}.ToHashSet(StringComparer.OrdinalIgnoreCase);'+text[end:]
 text=text.replace('models/maps/railhead/railhead_dress_west.vmdl','models/maps/riverdale/riverdale_yard_props.vmdl').replace('models/props/railhead/help_point_v1/preview.vmdl','models/maps/riverdale/sand-bin-v1/yard_without_bin.vmdl').replace('models/props/railhead/help_point_v1/help_point.vmdl','models/maps/riverdale/sand-bin-v1/sand_bin.vmdl')

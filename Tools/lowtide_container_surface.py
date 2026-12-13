@@ -46,7 +46,7 @@ def stage(out):
             name=f'lt_container_{colour}'+('_frame' if frame else '')
             put(f'materials/lowtide/container_surface/{name}.vmat',material_text(colour,frame).encode())
     protected={}
-    for directory in ('Assets/materials/lowtide','Assets/models/maps/lowtide','Assets/scenes/maps/Lowtide'):
+    for directory in ('Assets/materials/lowtide','Assets/models/maps/lowtide','Assets/maps/Lowtide'):
         for p in (ROOT/directory).rglob('*'):
             if p.is_file() and not p.name.endswith('_c'):
                 protected[p.relative_to(ROOT).as_posix()]=hashlib.sha256(p.read_bytes()).hexdigest()

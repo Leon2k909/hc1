@@ -10,7 +10,7 @@ elif mode in ('before','after'):
     for label in ('olive-stack','black-stack'):
         old=json.loads((ROOT/f'output/veridant/quality/cases-v4-final/{label}-camera.json').read_text())['Capture']
         import hashlib
-        config={'directory':'remove-cases-20261105','name':mode+'-'+label,'exposure':2.2,'width':900,'height':750,'fov':48,'settle_ms':0,'position':old['Position'],'angles':old['Angles'],'expected_scene_sha256':hashlib.sha256((ROOT/'Assets/scenes/maps/Veridant/veridant.scene').read_bytes()).hexdigest()}
+        config={'directory':'remove-cases-20261105','name':mode+'-'+label,'exposure':2.2,'width':900,'height':750,'fov':48,'settle_ms':0,'position':old['Position'],'angles':old['Angles'],'expected_scene_sha256':hashlib.sha256((ROOT/'Assets/maps/Veridant/veridant.scene').read_bytes()).hexdigest()}
         (OUT/'capture-request.json').write_text(json.dumps(config))
         script=(ROOT/'Sources/Veridant/remove-cases-20261105/capture.cs.txt').read_text()
         path=OUT/'capture.cs.txt';path.write_text(script)

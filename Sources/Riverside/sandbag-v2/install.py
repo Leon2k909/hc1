@@ -19,7 +19,7 @@ import riverside_parts as P
 OUT = ROOT / "output/asset-improvement-20261030/riverside-sandbags/installed"
 BACKUP = OUT / "before-install"
 OUT.mkdir(parents=True, exist_ok=True)
-scene_path = ROOT / "Assets/scenes/maps/Riverside/riverside.scene"
+scene_path = ROOT / "Assets/maps/Riverside/riverside.scene"
 scene = json.loads(scene_path.read_text())
 if any(g.get("Name") == "Sandbags" for g in scene["GameObjects"]):
     print("Sandbags already saved; run verify-install.py")

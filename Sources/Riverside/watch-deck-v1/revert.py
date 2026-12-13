@@ -20,7 +20,7 @@ import editor as E  # noqa: E402
 
 OUT = E.ROOT / 'output/riverside/watch-deck-v1'
 ASSETS = E.ROOT / 'Assets/models/props/riverside/watch_deck_v1'
-SCENE = E.ROOT / 'Assets/scenes/maps/Riverside/riverside.scene'
+SCENE = E.ROOT / 'Assets/maps/Riverside/riverside.scene'
 ORIGINAL_TRIS = 33152       # the Pad model's triangles with the old deck in it
 DUMP = OUT / 'snippets/riverside_memory.json'
 

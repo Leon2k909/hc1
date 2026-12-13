@@ -34,7 +34,7 @@ def main():
         previous_path=OUT/args.previous_stage/'manifest.json'
         previous=json.loads(previous_path.read_text())
         inputs[previous_path.relative_to(ROOT).as_posix()]=Patch.sha(previous_path)
-    protected_paths=['Assets/scenes/maps/Veridant/veridant.scene',
+    protected_paths=['Assets/maps/Veridant/veridant.scene',
         'Assets/models/maps/veridant/veridant_dress.vmdl',
         'Assets/models/maps/veridant/veridant_buildings.vmdl',
         'Assets/models/props/veridant/lounger-v2/lounger.vmdl']

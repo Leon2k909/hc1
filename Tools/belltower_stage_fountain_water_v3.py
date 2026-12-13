@@ -70,7 +70,7 @@ def main():
         a,b=span(text,'_class = "RenderMeshList"')
         refs=[ROOT/'Assets'/r for r in re.findall('filename = "([^"]+)"',text[a:b])]
         for p in [vmdl,vmdl.with_suffix('.obj'),vmdl.with_suffix('.mtl'),*refs,
-                  ROOT/'Assets/scenes/maps/Belltower/belltower.scene',
+                  ROOT/'Assets/maps/Belltower/belltower.scene',
                   ROOT/'Assets/materials/belltower/fountain_water.vmat',ROOT/'Assets/materials/belltower/fountain_jet.vmat']:
             manifest['protected_sha256'][p.relative_to(ROOT).as_posix()]=sha(p)
         (stage/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
@@ -125,7 +125,7 @@ def main():
         path=ROOT/'Assets/shaders'/filename; target=stage/path.relative_to(ROOT)
         target.parent.mkdir(parents=True,exist_ok=True)
         shutil.copyfile(ROOT/'Sources/Belltower/shaders'/filename,target); record(path,target)
-    for path in [vmdl,vmdl.with_suffix('.mtl'),ROOT/'Assets/scenes/maps/Belltower/belltower.scene',
+    for path in [vmdl,vmdl.with_suffix('.mtl'),ROOT/'Assets/maps/Belltower/belltower.scene',
                  *[p for p in refs if p not in targets],
                  ROOT/'Assets/materials/belltower/fountain_water_normal.png',
                  ROOT/'Assets/materials/belltower/fountain_jet_normal.png']:

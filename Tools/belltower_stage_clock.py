@@ -96,7 +96,7 @@ def main():
     manifest={'revision':'round-clock-v1','path':RELATIVE,'before':sha(source),'after':sha(target),
               'removed_triangles':48,'added_triangles':model.triangle_count(),'removed_face_lines':remove,
               'vmdl_sha256':sha(source.with_suffix('.vmdl')),'mtl_sha256':sha(source.with_suffix('.mtl')),
-              'scene_sha256':sha(ROOT/'Assets/scenes/maps/Belltower/belltower.scene'),
+              'scene_sha256':sha(ROOT/'Assets/maps/Belltower/belltower.scene'),
               'source_sha256':{p:sha(ROOT/p) for p in ('Tools/belltower_clock.py','Tools/belltower_stage_clock.py','Tools/map_kit.py','Tools/belltower_furniture.py')},
               'texture_sha256':{str(p.relative_to(ROOT)).replace('\\','/'):sha(p) for p in
                               (ROOT/'Assets/materials/buildings').glob('clock_*.png')},

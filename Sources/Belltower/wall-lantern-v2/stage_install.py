@@ -73,7 +73,7 @@ def main():
     protected.update({'Assets/'+r:sha(ROOT/'Assets'/r) for r in references if 'Assets/'+r not in files})
     protected.update({p:h for p,h in review['files'].items() if re.search(r'/(wall_lantern\.vmdl|lantern_lod[0-2]\.(obj|mtl))$',p)})
     (STAGE/'lanterns.json').write_text(json.dumps(Lanterns.group(B.ids,placements),indent=2))
-    report={'revision':'belltower-wall-lantern-v2-install','files':files,'protected':protected,'retained_original_files':retained,'deleted':{},'compile_models':Chairs.DOCUMENTS,'scene_before':sha(ROOT/'Assets/scenes/maps/Belltower/belltower.scene'),'group_sha256':sha(STAGE/'lanterns.json'),'lanterns':n*2,'old_triangles_removed':n*2*960,'placements':placements}
+    report={'revision':'belltower-wall-lantern-v2-install','files':files,'protected':protected,'retained_original_files':retained,'deleted':{},'compile_models':Chairs.DOCUMENTS,'scene_before':sha(ROOT/'Assets/maps/Belltower/belltower.scene'),'group_sha256':sha(STAGE/'lanterns.json'),'lanterns':n*2,'old_triangles_removed':n*2*960,'placements':placements}
     (STAGE/'manifest.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps({'lanterns':n*2,'west':n,'east':n,'targets':len(files),'original_design_retained':Lanterns.ORIGINAL,'old_triangles_replaced':n*2*960,'files_deleted':0}))
 

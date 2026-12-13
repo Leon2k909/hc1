@@ -93,7 +93,7 @@ def main(prefix='flow'):
         report['shoreBoulders']=sum(x[0].startswith('Shore boulder') for x in current.INSTANCES)
         report['shoreGrassClumps']=sum(x[0].startswith('Shore grass') for x in current.INSTANCES)
         assert report['shoreBoulders']==6 and report['shoreGrassClumps']==24
-        shore=json.loads((ROOT/'Assets/scenes/maps/ForestBase/forestbase.scene').read_text())
+        shore=json.loads((ROOT/'Assets/maps/ForestBase/forestbase.scene').read_text())
         forest=next(x for x in shore['GameObjects'] if x['Name']=='Forest Backdrop')
         assert all(len(x['Components'])==1 and x['Components'][0]['__type']=='Sandbox.ModelRenderer'
                    for x in forest['Children'] if x['Name'].startswith('Shore '))
@@ -107,7 +107,7 @@ def main(prefix='flow'):
         assert all(np.linalg.norm(np.array(center)-np.array(jet['impactPlan'][:2]))<2 for center,jet in zip(centers,water))
         report['basinImpactCentersMatchJets']=True
         report['assetRevisionHashes']={str(p.relative_to(ROOT)):sha(p) for p in (
-            ROOT/'Assets/scenes/maps/ForestBase/forestbase.scene',ROOT/'Assets/models/maps/forestbase/vista.obj',
+            ROOT/'Assets/maps/ForestBase/forestbase.scene',ROOT/'Assets/models/maps/forestbase/vista.obj',
             ROOT/'Assets/models/maps/forestbase/vista.vmdl',ROOT/'Assets/materials/forestbase/plunge_basin.vmat',
             ROOT/'Assets/shaders/forestbase_basin.shader',ROOT/'Assets/shaders/forestbase_waterfall.shader',
             ROOT/'Assets/shaders/forestbase_mist.shader')}

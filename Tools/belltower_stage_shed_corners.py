@@ -115,7 +115,7 @@ def main():
     removed,piece = difference()
     report = dict(revision='shed-corners-v1',stage_revision=args.revision,sheds=6,files={},input_guards={},
                   removed_triangles_per_half=sum(removed.values()),added_triangles_per_half=piece.triangle_count(),
-                  scene_sha256=sha(ROOT/'Assets/scenes/maps/Belltower/belltower.scene'),
+                  scene_sha256=sha(ROOT/'Assets/maps/Belltower/belltower.scene'),
                   collision_unchanged=True,roof_and_hardware_unchanged=True,all_unrelated_face_bytes_preserved=True,
                   source_sha256={p:sha(ROOT/p) for p in ('Tools/belltower_shed_wood.py','Tools/belltower_gardens.py',
                     'Tools/belltower_stage_shed_corners.py','Tools/map_kit.py','Tools/belltower_furniture.py',

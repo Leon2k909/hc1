@@ -10,7 +10,7 @@ var originalScene=Game.ActiveScene;
 var folder=System.IO.Path.Combine(root,"output/collider-tool-cabinet-accepted-20261031");
 try
 {
-var data=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(root,"Assets/scenes/maps/Collider/collider.scene")));
+var data=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(root,"Assets/maps/Collider/collider.scene")));
 var objects=new System.Text.Json.Nodes.JsonArray();
 var visual=new[]{"Look","Ambient","Collider","Lights","Reflection Probes","Collider indirect lighting"};
 foreach(var item in data["GameObjects"].AsArray())

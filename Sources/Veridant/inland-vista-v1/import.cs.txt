@@ -14,7 +14,7 @@ foreach (var pair in manifest["expected_sha256"].AsObject())
     if (Hash(System.IO.Path.Combine(project, pair.Key)) != pair.Value.GetValue<string>()
         && Hash(System.IO.Path.Combine(project, pair.Key)) != Hash(System.IO.Path.Combine(stage, pair.Key)))
         throw new Exception("Source changed after staging: " + pair.Key);
-var sceneFile = System.IO.Path.Combine(project, "Assets/scenes/maps/Veridant/veridant.scene");
+var sceneFile = System.IO.Path.Combine(project, "Assets/maps/Veridant/veridant.scene");
 var sceneHash = Hash(sceneFile);
 var saved = new System.Collections.Generic.List<object>();
 var files = manifest["files"].AsArray().Select(n => n.GetValue<string>()).ToArray();

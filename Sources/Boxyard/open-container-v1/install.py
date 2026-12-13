@@ -7,7 +7,7 @@ sys.path.insert(0, str(ROOT / "Sources/ReefHall/lobby-rail-v1"))
 import editor as eh  # noqa: E402
 
 eh.SCENE_NAME = "boxyard"
-eh.SCENE_PATH = "scenes/maps/Boxyard/boxyard.scene"
+eh.SCENE_PATH = "maps/Boxyard/boxyard.scene"
 MODEL = "models/props/boxyard/open_container_v1/open_container.vmdl"
 
 ADD = r'''var session = Editor.SceneEditorSession.All.FirstOrDefault( x => x.Scene.Name == "boxyard" );

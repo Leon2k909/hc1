@@ -1,6 +1,6 @@
 if (Game.IsPlaying || Networking.IsActive) throw new InvalidOperationException("Stop the test before importing glass");
 var session = Editor.SceneEditorSession.Active;
-if (session?.Scene.Source?.ResourcePath?.Equals("scenes/maps/cerroblanco/cerroblanco.scene",StringComparison.OrdinalIgnoreCase)!=true)
+if (session?.Scene.Source?.ResourcePath?.Equals("maps/cerroblanco/cerroblanco.scene",StringComparison.OrdinalIgnoreCase)!=true)
     throw new InvalidOperationException("Cerro Blanco must own the editor window");
 var root=Sandbox.Project.Current.GetRootPath();
 var stage=System.IO.Path.GetFullPath(System.IO.Path.Combine(root,"output/cerroblanco/glass-stage"));

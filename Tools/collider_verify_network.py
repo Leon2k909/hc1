@@ -21,7 +21,7 @@ def verify(before_host, before_client, after_host, after_client):
     for label, item in zip(("host before", "client before", "host after", "client after"), snapshots):
         if not item["Success"]:
             errors.append(f"{label}: native checks failed")
-        if item["Scene"].lower() != "scenes/maps/collider/collider.scene":
+        if item["Scene"].lower() != "maps/collider/collider.scene":
             errors.append(f"{label}: wrong map")
     if not bh["IsHost"] or not ah["IsHost"] or not bc["IsClient"] or not ac["IsClient"]:
         errors.append("Unexpected host/client roles")
@@ -53,7 +53,7 @@ def verify(before_host, before_client, after_host, after_client):
                              "ReplicatedMovement": min(host_delta, client_delta) >= 8 and final_error <= 16})
         if not any(item["ReplicatedMovement"] for item in movement):
             errors.append("No movement was observed consistently in both processes")
-    scene = ROOT / "Assets/scenes/maps/Collider/collider.scene"
+    scene = ROOT / "Assets/maps/Collider/collider.scene"
     return {"Success": not errors, "CheckedAt": datetime.now(timezone.utc).isoformat(),
             "SceneSha256": hashlib.sha256(scene.read_bytes()).hexdigest(),
             "Errors": errors, "Movement": movement,

@@ -21,7 +21,7 @@ def native(folder,tool):
 def main():
     request=json.loads((OUT/'import-request.json').read_text());assert not request['preview']
     m=json.loads((OUT/request['stage']/'manifest.json').read_text())
-    scene_path='Assets/scenes/maps/Belltower/belltower.scene'
+    scene_path='Assets/maps/Belltower/belltower.scene'
     original_scene=m['protected_sha256'][scene_path];current_scene=sha(ROOT/scene_path)
     assert scene_path not in m['files'],'This task must not publish a scene.'
     for group in ('source_sha256','protected_sha256'):

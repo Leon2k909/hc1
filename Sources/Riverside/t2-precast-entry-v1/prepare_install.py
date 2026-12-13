@@ -24,7 +24,7 @@ for line,key in faces(original):
 assert not sum(expected.values()) and len(removed)==48
 stage=OUT/'low-without-old-steps.obj';stage.write_bytes(''.join(kept).encode())
 backup=OUT/'before-install';backup.mkdir(exist_ok=True)
-scene=ROOT/'Assets/scenes/maps/Riverside/riverside.scene'
+scene=ROOT/'Assets/maps/Riverside/riverside.scene'
 for p in (path,path.with_suffix('.vmdl'),scene):
     q=backup/p.name
     if q.exists():assert q.read_bytes()==p.read_bytes(),'Installation baseline changed'

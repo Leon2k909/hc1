@@ -5,7 +5,7 @@ ROOT=Path(__file__).absolute().parents[3];OUT=ROOT/'output/riverside/sliding-win
 proof=json.loads((OUT/'installed-verification.json').read_text());assert proof['installed'] and proof['physics_identical']
 for p,h in plan['files'].items():assert sha(ROOT/'Assets'/p)==h and sha(OUT/'stage/Assets'/p)==h,p
 folder=ROOT/'Assets/models/props/riverside/sliding_window_v1'
-scene=json.loads((ROOT/'Assets/scenes/maps/Riverside/riverside.scene').read_text());nodes=[n for n in scene['GameObjects'] if n.get('Name')=='T2 Sliding Window Frame'];assert len(nodes)==1 and len(nodes[0]['Components'])==1
+scene=json.loads((ROOT/'Assets/maps/Riverside/riverside.scene').read_text());nodes=[n for n in scene['GameObjects'] if n.get('Name')=='T2 Sliding Window Frame'];assert len(nodes)==1 and len(nodes[0]['Components'])==1
 model=nodes[0]['Components'][0]['Model'];assert (model.get('Path') if isinstance(model,dict) else model)=='models/props/riverside/sliding_window_v1/window.vmdl';assert not (folder/'preview.vmdl').exists()
 results=[]
 for lod in range(3):

@@ -22,7 +22,7 @@ for row,(e,n,z) in enumerate(ROWS):
         assert key not in wanted
         wanted[key]=True;owner[key]=row
 positions={p for _,points in wanted for p in points}
-candidates=[];protected_paths=["Assets/scenes/maps/Veridant/veridant.scene"]
+candidates=[];protected_paths=["Assets/maps/Veridant/veridant.scene"]
 for stem in ("buildings","dress"):
     canonical=Path(f"Assets/models/maps/veridant/veridant_{stem}.obj")
     vmdl=canonical.with_suffix(".vmdl")

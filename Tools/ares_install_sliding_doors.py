@@ -5,7 +5,7 @@ ROOT=Path.cwd();sys.path.insert(0,str(ROOT/'Tools'))
 OUT=ROOT/'output/ares/sliding-doors-20261031';OUT.mkdir(parents=True,exist_ok=True)
 SRC=ROOT/'Sources/Ares/sliding-doors-v1';SRC.mkdir(parents=True,exist_ok=True)
 base=ROOT/'Assets/models/maps/collider/automatic-door-v1';dest=ROOT/'Assets/models/maps/ares/sliding-doors-v1'
-scene=ROOT/'Assets/scenes/maps/Ares/ares.scene';generator=ROOT/'Tools/ares_map.py';collider=ROOT/'Assets/scenes/maps/Collider/collider.scene'
+scene=ROOT/'Assets/maps/Ares/ares.scene';generator=ROOT/'Tools/ares_map.py';collider=ROOT/'Assets/maps/Collider/collider.scene'
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 original_scene=scene.read_bytes();scene_hash=sha(scene);original_generator=generator.read_text();generator_hash=sha(generator)
 template_scene=json.loads(collider.read_text());template=next(x for x in template_scene['GameObjects'] if x.get('Name')=='Automatic west lab door')

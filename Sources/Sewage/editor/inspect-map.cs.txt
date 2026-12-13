@@ -1,4 +1,4 @@
-var session=Editor.SceneEditorSession.All.FirstOrDefault(s=>s.Scene.Source?.ResourcePath?.Equals("scenes/maps/sewage/sewage.scene",StringComparison.OrdinalIgnoreCase)==true);
+var session=Editor.SceneEditorSession.All.FirstOrDefault(s=>s.Scene.Source?.ResourcePath?.Equals("maps/sewage/sewage.scene",StringComparison.OrdinalIgnoreCase)==true);
 var scene=session?.Scene;
 return new
 {

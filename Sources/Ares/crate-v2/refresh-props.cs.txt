@@ -4,9 +4,9 @@ var request=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(Sys
 var stage=request["stage"].GetValue<string>();
 var manifest=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(folder,stage,"manifest.json")));
 var session=Editor.SceneEditorSession.Active;var game=Game.ActiveScene?.Id;var playing=Game.IsPlaying;var dirty=session.HasUnsavedChanges;
-if(playing||dirty||!string.Equals(session.Scene.Source?.ResourcePath,"scenes/maps/ares/ares.scene",StringComparison.OrdinalIgnoreCase))throw new InvalidOperationException("Scene state changed before prop refresh.");
+if(playing||dirty||!string.Equals(session.Scene.Source?.ResourcePath,"maps/ares/ares.scene",StringComparison.OrdinalIgnoreCase))throw new InvalidOperationException("Scene state changed before prop refresh.");
 string Hash(string p)=>Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.IO.File.ReadAllBytes(p))).ToLowerInvariant();
-var scenePath=System.IO.Path.Combine(root,"Assets/scenes/maps/Ares/ares.scene");var sceneHash=Hash(scenePath);
+var scenePath=System.IO.Path.Combine(root,"Assets/maps/Ares/ares.scene");var sceneHash=Hash(scenePath);
 var files=manifest["files"].AsObject().Where(p=>p.Key.StartsWith("Assets/models/props/ares/crate-v2/",StringComparison.Ordinal)).ToArray();
 foreach(var item in files)
 {

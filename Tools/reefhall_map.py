@@ -22,7 +22,7 @@ Three lanes run between them:
 
 - Writes the models to Assets/models/maps/reefhall/ (one per room, and the tanks' insides, which have no collision),
   the tanks' glass materials to Assets/materials/reefhall/rh_tank_glass_<tank>.vmat (each tank's water falls off from its
-  own surface), the scene to Assets/scenes/maps/ReefHall/reefhall.scene and the radar picture to
+  own surface), the scene to Assets/maps/ReefHall/reefhall.scene and the radar picture to
   Assets/ui/minimaps/minimap_reefhall.png. The scene is written whole every run: edit the layout here, not in the editor.
 - Every run checks each spawn, objective and cash point against the collision (room for a player, a floor under it, and
   a way to walk there from both spawns), as Tools/belltower_map.py does, and that no Retakes Red spawn can see a Blue
@@ -58,7 +58,7 @@ OUT_DIR = K.ASSETS / "models" / "maps" / "reefhall"
 RESOURCE_DIR = "models/maps/reefhall"
 BENCH_MODEL = "models/maps/reefhall/bench_v2/bench.vmdl"
 STAND_MODEL = "models/maps/reefhall/info_stand_v2/info_stand.vmdl"
-SCENE_FILE =K.ASSETS / "scenes" / "maps" / "ReefHall" / "reefhall.scene"
+SCENE_FILE =K.ASSETS / "maps" / "ReefHall" / "reefhall.scene"
 MINIMAP_FILE = K.ASSETS / "ui" / "minimaps" / "minimap_reefhall.png"
 MINIMAP_PATH = "ui/minimaps/minimap_reefhall.png"
 MAP_ART_FILE = K.ASSETS / "ui" / "maps" / "reefhall.png"
@@ -3351,7 +3351,7 @@ def write_scene( rooms, lights ):
         mode_group( "Cash Grab", "cash", ( "Cash Grab", ), cash ),
         K.prefab_instance( ids, "prefabs/game_modes/team_deathmatch.prefab" ),
         K.prefab_instance( ids, "prefabs/game_modes/bomb_defusal.prefab" ),
-        K.prefab_instance( ids, "scenes/maps/defusemap_01/game_setup.prefab" ),
+        K.prefab_instance( ids, "maps/defusemap_01/game_setup.prefab" ),
     ]
 
     scene = {

@@ -8,7 +8,7 @@ if sys.argv[1]=='stage':
  m=json.loads((OUT/'manifest.json').read_text())
  for p,h in m['protected'].items():assert sha(ROOT/p)==h,p
  stage=OUT/'install-stage';stage.mkdir(exist_ok=True);before=OUT/'install-before';before.mkdir(exist_ok=True)
- for source,dest in ((ROOT/'Assets'/m['active_base'],before/'original-hall.obj'),(ROOT/'Assets/scenes/maps/Ares/ares.scene',before/'ares.scene')):
+ for source,dest in ((ROOT/'Assets'/m['active_base'],before/'original-hall.obj'),(ROOT/'Assets/maps/Ares/ares.scene',before/'ares.scene')):
   assert not dest.exists(),'Install already staged; inspect instead of overwriting snapshots'
   shutil.copyfile(source,dest)
  shutil.copyfile(OUT/'stage/Assets/models/props/ares/stair_landing_rail_v1/preview.obj',stage/'hall_without_rail.obj')
@@ -35,7 +35,7 @@ elif sys.argv[1]=='offline':
  plan=json.loads((OUT/'install-plan.json').read_text())
  for p,h in plan['protected'].items():assert sha(ROOT/p)==h,p
  for p,h in plan['files'].items():assert sha(OUT/'install-stage'/p)==h,p
- scene_path=ROOT/'Assets/scenes/maps/Ares/ares.scene';scene=json.loads(scene_path.read_text())
+ scene_path=ROOT/'Assets/maps/Ares/ares.scene';scene=json.loads(scene_path.read_text())
  assert not any(n.get('Name')=='West Stair Landing Rail' for n in scene['GameObjects'])
  node=json.loads((OUT/'install-stage/node.json').read_text());scene['GameObjects'].append(node)
  target=ROOT/'Assets'/plan['active_base'];shutil.copyfile(OUT/'install-stage/hall_without_rail.obj',target)
@@ -45,7 +45,7 @@ elif sys.argv[1]=='offline':
 elif sys.argv[1]=='retire-offline':
  import subprocess
  state=subprocess.run([str(native.CLI),'--list'],cwd=ROOT,capture_output=True,text=True,check=True);assert json.loads(state.stdout)==[],'Use native asset tools while editor is open'
- scene=json.loads((ROOT/'Assets/scenes/maps/Ares/ares.scene').read_text());assert any(n.get('Name')=='West Stair Landing Rail' for n in scene['GameObjects'])
+ scene=json.loads((ROOT/'Assets/maps/Ares/ares.scene').read_text());assert any(n.get('Name')=='West Stair Landing Rail' for n in scene['GameObjects'])
  folder=ROOT/'Assets/models/props/ares/stair_landing_rail_v1';archive=OUT/'retired-preview';archive.mkdir(exist_ok=True)
  for name in ('preview.obj','preview.obj.meta','preview.vmdl','preview.vmdl.meta','preview.vmdl_c','hall_base.mtl'):
   source=folder/name;target=archive/name

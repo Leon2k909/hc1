@@ -106,7 +106,7 @@ def preview():
     manifest={'revision':'ivy-realism-v3-preview','files':{},'models':{},'source_sha256':{
         p:sha(ROOT/p) for p in ['Tools/belltower_ivy_realism.py','Tools/belltower_stage_ivy_realism.py',
             'Sources/Belltower/ivy/leaf-atlas-v3.png','Sources/Belltower/ivy/ivy-realism-v3.shader']},
-        'scene_sha256':sha(ROOT/'Assets/scenes/maps/Belltower/belltower.scene'),
+        'scene_sha256':sha(ROOT/'Assets/maps/Belltower/belltower.scene'),
         'private_preview_only':True,'town_assets_not_modified':True,'collision_unchanged':True}
     stage_materials(manifest['files'])
     groups={};stats=[]
@@ -160,7 +160,7 @@ def publish():
     assert not (S.STAGE/'manifest.json').exists()
     manifest={'revision':'ivy-realism-v3','files':{},'models':{},
         'source_sha256':{p:sha(ROOT/p) for p in preview_manifest['source_sha256']},
-        'scene_sha256':sha(ROOT/'Assets/scenes/maps/Belltower/belltower.scene'),
+        'scene_sha256':sha(ROOT/'Assets/maps/Belltower/belltower.scene'),
         'scene_unchanged':True,'collision_unchanged':True,'patches_per_half':preview_manifest['patches_per_half']}
     for side in ('west','east'):
         imports={};pieces=[]

@@ -13,7 +13,7 @@ import uuid
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SCENE = ROOT / "Assets/scenes/maps/Refinery/Refinery.scene"
+SCENE = ROOT / "Assets/maps/Refinery/Refinery.scene"
 DECALS = ROOT / "Assets/decals/refinery"
 
 # Art: (source colour map, the definition's width and height in world units).

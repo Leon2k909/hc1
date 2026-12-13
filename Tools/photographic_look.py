@@ -150,7 +150,7 @@ def install_cameras():
 
 
 def install_indirect_light():
-    path = 'scenes/maps/Ares/ares.scene'
+    path = 'maps/Ares/ares.scene'
     if any(s['ResourcePath'].lower() == path.lower() for s in call('list_scenes')['Scenes']):
         raise RuntimeError('Ares is open; use scene tools to integrate its reviewed volume.')
     document = call('asset_read', {'path': path})
@@ -254,8 +254,8 @@ def main():
         if status['IsPlaying']:
             raise RuntimeError('Stop the active play test before baking.')
         scenes = call('list_scenes')['Scenes']
-        if not any(s['ResourcePath'].lower() == 'scenes/maps/ares/ares.scene' for s in scenes):
-            call('open_scene', {'path': 'scenes/maps/Ares/ares.scene'})
+        if not any(s['ResourcePath'].lower() == 'maps/ares/ares.scene' for s in scenes):
+            call('open_scene', {'path': 'maps/Ares/ares.scene'})
             opened_ares = True
             call('switch_scene', {'scene': status['ActiveScenePath']})
     session = call('instance_status')
@@ -270,7 +270,7 @@ def main():
         result = call('run_csharp', {'path': str(target)})
     finally:
         if opened_ares:
-            call('close_scene', {'scene': 'scenes/maps/ares/ares.scene'})
+            call('close_scene', {'scene': 'maps/ares/ares.scene'})
     OUTPUT.mkdir(parents=True, exist_ok=True)
     (OUTPUT / (args.label + '-native.json')).write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
     if isinstance(result, dict) and 'Captures' in result:

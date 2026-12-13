@@ -45,7 +45,7 @@ def main():
         captures[phase]={name:{'path':(OUT/phase/(name+'.png')).relative_to(ROOT).as_posix(),
                                      'sha256':sha(OUT/phase/(name+'.png'))}
                          for name in ('mount-close','mount-oblique','ring-context')}
-    source_scene='Assets/scenes/maps/Ares/ares.scene'
+    source_scene='Assets/maps/Ares/ares.scene'
     report={'revision':manifest['revision'],'fixtures_fixed':24,'removed_triangles':288,
             'new_triangles':10608,'unrelated_obj_bytes_and_original_indices_preserved':True,
             'model_document_materials_and_collision_sources_unchanged':True,

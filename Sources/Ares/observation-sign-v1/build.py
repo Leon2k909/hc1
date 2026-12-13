@@ -15,7 +15,7 @@ MODEL=STAGE/'Assets'/RES
 MATERIAL=STAGE/'Assets'/MAT
 MODEL.mkdir(parents=True,exist_ok=True);MATERIAL.mkdir(parents=True,exist_ok=True)
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
-guardpaths=list((ROOT/'Assets/models/maps/ares').rglob('*'))+list((ROOT/'Assets/materials/ares').rglob('*'))+[ROOT/'Assets/scenes/maps/Ares/ares.scene',ROOT/'Tools/ares_map.py',ROOT/'Tools/ares_materials.py']
+guardpaths=list((ROOT/'Assets/models/maps/ares').rglob('*'))+list((ROOT/'Assets/materials/ares').rglob('*'))+[ROOT/'Assets/maps/Ares/ares.scene',ROOT/'Tools/ares_map.py',ROOT/'Tools/ares_materials.py']
 guard={str(p.relative_to(ROOT)).replace('\\','/'):sha(p) for p in guardpaths if p.is_file() and p.suffix not in ('.meta',) and not p.name.endswith('_c') and 'observation-sign-v1' not in p.parts}
 if not (OUT/'source-guard.json').exists():(OUT/'source-guard.json').write_text(json.dumps(guard,indent=2))
 

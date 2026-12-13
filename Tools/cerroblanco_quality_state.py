@@ -41,7 +41,7 @@ def apply_saved_quality(scene):
 
 
 def export():
-    scene = json.loads((ROOT / "Assets/scenes/maps/CerroBlanco/cerroblanco.scene").read_text())
+    scene = json.loads((ROOT / "Assets/maps/CerroBlanco/cerroblanco.scene").read_text())
     patches = {}
     for obj in objects(scene):
         for component in obj.get("Components", []):

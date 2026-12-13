@@ -95,7 +95,7 @@ def main():
         path.write_text(content, encoding='utf-8')
     inputs = [accepted, material_path, ROOT / 'Sources/Belltower/generated/forest-trees-v1.png',
               ROOT / 'Assets/materials/belltower/forest/forest-trees-v1.png',
-              ROOT / 'Assets/scenes/maps/Belltower/belltower.scene',
+              ROOT / 'Assets/maps/Belltower/belltower.scene',
               ROOT / 'Sources/Belltower/landscape/forest.json', ROOT / 'Tools/belltower_quality_forest.py', Path(__file__)]
     inputs += sorted((ROOT / 'Assets/materials/belltower/vista').glob('vista_[bcd]_color.jpg'))
     inputs += sorted((ROOT / 'Assets/materials/belltower/vista').glob('vista_[bcd]_normal.jpg'))

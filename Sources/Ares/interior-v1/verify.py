@@ -11,7 +11,7 @@ manifest=json.loads((OUT/'manifest.json').read_text());plan=json.loads((OUT/'ins
 sha=lambda data:hashlib.sha256(data).hexdigest()
 for row in plan:
     assert sha((ROOT/row['relative']).read_bytes())==row['after'],f'Installed file changed: {row["relative"]}'
-assert sha((ROOT/'Assets/scenes/maps/Ares/ares.scene').read_bytes())==manifest['scene_sha256']
+assert sha((ROOT/'Assets/maps/Ares/ares.scene').read_bytes())==manifest['scene_sha256']
 report=[]
 for item in manifest['models']:
     name=item['name'];before=Counter(S.read_obj(OUT/'before'/item['primary'])[1])

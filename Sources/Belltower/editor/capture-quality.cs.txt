@@ -9,7 +9,7 @@ var visual = new System.Collections.Generic.HashSet<string>(StringComparer.Ordin
 };
 if(configuration["exclude_roots"] is System.Text.Json.Nodes.JsonArray excluded)
     foreach(var name in excluded) visual.Remove(name.GetValue<string>());
-var root = System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(projectRoot, "Assets/scenes/maps/Belltower/belltower.scene"))).AsObject();
+var root = System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(projectRoot, "Assets/maps/Belltower/belltower.scene"))).AsObject();
 var objects = new System.Text.Json.Nodes.JsonArray();
 foreach (var item in root["GameObjects"].AsArray())
     if (visual.Contains(item["Name"]?.GetValue<string>() ?? "")) objects.Add(item.DeepClone());

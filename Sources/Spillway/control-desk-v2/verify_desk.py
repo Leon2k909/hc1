@@ -90,7 +90,7 @@ for name, (a, b) in aims.items():
         fails.append(name)
 
 # The old desks have gone from the map, and four new ones stand where they were, each with a collider.
-scene = json.load(open(os.path.join(ROOT, "Assets", "scenes", "maps", "spillway", "spillway.scene"), encoding="utf8"))
+scene = json.load(open(os.path.join(ROOT, "Assets", "maps", "spillway", "spillway.scene"), encoding="utf8"))
 root = next(g for g in scene["GameObjects"] if g.get("Name") == "Spillway")
 desks = [c for c in root["Children"] if c["Name"].startswith("Control Desk")]
 if sorted(c["Position"] for c in desks) != sorted(f"1275,{-e},236" for e in (-190, 60, 310, 500)):

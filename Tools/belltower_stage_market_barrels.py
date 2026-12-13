@@ -184,7 +184,7 @@ def main():
         assert found == wanted, ('Canonical/bounded barrel geometry differs', side)
         report['models'][side] = {'barrels_moved': 3, 'translations': [{'old': old.tolist(), 'new': new.tolist()} for old, new in translations],
                                  'bounded_imports': imports, 'unchanged_triangle_count': True}
-    scene = ROOT/'Assets/scenes/maps/Belltower/belltower.scene'
+    scene = ROOT/'Assets/maps/Belltower/belltower.scene'
     report['protected_sha256'][scene.relative_to(ROOT).as_posix()] = sha(scene)
     for group in ['source_sha256', 'protected_sha256']:
         assert all(sha(ROOT/p) == h for p, h in report[group].items())

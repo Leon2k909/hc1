@@ -5,8 +5,8 @@ var directory=System.IO.Path.Combine(System.IO.Path.GetTempPath(),"belltower-doo
 var manifest=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(directory,"stage/manifest.json")));
 if(manifest["revision"].GetValue<string>()!="belltower-doorway-post-removal-v1"||manifest["lamps_removed"].GetValue<int>()!=2)throw new InvalidOperationException("Unexpected repair.");
 var previous=Editor.SceneEditorSession.Active;
-var session=Editor.SceneEditorSession.All.Single(s=>s.Scene.Source?.ResourcePath?.Equals("scenes/maps/belltower/belltower.scene",StringComparison.OrdinalIgnoreCase)==true);
-if(Game.IsPlaying||session is null||session.HasUnsavedChanges||session.Scene.Source?.ResourcePath?.Equals("scenes/maps/belltower/belltower.scene",StringComparison.OrdinalIgnoreCase)!=true)throw new InvalidOperationException("Requires the saved, stopped Belltower document.");
+var session=Editor.SceneEditorSession.All.Single(s=>s.Scene.Source?.ResourcePath?.Equals("maps/belltower/belltower.scene",StringComparison.OrdinalIgnoreCase)==true);
+if(Game.IsPlaying||session is null||session.HasUnsavedChanges||session.Scene.Source?.ResourcePath?.Equals("maps/belltower/belltower.scene",StringComparison.OrdinalIgnoreCase)!=true)throw new InvalidOperationException("Requires the saved, stopped Belltower document.");
 var game=Game.ActiveScene?.Id;var ids=session.Scene.GetAllObjects(true).Select(o=>o.Id).ToHashSet();
 string Hash(string path) { using var stream=System.IO.File.OpenRead(path); return Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(stream)).ToLowerInvariant(); }
 void Publish(string incoming,string target)

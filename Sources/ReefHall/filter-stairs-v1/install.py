@@ -30,7 +30,7 @@ sys.path.insert(0, str(ROOT / 'Tools'))
 import map_kit as K  # noqa: E402
 import reefhall_stairs as RS  # noqa: E402
 
-SCENE = ROOT / 'Assets/scenes/maps/ReefHall/reefhall.scene'
+SCENE = ROOT / 'Assets/maps/ReefHall/reefhall.scene'
 SCENE_BEFORE = HERE / 'old/reefhall.scene.before'
 PLAN = HERE / 'install-plan.json'
 FLAGS = ROOT / 'Tools/reefhall_stairs.py'

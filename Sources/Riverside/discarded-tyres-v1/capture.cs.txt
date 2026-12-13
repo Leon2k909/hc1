@@ -1,7 +1,7 @@
 var root=Sandbox.Project.Current.GetRootPath();var folder=System.IO.Path.Combine(root,"output/riverside/discarded-tyres-v1");
 var editor=Editor.SceneEditorSession.Active;
 var state=new {Scene=editor.Scene.Id,Runtime=Game.ActiveScene?.Id,Game.IsPlaying,Dirty=editor.HasUnsavedChanges};
-var source=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(root,"Assets/scenes/maps/spillway/spillway.scene")));
+var source=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(root,"Assets/maps/spillway/spillway.scene")));
 var roots=new System.Text.Json.Nodes.JsonArray();
 foreach(var go in source["GameObjects"].AsArray())
  if(new[]{"Sun","Sky","Sky Fill","Look","Reflection Probes"}.Contains(go["Name"]?.GetValue<string>()??""))roots.Add(go.DeepClone());

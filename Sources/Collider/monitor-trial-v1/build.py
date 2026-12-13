@@ -174,7 +174,7 @@ def main():
         for p,h in old['protectedSourceSHA256'].items():assert sha(ROOT/p)==h,p
     OUT.mkdir(parents=True,exist_ok=True);DEST.mkdir(parents=True,exist_ok=True)
     paths=[ROOT/'Assets/models/maps/collider'/f'collider_{name}{ext}' for name in ('structure','detail') for ext in ('.obj','.mtl','.vmdl')]
-    paths.append(ROOT/'Assets/scenes/maps/Collider/collider.scene')
+    paths.append(ROOT/'Assets/maps/Collider/collider.scene')
     guards={p.relative_to(ROOT).as_posix():sha(p) for p in paths}
     before,provenance=baseline();after=candidate();materials();models={}
     for name,m in (('before',before),('after',after)):

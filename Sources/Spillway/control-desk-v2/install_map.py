@@ -18,7 +18,7 @@ DESKS = (-190, 60, 310, 500)  # Plan e. Plan (e, n, z) is engine (n, -e, z).
 MODEL = "models/props/spillway/control_desk_v2/control_desk.vmdl"
 OBJ = os.path.join(ROOT, "Assets/models/maps/spillway/spillway_control.obj")
 VMDL = os.path.join(ROOT, "Assets/models/maps/spillway/spillway_control.vmdl")
-SCENE = os.path.join(ROOT, "Assets/scenes/maps/spillway/spillway.scene")
+SCENE = os.path.join(ROOT, "Assets/maps/spillway/spillway.scene")
 RETIRED = os.path.join(ROOT, "output/asset-improvement-20261030/spillway-desk/retired")
 fails = []
 

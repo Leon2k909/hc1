@@ -16,7 +16,7 @@ if(!verified["success"].GetValue<bool>() || !verified["installed"].GetValue<bool
     !captures["NativeEngineCapture"].GetValue<bool>() || !captures["FullTextureCapture"].GetValue<bool>() || !captures["SavedSceneCurrent"].GetValue<bool>() ||
     !captures["SceneDirtyStatePreserved"].GetValue<bool>() || !captures["GamePreserved"].GetValue<bool>() ||
     !captures["SelectedDocumentPreserved"].GetValue<bool>()) throw new InvalidOperationException("Incomplete native review");
-var scenePath=System.IO.Path.Combine(root,"Assets/scenes/maps/Collider/collider.scene");
+var scenePath=System.IO.Path.Combine(root,"Assets/maps/Collider/collider.scene");
 var sceneHash=Hash(scenePath);
 if(sceneHash!=captures["SavedSceneSha256"].GetValue<string>() || sceneHash!=navigation["SceneSha256"].GetValue<string>())
     throw new InvalidOperationException("Native review identifies a different saved scene");

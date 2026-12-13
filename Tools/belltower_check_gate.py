@@ -45,7 +45,7 @@ def main():
         evidence=json.loads((captures/(name+'-camera.json')).read_text())
         assert all(evidence['Restoration'].values())
         assert evidence['Capture']['ViewportSettledMilliseconds']==5000
-        assert evidence['Capture']['SourceSceneSha256']==sha(ROOT/'Assets/scenes/maps/Belltower/belltower.scene')
+        assert evidence['Capture']['SourceSceneSha256']==sha(ROOT/'Assets/maps/Belltower/belltower.scene')
         assert (captures/(name+'.png')).is_file()
         report['native_editor_views'].append((captures/(name+'.png')).relative_to(ROOT).as_posix())
     report.update({'saved_scene_unchanged':True,'new_game_objects':0,'new_colliders':0,

@@ -13,7 +13,7 @@ and vehicles come from railhead_props, through railhead_map's `use`. Writes:
 - the models, to Assets/models/maps/lowtide/: the Fleet (its bed, the bridges and the barge), the east half and its
   mirror the west half, the glass, the water, and the backdrop (the Fleet running on north, the harbour and its far
   shore), the last two drawn only;
-- the scene, Assets/scenes/maps/Lowtide/lowtide.scene, rewritten whole on every run (change the layout here, not in
+- the scene, Assets/maps/Lowtide/lowtide.scene, rewritten whole on every run (change the layout here, not in
   the editor);
 - the materials, Assets/materials/lowtide/*.vmat;
 - the radar picture, ui/minimaps/minimap_lowtide.png, and with --art a stand-in menu picture, ui/maps/lowtide.png.
@@ -88,7 +88,7 @@ TITLE = "Lowtide"
 OUT_DIR = K.ASSETS / "models/maps/lowtide"
 RESOURCE_DIR = "models/maps/lowtide"
 BOLLARD_MODEL = "models/maps/lowtide/mooring_bollard_v2/mooring_bollard.vmdl"
-SCENE_FILE =K.ASSETS / "scenes/maps/Lowtide/lowtide.scene"
+SCENE_FILE =K.ASSETS / "maps/Lowtide/lowtide.scene"
 MAT_DIR = K.ASSETS / "materials/lowtide"
 MINIMAP_PATH = "ui/minimaps/minimap_lowtide.png"
 MINIMAP_FILE = K.asset_file( "ui/minimaps" ) / "minimap_lowtide.png"     # the folder is ui/Minimaps on disk
@@ -2426,7 +2426,7 @@ def write_scene( written, light_list, props ):
         mode_group( "Cash Grab", "cash", ( "Cash Grab", ), cash ),
         K.prefab_instance( ids, "prefabs/game_modes/team_deathmatch.prefab" ),
         K.prefab_instance( ids, "prefabs/game_modes/bomb_defusal.prefab" ),
-        K.prefab_instance( ids, "scenes/maps/defusemap_01/game_setup.prefab" ),
+        K.prefab_instance( ids, "maps/defusemap_01/game_setup.prefab" ),
     ]
     references = sorted( { reference for prop in props for reference in PROP_PACKAGES.get( prop["path"], () ) } )
     scene = {

@@ -7,7 +7,7 @@ var assets = System.IO.Path.Combine(projectRoot, "Assets");
 var groups = new[] {
     System.IO.Directory.GetFiles(System.IO.Path.Combine(assets, "materials/veridant"), "*.vmat", System.IO.SearchOption.AllDirectories),
     System.IO.Directory.GetFiles(System.IO.Path.Combine(assets, "models/maps/veridant"), "*.vmdl"),
-    new[] { System.IO.Path.Combine(assets, "scenes/maps/Veridant/veridant.scene") },
+    new[] { System.IO.Path.Combine(assets, "maps/Veridant/veridant.scene") },
 };
 var results = new System.Collections.Generic.List<object>();
 foreach (var files in groups)

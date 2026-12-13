@@ -52,7 +52,7 @@ check("PhysicsMeshFile" not in vmdl and "PhysicsHull" not in vmdl, "the vmdl has
 vmat = open(os.path.join(MATS, f"{NAME}.vmat"), encoding="utf-8").read()
 for tex in re.findall(r'"(materials/[^"]+\.png)"', vmat):
     check(os.path.exists(os.path.join(ASSETS, tex)), f"missing {tex}")
-scene = json.loads(open(os.path.join(ASSETS, "scenes/maps/Riverside/riverside.scene"), encoding="utf-8").read())
+scene = json.loads(open(os.path.join(ASSETS, "maps/Riverside/riverside.scene"), encoding="utf-8").read())
 placed = [o for o in scene["GameObjects"] if o.get("Name") == "Teddy"]
 check(len(placed) == 1 and placed[0]["Components"][0]["Model"] == "models/zombies/teddy_v2/teddy.vmdl", "the scene doesn't place one new teddy")
 report["placed"] = placed[0]["Position"] if placed else None

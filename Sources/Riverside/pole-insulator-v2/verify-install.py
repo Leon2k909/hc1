@@ -3,7 +3,7 @@ from collections import Counter
 import hashlib,json,sys
 import numpy as np
 ROOT=Path(sys.argv[1]).resolve();OUT=ROOT/'output/asset-improvement-20261030/riverside-pole-insulator/installed'
-plan=json.loads((OUT/'plan.json').read_text());scene=json.loads((ROOT/'Assets/scenes/maps/Riverside/riverside.scene').read_text());before=json.loads((OUT/'before-install/riverside.scene').read_text())
+plan=json.loads((OUT/'plan.json').read_text());scene=json.loads((ROOT/'Assets/maps/Riverside/riverside.scene').read_text());before=json.loads((OUT/'before-install/riverside.scene').read_text())
 group=next(g for g in scene['GameObjects'] if g.get('Name')=='Pole Insulators');assert len(group['Children'])==48
 other_scene={**scene,'GameObjects':[g for g in scene['GameObjects'] if g.get('Name')!='Pole Insulators']}
 assert other_scene==before,'Unrelated saved scene data changed'

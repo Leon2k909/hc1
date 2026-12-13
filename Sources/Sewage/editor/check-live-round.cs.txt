@@ -1,6 +1,6 @@
 if(!Game.IsPlaying)throw new InvalidOperationException("Start a Sewage Zombies round before running this check.");
 var scene=Game.ActiveScene;
-if(scene.Source?.ResourcePath?.Equals("scenes/maps/sewage/sewage.scene",StringComparison.OrdinalIgnoreCase)!=true)
+if(scene.Source?.ResourcePath?.Equals("maps/sewage/sewage.scene",StringComparison.OrdinalIgnoreCase)!=true)
     throw new InvalidOperationException("The running scene is not Sewage.");
 var rounds=scene.GetAllComponents<Facepunch.ZombiesRoundSystem>().FirstOrDefault();
 var pawn=Facepunch.Client.Local?.PlayerPawn;

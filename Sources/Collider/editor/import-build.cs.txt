@@ -1,7 +1,7 @@
 // Import the staged Collider build without opening it or changing an existing scene.
 var root = Sandbox.Project.Current.GetRootPath();
 var stage = System.IO.Path.Combine(root,"output/collider/stage");
-var scenePath = "scenes/maps/Collider/collider.scene";
+var scenePath = "maps/Collider/collider.scene";
 if (Editor.SceneEditorSession.All.Any(s=>s.Scene?.Source?.ResourcePath?.Equals(scenePath,StringComparison.OrdinalIgnoreCase)==true))
     throw new InvalidOperationException("Collider is open; preserve that document and import its changes through the scene tools.");
 var before = new { Scene=Editor.SceneEditorSession.Active?.Scene?.Id, GameScene=Game.ActiveScene?.Id, Game.IsPlaying };

@@ -7,7 +7,7 @@ var forest=System.IO.Path.Combine(root,"output/belltower/quality/parcel-v4-fores
 var manifest=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(stage,"native-trial-manifest.json")));
 var forestImport=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(forest,"import.json")));
 string Hash(string path) { using var stream=System.IO.File.OpenRead(path); return Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(stream)).ToLowerInvariant(); }
-if(Game.IsPlaying && Game.ActiveScene?.Source?.ResourcePath?.Equals("scenes/maps/belltower/belltower.scene",StringComparison.OrdinalIgnoreCase)==true)
+if(Game.IsPlaying && Game.ActiveScene?.Source?.ResourcePath?.Equals("maps/belltower/belltower.scene",StringComparison.OrdinalIgnoreCase)==true)
     throw new InvalidOperationException("Cannot import during a Belltower match");
 if(manifest["revision"].GetValue<string>()!="parcel-v4" || manifest["parcel"].GetValue<double>()!=5580.0) throw new InvalidOperationException("Wrong parcel revision");
 foreach(var dep in manifest["source_sha256"].AsObject())

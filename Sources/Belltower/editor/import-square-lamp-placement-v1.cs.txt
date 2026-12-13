@@ -5,7 +5,7 @@ var directory=System.IO.Path.Combine(root,"output/belltower/lamp-placement");
 var manifest=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(directory,"stage-v1/manifest.json")));
 if(manifest["revision"].GetValue<string>()!="belltower-square-lamp-placement-v1"||manifest["lamps"].GetValue<int>()!=2)throw new InvalidOperationException("Unexpected repair.");
 var session=Editor.SceneEditorSession.Active;
-if(Game.IsPlaying||session is null||session.HasUnsavedChanges||session.Scene.Source?.ResourcePath?.Equals("scenes/maps/belltower/belltower.scene",StringComparison.OrdinalIgnoreCase)!=true)throw new InvalidOperationException("Requires the saved, stopped Belltower document.");
+if(Game.IsPlaying||session is null||session.HasUnsavedChanges||session.Scene.Source?.ResourcePath?.Equals("maps/belltower/belltower.scene",StringComparison.OrdinalIgnoreCase)!=true)throw new InvalidOperationException("Requires the saved, stopped Belltower document.");
 var game=Game.ActiveScene?.Id;var ids=session.Scene.GetAllObjects(true).Select(o=>o.Id).ToHashSet();
 string Hash(string path)=>Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.IO.File.ReadAllBytes(path))).ToLowerInvariant();
 foreach(var group in new[]{"source_sha256","protected_sha256"})

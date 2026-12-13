@@ -1,7 +1,7 @@
 if (Game.IsPlaying) throw new InvalidOperationException("Wall material import requires the stopped editor.");
 var root = Sandbox.Project.Current.GetRootPath();
 var session = Editor.SceneEditorSession.Active;
-if (!session.Scene.Source.ResourcePath.Equals("scenes/maps/belltower/belltower.scene",StringComparison.OrdinalIgnoreCase))
+if (!session.Scene.Source.ResourcePath.Equals("maps/belltower/belltower.scene",StringComparison.OrdinalIgnoreCase))
     throw new InvalidOperationException("Expected Belltower.");
 void Publish(string relative, string text)
 {

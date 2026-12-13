@@ -36,7 +36,7 @@ def main():
     imports=re.findall(r'filename\s*=\s*"([^"]+\.obj)"',raw[a:b])
     pieces=[f'Assets/models/maps/veridant/backbar-v1/shelves-{i}.obj' for i in range(3)]
     assert all(p[7:] in imports for p in pieces)
-    protected={p:sha(ROOT/p) for p in ('Assets/scenes/maps/Veridant/veridant.scene',)}
+    protected={p:sha(ROOT/p) for p in ('Assets/maps/Veridant/veridant.scene',)}
     unrelated={'Assets/models/maps/veridant/veridant_buildings.obj':sha(ROOT/'Assets/models/maps/veridant/veridant_buildings.obj')}
     for p in imports:
         if 'Assets/'+p not in pieces:unrelated['Assets/'+p]=sha(ROOT/'Assets'/p)

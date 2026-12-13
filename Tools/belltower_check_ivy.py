@@ -32,7 +32,7 @@ def main():
         phases.append(manifest)
     before=phases[0]
     final=phases[1]
-    assert sha(ROOT/'Assets/scenes/maps/Belltower/belltower.scene')==before['scene_sha256_at_stage']==final['scene_sha256_at_stage']
+    assert sha(ROOT/'Assets/maps/Belltower/belltower.scene')==before['scene_sha256_at_stage']==final['scene_sha256_at_stage']
     for relative,row in final['files'].items():
         assert row['before']==before['files'][relative]['after'],relative
     for path,digest in final['source_sha256'].items():assert sha(ROOT/path)==digest,path

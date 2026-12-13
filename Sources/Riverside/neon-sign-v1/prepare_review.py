@@ -34,7 +34,7 @@ background='models/props/riverside/neon_sign_v1/review/dressing_without_cabinet.
 {rootNode={_class="RootNode" children=[{_class="MaterialGroupList" children=[{_class="DefaultMaterialGroup" remaps=[%R%] use_global_default=false global_default_material=""}]},{_class="RenderMeshList" children=[{_class="RenderMeshFile" name="background" filename="models/props/riverside/neon_sign_v1/review/dressing_without_cabinet.obj" import_translation=[0,0,0] import_rotation=[0,0,0] import_scale=1 align_origin_x_type="None" align_origin_y_type="None" align_origin_z_type="None" import_filter={exclude_by_default=false exception_list=[]}}]}]}}
 '''.replace('%R%',','.join(remaps)))
 pos=K.to_world(np.array(base)+P.UP*410);f=K.to_world(P.unit((*facing,0)));yaw=math.degrees(math.atan2(f[1],f[0]))
-protected=[path,path.with_suffix('.vmdl'),ROOT/'Assets/scenes/maps/Riverside/riverside.scene']
+protected=[path,path.with_suffix('.vmdl'),ROOT/'Assets/maps/Riverside/riverside.scene']
 shared=ROOT/'Assets/materials/riverside/shop-sign-v1'
 protected+=list(shared.glob('*.vmat'))+[shared/f'paint_{name}.png' for name in ('color','normal','rough')]
 plan=dict(position=pos.tolist(),yaw=yaw,old_triangles=16,background=background,lettering='NO / PLACE / BETTER',shared_materials='shop-sign-v1',protected={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in protected})

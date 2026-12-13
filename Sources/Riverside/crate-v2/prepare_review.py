@@ -37,7 +37,7 @@ vmdl = PAD.with_suffix(".vmdl").read_text()
 vmdl = vmdl.replace("models/maps/riverside/riverside_pad.obj", "models/props/riverside/crate_v2/review/pad_without_crate.obj")
 # Existing VMDL also references collision source files via absolute asset paths, which remain valid.
 (OUT / "pad_without_crate.vmdl").write_text(vmdl)
-report = dict(pad_sha256=hashlib.sha256(original).hexdigest(), scene_sha256=hashlib.sha256((ROOT / "Assets/scenes/maps/Riverside/riverside.scene").read_bytes()).hexdigest(), removed_old_crate_triangles=len(drop), position=position.tolist(), yaw=math.degrees(yaw))
+report = dict(pad_sha256=hashlib.sha256(original).hexdigest(), scene_sha256=hashlib.sha256((ROOT / "Assets/maps/Riverside/riverside.scene").read_bytes()).hexdigest(), removed_old_crate_triangles=len(drop), position=position.tolist(), yaw=math.degrees(yaw))
 (ROOT / "output/asset-improvement-20261030/riverside-crate/review-config.json").write_text(json.dumps(report, indent=2))
 assert PAD.read_bytes() == original
 print(json.dumps(report, indent=2))

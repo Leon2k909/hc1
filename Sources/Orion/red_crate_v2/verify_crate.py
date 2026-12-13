@@ -64,7 +64,7 @@ for tex in re.findall(r'"(materials/[^"]+\.png)"', vmat):
     check(os.path.exists(os.path.join(ASSETS, tex)), f"missing {tex}")
 
 tool = open(os.path.join(ROOT, "Tools/orion_map.py"), encoding="utf-8").read()
-scene = open(os.path.join(ASSETS, "scenes/maps/Orion/orion.scene"), encoding="utf-8").read()
+scene = open(os.path.join(ASSETS, "maps/Orion/orion.scene"), encoding="utf-8").read()
 if INSTALLED:
     check("red_crate_v2" in tool and "red_crate_v2" in scene, "Orion doesn't use it")
 else:

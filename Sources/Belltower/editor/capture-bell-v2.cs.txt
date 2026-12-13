@@ -18,7 +18,7 @@ var previousMain=scene.Camera;
 var old=new {camera.WorldPosition,camera.WorldRotation,camera.FieldOfView,camera.FovAxis,camera.CustomSize};
 var serialized=camera.Serialize().ToJsonString();
 var dirty=session.HasUnsavedChanges;
-var scenePath=System.IO.Path.Combine(root,"Assets/scenes/maps/Belltower/belltower.scene");
+var scenePath=System.IO.Path.Combine(root,"Assets/maps/Belltower/belltower.scene");
 string Hash(string p)=>Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.IO.File.ReadAllBytes(p))).ToLowerInvariant();
 var sceneHash=Hash(scenePath);
 var materials=Enumerable.Range(0,centre.Materials.Count).Select(i=>centre.Materials.GetOverride(i)??centre.Materials.GetOriginal(i)).Where(m=>m is not null).ToArray();

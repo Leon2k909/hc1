@@ -60,7 +60,7 @@ for sx in (-1,1):
 A.configure(m);bindings=dict(re.findall(r'\{ from = "([^"]+)\.vmat" to = "([^"]+)" \}',doc));m.material_overrides.update({p:bindings.get(p,m.material_overrides[p]) for p in m.polygons});m.material_overrides['ar_gunmetal']='materials/ares/interior-v1/alloy.vmat'
 assert not m.boxes and not m.hulls
 K.write_obj(DEST/'guard.obj',m,'guard');K.write_vmdl(DEST/'guard.vmdl',RES,'guard',m)
-protected=[docpath,ROOT/'Assets/scenes/maps/Ares/ares.scene',*[ROOT/'Assets'/p for p in imports]]
+protected=[docpath,ROOT/'Assets/maps/Ares/ares.scene',*[ROOT/'Assets'/p for p in imports]]
 for p in set(m.material_overrides.values()):
  path=ROOT/'Assets'/p;protected.append(path)
  for texture in re.findall(r'Texture\w+\s+"([^\"]+)"',path.read_text()):

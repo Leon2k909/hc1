@@ -20,7 +20,7 @@ foreach (var line in lines)
     kept.Append(line);
 }
 var modelPath = System.IO.Path.Combine(project,"Assets/models/maps/riverside/riverside_store.vmdl");
-var scenePath = System.IO.Path.Combine(project,"Assets/scenes/maps/Riverside/riverside.scene");
+var scenePath = System.IO.Path.Combine(project,"Assets/maps/Riverside/riverside.scene");
 string Hash(byte[] b)=>Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(b));
 var modelHash=Hash(System.IO.File.ReadAllBytes(modelPath));var sceneHash=Hash(System.IO.File.ReadAllBytes(scenePath));
 if (removed != 0 && removed != 1728) throw new Exception("Unexpected old store bag count: " + removed);

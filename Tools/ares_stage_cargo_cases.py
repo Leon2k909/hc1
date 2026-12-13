@@ -92,7 +92,7 @@ def main():
     assert imports==['models/maps/ares/ares_dressing.obj'],imports
     canonical=Path('Assets')/imports[0]
     protected={canonical.as_posix():Patch.sha(ROOT/canonical),
-               'Assets/scenes/maps/Ares/ares.scene':Patch.sha(ROOT/'Assets/scenes/maps/Ares/ares.scene')}
+               'Assets/maps/Ares/ares.scene':Patch.sha(ROOT/'Assets/maps/Ares/ares.scene')}
     for path in (ROOT/'Assets/models/maps/ares').glob('*'):
         if path.suffix in ('.vmdl','.obj','.mtl') and path!=ROOT/document:
             protected[path.relative_to(ROOT).as_posix()]=Patch.sha(path)
@@ -129,7 +129,7 @@ def main():
               'source_sha256':sources,'required_source_snippets':source_hooks,
               'protected_sha256':protected,'case_count':132,'models':model_reports,
               'scene_group':group_path.relative_to(ROOT).as_posix(),'scene_group_sha256':Patch.sha(group_path),
-              'original_scene_sha256':protected['Assets/scenes/maps/Ares/ares.scene'],
+              'original_scene_sha256':protected['Assets/maps/Ares/ares.scene'],
               'scene_parent_guid':A.ids('world'),'scene_group_guid':group['__guid'],
               'base_import':base.as_posix(),'collision_preserved':True,**detail,
               'original_triangles_removed':old.triangle_count(),'shared_models':4,'lods_per_model':3}

@@ -173,7 +173,7 @@ def main():
               'new_scene_objects': 0, 'new_materials': 0, 'new_texture_pixels': False,
               'gate_towers': 4, 'merlons_per_half': len(old.boxes)-2,
               'new_triangles_per_half': new.triangle_count(), 'models': {},
-              'scene_sha256': sha(ROOT/'Assets/scenes/maps/Belltower/belltower.scene')}
+              'scene_sha256': sha(ROOT/'Assets/maps/Belltower/belltower.scene')}
     for relative in ('Tools/belltower_map.py', 'Tools/belltower_wall_edges.py', 'Tools/belltower_stage_wall_edges.py',
                      'Tools/belltower_wall_cleanup.py', 'Tools/map_kit.py'):
         report['source_sha256'][relative] = sha(ROOT/relative)

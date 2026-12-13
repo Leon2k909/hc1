@@ -9,7 +9,7 @@ string Hash(string path) {using var stream=System.IO.File.OpenRead(path);return 
 foreach(var pair in manifest["source_sha256"].AsObject())
     if(Hash(System.IO.Path.Combine(root,pair.Key))!=pair.Value.GetValue<string>())
         throw new InvalidOperationException("Staged source changed: "+pair.Key);
-var scenePath=System.IO.Path.Combine(root,"Assets/scenes/maps/Belltower/belltower.scene");
+var scenePath=System.IO.Path.Combine(root,"Assets/maps/Belltower/belltower.scene");
 var sceneHash=Hash(scenePath);
 var allowed=new System.Collections.Generic.HashSet<string>{
     "Assets/materials/belltower/shed_lock_steel.vmat",

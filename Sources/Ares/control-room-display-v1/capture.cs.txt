@@ -1,6 +1,6 @@
 var root=Sandbox.Project.Current.GetRootPath();var output=System.IO.Path.Combine(root,"output/ares/control-room-display-v1/native");System.IO.Directory.CreateDirectory(output);
 var active=Editor.SceneEditorSession.Active?.Scene?.Id;var playing=Game.IsPlaying;
-var data=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(root,"Assets/scenes/maps/Ares/ares.scene"))).AsObject();
+var data=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(root,"Assets/maps/Ares/ares.scene"))).AsObject();
 var names=new[]{"Sun","Sky","Fog","Look","Ares","Lights","Reflection Probes","Ares bounced lighting","Core Process Console","Lower Hall Bulkhead Lamp","ARES transport cases"}.ToHashSet(StringComparer.OrdinalIgnoreCase);
 var roots=new System.Text.Json.Nodes.JsonArray();foreach(var n in data["GameObjects"].AsArray())if(names.Contains(n["Name"]?.GetValue<string>()??""))roots.Add(n.DeepClone());data["GameObjects"]=roots;
 data["SceneProperties"]["NavMesh"]["Enabled"]=false;data["SceneProperties"]["WantsSystemScene"]=false;

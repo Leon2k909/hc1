@@ -29,7 +29,7 @@ text=p.read_text()
 text=text.replace('for paint in list( model.polygons ):','for paint in list( model.polygons ):\n        if model.material_overrides.get(paint, "").startswith("materials/ares/surface-finish-v2/"):\n            continue',1)
 text=text.replace('LightColor=color, Radius=float( radius ), Shadows=bool( shadows )','LightColor="5.355,5.355,5.355,1" if name.startswith("Hall ") else color,\n                         Temperature=5200 if name.startswith("Hall ") else 6500, Radius=float( radius ), Shadows=bool( shadows )')
 put(rel,text)
-scene=json.loads((ROOT/'Assets/scenes/maps/Ares/ares.scene').read_text())
+scene=json.loads((ROOT/'Assets/maps/Ares/ares.scene').read_text())
 lights=next(g for g in scene['GameObjects'] if g.get('Name')=='Lights')
 ids=[g['__guid'] for g in lights['Children'] if g.get('Name','').startswith('Hall ')]
 assert len(ids)==24

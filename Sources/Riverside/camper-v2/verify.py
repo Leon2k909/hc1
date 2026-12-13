@@ -10,7 +10,7 @@ def records(p):
         if l.startswith('usemtl '):mt=l.split()[1]
         if l.startswith('f '):faces.append((mt,tuple(sorted(vs[int(t.split('/')[0])-1] for t in l.split()[1:]))))
     return ls,Counter(faces)
-scene=json.loads((ROOT/'Assets/scenes/maps/Riverside/riverside.scene').read_text())
+scene=json.loads((ROOT/'Assets/maps/Riverside/riverside.scene').read_text())
 camper=[n for n in scene['GameObjects'] if n.get('Name')=='Boarded Camper'];assert len(camper)==1
 assert camper[0]['Position']=='-298,-276,96'
 assert not (ROOT/'Assets/models/props/riverside/camper_v2/review').exists()

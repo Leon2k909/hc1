@@ -174,7 +174,7 @@ def main():
     for p in ['Tools/belltower_crates.py', 'Tools/belltower_furniture.py', 'Tools/map_kit.py',
               'Tools/belltower_market_crates_v3.py', 'Tools/belltower_stage_market_crates_v3.py']:
         report['source_sha256'][p] = sha(ROOT/p)
-    report['protected_sha256']['Assets/scenes/maps/Belltower/belltower.scene'] = sha(ROOT/'Assets/scenes/maps/Belltower/belltower.scene')
+    report['protected_sha256']['Assets/maps/Belltower/belltower.scene'] = sha(ROOT/'Assets/maps/Belltower/belltower.scene')
     for side in ('west', 'east'):
         previous, candidate = (old, new) if side == 'west' else (old.mirrored(), new.mirrored())
         before_collision, after_collision = (old_collision, new_collision) if side == 'west' else (old_collision.mirrored(), new_collision.mirrored())

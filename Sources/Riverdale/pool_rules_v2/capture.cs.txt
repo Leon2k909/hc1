@@ -4,7 +4,7 @@ var output=System.IO.Path.Combine(rootPath,"output/riverdale/pool-rules-20261031
 var sourceId=Game.ActiveScene?.Id;
 var editId=Editor.SceneEditorSession.Active?.Scene?.Id;
 var playing=Game.IsPlaying;
-var root=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(rootPath,"Assets/scenes/maps/Riverdale/riverdale.scene"))).AsObject();
+var root=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(rootPath,"Assets/maps/Riverdale/riverdale.scene"))).AsObject();
 var visual=new System.Collections.Generic.HashSet<string>(StringComparer.OrdinalIgnoreCase){"Sun","Sky","Fog","Look","Riverdale","Lights","Reflection Probes","Volumetric Fog","Indirect Light"};
 var objects=new System.Text.Json.Nodes.JsonArray();
 foreach(var node in root["GameObjects"].AsArray())if(visual.Contains(node["Name"]?.GetValue<string>()??""))objects.Add(node.DeepClone());

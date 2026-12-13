@@ -1,7 +1,7 @@
 if(Game.IsPlaying)throw new InvalidOperationException("Stop play before preparing Spillway light transport.");
 var session=Editor.SceneEditorSession.Active;
 var scene=session?.Scene;
-if(scene?.Source?.ResourcePath?.Equals("scenes/maps/spillway/spillway.scene",StringComparison.OrdinalIgnoreCase)!=true)throw new InvalidOperationException("Spillway must be active.");
+if(scene?.Source?.ResourcePath?.Equals("maps/spillway/spillway.scene",StringComparison.OrdinalIgnoreCase)!=true)throw new InvalidOperationException("Spillway must be active.");
 var go=scene.GetAllObjects(true).FirstOrDefault(g=>g.Name=="Spillway indirect light");
 if(go is null)go=new GameObject(scene){Name="Spillway indirect light"};
 go.NetworkMode=NetworkMode.Snapshot;

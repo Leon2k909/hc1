@@ -7,7 +7,7 @@ ROOT=Path.cwd(); TAG='megascans-gravel-trial-20261105'
 OUT=ROOT/'output/veridant'/TAG;OUT.mkdir(parents=True,exist_ok=True);native.OUT=OUT
 SOURCE=ROOT/'Sources/Veridant'/TAG
 REL='materials/veridant/trials/'+TAG
-SCENE=ROOT/'Assets/scenes/maps/Veridant/veridant.scene'
+SCENE=ROOT/'Assets/maps/Veridant/veridant.scene'
 digest=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 phase=sys.argv[1]
 if phase=='prepare':

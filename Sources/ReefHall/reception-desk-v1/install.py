@@ -23,7 +23,7 @@ sys.path.insert(0, str(HERE))
 import editor as E  # noqa: E402
 
 ROOT = E.ROOT
-SCENE = ROOT / 'Assets/scenes/maps/ReefHall/reefhall.scene'
+SCENE = ROOT / 'Assets/maps/ReefHall/reefhall.scene'
 LOBBY = ROOT / 'Assets/models/maps/reefhall/reefhall_lobby.obj'
 LOBBY_VMDL = 'models/maps/reefhall/reefhall_lobby.vmdl'
 ORIGINAL = HERE / 'old/reefhall_lobby_original.obj'

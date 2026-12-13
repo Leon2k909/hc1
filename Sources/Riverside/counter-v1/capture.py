@@ -4,7 +4,7 @@ from native import call,script,OUT
 HERE=Path(__file__).parent
 status=call('editor_status')
 assert not status['SceneHasUnsavedChanges'],'Preserve unsaved scenes'
-target='scenes/maps/riverside/riverside.scene'
+target='maps/riverside/riverside.scene'
 assert not status['IsPlaying'],'Preserve an existing play session during the preview'
 changed=False
 try:

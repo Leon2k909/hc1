@@ -10,7 +10,7 @@ import railhead_dress_detail as D
 OUT=ROOT/'output/ares/locker-v1';STAGE=OUT/'stage';RES='models/maps/ares/locker-v1';MODEL=STAGE/'Assets'/RES
 MODEL.mkdir(parents=True,exist_ok=True);sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 public=ROOT/'Assets/models/maps/ares/ares_hall.vmdl';text=public.read_text()
-paths=list((ROOT/'Assets/models/maps/ares').rglob('*'))+list((ROOT/'Assets/materials/ares').rglob('*'))+[ROOT/'Assets/scenes/maps/Ares/ares.scene',ROOT/'Tools/ares_map.py',ROOT/'Tools/ares_interior.py']
+paths=list((ROOT/'Assets/models/maps/ares').rglob('*'))+list((ROOT/'Assets/materials/ares').rglob('*'))+[ROOT/'Assets/maps/Ares/ares.scene',ROOT/'Tools/ares_map.py',ROOT/'Tools/ares_interior.py']
 guard={str(p.relative_to(ROOT)).replace('\\','/'):sha(p) for p in paths if p.is_file() and p.suffix!='.meta' and not p.name.endswith('_c') and 'locker-v1' not in p.parts}
 if not (OUT/'source-guard.json').exists():(OUT/'source-guard.json').write_text(json.dumps(guard,indent=2))
 m=K.Model();X=np.array((1.,0.,0.));Y=np.array((0.,1.,0.));Z=np.array((0.,0.,1.));C=np.array((1278.,-709.,0.))

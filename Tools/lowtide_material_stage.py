@@ -155,7 +155,7 @@ def build_current(out):
         floor_scope[half]=F.verify_floor_faces(model)
         protected[model.relative_to(ROOT).as_posix()]=sha(model)
     assert C.staged_shader()==(BASE/'concrete-wear/stage'/C.SHADER).read_text()
-    protected['Assets/scenes/maps/Lowtide/lowtide.scene']=sha(ROOT/'Assets/scenes/maps/Lowtide/lowtide.scene')
+    protected['Assets/maps/Lowtide/lowtide.scene']=sha(ROOT/'Assets/maps/Lowtide/lowtide.scene')
 
     stage=out/'stage'; plan=[]; model_bytes={}; model_before={}
     for name,slot in (('warehouse-floor','floorboards.vmat'),('concrete-wear','rw_concrete.vmat')):

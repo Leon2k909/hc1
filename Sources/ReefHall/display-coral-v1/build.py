@@ -73,7 +73,7 @@ src=ROOT/baseline['source'];assert hashlib.sha256(src.read_bytes()).hexdigest()=
 lines=src.read_text().splitlines(keepends=True);cut=set(baseline['face_lines']);assert len(cut)==288 and all(lines[i].startswith('f ') for i in cut)
 (MODEL/'preview.obj').write_text(''.join(line for i,line in enumerate(lines) if i not in cut));(MODEL/'reefhall_rotunda_tanks.mtl').write_bytes(src.with_suffix('.mtl').read_bytes())
 (MODEL/'preview.vmdl').write_text(src.with_suffix('.vmdl').read_text().replace('filename = "models/maps/reefhall/reefhall_rotunda_tanks.obj"',f'filename = "{RES}/preview.obj"'))
-protected=[src,src.with_suffix('.vmdl'),src.with_suffix('.mtl'),ROOT/'Assets/scenes/maps/ReefHall/reefhall.scene']
+protected=[src,src.with_suffix('.vmdl'),src.with_suffix('.mtl'),ROOT/'Assets/maps/ReefHall/reefhall.scene']
 manifest=dict(preview_only=True,existing_upgrade_audit='Searched coral/reef rock model and source filenames, source/docs upgrade references; no suitable existing upgraded colony found.',triangles=counts,old_triangles=288,position_world=K.to_world(origin).tolist(),original_bounds=baseline['bounds'],
  protected={p.relative_to(ROOT).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in protected},files={p.relative_to(STAGE).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in MODEL.iterdir() if p.is_file()})
 (OUT/'manifest.json').write_text(json.dumps(manifest,indent=2));print(json.dumps({'triangles':counts,'old_faces':288,'position':manifest['position_world']}))

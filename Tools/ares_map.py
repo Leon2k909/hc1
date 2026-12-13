@@ -11,7 +11,7 @@ Built by script like Boxyard, Lowtide and Railhead out of map_kit's boxes and po
 Tools/ares_materials.py's drawn materials (run that first: `python Tools/ares_materials.py`). Writes:
 - the models, to Assets/models/maps/ares/: the structure (ares_hall), the column (ares_reactor), the dressing
   (ares_dressing), the glass (ares_glass, drawn only) and the land/colony outside (ares_backdrop, drawn only);
-- the scene, Assets/scenes/maps/Ares/ares.scene, rewritten whole on every run (change the layout here, not in the
+- the scene, Assets/maps/Ares/ares.scene, rewritten whole on every run (change the layout here, not in the
   editor);
 - the radar picture, ui/minimaps/minimap_ares.png, and with --art a stand-in menu picture, ui/maps/ares.png.
 
@@ -60,7 +60,7 @@ from ares_airlock import pressure_door
 TITLE = "Ares"
 OUT_DIR = K.ASSETS / "models/maps/ares"
 RESOURCE_DIR = "models/maps/ares"
-SCENE_FILE = K.ASSETS / "scenes/maps/Ares/ares.scene"
+SCENE_FILE = K.ASSETS / "maps/Ares/ares.scene"
 MINIMAP_PATH = "ui/minimaps/minimap_ares.png"
 MINIMAP_FILE = K.asset_file( "ui/minimaps" ) / "minimap_ares.png"     # the folder is ui/Minimaps on disk
 MAP_ART_PATH = "ui/maps/ares.png"
@@ -1606,7 +1606,7 @@ def write_scene( written, light_list, probe_list, case_props=None ):
         mode_group( "Cash Grab", "cash", ( "Cash Grab", ), cash ),
         K.prefab_instance( ids, "prefabs/game_modes/team_deathmatch.prefab" ),
         K.prefab_instance( ids, "prefabs/game_modes/bomb_defusal.prefab" ),
-        K.prefab_instance( ids, "scenes/maps/defusemap_01/game_setup.prefab" ),
+        K.prefab_instance( ids, "maps/defusemap_01/game_setup.prefab" ),
     ]
     from ares_sliding_doors import scene_objects as automatic_door_objects
     objects.extend( automatic_door_objects() )

@@ -36,7 +36,7 @@ def main():
     assert not (HERE/'installed.json').exists(),'Already installed'
     assert not [p.pid for p in psutil.process_iter(['name']) if (p.info['name'] or '').lower() in ('sbox-dev.exe','sbox.exe')],'Use native editor installation while an editor is running'
     plan=json.loads((OUT/'plan.json').read_text())
-    scene=ROOT/'Assets/scenes/maps/Riverdale/riverdale.scene'
+    scene=ROOT/'Assets/maps/Riverdale/riverdale.scene'
     assert sha(scene)==plan['sceneSHA256'],'Saved scene changed; re-prepare'
     for item in plan['files']:assert sha(ROOT/item['path'])==item['before'],item['path']
     for name,h in plan['proposalSourceSHA256'].items():assert sha(ROOT/name)==h,name

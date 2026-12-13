@@ -251,7 +251,7 @@ def main():
                                 'TextureNormal "materials/default/default_normal.tga"')
     path.write_text(material)
     record(relative, path)
-    scene = "Assets/scenes/maps/Veridant/veridant.scene"
+    scene = "Assets/maps/Veridant/veridant.scene"
     protect = [scene, "Assets/materials/veridant/vr_stone_light.vmat",
                *[p.relative_to(ROOT).as_posix() for p in (ROOT / "Assets/models/maps/veridant").glob("*_hulls_*.obj")]]
     protected = {p: sha(ROOT / p) for p in protect}

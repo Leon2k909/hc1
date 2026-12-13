@@ -90,7 +90,7 @@ def main():
               'removed_triangles':removed,'added_triangles':model.triangle_count(),
               'all_non_water_source_bytes_preserved':True,'physics_unchanged':True,'scene_unchanged':True,
               'fixed_ripple_hoops_removed':12,'streams':4,'animated_droplets':48,
-              'scene_sha256':sha(ROOT/'Assets/scenes/maps/Belltower/belltower.scene')}
+              'scene_sha256':sha(ROOT/'Assets/maps/Belltower/belltower.scene')}
     report['files'][path.relative_to(ROOT).as_posix()] = record(path,staged)
     for name,text in W.material_definitions().items():
         relative=Path(f'Assets/materials/belltower/{name}.vmat')

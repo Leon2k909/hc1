@@ -102,7 +102,7 @@ def main():
     result={'revision':'belltower-square-lamp-placement-v1','old_plan_centres':[[-420,330],[420,330]],
         'new_plan_centres':[[-420,520],[420,520]],'shift_world':[SHIFT,0,0],
         'lamps':2,'files':{},'protected_sha256':{},'source_sha256':{},'models':{}}
-    protected=['Assets/scenes/maps/Belltower/belltower.scene']
+    protected=['Assets/maps/Belltower/belltower.scene']
     for side,model in (('west',old),('east',old.mirrored())):
         wanted=geometry(model);canonical=ROOT/f'Assets/models/maps/belltower/belltower_{side}.obj'
         row,found=patch_render(canonical,wanted)

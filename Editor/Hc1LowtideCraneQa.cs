@@ -24,7 +24,7 @@ public static class Hc1LowtideCraneQa
         var scene = new Scene();
         try
         {
-            var root = JsonNode.Parse( File.ReadAllText( Path.Combine( Project.Current.GetRootPath(), "Assets/scenes/maps/Lowtide/lowtide.scene" ) ) ).AsObject();
+            var root = JsonNode.Parse( File.ReadAllText( Path.Combine( Project.Current.GetRootPath(), "Assets/maps/Lowtide/lowtide.scene" ) ) ).AsObject();
             var visual = new HashSet<string>( StringComparer.OrdinalIgnoreCase )
             { "Sun", "Sky", "Fog", "Look", "Lowtide", "Trees", "Lights", "Reflection Probes" };
             var objects = new JsonArray();

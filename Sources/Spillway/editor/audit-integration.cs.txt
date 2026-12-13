@@ -1,5 +1,5 @@
 var root=Sandbox.Project.Current.GetRootPath();
-const string relative="scenes/maps/spillway/spillway.scene";
+const string relative="maps/spillway/spillway.scene";
 var map=Editor.AssetSystem.FindByPath(relative)?.LoadResource<SceneFile>()
     ?? throw new InvalidOperationException("Spillway scene resource is missing");
 var chunks=new[]{"ground","west","east","control","cargo","dam","falls","mountains","forest","backdrop","river"};

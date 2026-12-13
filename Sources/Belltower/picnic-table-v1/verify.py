@@ -19,7 +19,7 @@ assert sum(s['removed'] for s in manifest['sources'].values())==manifest['origin
 assert restored_modeldoc==original
 marker='_class = "PhysicsShapeList"';assert original[original.index(marker):]==preview[preview.index(marker):]
 folder=OUT/'runtime-review';capture=json.loads((folder/'checked.json').read_text());camera=json.loads((folder/'camera.json').read_text())
-assert capture['ActualPlayMode'] and capture['ActiveRuntimeMap']=='scenes/maps/belltower/belltower.scene' and capture['PlayerCount']>0 and not capture['ErrorModels']
+assert capture['ActualPlayMode'] and capture['ActiveRuntimeMap']=='maps/belltower/belltower.scene' and capture['PlayerCount']>0 and not capture['ErrorModels']
 assert {'PhotographicResponse','Tonemapping'}<=set(camera['Effects'])
 state=json.loads((OUT/'play-state-restored.json').read_text());assert state['restored']
 for field in ('ActiveScenePath','IsPlaying','SceneHasUnsavedChanges'):assert state['before'][field]==state['after'][field]

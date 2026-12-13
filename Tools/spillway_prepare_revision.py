@@ -9,7 +9,7 @@ before.mkdir(exist_ok=True)
 for name in ("reference.png","cargo.png"):
     dest=before/name
     if not dest.exists():shutil.copy2(O/"captures"/name,dest)
-scene=ROOT/"Assets/scenes/maps/spillway/spillway.scene"
+scene=ROOT/"Assets/maps/spillway/spillway.scene"
 if not (before/"spillway.scene").exists():shutil.copy2(scene,before/"spillway.scene")
 # Adopt only art roots from regeneration. Preserve the saved native gameplay serialization.
 saved=json.loads(scene.read_text())

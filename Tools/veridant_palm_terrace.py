@@ -126,7 +126,7 @@ def main():
 
     inputs = {p: sha(ROOT/p) for p in ("Tools/veridant_map.py", "Tools/veridant_parts.py",
         "Tools/veridant_materials.py", "Tools/veridant_palm_terrace.py", "Tools/map_kit.py")}
-    protect = ["Assets/scenes/maps/Veridant/veridant.scene",
+    protect = ["Assets/maps/Veridant/veridant.scene",
         "Assets/models/maps/veridant/veridant_foliage.vmdl",
         "Assets/models/maps/veridant/veridant_foliage.mtl",
         "Assets/models/maps/veridant/veridant_ground.obj",

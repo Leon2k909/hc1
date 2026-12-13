@@ -23,8 +23,8 @@ def main():
     modeldocs={name:sha(ROOT/'Assets'/RES/f'{name}.vmdl')==value
                for name,value in hashes.items()}
     assert all(modeldocs.values())
-    assert sha(ROOT/'Assets/scenes/maps/ForestBase/forestbase.scene')==sha(
-        BEFORE/'Assets/scenes/maps/ForestBase/forestbase.scene')
+    assert sha(ROOT/'Assets/maps/ForestBase/forestbase.scene')==sha(
+        BEFORE/'Assets/maps/ForestBase/forestbase.scene')
     geometry={}
     for name in ('barracks','command'):
         old=BEFORE/'Assets'/RES/f'{name}.obj'

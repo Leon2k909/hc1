@@ -29,7 +29,7 @@ if not mesh_only:
     gate=face_keys(ROOT/'Assets/models/props/riverside/entrance_gate_v1/review/old_gate.obj')
     pad=face_keys(ROOT/'Assets/models/maps/riverside/riverside_pad.obj')
     assert sum(gate.values())==82 and not gate-pad,'Original gate changed'
-    scene=(ROOT/'Assets/scenes/maps/Riverside/riverside.scene').read_text()
+    scene=(ROOT/'Assets/maps/Riverside/riverside.scene').read_text()
     assert 'entrance_gate_v1' not in scene and 'trailer_door_v1' not in scene,'Candidate unexpectedly installed'
 rows=[]
 for path in sorted((ROOT/'Assets/models/props/riverside/trailer_door_v1').glob('*_lod*.obj')):

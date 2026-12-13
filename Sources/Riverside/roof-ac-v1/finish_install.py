@@ -8,7 +8,7 @@ from native import Editor
 plan=json.loads((OUT/'install-plan.json').read_text());sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 assert sha(ROOT/plan['source'])==plan['source_after']
 assert sha(ROOT/'Assets/models/maps/riverside/riverside_pad.vmdl')==plan['pad_vmdl_before']
-before=json.loads((OUT/'install-before/riverside.scene').read_text());after=json.loads((ROOT/'Assets/scenes/maps/Riverside/riverside.scene').read_text())
+before=json.loads((OUT/'install-before/riverside.scene').read_text());after=json.loads((ROOT/'Assets/maps/Riverside/riverside.scene').read_text())
 groups=[g for g in after['GameObjects'] if g.get('Name')=='Roof Air Conditioners'];assert len(groups)==1
 children=groups[0]['Children'];assert len(children)==1 and children[0]['Name']=='Office Rooftop AC'
 assert len(children[0]['Components'])==1 and children[0]['Components'][0]['__type']=='Sandbox.ModelRenderer'

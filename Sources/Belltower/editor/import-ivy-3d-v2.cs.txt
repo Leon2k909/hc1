@@ -7,7 +7,7 @@ if (Game.IsPlaying || session is null || session.HasUnsavedChanges)
     throw new InvalidOperationException("Requires a stopped, saved editor document.");
 var scenes = Editor.SceneEditorSession.All.ToDictionary(s => s, s => s.HasUnsavedChanges);
 string Hash(string path) => Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.IO.File.ReadAllBytes(path))).ToLowerInvariant();
-var scenePath = System.IO.Path.Combine(root,"Assets/scenes/maps/Belltower/belltower.scene");
+var scenePath = System.IO.Path.Combine(root,"Assets/maps/Belltower/belltower.scene");
 var sceneHash = Hash(scenePath);
 foreach (var pair in manifest["source_sha256"].AsObject())
     if (Hash(System.IO.Path.Combine(root,pair.Key)) != pair.Value.GetValue<string>())

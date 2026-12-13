@@ -593,7 +593,7 @@ def scene(models):
     # Co-op starts together; the Zombie round system samples reachable navmesh elsewhere.
     objects.append(go('Co-op spawn landing','spawns',children=[go(f'Survivor {i+1}',f'spawn/{i}',position=K.to_world(p),rotation=K.yaw_rotation(-20),components=[comp('TeamSpawnPoint',f'spawn/{i}/c',Team='CounterTerrorist')]) for i,p in enumerate(spawns)]))
     objects.append(K.prefab_instance(IDS,'prefabs/game_modes/zombies.prefab'))
-    objects.append(K.prefab_instance(IDS,'scenes/maps/defusemap_01/game_setup.prefab'))
+    objects.append(K.prefab_instance(IDS,'maps/defusemap_01/game_setup.prefab'))
     # Keep the reference camera out of runtime so it cannot override the survivor.
     preview=go('Reference composition camera','camera',position=K.to_world((-870,-650,90)),rotation=K.angles_rotation(-9,-25),components=[comp('Sandbox.CameraComponent','camera/c',FieldOfView=100,BackgroundColor='0.012,0.021,0.017,1',IsMainCamera=False)])
     preview['Flags']=2048  # GameObjectFlags.EditorOnly in engine 26.10.13.

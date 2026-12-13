@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
 STAGE=ROOT/'output/belltower/quality/parcel-v4-production'
-SCENE=ROOT/'Assets/scenes/maps/Belltower/belltower.scene'
+SCENE=ROOT/'Assets/maps/Belltower/belltower.scene'
 TREES=ROOT/'Sources/Belltower/landscape/trees.json'
 FOREST=ROOT/'Sources/Belltower/landscape/forest.json'
 

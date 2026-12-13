@@ -1,6 +1,6 @@
 if (Game.IsPlaying) throw new Exception("Run preservation checks with play stopped.");
 var scene=Editor.SceneEditorSession.Active.Scene;
-if(scene.Source?.ResourcePath!="scenes/maps/depot/depot.scene") throw new Exception("Expected saved Depot.");
+if(scene.Source?.ResourcePath!="maps/depot/depot.scene") throw new Exception("Expected saved Depot.");
 var map=scene.GetAllComponents<MapInstance>().Single();
 var cleanup=map.GameObject.Components.Get<Facepunch.DepotMapCleanup>(FindMode.EverythingInSelf);
 if(!cleanup.IsValid()||!cleanup.Enabled||cleanup.SuppressedCount!=69) throw new Exception("Cleanup is not active on 69 legacy objects.");

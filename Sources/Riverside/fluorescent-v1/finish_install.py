@@ -8,7 +8,7 @@ from native import Editor
 p=json.loads((OUT/'install-plan.json').read_text());sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 assert sha(ROOT/p['source'])==p['source_after']
 assert sha(ROOT/'Assets/models/maps/riverside/riverside_store.vmdl')==p['store_vmdl_before']
-b=json.loads((OUT/'install-before/riverside.scene').read_text());a=json.loads((ROOT/'Assets/scenes/maps/Riverside/riverside.scene').read_text())
+b=json.loads((OUT/'install-before/riverside.scene').read_text());a=json.loads((ROOT/'Assets/maps/Riverside/riverside.scene').read_text())
 group=next(g for g in a['GameObjects'] if g.get('Name')=='Store Ceiling Lights');assert len(group['Children'])==2
 assert all(len(g['Components'])==1 and g['Components'][0]['__type']=='Sandbox.ModelRenderer' for g in group['Children'])
 original_ids={g['__guid'] for g in b['GameObjects']};trimmed=dict(a);trimmed['GameObjects']=[g for g in a['GameObjects'] if g['__guid'] in original_ids]

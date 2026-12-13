@@ -9,7 +9,7 @@ guard=json.loads((OUT/'source-guard.json').read_text())
 changed=[p for p,h in guard.items() if sha(ROOT/p)!=h]
 # Reviewed concurrent supply-crate/fire edits and editor scene serialization.
 # Retain the original preview guard and record a fresh integration baseline.
-assert set(changed)<= {'Assets/scenes/maps/Riverside/riverside.scene','Tools/riverside_map.py'},changed
+assert set(changed)<= {'Assets/maps/Riverside/riverside.scene','Tools/riverside_map.py'},changed
 baseline={p:sha(ROOT/p) for p in guard}
 (OUT/'install-baseline.json').write_text(json.dumps(dict(files=baseline,preexisting_changed_files=changed),indent=2))
 public=ROOT/'Assets/models/maps/riverside/riverside_store.vmdl'

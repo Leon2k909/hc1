@@ -1,4 +1,4 @@
-const string relative="scenes/maps/spillway/spillway.scene";
+const string relative="maps/spillway/spillway.scene";
 if(Game.IsPlaying && Game.ActiveScene?.Source?.ResourcePath?.Equals(relative,StringComparison.OrdinalIgnoreCase)==true)
     throw new InvalidOperationException("Stop the running Spillway match before updating its scene resource.");
 var asset=Editor.AssetSystem.FindByPath(relative) ?? throw new InvalidOperationException("Create the scene with create_asset first.");

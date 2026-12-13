@@ -76,7 +76,7 @@ def main() -> None:
     stage(f"{MATERIAL_DIR}/forest-trees-v2.png", atlas.read_bytes())
     inputs += [template_path, ROOT / "Assets/shaders/belltower_forest_coverage_trial.shader",
                ROOT / "Assets/shaders/belltower_forest.shader", ROOT / "Sources/Belltower/landscape/forest.json",
-               ROOT / "Assets/scenes/maps/Belltower/belltower.scene", ROOT / "Tools/belltower_quality_forest.py",
+               ROOT / "Assets/maps/Belltower/belltower.scene", ROOT / "Tools/belltower_quality_forest.py",
                ROOT / "Tools/belltower_vista_paint.py", ROOT / "output/belltower/quality/parcel-v4-forest/manifest.json",
                ROOT / "Sources/Belltower/generated/forest-trees-v1.png"]
     crowns = np.load(CACHE)

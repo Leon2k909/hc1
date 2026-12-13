@@ -181,7 +181,7 @@ def build(out=OUT, baseline_audit=None):
                       historical_scope_sha256=sha(previous_path), detected_changes=baseline['changed_paths'])
         # New wave textures and other added Lowtide resources were not present
         # in the older inventory; protect them as part of this current snapshot.
-        for folder in ('Assets/models/maps/lowtide', 'Assets/materials/lowtide', 'Assets/scenes/maps/Lowtide'):
+        for folder in ('Assets/models/maps/lowtide', 'Assets/materials/lowtide', 'Assets/maps/Lowtide'):
             for path in (ROOT/folder).rglob('*'):
                 if path.is_file() and not path.name.endswith('_c'):
                     protected.setdefault(path.relative_to(ROOT).as_posix(), sha(path))

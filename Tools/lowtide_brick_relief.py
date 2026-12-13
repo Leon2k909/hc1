@@ -177,7 +177,7 @@ def stage(root):
     assert not root.is_relative_to(K.ASSETS.resolve()), 'Stage outside live Assets'
     root.mkdir(parents=True, exist_ok=True)
     protected = {}
-    for folder in ('Assets/models/maps/lowtide', 'Assets/materials/lowtide', 'Assets/scenes/maps/Lowtide'):
+    for folder in ('Assets/models/maps/lowtide', 'Assets/materials/lowtide', 'Assets/maps/Lowtide'):
         for path in (K.ROOT / folder).rglob('*'):
             if path.is_file() and not path.name.endswith('_c'):
                 protected[path.relative_to(K.ROOT).as_posix()] = sha(path)

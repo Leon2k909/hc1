@@ -52,7 +52,7 @@ for name in re.findall(r'^mtllib (.+)$',''.join(lines),re.M):shutil.copyfile((RO
 valve='models/props/collider/valve-trial-v1/after.vmdl';valve_doc=ROOT/'Assets'/valve
 outward=np.array((2**-.5,2**-.5,0));up=np.array((0.,0.,1.));T=np.column_stack((up,-outward,np.cross(up,-outward)));translation=K.to_world(center-T@np.array((0,0,13.)))
 S=np.array(((0,1,0),(-1,0,0),(0,0,1)));rotation=S@T@S.T
-protected=[docpath,ROOT/'Assets/scenes/maps/Ares/ares.scene',*[ROOT/'Assets'/p for p in imports],valve_doc,ROOT/'Assets/models/props/collider/valve-trial-v1/after.obj']
+protected=[docpath,ROOT/'Assets/maps/Ares/ares.scene',*[ROOT/'Assets'/p for p in imports],valve_doc,ROOT/'Assets/models/props/collider/valve-trial-v1/after.obj']
 for material in re.findall(r'to\s*=\s*"([^"]+)"',valve_doc.read_text()):
  path=ROOT/'Assets'/material;protected.append(path)
  for texture in re.findall(r'Texture\w+\s+"([^\"]+)"',path.read_text()):

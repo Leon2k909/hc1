@@ -18,7 +18,7 @@ def helper():
 def capture(name,candidate,position=(-1100,-130,70),target=(-1225,0,30),fov=48):
     x,y,z=[b-a for a,b in zip(position,target)];angles=(math.degrees(math.atan2(-z,math.hypot(x,y))),math.degrees(math.atan2(y,x)),0)
     m=json.loads((OUT/'manifest.json').read_text())
-    config={'directory':'review','name':name,'position':','.join(map(str,position)),'angles':','.join(map(str,angles)),'width':1280,'height':1024,'fov':fov,'exposure':1.5,'settle_ms':0,'candidate':candidate,'review_fill':True,'expected_scene_sha256':m['guards']['Assets/scenes/maps/Belltower/belltower.scene']}
+    config={'directory':'review','name':name,'position':','.join(map(str,position)),'angles':','.join(map(str,angles)),'width':1280,'height':1024,'fov':fov,'exposure':1.5,'settle_ms':0,'candidate':candidate,'review_fill':True,'expected_scene_sha256':m['guards']['Assets/maps/Belltower/belltower.scene']}
     (OUT/'capture.json').write_text(json.dumps(config));return native.script(helper(),name)
 
 def finalize():
@@ -31,9 +31,9 @@ def finalize():
             result=native.call('asset_compile',{'path':f'models/maps/belltower/well-frame-v2/{name}.vmdl'},'compile-'+name)
             assert result['Success'],result;print('Compiled:',name,flush=True)
         status=native.call('editor_status');scenes=native.call('list_scenes')['Scenes']
-        if not any(s['ResourcePath']=='scenes/maps/belltower/belltower.scene' for s in scenes):
+        if not any(s['ResourcePath']=='maps/belltower/belltower.scene' for s in scenes):
             if status['IsPlaying']:raise RuntimeError('Belltower document closed while another map is playing.')
-            native.call('open_scene',{'path':'scenes/maps/belltower/belltower.scene'});native.call('switch_scene',{'scene':status['ActiveScenePath']})
+            native.call('open_scene',{'path':'maps/belltower/belltower.scene'});native.call('switch_scene',{'scene':status['ActiveScenePath']})
         for name,candidate in [('warm-baseline',False),('warm-trial',True),('before-final',False),('after-final',True)]:print(name,json.dumps(capture(name,candidate)['Restoration']),flush=True)
     finally:
         if cleanup.poll() is None:cleanup.terminate()

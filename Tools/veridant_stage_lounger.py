@@ -101,7 +101,7 @@ def main():
     inputs = {p: sha(ROOT / p) for p in ("Tools/veridant_lounger.py", "Tools/veridant_parts.py",
               "Tools/veridant_map.py", "Tools/veridant_stage_lounger.py",
               "Sources/Veridant/lounger-v2/legacy-lounger.py")}
-    protected = {p: sha(ROOT / p) for p in ("Assets/scenes/maps/Veridant/veridant.scene",)}
+    protected = {p: sha(ROOT / p) for p in ("Assets/maps/Veridant/veridant.scene",)}
     files = {}
 
     def record(relative):

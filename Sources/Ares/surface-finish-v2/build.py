@@ -15,7 +15,7 @@ def put(rel,content):
 paths=['Assets/models/maps/ares/pressure-doors-v2/hall_base.obj',
        'Assets/models/maps/ares/pressure-doors-v2/hall_base.mtl',
        'Assets/models/maps/ares/ares_hall.vmdl','Assets/models/maps/ares/ares_reactor.vmdl',
-       'Assets/scenes/maps/Ares/ares.scene','Tools/ares_interior.py']
+       'Assets/maps/Ares/ares.scene','Tools/ares_interior.py']
 guards={}
 for rel in paths:
     p=ROOT/rel;backup=OUT/'before'/rel

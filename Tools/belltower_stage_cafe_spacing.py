@@ -137,7 +137,7 @@ def main():
     lookup, wanted, positions = geometry(groups)
     canonical = ROOT/'Assets/models/maps/belltower/belltower_east.obj'
     vmdl = canonical.with_suffix('.vmdl'); text = vmdl.read_text()
-    protected = [vmdl, canonical.with_suffix('.mtl'), ROOT/'Assets/scenes/maps/Belltower/belltower.scene',
+    protected = [vmdl, canonical.with_suffix('.mtl'), ROOT/'Assets/maps/Belltower/belltower.scene',
                  ROOT/'Assets/models/maps/belltower/belltower_west.obj', ROOT/'Assets/models/maps/belltower/belltower_west.vmdl']
     protected_hashes = {p.relative_to(ROOT).as_posix(): sha(p) for p in protected}
     files = {}; reports = {}

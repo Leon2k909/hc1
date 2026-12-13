@@ -145,7 +145,7 @@ def stage():
     (STAGE/'spillway_river.obj').write_text('\n'.join(lines)+'\n')
     for name in ('spillway_falls.vmdl', 'spillway_mountains.vmdl', 'spillway_river.vmdl'):
         shutil.copy2(baseline(name), STAGE/name)
-    protected = [ROOT/'Assets/scenes/maps/spillway/spillway.scene', *sorted((ROOT/'Assets/models/maps/spillway').glob('*hulls*.obj'))]
+    protected = [ROOT/'Assets/maps/spillway/spillway.scene', *sorted((ROOT/'Assets/models/maps/spillway').glob('*hulls*.obj'))]
     result = {'waterfall_triangles':triangles, 'basin':mountains, 'extended_river_vertices':extended,
               'protected':{p.relative_to(ROOT).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in protected}}
     (OUT/'geometry.json').write_text(json.dumps(result, indent=2)+'\n')

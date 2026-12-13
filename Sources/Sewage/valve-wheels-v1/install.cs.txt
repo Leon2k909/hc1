@@ -20,5 +20,5 @@ using(session.Scene.Push())
 }
 session.HasUnsavedChanges=true;
 session.Save(false);
-var disk=System.IO.File.ReadAllText(System.IO.Path.Combine(root,"Assets/scenes/maps/sewage/sewage.scene"));
+var disk=System.IO.File.ReadAllText(System.IO.Path.Combine(root,"Assets/maps/sewage/sewage.scene"));
 return new {Saved=!session.HasUnsavedChanges,OnDisk=disk.Contains("Waterworks valve wheels")&&disk.Contains("models/maps/sewage/valve-wheels-v1/base_pipework.vmdl"),ActiveScene=Editor.SceneEditorSession.Active.Scene.Name};

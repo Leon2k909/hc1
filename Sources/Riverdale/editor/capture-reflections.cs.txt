@@ -16,7 +16,7 @@
 if(Game.IsPlaying) throw new InvalidOperationException("Stop play before capturing reflections.");
 var session = Editor.SceneEditorSession.Active;
 var scene = session?.Scene;
-if(scene?.Source?.ResourcePath?.Equals("scenes/maps/riverdale/riverdale.scene",StringComparison.OrdinalIgnoreCase)!=true)
+if(scene?.Source?.ResourcePath?.Equals("maps/riverdale/riverdale.scene",StringComparison.OrdinalIgnoreCase)!=true)
     throw new InvalidOperationException("Riverdale must own the editor window.");
 var root = Sandbox.Project.Current.GetRootPath();
 var config = System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(root,"Sources/Riverdale/lighting/config.json")));

@@ -11,7 +11,7 @@ a SWAT van there's a grey container and a corner of pallets and drums. Writes:
 - the models, to Assets/models/maps/boxyard/: the yard (its floor, the markings and the perimeter wall), the containers,
   the props, and the backdrop (the terminal round the yard: container stacks, gantry cranes and light masts), the last
   drawn only;
-- the scene, Assets/scenes/maps/Boxyard/boxyard.scene, rewritten whole on every run (change the layout here, not in the
+- the scene, Assets/maps/Boxyard/boxyard.scene, rewritten whole on every run (change the layout here, not in the
   editor);
 - the radar picture, ui/minimaps/minimap_boxyard.png, and with --art a stand-in menu picture, ui/maps/boxyard.png.
 
@@ -47,7 +47,7 @@ import boxyard_materials as BM
 TITLE = "Boxyard"
 OUT_DIR = K.ASSETS / "models/maps/boxyard"
 RESOURCE_DIR = "models/maps/boxyard"
-SCENE_FILE = K.ASSETS / "scenes/maps/Boxyard/boxyard.scene"
+SCENE_FILE = K.ASSETS / "maps/Boxyard/boxyard.scene"
 MINIMAP_PATH = "ui/minimaps/minimap_boxyard.png"
 MINIMAP_FILE = K.asset_file( "ui/minimaps" ) / "minimap_boxyard.png"     # the folder is ui/Minimaps on disk
 MAP_ART_PATH = "ui/maps/boxyard.png"
@@ -1291,7 +1291,7 @@ def write_scene( written, light_list, probe_list, tops ):
         mode_group( "Cash Grab", "cash", ( "Cash Grab", ), cash ),
         K.prefab_instance( ids, "prefabs/game_modes/team_deathmatch.prefab" ),
         K.prefab_instance( ids, "prefabs/game_modes/bomb_defusal.prefab" ),
-        K.prefab_instance( ids, "scenes/maps/defusemap_01/game_setup.prefab" ),
+        K.prefab_instance( ids, "maps/defusemap_01/game_setup.prefab" ),
     ]
     scene = {
         "__guid": ids( "scene" ),

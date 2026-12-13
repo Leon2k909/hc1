@@ -1,7 +1,7 @@
 // Find clear views of the staged deposits using the actual editor render meshes.
 var root=Sandbox.Project.Current.GetRootPath();
 var manifest=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(root,"output/belltower/quality/ground-edge-v1/manifest.json")));
-var scene=Editor.SceneEditorSession.All.Single(s=>s.Scene.Source?.ResourcePath?.Equals("scenes/maps/belltower/belltower.scene",StringComparison.OrdinalIgnoreCase)==true).Scene;
+var scene=Editor.SceneEditorSession.All.Single(s=>s.Scene.Source?.ResourcePath?.Equals("maps/belltower/belltower.scene",StringComparison.OrdinalIgnoreCase)==true).Scene;
 var fronts=manifest["frontages"].AsArray().ToDictionary(f=>f["key"].GetValue<string>());
 var wanted=new[]{"house-8/+n","house-9/+e","house-11/+e","house-12/+e","house-15/+e"};
 var results=new System.Collections.Generic.List<object>();

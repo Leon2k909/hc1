@@ -11,7 +11,7 @@ paving, honed stone, the exhibition banners and the sign).
 Writes:
 - the models, to Assets/models/maps/cerroblanco/: the buildings, the grounds (paving, lawns, walls), the dressing
   (furniture, sculptures), the glass, the canopies, and the backdrop (the hills and their trees, drawn only);
-- the scene, Assets/scenes/maps/CerroBlanco/cerroblanco.scene, rewritten whole on every run (change the layout here,
+- the scene, Assets/maps/CerroBlanco/cerroblanco.scene, rewritten whole on every run (change the layout here,
   not in the editor);
 - the cb_ flat paints and cb_glass, Assets/materials/cerroblanco/*.vmat (the drawn ones are cerroblanco_materials');
 - the radar picture, ui/minimaps/minimap_cerroblanco.png, and with --art a stand-in menu picture, ui/maps/cerroblanco.png.
@@ -59,7 +59,7 @@ from cerroblanco_glass import GlassModel
 TITLE = "Cerro Blanco"
 OUT_DIR = K.ASSETS / "models/maps/cerroblanco"
 RESOURCE_DIR = "models/maps/cerroblanco"
-SCENE_FILE = K.ASSETS / "scenes/maps/CerroBlanco/cerroblanco.scene"
+SCENE_FILE = K.ASSETS / "maps/CerroBlanco/cerroblanco.scene"
 MAT_DIR = K.ASSETS / "materials/cerroblanco"
 MINIMAP_PATH = "ui/minimaps/minimap_cerroblanco.png"
 MINIMAP_FILE = K.asset_file( "ui/minimaps" ) / "minimap_cerroblanco.png"     # the folder is ui/Minimaps on disk
@@ -1513,7 +1513,7 @@ def write_scene( written, light_list, props, glazing=None, spot_list=() ):
         mode_group( "Cash Grab", "cash", ( "Cash Grab", ), cash ),
         K.prefab_instance( ids, "prefabs/game_modes/team_deathmatch.prefab" ),
         K.prefab_instance( ids, "prefabs/game_modes/bomb_defusal.prefab" ),
-        K.prefab_instance( ids, "scenes/maps/defusemap_01/game_setup.prefab" ),
+        K.prefab_instance( ids, "maps/defusemap_01/game_setup.prefab" ),
     ]
     references = sorted( { reference for prop in props for reference in PROP_PACKAGES.get( prop["path"], () ) } )
     scene = {

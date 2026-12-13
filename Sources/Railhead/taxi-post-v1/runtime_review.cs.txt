@@ -1,10 +1,10 @@
 var editor=Editor.SceneEditorSession.Active;
-if(!Game.IsPlaying||Game.ActiveScene?.Source?.ResourcePath!="scenes/maps/railhead/railhead.scene"||Networking.IsActive||Facepunch.GameNetworkManager.EditorLobby)
+if(!Game.IsPlaying||Game.ActiveScene?.Source?.ResourcePath!="maps/railhead/railhead.scene"||Networking.IsActive||Facepunch.GameNetworkManager.EditorLobby)
  throw new InvalidOperationException("Runtime check requires offline Railhead play, with editor lobby disabled");
 var editId=editor.Scene.Id;var dirty=editor.HasUnsavedChanges;
 var runtimeScene=Game.ActiveScene;
 var original=ResourceLibrary.Get<SceneFile>("scenes/menu.scene");
-var map=ResourceLibrary.Get<SceneFile>("scenes/maps/railhead/railhead.scene");
+var map=ResourceLibrary.Get<SceneFile>("maps/railhead/railhead.scene");
 var folder=System.IO.Path.Combine(Sandbox.Project.Current.GetRootPath(),"output/railhead/taxi-post-v1/runtime-review");
 System.IO.Directory.CreateDirectory(folder);
 var written=new System.Collections.Generic.List<string>();
@@ -12,7 +12,7 @@ try {
  if(map==null)throw new InvalidOperationException("Railhead scene resource is missing");
  for(int i=0;i<400;i++) {
   cancellationToken.ThrowIfCancellationRequested();
-  if(!Game.IsPlaying||Game.ActiveScene?.Source?.ResourcePath!="scenes/maps/railhead/railhead.scene")
+  if(!Game.IsPlaying||Game.ActiveScene?.Source?.ResourcePath!="maps/railhead/railhead.scene")
    throw new InvalidOperationException("Unexpected play scene during startup: "+Game.ActiveScene?.Source?.ResourcePath);
   // Startup may replace the scene object with another runtime copy of the same map.
   runtimeScene=Game.ActiveScene;

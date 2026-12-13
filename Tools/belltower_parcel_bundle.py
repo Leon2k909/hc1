@@ -70,7 +70,7 @@ def stage():
         files.append(STAGE / name)
     unchanged[(SOURCE / 'vista_land.vmat').relative_to(ROOT).as_posix()] = sha(SOURCE / 'vista_land.vmat')
     unchanged[FOREST_SOURCE.relative_to(ROOT).as_posix()] = sha(FOREST_SOURCE)
-    unchanged['Assets/scenes/maps/Belltower/belltower.scene'] = sha(ROOT / 'Assets/scenes/maps/Belltower/belltower.scene')
+    unchanged['Assets/maps/Belltower/belltower.scene'] = sha(ROOT / 'Assets/maps/Belltower/belltower.scene')
     unchanged['Sources/Belltower/landscape/trees.json'] = sha(ROOT / 'Sources/Belltower/landscape/trees.json')
     unchanged['Sources/Belltower/landscape/forest.json'] = sha(ROOT / 'Sources/Belltower/landscape/forest.json')
     payload = []

@@ -9,7 +9,7 @@ var m=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO
 if(m["revision"].GetValue<string>()!="belltower-terracotta-v1"||m["geometry_changed"].GetValue<bool>())throw new InvalidOperationException("Unexpected revision.");
 string Hash(string p)=>Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.IO.File.ReadAllBytes(p))).ToLowerInvariant();
 var session=Editor.SceneEditorSession.Active;var dirty=session.HasUnsavedChanges;var playing=Game.IsPlaying;var game=Game.ActiveScene?.Id;
-var scene=System.IO.Path.Combine(root,"Assets/scenes/maps/Belltower/belltower.scene");var sceneHash=Hash(scene);
+var scene=System.IO.Path.Combine(root,"Assets/maps/Belltower/belltower.scene");var sceneHash=Hash(scene);
 foreach(var group in new[]{"source_sha256","protected_sha256"})
  foreach(var pair in m[group].AsObject())
   if(Hash(System.IO.Path.Combine(root,pair.Key))!=pair.Value.GetValue<string>())throw new InvalidOperationException("Source changed: "+pair.Key);

@@ -22,7 +22,7 @@ import map_kit as K
 
 ROOT = Path(__file__).resolve().parent.parent
 OBJ = ROOT / "Assets/models/maps/cerroblanco/quality-v1/cerroblanco_dressing_v2.obj"
-SCENE = ROOT / "Assets/scenes/maps/CerroBlanco/cerroblanco.scene"
+SCENE = ROOT / "Assets/maps/CerroBlanco/cerroblanco.scene"
 WORK = ROOT / "output/cerroblanco/bollards"
 STAGED = WORK / "new_bollards.obj"
 BACKUP = WORK / "before" / OBJ.name

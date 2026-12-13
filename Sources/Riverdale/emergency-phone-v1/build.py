@@ -226,7 +226,7 @@ def materials(m):
 def main():
     DEST.mkdir(parents=True,exist_ok=True);MD.mkdir(parents=True,exist_ok=True)
     guards={p.relative_to(ROOT).as_posix():sha(p) for folder in ('Assets/models/maps/riverdale','Assets/materials/riverdale') for p in (ROOT/folder).rglob('*') if p.is_file() and p.suffix in ('.obj','.mtl','.vmdl','.png','.vmat')}
-    scene=ROOT/'Assets/scenes/maps/Riverdale/riverdale.scene';guards[scene.relative_to(ROOT).as_posix()]=sha(scene)
+    scene=ROOT/'Assets/maps/Riverdale/riverdale.scene';guards[scene.relative_to(ROOT).as_posix()]=sha(scene)
     before,counts=baseline();print('Actual saved original extracted:',counts,flush=True)
     after=candidate();print('New geometry:',after.triangle_count(),'triangles',flush=True)
     materials(after);print('PBR materials generated',flush=True)

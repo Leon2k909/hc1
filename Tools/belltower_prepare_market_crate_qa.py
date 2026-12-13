@@ -40,7 +40,7 @@ def main():
                    # Synchronous camera changes are restored before the script
                    # yields, so no other editor user's camera can be overwritten.
                    'settle_ms': 0,
-                   'expected_scene_sha256': hashlib.sha256((ROOT/'Assets/scenes/maps/Belltower/belltower.scene').read_bytes()).hexdigest()}
+                   'expected_scene_sha256': hashlib.sha256((ROOT/'Assets/maps/Belltower/belltower.scene').read_bytes()).hexdigest()}
         (OUT/'capture-request.json').write_text(json.dumps(request, indent=2)+'\n')
         print(json.dumps(request))
     else:

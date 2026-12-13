@@ -79,7 +79,7 @@ def validate(scene_file=None, report_file=None):
     nav=data["SceneProperties"]["NavMesh"]
     assert nav["Enabled"] and nav["AgentHeight"]==64 and nav["AgentRadius"]==16
     menu=(ROOT/"Code/GameLoop/GameUtils.cs").read_text(encoding="utf-8-sig")
-    assert menu.count('"scenes/maps/collider/collider.scene"')==2
+    assert menu.count('"maps/collider/collider.scene"')==2
     assert '"Collider"' in menu
     report={"success":True,"objects_and_components":len(ids),"referenced_resources":sorted(paths),
             "model_dependencies":sorted(model_dependencies),"texture_dependencies":sorted(material_dependencies),

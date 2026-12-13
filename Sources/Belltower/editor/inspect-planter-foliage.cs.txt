@@ -1,5 +1,5 @@
 var session=Editor.SceneEditorSession.Active;
-if (session is null || !session.Scene.Source.ResourcePath.Equals("scenes/maps/belltower/belltower.scene",StringComparison.OrdinalIgnoreCase))
+if (session is null || !session.Scene.Source.ResourcePath.Equals("maps/belltower/belltower.scene",StringComparison.OrdinalIgnoreCase))
     throw new InvalidOperationException("Requires Belltower.");
 return session.Scene.GetAllComponents<ModelRenderer>()
     .Where(r=>r.Model?.ResourcePath?.Contains("beech_bush_small",StringComparison.OrdinalIgnoreCase)==true)

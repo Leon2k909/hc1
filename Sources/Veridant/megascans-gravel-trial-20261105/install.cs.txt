@@ -15,7 +15,7 @@ foreach(var kv in manifest["files"].AsObject()) {
 }
 var mat=Material.Load("materials/veridant/trials/megascans-gravel-trial-20261105/gravel.vmat");
 if(mat is null || mat.IsError) throw new InvalidOperationException("Trial material is invalid");
-var scenePath=System.IO.Path.Combine(root,"Assets/scenes/maps/Veridant/veridant.scene");
+var scenePath=System.IO.Path.Combine(root,"Assets/maps/Veridant/veridant.scene");
 var beforeScene=Hash(scenePath);var playing=Game.IsPlaying;var active=Editor.SceneEditorSession.Active;
 var backup=System.IO.Path.Combine(folder,"installed-ground-before.vmdl");
 if(System.IO.File.Exists(backup)) throw new InvalidOperationException("Existing installation evidence; inspect before retrying");

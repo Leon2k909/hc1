@@ -200,7 +200,7 @@ assert len(cut)==24 and not +wanted
 (MODEL/'pad_without_ac.mtl').write_bytes(source.with_suffix('.mtl').read_bytes())
 (MODEL/'pad_without_ac.vmdl').write_text(source_text.replace(source.relative_to(ROOT/'Assets').as_posix(),RES+'/pad_without_ac.obj'))
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
-protected=[source,source_vmdl,ROOT/'Assets/scenes/maps/Riverside/riverside.scene']
+protected=[source,source_vmdl,ROOT/'Assets/maps/Riverside/riverside.scene']
 manifest=dict(preview_only=True,triangles=counts,removed_old_triangles=len(cut),position=K.to_world(origin).tolist(),
     resource=RES+'/roof_ac.vmdl',background=RES+'/pad_without_ac.vmdl',
     protected={p.relative_to(ROOT).as_posix():sha(p) for p in protected},

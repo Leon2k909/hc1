@@ -2,7 +2,7 @@ var root=Sandbox.Project.Current.GetRootPath();
 var selected=Editor.SceneEditorSession.Active;
 var gameId=Game.ActiveScene?.Id;
 var playing=Game.IsPlaying;
-var session=Editor.SceneEditorSession.All.Single(s=>s.Scene.IsEditor && s.Scene.Source?.ResourcePath?.Equals("scenes/maps/belltower/belltower.scene",StringComparison.OrdinalIgnoreCase)==true);
+var session=Editor.SceneEditorSession.All.Single(s=>s.Scene.IsEditor && s.Scene.Source?.ResourcePath?.Equals("maps/belltower/belltower.scene",StringComparison.OrdinalIgnoreCase)==true);
 if(Game.IsPlaying && Game.ActiveScene.GetAllComponents<ModelRenderer>().Any(r=>r.Model?.ResourcePath?.StartsWith("models/maps/belltower/",StringComparison.OrdinalIgnoreCase)==true))
     throw new InvalidOperationException("Do not replace the wall meshes during a live Belltower match.");
 var stage=System.IO.Path.GetFullPath(System.IO.Path.Combine(root,"output/belltower/quality/wall-v2"));

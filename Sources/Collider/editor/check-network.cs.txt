@@ -1,6 +1,6 @@
 // Read-only host/client snapshot. Run in each process through its native MCP endpoint.
 var scene=Game.ActiveScene;
-var mapPath="scenes/maps/collider/collider.scene";
+var mapPath="maps/collider/collider.scene";
 var expectedModels=new[]{"structure","detail","machine","glass"}.Select(part=>"models/maps/collider/collider_"+part+".vmdl").ToArray();
 var models=scene?.GetAllComponents<ModelRenderer>().Where(r=>r.Model?.ResourcePath?.StartsWith("models/maps/collider/",StringComparison.OrdinalIgnoreCase)==true).ToArray()??Array.Empty<ModelRenderer>();
 var mapModelsMatch=models.Length==4 && expectedModels.All(path=>models.Count(r=>r.Model.ResourcePath.Equals(path,StringComparison.OrdinalIgnoreCase))==1);

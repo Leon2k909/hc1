@@ -24,7 +24,7 @@ import riverdale_hall as H  # noqa: E402
 
 P, UP = H.P, H.UP
 MODELS = {"d": "Assets/models/maps/riverdale/riverdale_hall_detail.obj", "fine": "Assets/models/maps/riverdale/riverdale_hall_fine.obj"}
-SCENE = "Assets/scenes/maps/Riverdale/riverdale.scene"
+SCENE = "Assets/maps/Riverdale/riverdale.scene"
 WORK = os.path.join(ROOT, "output/asset-improvement-20261030/riverdale-extinguisher")
 BACKUP = os.path.join(WORK, "before-install")
 NAMESPACE = "5f1c9a72-8e34-4b6d-a2c7-91e0d4b36f85"  # Tools/riverdale_map.py's ids.

@@ -13,7 +13,7 @@ MODEL.mkdir(parents=True,exist_ok=True)
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 public=ROOT/'Assets/models/maps/belltower/belltower_west.vmdl';original=public.read_text()
 imports=re.findall(r'filename = "([^"]+\.obj)"',original)
-guard_paths=[public,ROOT/'Assets/models/maps/belltower/belltower_west.obj',ROOT/'Assets/scenes/maps/Belltower/belltower.scene',ROOT/'Tools/belltower_map.py',ROOT/'Tools/belltower_furniture.py']+[ROOT/'Assets'/p for p in imports]
+guard_paths=[public,ROOT/'Assets/models/maps/belltower/belltower_west.obj',ROOT/'Assets/maps/Belltower/belltower.scene',ROOT/'Tools/belltower_map.py',ROOT/'Tools/belltower_furniture.py']+[ROOT/'Assets'/p for p in imports]
 shared_mtl=ROOT/'Assets/models/maps/belltower/compiler-safe/west/materials.mtl';guard_paths.append(shared_mtl)
 for name in ('wood_planks','wood_planks_dark'):
  mat=ROOT/f'Assets/materials/belltower/{name}.vmat';guard_paths.append(mat)

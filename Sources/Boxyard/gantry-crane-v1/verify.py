@@ -5,7 +5,7 @@ import numpy as np
 sys.dont_write_bytecode=True
 ROOT=Path(__file__).absolute().parents[3];OUT=ROOT/'output/boxyard/gantry-crane-v1'
 manifest={'triangles':[34660,21888,6188]}
-scene=json.loads((ROOT/'Assets/scenes/maps/Boxyard/boxyard.scene').read_text())
+scene=json.loads((ROOT/'Assets/maps/Boxyard/boxyard.scene').read_text())
 nodes=[n for n in scene['GameObjects'] if n.get('Name','').startswith('Gantry Crane ')]
 assert len(nodes)==3 and [n['Position'] for n in nodes]==['1650,1715,0','-1600,-1960,0','1950,-2450,0']
 assert not (ROOT/'Assets/models/props/boxyard/gantry_crane_v1/review').exists()

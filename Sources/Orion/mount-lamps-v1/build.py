@@ -7,7 +7,7 @@ import map_kit as K,riverdale_splice as S,orion_map as R
 import lamp as G
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 base='Assets/models/maps/orion/orion_pad'
-inputs=['Tools/orion_parts.py','Tools/orion_map.py','Assets/scenes/maps/Orion/orion.scene']+[base+'.'+e for e in ('obj','mtl','vmdl')]
+inputs=['Tools/orion_parts.py','Tools/orion_map.py','Assets/maps/Orion/orion.scene']+[base+'.'+e for e in ('obj','mtl','vmdl')]
 inputs += [p.relative_to(ROOT).as_posix() for p in (ROOT/'Assets/models/maps/orion').glob('orion_pad*hulls*.obj')]
 guards={k:sha(ROOT/k) for k in inputs}
 for rel in inputs:

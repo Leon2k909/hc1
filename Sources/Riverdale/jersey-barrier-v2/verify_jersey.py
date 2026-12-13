@@ -82,7 +82,7 @@ for path in re.findall(r'"(models/props/riverdale/jersey_barrier_v2/[^"]+)"', vm
     check(os.path.exists(os.path.join(ASSETS, path)), f"the vmdl names {path}, which is missing")
 check(vmdl.count('_class = "LODGroup"') == 4, "the vmdl should have four LOD groups")
 for scene in ("riverdale", "spillway"):
-    text = open(os.path.join(ASSETS, "scenes", "maps", scene, f"{scene}.scene"), encoding="utf-8", errors="ignore").read()
+    text = open(os.path.join(ASSETS, "maps", scene, f"{scene}.scene"), encoding="utf-8", errors="ignore").read()
     check("jersey_barrier_v2" not in text, f"{scene} already uses v2")
 report["failures"] = failures
 print(json.dumps(report, indent=1))

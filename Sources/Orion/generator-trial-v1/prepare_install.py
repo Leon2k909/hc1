@@ -79,8 +79,8 @@ for p in sorted(STAGE.rglob('*')):
     if not p.is_file():continue
     rel=p.relative_to(STAGE).as_posix();original=ROOT/'Assets'/rel
     files.append({'relative':rel,'after':sha(p),'before':sha(original) if original.exists() else None,'phase':'map' if rel.startswith('models/maps/') else 'resource'})
-scene=ROOT/'Assets/scenes/maps/Orion/orion.scene'
+scene=ROOT/'Assets/maps/Orion/orion.scene'
 manifest={'revision':'approved-generator-v1','userApproved':True,'resource':RESOURCE+'/generator.vmdl','files':files,'lodTriangles':lods,
- 'sceneRelative':'scenes/maps/Orion/orion.scene','sceneSHA256':sha(scene),'removedFaceLines':removed,'approvedPlacementWorld':[1335,-265,240],
+ 'sceneRelative':'maps/Orion/orion.scene','sceneSHA256':sha(scene),'removedFaceLines':removed,'approvedPlacementWorld':[1335,-265,240],
  'sourcePreviewGLBSHA256':report['sha256'],'originalCollisionModelSHA256':sha(source.with_suffix('.vmdl')),'collisionUnchanged':True}
 (OUT/'manifest.json').write_text(json.dumps(manifest,indent=2));print(json.dumps({'stagedFiles':len(files),'lodTriangles':lods,'removedPlaceholderTriangles':12,'collisionUnchanged':True,'assetsWritten':False}))

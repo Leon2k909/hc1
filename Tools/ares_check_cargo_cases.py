@@ -115,8 +115,8 @@ def main():
     stage=json.loads((OUT/'import-request.json').read_text())['stage']
     manifest=json.loads((OUT/stage/'manifest.json').read_text())
     for p,item in manifest['files'].items():assert sha(ROOT/p)==item['after'],p
-    original=ROOT/'output/ares/crate-v2/stage-v5/before/Assets/scenes/maps/Ares/ares.scene'
-    before=json.loads(original.read_text());after=json.loads((ROOT/'Assets/scenes/maps/Ares/ares.scene').read_text())
+    original=ROOT/'output/ares/crate-v2/stage-v5/before/Assets/maps/Ares/ares.scene'
+    before=json.loads(original.read_text());after=json.loads((ROOT/'Assets/maps/Ares/ares.scene').read_text())
     groups=[node for node in walk(after) if node.get('Name')=='ARES transport cases']
     assert len(groups)==1 and len(groups[0]['Children'])==132
     group=groups[0];specs=json.loads((OUT/stage/'placements.json').read_text())
@@ -151,7 +151,7 @@ def main():
     assert sha(ROOT/manifest['base_import'])==manifest['retained_bytes_sha256']
     reference=json.loads((OUT/'integration.json').read_text())['ProtectedInputsAtIntegration']
     drifts={p:{'at_integration':h,'current':sha(ROOT/p)} for p,h in reference.items()
-            if p!='Assets/scenes/maps/Ares/ares.scene' and sha(ROOT/p)!=h}
+            if p!='Assets/maps/Ares/ares.scene' and sha(ROOT/p)!=h}
     # Independent pressure-door refinement is outside this task. It may move
     # while the case verification runs; never replace its files with a snapshot.
     assert all(p=='Assets/models/maps/ares/ares_hall.vmdl' or '/pressure-doors-v2/' in p for p in drifts),drifts
@@ -203,7 +203,7 @@ def main():
         'collision_definition_bytes_exact':True,'old_case_triangles_removed':12408,'unrelated_obj_bytes_exact':True,
         'original_obj_indices_preserved':True,'models':manifest['models'],'lid_closure_checks':lod_proof,
         'native_prop_compiles':latest,'material_and_initial_model_compiles':compiles,'captures':captures,
-        'saved_scene_sha256':sha(ROOT/'Assets/scenes/maps/Ares/ares.scene'),
+        'saved_scene_sha256':sha(ROOT/'Assets/maps/Ares/ares.scene'),
         'native_scene_compile':native[0],'native_collision_traces':native[1:3],
         'native_final_editor_status':status,'native_compile_errors':0,
         'native_compile_warnings':sum(c['Warnings'] for c in build['Compilers']),
@@ -213,14 +213,14 @@ def main():
     sources=['Tools/ares_map.py','Tools/ares_cargo_case.py','Tools/ares_case_shell.py',
              'Tools/ares_stage_cargo_cases.py','Tools/ares_check_cargo_cases.py',
              'Sources/Ares/crate-v2/scene-instance-ids.json']
-    installed={'revision':manifest['revision'],'stage':stage,'scene':'Assets/scenes/maps/Ares/ares.scene',
+    installed={'revision':manifest['revision'],'stage':stage,'scene':'Assets/maps/Ares/ares.scene',
                'scene_sha256':report['saved_scene_sha256'],'group_guid':group['__guid'],'case_count':132,
                'asset_files':{p:item['after'] for p,item in manifest['files'].items()},
                'sources':{p:sha(ROOT/p) for p in sources},'models':manifest['models'],
                'validation':'output/ares/crate-v2/validation.json','validation_sha256':sha(OUT/'validation.json'),
                'native_save':'output/ares/crate-v2/save-native-cases/save_scene.json',
                'native_checks':'output/ares/crate-v2/final-native-checks/call_tools.json',
-               'original_scene':'output/ares/crate-v2/stage-v5/before/Assets/scenes/maps/Ares/ares.scene',
+               'original_scene':'output/ares/crate-v2/stage-v5/before/Assets/maps/Ares/ares.scene',
                'captures':{k:v['image'] for k,v in captures.items()}}
     (ROOT/'Sources/Ares/crate-v2/installed.json').write_text(json.dumps(installed,indent=2)+'\n')
     print(json.dumps({'cases_saved':132,'shared_models':4,'lods_each':3,'lid_checks':len(lod_proof),

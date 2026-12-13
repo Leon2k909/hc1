@@ -8,7 +8,7 @@ OUT=ROOT/'output/lowtide/quay-ladder-v1';STAGE=OUT/'stage'
 RES='models/maps/lowtide/quay-ladder-v1';MODEL=STAGE/'Assets'/RES
 MODEL.mkdir(parents=True,exist_ok=True)
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
-guardpaths=list((ROOT/'Assets/models/maps/lowtide').rglob('*'))+list((ROOT/'Assets/materials/lowtide').rglob('*'))+[ROOT/'Assets/scenes/maps/Lowtide/lowtide.scene',ROOT/'Tools/lowtide_map.py']
+guardpaths=list((ROOT/'Assets/models/maps/lowtide').rglob('*'))+list((ROOT/'Assets/materials/lowtide').rglob('*'))+[ROOT/'Assets/maps/Lowtide/lowtide.scene',ROOT/'Tools/lowtide_map.py']
 guard={str(p.relative_to(ROOT)).replace('\\','/'):sha(p) for p in guardpaths if p.is_file() and p.suffix!='.meta' and not p.name.endswith('_c') and 'quay-ladder-v1' not in p.parts}
 if not (OUT/'source-guard.json').exists():(OUT/'source-guard.json').write_text(json.dumps(guard,indent=2))
 m=K.Model();N=-1450.

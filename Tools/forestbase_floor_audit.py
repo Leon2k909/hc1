@@ -55,7 +55,7 @@ def walk(nodes):
 
 
 def main():
-    old_scene=json.loads((BEFORE/'Assets/scenes/maps/ForestBase/forestbase.scene').read_text())
+    old_scene=json.loads((BEFORE/'Assets/maps/ForestBase/forestbase.scene').read_text())
     new_scene=json.loads((STAGE/'forestbase.scene').read_text())
     added=[n for n in walk(new_scene['GameObjects']) if n.get('Name','').startswith('Forest floor grass ')]
     assert len(added)==8

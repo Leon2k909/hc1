@@ -9,7 +9,7 @@ if sys.argv[1]=='stage':
  for p,h in guard.items():assert sha(ROOT/p)==h,p
  for p,h in m['files'].items():assert sha(ROOT/p)==h,p
  stage=OUT/'install-stage';stage.mkdir(exist_ok=True);before=OUT/'install-before';before.mkdir(exist_ok=True)
- for src,dest in ((ROOT/m['source'],before/'original-east.obj'),(ROOT/'Assets/scenes/maps/Railhead/railhead.scene',before/'railhead.scene')):
+ for src,dest in ((ROOT/m['source'],before/'original-east.obj'),(ROOT/'Assets/maps/Railhead/railhead.scene',before/'railhead.scene')):
   assert not dest.exists(),'Already staged; inspect installation';shutil.copyfile(src,dest)
  # Keep the public source mtllib line; only remove the reviewed face lines.
  old=(ROOT/m['source']).read_text();new=(ROOT/'Assets/models/maps/railhead/taxi-post-v1/east_without_taxi.obj').read_text()
@@ -18,7 +18,7 @@ if sys.argv[1]=='stage':
  (stage/'east_without_taxi.obj').write_text(new)
  (stage/'node.json').write_text(json.dumps(D.scene_object(K.SceneIds('29a58fab-920b-4cd8-a62c-2f917fb7b114'))))
  (OUT/'install-plan.json').write_text(json.dumps(dict(active_base=m['source'].replace('Assets/','',1),protected=guard,files={p.name:sha(p) for p in stage.iterdir() if p.is_file()}),indent=2))
- text=(ROOT/'Sources/Ares/control-console-native-v1/install.cs.txt').read_text().replace('output/ares/control-console-native-v1','output/railhead/taxi-post-v1').replace('models/props/ares/control_console_native_v1/console.vmdl','models/maps/railhead/taxi-post-v1/taxi_post.vmdl').replace('||model.MeshInfo.LodCount!=3','').replace('Core Process Console','East Taxi Rank Head Post').replace('dressing_without_console.obj','east_without_taxi.obj').replace('OldFacesRemoved=40','OldFacesRemoved=124').replace('"ares"','"railhead"').replace('scenes/maps/ares/ares.scene','scenes/maps/railhead/railhead.scene').replace('Assets/scenes/maps/Ares/ares.scene','Assets/scenes/maps/Railhead/railhead.scene')
+ text=(ROOT/'Sources/Ares/control-console-native-v1/install.cs.txt').read_text().replace('output/ares/control-console-native-v1','output/railhead/taxi-post-v1').replace('models/props/ares/control_console_native_v1/console.vmdl','models/maps/railhead/taxi-post-v1/taxi_post.vmdl').replace('||model.MeshInfo.LodCount!=3','').replace('Core Process Console','East Taxi Rank Head Post').replace('dressing_without_console.obj','east_without_taxi.obj').replace('OldFacesRemoved=40','OldFacesRemoved=124').replace('"ares"','"railhead"').replace('maps/ares/ares.scene','maps/railhead/railhead.scene').replace('Assets/maps/Ares/ares.scene','Assets/maps/Railhead/railhead.scene')
  (HERE/'install.cs.txt').write_text(text)
  text=(HERE/'capture_current.cs.txt').read_text().replace('output/railhead/taxi-post-v1/current-native','output/railhead/taxi-post-v1/installed').replace('"Station Indirect Light"','"Station Indirect Light","East Taxi Rank Head Post"').replace('cut=Model.Load("models/maps/railhead/taxi-post-v1/east_without_taxi.vmdl")','cut=old')
  start=text.index('  replacement=new GameObject');end=text.index('\n  if(old.IsError',start)

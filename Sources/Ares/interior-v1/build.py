@@ -35,7 +35,7 @@ def material_aliases(doc,materials):
     return doc[:pos]+''.join(additions)+doc[pos:]
 
 STAGE.mkdir(parents=True,exist_ok=True)
-source_scene='Assets/scenes/maps/Ares/ares.scene'
+source_scene='Assets/maps/Ares/ares.scene'
 scene_bytes=snapshot(source_scene)
 print('Visual roots:',[g.get('Name') for g in json.loads(scene_bytes)['GameObjects']],flush=True)
 models=[];files={}

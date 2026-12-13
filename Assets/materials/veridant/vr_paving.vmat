@@ -3,7 +3,9 @@
 {
     shader "shaders/complex.shader"
     F_SPECULAR "1"
-    g_flRoughnessScaleFactor "1.45"
+    F_SCALE_NORMAL_MAP "1"
+    g_flNormalMapScaleFactor "0.78"
+    g_flRoughnessScaleFactor "1.05"
     g_flMetalness "0.00"
     TextureColor "materials/veridant/vr_paving_color.jpg"
     TextureNormal "materials/veridant/vr_paving_normal.jpg"

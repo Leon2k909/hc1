@@ -37,7 +37,7 @@ def main():
     for p,h in manifest['source_sha256'].items():assert sha(ROOT/p)==h,p
     for p,parts in manifest['required_source_snippets'].items():
         assert all(part in (ROOT/p).read_text() for part in parts),p
-    scene_path='Assets/scenes/maps/Veridant/veridant.scene'
+    scene_path='Assets/maps/Veridant/veridant.scene'
     first=json.loads((OUT/'stage-v1/manifest.json').read_text())
     unrelated_changes=[p for p,h in manifest['unrelated_import_snapshot_sha256'].items() if sha(ROOT/p)!=h]
     for p,h in manifest['protected_sha256'].items():

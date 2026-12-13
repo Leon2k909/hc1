@@ -19,7 +19,7 @@ foreach (var vmdl in System.IO.Directory.GetFiles(System.IO.Path.Combine(assets,
     var objs = System.IO.Directory.GetFiles(System.IO.Path.GetDirectoryName(vmdl), stem + "*.obj");
     if (Newest(objs.Append(vmdl).ToArray()) > Compiled(vmdl)) stale.Add(vmdl);
 }
-var scenePath = System.IO.Path.Combine(assets, "scenes/maps/Spillway/spillway.scene");
+var scenePath = System.IO.Path.Combine(assets, "maps/Spillway/spillway.scene");
 if (Newest(scenePath) > Compiled(scenePath)) stale.Add(scenePath);
 var results = new System.Collections.Generic.List<object>();
 foreach (var file in stale)

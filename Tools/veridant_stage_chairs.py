@@ -248,7 +248,7 @@ def main():
             shutil.copyfile(source,backup)
         files[rel] = {'before':before,'after':sha(path),
                       'source':path.relative_to(ROOT).as_posix()}
-    protected_files = [ROOT/'Assets/scenes/maps/Veridant/veridant.scene',
+    protected_files = [ROOT/'Assets/maps/Veridant/veridant.scene',
                        ROOT/'Assets/models/maps/veridant/veridant_dress.mtl',
                        *list((ROOT/'Assets/models/maps/veridant').glob('veridant_dress_hulls_*.obj')),
                        *[ROOT/p for p in imports if p.as_posix() not in replacements]]

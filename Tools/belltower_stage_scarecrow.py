@@ -49,7 +49,7 @@ def main():
         'new_triangles_per_half':new.triangle_count(),'files':{},'models':{},
         'source_sha256':{p:sha(ROOT/p) for p in ['Tools/belltower_scarecrow.py','Tools/belltower_stage_scarecrow.py',
             'Tools/map_kit.py','Tools/belltower_furniture.py','Tools/belltower_map.py']},
-        'scene_sha256_at_stage':sha(ROOT/'Assets/scenes/maps/Belltower/belltower.scene'),
+        'scene_sha256_at_stage':sha(ROOT/'Assets/maps/Belltower/belltower.scene'),
         'scene_is_not_an_import_target':True,'collision_unchanged':True,'other_props_unchanged':True}
     for side in ('west','east'):
         name='belltower_'+side;relative=f'Assets/models/maps/belltower/{name}.obj';source=ROOT/relative

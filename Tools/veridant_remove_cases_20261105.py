@@ -25,7 +25,7 @@ def main():
     for folder in ('Assets/models/maps/veridant/cases-v4','Assets/materials/veridant/cases-v4'):
         for p in (ROOT/folder).rglob('*'):
             if p.is_file(): protected[p.relative_to(ROOT).as_posix()]=sha(p)
-    for p in ('Assets/scenes/maps/Veridant/veridant.scene','Tools/veridant_parts.py','Tools/veridant_transport_case.py','Tools/veridant_case_detail.py'):
+    for p in ('Assets/maps/Veridant/veridant.scene','Tools/veridant_parts.py','Tools/veridant_transport_case.py','Tools/veridant_case_detail.py'):
         protected[p]=sha(ROOT/p)
     files={}; reports={}
     for name in ('veridant_buildings','veridant_dress'):

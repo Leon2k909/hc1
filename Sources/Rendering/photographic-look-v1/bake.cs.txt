@@ -2,7 +2,7 @@
 if (Game.IsPlaying) throw new Exception("Ares must be idle for this bake.");
 var root = Project.Current.GetRootPath();
 var previous = Editor.SceneEditorSession.Active;
-var session = Editor.SceneEditorSession.All.SingleOrDefault(s => string.Equals(s.Scene.Source?.ResourcePath, "scenes/maps/ares/ares.scene", StringComparison.OrdinalIgnoreCase));
+var session = Editor.SceneEditorSession.All.SingleOrDefault(s => string.Equals(s.Scene.Source?.ResourcePath, "maps/ares/ares.scene", StringComparison.OrdinalIgnoreCase));
 if (session is null || session.HasUnsavedChanges)
     throw new Exception("Expected the clean Ares editor document.");
 var scene = session.Scene;
@@ -14,7 +14,7 @@ if (System.IO.Directory.Exists(nativeDirectory) && System.IO.Directory.Enumerate
     throw new Exception("Existing bake output must be inspected, not overwritten.");
 System.IO.Directory.CreateDirectory(destination);
 System.IO.Directory.CreateDirectory(nativeDirectory);
-var sourcePath = System.IO.Path.Combine(root, "Assets/scenes/maps/Ares/ares.scene");
+var sourcePath = System.IO.Path.Combine(root, "Assets/maps/Ares/ares.scene");
 var beforeSource = System.IO.File.ReadAllBytes(sourcePath);
 System.IO.File.WriteAllBytes(System.IO.Path.Combine(destination, "scene-before.json"), beforeSource);
 var beforeObjects = scene.GetAllObjects(true).Select(o => o.Id).ToHashSet();

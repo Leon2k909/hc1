@@ -9,7 +9,7 @@ if sys.argv[1]=='stage':
  m=json.loads((OUT/'manifest.json').read_text())
  for p,h in m['protected'].items():assert sha(ROOT/p)==h,p
  stage=OUT/'install-stage';stage.mkdir(exist_ok=True);before=OUT/'install-before';before.mkdir(exist_ok=True)
- for src,dest in ((ROOT/'Assets'/m['active_base'],before/'original-reactor.obj'),(ROOT/'Assets/scenes/maps/Ares/ares.scene',before/'ares.scene')):
+ for src,dest in ((ROOT/'Assets'/m['active_base'],before/'original-reactor.obj'),(ROOT/'Assets/maps/Ares/ares.scene',before/'ares.scene')):
   assert not dest.exists(),'Already staged; inspect installation';shutil.copyfile(src,dest)
  shutil.copyfile(OUT/'stage/Assets/models/props/ares/pump_isolation_valve_v1/preview.obj',stage/'reactor_with_valve_gap.obj')
  forward=np.array(m['world_forward']);up=np.array(m['world_up']);matrix=np.column_stack((forward,np.cross(up,forward),up));quaternion=Rotation.from_matrix(matrix).as_quat()

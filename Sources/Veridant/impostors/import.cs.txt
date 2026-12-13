@@ -13,7 +13,7 @@ var sourceSceneId = sourceScene?.Id;
 var sourceSceneName = sourceScene?.Name;
 var wasPlaying = Game.IsPlaying;
 string Hash(string path) => Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.IO.File.ReadAllBytes(path)));
-var sceneFile = System.IO.Path.Combine(project, "Assets/scenes/maps/Veridant/veridant.scene");
+var sceneFile = System.IO.Path.Combine(project, "Assets/maps/Veridant/veridant.scene");
 var sceneHash = Hash(sceneFile);
 var files = manifest["files"].AsArray().Select(n => n.GetValue<string>()).ToList();
 var saved = new System.Collections.Generic.List<object>();

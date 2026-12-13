@@ -129,6 +129,6 @@ public static class Hc1LowtideLanternQa
 		Log.Info( "Applied the four Lowtide bridge lantern lights to the current match" );
 	}
 
-	private static JsonObject ReadScene() => JsonNode.Parse( File.ReadAllText( Path.Combine( Root, "Assets/scenes/maps/Lowtide/lowtide.scene" ) ) ).AsObject();
+	private static JsonObject ReadScene() => JsonNode.Parse( File.ReadAllText( Path.Combine( Root, "Assets/maps/Lowtide/lowtide.scene" ) ) ).AsObject();
 	private static Vector3 World( Vector3 plan ) => new( plan.y, -plan.x, plan.z );
 }

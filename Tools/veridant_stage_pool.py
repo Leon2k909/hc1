@@ -58,7 +58,7 @@ def main():
     installed = 'pool-v2/' in render
     imports = re.findall(r'filename\s*=\s*"([^"]+\.obj)"',render)
     base = Path('Assets')/next(p for p in imports if p.endswith('-base.obj'))
-    protected = {p:Patch.sha(ROOT/p) for p in ('Assets/scenes/maps/Veridant/veridant.scene',
+    protected = {p:Patch.sha(ROOT/p) for p in ('Assets/maps/Veridant/veridant.scene',
                   'Assets/models/maps/veridant/veridant_dress.obj','Assets/models/maps/veridant/veridant_water.vmdl',
                   'Assets/models/maps/veridant/veridant_water.obj','Assets/shaders/hc1_lowtide_water.shader',
                   'Assets/materials/veridant/vr_sea.vmat',

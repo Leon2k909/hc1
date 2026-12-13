@@ -89,10 +89,10 @@ def demitasse(m,c,angle,covered=False):
     geo.tube(m,curve,.161,"porcelain",sides=7,bend_radius=0,caps=False)
 
 
-def teaspoon(m,c):
+def teaspoon(m,c,handle_slope=.128):
     side=geo.unit(X*.96+Y*.28)
     across=np.cross(UP,side)
-    # Gently concave bowl with the handle pitched up over the outer rim.
+    # On a saucer the handle slopes up over the rim. On a table it rests flat.
     def bowl(f,t):
         return c+side*(f*.86*math.cos(t))+across*(f*.53*math.sin(t)) + UP*(.2*f*f)
     for i in range(16):
@@ -101,7 +101,7 @@ def teaspoon(m,c):
         geo.card(m,"steel",[bowl(.62,a),bowl(1,a),bowl(1,b),bowl(.62,b)],UP,both=True)
     for a,b in ((.76,1.4),(1.4,3.65),(3.65,4.03)):
         def point(u,sign):
-            return c+side*u+UP*(.17+(u-.76)*.128)+across*sign*(.095+.09*(u/4)**3)
+            return c+side*u+UP*(.17+(u-.76)*handle_slope)+across*sign*(.095+.09*(u/4)**3)
         geo.card(m,"steel",[point(a,-1),point(b,-1),point(b,1),point(a,1)],UP,both=True)
 
 

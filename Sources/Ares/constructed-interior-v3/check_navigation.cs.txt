@@ -1,6 +1,6 @@
 // Generate and compare navigation in disposable editor scenes, never the user's scene.
 var root=Sandbox.Project.Current.GetRootPath();var folder=System.IO.Path.Combine(root,"output/ares/constructed-interior-v3");
-var source=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(root,"Assets/scenes/maps/Ares/ares.scene")));
+var source=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(root,"Assets/maps/Ares/ares.scene")));
 var editor=Editor.SceneEditorSession.Active;var before=new {Id=editor.Scene.Id,Dirty=editor.HasUnsavedChanges,Game.IsPlaying,Runtime=Game.ActiveScene?.Id};
 Vector3 W(float e,float n,float z)=>new(n,-e,z);
 var points=new[]{W(600,-500,2),W(-600,-500,2),W(600,430,2),W(-600,430,2),W(990,-550,210),W(990,500,210),W(-990,-550,210),W(-990,500,210),W(650,-600,210),W(-650,650,210),W(0,-610,210),W(0,650,210),W(750,0,210),W(-750,0,210)};

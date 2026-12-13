@@ -22,7 +22,7 @@ for k, (a, r, kind) in enumerate(SPOTS):
     probes.append(dict(name=f"{k} {kind} middle", at=[x, y, 0.0]))
 config = dict(
     out=os.path.relpath(os.path.join(WORK, sys.argv[1]), ROOT).replace("\\", "/"),
-    scene="Assets/scenes/maps/CerroBlanco/cerroblanco.scene",
+    scene="Assets/maps/CerroBlanco/cerroblanco.scene",
     roots=["Sun", "Sky", "Fog", "Look", "Cerro Blanco", "Trees", "Lights", "Reflection Probes", "Cerro Blanco construction details", "Museum indirect light"],
     exposure=3.0, width=1100, height=720, views=views, probes=probes,
 )

@@ -1,12 +1,12 @@
 from pathlib import Path
 import json,hashlib,sys
 ROOT=Path(__file__).resolve().parents[3];OUT=ROOT/'output/railhead/city-light-v1';sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();m=json.loads((OUT/'manifest.json').read_text())
-changed={'Assets/scenes/maps/Railhead/railhead.scene'}
+changed={'Assets/maps/Railhead/railhead.scene'}
 for part in m['parts']:
  old=(OUT/'install-before'/(part['part']+'.obj')).read_text().splitlines(keepends=True);new=(ROOT/'Assets'/part['active_base']).read_text();cut=set(part['cut'])
  assert new==''.join(l for i,l in enumerate(old) if i not in cut) and len(cut)==part['original_faces']
  changed.add('Assets/'+part['active_base'])
-scene=json.loads((ROOT/'Assets/scenes/maps/Railhead/railhead.scene').read_text());before=json.loads((OUT/'install-before/railhead.scene').read_text());nodes=[n for n in scene['GameObjects'] if n.get('Name')=='East Concourse Poster Lightbox'];assert len(nodes)==1
+scene=json.loads((ROOT/'Assets/maps/Railhead/railhead.scene').read_text());before=json.loads((OUT/'install-before/railhead.scene').read_text());nodes=[n for n in scene['GameObjects'] if n.get('Name')=='East Concourse Poster Lightbox'];assert len(nodes)==1
 scene['GameObjects']=[n for n in scene['GameObjects'] if n not in nodes];assert scene==before
 for p,h in m['protected'].items():
  if p not in changed:assert sha(ROOT/p)==h,p

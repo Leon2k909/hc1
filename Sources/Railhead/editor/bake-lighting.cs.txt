@@ -14,7 +14,7 @@ var resourceDirectory = "lighting/railhead/"+revision;
 var nativeDirectory = System.IO.Path.Combine(root,"Assets",resourceDirectory);
 if (System.IO.Directory.Exists(nativeDirectory) && System.IO.Directory.EnumerateFiles(nativeDirectory).Any())
     throw new InvalidOperationException("This lighting revision already has output; inspect it instead of overwriting it");
-var session = Editor.SceneEditorSession.All.Single(s => s.Scene.IsEditor && s.Scene.Source?.ResourcePath?.Equals("scenes/maps/railhead/railhead.scene",StringComparison.OrdinalIgnoreCase)==true);
+var session = Editor.SceneEditorSession.All.Single(s => s.Scene.IsEditor && s.Scene.Source?.ResourcePath?.Equals("maps/railhead/railhead.scene",StringComparison.OrdinalIgnoreCase)==true);
 if (session.HasUnsavedChanges) throw new InvalidOperationException("Railhead has unsaved edits; inspect them before baking");
 var scene = session.Scene;
 var indirect = scene.GetAllComponents<IndirectLightVolume>().Single();
@@ -33,7 +33,7 @@ var originalTextures = (indirect.IrradianceTexture,indirect.DistanceTexture,indi
 var originalReflections = reflections.Select(p => (Probe:p,Texture:p.BakedTexture,Mode:p.Mode)).ToArray();
 System.IO.Directory.CreateDirectory(destination);
 System.IO.Directory.CreateDirectory(nativeDirectory);
-var sourcePath = System.IO.Path.Combine(root,"Assets/scenes/maps/Railhead/railhead.scene");
+var sourcePath = System.IO.Path.Combine(root,"Assets/maps/Railhead/railhead.scene");
 System.IO.File.Copy(sourcePath,System.IO.Path.Combine(destination,"visual-scene.json"),false);
 void Status(string value) => System.IO.File.WriteAllText(System.IO.Path.Combine(destination,"bake-status.txt"),value);
 using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);

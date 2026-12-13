@@ -45,7 +45,7 @@ write('old_vent', old)
 write('west_rest', rest)
 manifest = dict(old_triangles=len(old), remaining_triangles=len(rest), hidden_materials=sorted(materials),
     unchanged={path: hashlib.sha256((ROOT / path).read_bytes()).hexdigest() for path in
-               ['Assets/models/maps/spillway/spillway_west.obj', 'Assets/scenes/maps/spillway/spillway.scene', 'Tools/spillway_map.py']})
+               ['Assets/models/maps/spillway/spillway_west.obj', 'Assets/maps/spillway/spillway.scene', 'Tools/spillway_map.py']})
 WORK.mkdir(exist_ok=True)
 (WORK / 'review_manifest.json').write_text(json.dumps(manifest, indent=2))
 print(json.dumps(manifest, indent=2))

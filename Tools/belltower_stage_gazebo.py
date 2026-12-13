@@ -108,7 +108,7 @@ def main():
     manifest={'revision':'gazebo-roof-v1','models':models,'files':files,
         'source_sha256':{p:sha(ROOT/p) for p in ['Tools/belltower_gazebo.py','Tools/belltower_stage_gazebo.py','Tools/map_kit.py','Tools/belltower_furniture.py']},
         'texture_sha256':{p:sha(ROOT/p) for p in ['Assets/materials/buildings/copper_color.png','Assets/materials/buildings/copper_brown_color.png','Assets/materials/buildings/copper_rough.png']},
-        'scene_sha256_at_stage':sha(ROOT/'Assets/scenes/maps/Belltower/belltower.scene'),
+        'scene_sha256_at_stage':sha(ROOT/'Assets/maps/Belltower/belltower.scene'),
         'scene_changed_by_this_task':False,'collision_changed':False,'texture_pixels_changed':False}
     (OUT/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
     print(json.dumps({'staged_assets':len(files),'roofs':2,'triangles_per_roof':new.triangle_count(),'removed_triangles_per_roof':10,'scene_and_collision_unchanged':True}))

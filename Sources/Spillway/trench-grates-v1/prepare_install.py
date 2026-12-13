@@ -9,7 +9,7 @@ def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def put(rel,text):
  p=STAGE/rel;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(text,encoding='utf-8',newline='')
 base='Assets/models/maps/spillway/spillway_cargo';tool='Tools/spillway_map.py'
-inputs=[tool,*[base+'.'+ext for ext in ('obj','mtl','vmdl')],'Assets/scenes/maps/spillway/spillway.scene']
+inputs=[tool,*[base+'.'+ext for ext in ('obj','mtl','vmdl')],'Assets/maps/spillway/spillway.scene']
 inputs += [p.relative_to(ROOT).as_posix() for p in (ROOT/'Assets/models/maps/spillway').glob('*hulls*.obj')]
 guards={rel:sha(ROOT/rel) for rel in inputs};baseline='before-'+str(time.time_ns())
 for rel in inputs:

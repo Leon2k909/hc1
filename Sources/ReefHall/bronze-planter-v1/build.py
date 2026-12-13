@@ -14,7 +14,7 @@ def put(rel,text):
 OUT.mkdir(parents=True,exist_ok=True)
 base='Assets/models/maps/reefhall/reefhall_lobby'
 inputs=['Tools/reefhall_map.py',*[base+'.'+e for e in ('obj','mtl','vmdl')],
- 'Assets/scenes/maps/ReefHall/reefhall.scene']
+ 'Assets/maps/ReefHall/reefhall.scene']
 inputs += [p.relative_to(ROOT).as_posix() for p in (ROOT/'Assets/models/maps/reefhall').glob('reefhall_lobby*hulls*.obj')]
 guards={rel:sha(ROOT/rel) for rel in inputs};baseline='before-'+str(time.time_ns())
 for rel in inputs:

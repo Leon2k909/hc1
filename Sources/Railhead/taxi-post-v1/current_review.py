@@ -9,9 +9,9 @@ old=source.read_text().splitlines();new=(ROOT/'Assets/models/maps/railhead/taxi-
 assert [l for l in old if l.startswith(('v ','vt ','vn '))]==[l for l in new if l.startswith(('v ','vt ','vn '))]
 a=collections.Counter(l for l in old if l.startswith('f '));b=collections.Counter(l for l in new if l.startswith('f '));assert not b-a and sum((a-b).values())==124
 public=(ROOT/'Assets/models/maps/railhead/railhead_dress_east.vmdl').read_text();preview=(ROOT/'Assets/models/maps/railhead/taxi-post-v1/east_without_taxi.vmdl').read_text();assert preview.replace('models/maps/railhead/taxi-post-v1/east_without_taxi.obj','models/maps/railhead/cable-drum-v1/east_without_drum.obj')==public
-paths=[source,ROOT/'Assets/models/maps/railhead/railhead_dress_east.vmdl',ROOT/'Assets/scenes/maps/Railhead/railhead.scene']
+paths=[source,ROOT/'Assets/models/maps/railhead/railhead_dress_east.vmdl',ROOT/'Assets/maps/Railhead/railhead.scene']
 guard={str(p.relative_to(ROOT)):sha(p) for p in paths};(CURRENT/'guard.json').write_text(json.dumps(guard,indent=2))
-text=(ROOT/'Sources/Ares/main-airlock-sign-v1/capture.cs.txt').read_text().replace('output/ares/main-airlock-sign-v1/native','output/railhead/taxi-post-v1/current-native').replace('Assets/scenes/maps/Ares/ares.scene','Assets/scenes/maps/Railhead/railhead.scene')
+text=(ROOT/'Sources/Ares/main-airlock-sign-v1/capture.cs.txt').read_text().replace('output/ares/main-airlock-sign-v1/native','output/railhead/taxi-post-v1/current-native').replace('Assets/maps/Ares/ares.scene','Assets/maps/Railhead/railhead.scene')
 start=text.index('var names=');end=text.index('\nvar roots=',start)
 text=text[:start]+'var names=new[]{"Sun","Sky","Fog","Look","Station","Trees","Lights","Reflection Probes","Volumetric Haze","Station Indirect Light"}.ToHashSet(StringComparer.OrdinalIgnoreCase);'+text[end:]
 text=text.replace('models/maps/ares/ares_hall.vmdl','models/maps/railhead/railhead_dress_east.vmdl').replace('models/props/ares/main_airlock_sign_v1/preview.vmdl','models/maps/railhead/taxi-post-v1/east_without_taxi.vmdl').replace('models/props/ares/main_airlock_sign_v1/sign.vmdl','models/maps/railhead/taxi-post-v1/taxi_post.vmdl')

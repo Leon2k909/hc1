@@ -8,7 +8,7 @@ from native import Editor
 p=json.loads((OUT/'install-plan.json').read_text());sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 assert sha(ROOT/p['source'])==p['source_after']
 assert sha(ROOT/'Assets/models/maps/riverside/riverside_dressing.vmdl')==p['dressing_vmdl_before']
-b=json.loads((OUT/'install-before/riverside.scene').read_text());a=json.loads((ROOT/'Assets/scenes/maps/Riverside/riverside.scene').read_text())
+b=json.loads((OUT/'install-before/riverside.scene').read_text());a=json.loads((ROOT/'Assets/maps/Riverside/riverside.scene').read_text())
 group=next(g for g in a['GameObjects'] if g.get('Name')=='Guard Tower Roofs');assert len(group['Children'])==1
 item=group['Children'][0];assert item['Name']=='Guard Tower Roof'
 assert len(item['Components'])==1 and item['Components'][0]['__type']=='Sandbox.ModelRenderer'

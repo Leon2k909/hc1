@@ -1,6 +1,6 @@
 var root=Sandbox.Project.Current.GetRootPath();var output=System.IO.Path.Combine(root,"output/riverside/storefront-depth-v1/native");System.IO.Directory.CreateDirectory(output);
 var active=Editor.SceneEditorSession.Active?.Scene?.Id;var playing=Game.IsPlaying;
-var data=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(root,"Assets/scenes/maps/Riverside/riverside.scene"))).AsObject();
+var data=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(root,"Assets/maps/Riverside/riverside.scene"))).AsObject();
 var names=new[]{"Moon","Sky","Fog","Look","Riverside","Lights","Reflection Probes","Volumetric Fog","Porch Lights","Store Ceiling Lights","Interior Drinks Fridges","Store Timber Steps","Shed Downlights","West Yard Fences","Office Entry Doors","Office Rules Signs","T2 Sliding Window Frame","Trailer Entry Doors","Roof Air Conditioners","Streetlight Heads","Pole Insulators","Roof TV Aerials","Trailer Hitches","Passive Roof Vents","Water Tower Tanks"}.ToHashSet(StringComparer.OrdinalIgnoreCase);
 var roots=new System.Text.Json.Nodes.JsonArray();foreach(var n in data["GameObjects"].AsArray())if(names.Contains(n["Name"]?.GetValue<string>()??""))roots.Add(n.DeepClone());data["GameObjects"]=roots;
 data["SceneProperties"]["NavMesh"]["Enabled"]=false;data["SceneProperties"]["WantsSystemScene"]=false;

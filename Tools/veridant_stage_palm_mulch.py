@@ -66,7 +66,7 @@ def main():
         "Tools/map_kit.py", "Tools/riverdale_parts.py", "Sources/Veridant/palm-mulch-v1/soil-bark-albedo-generated.png")}
     snippets = {"Tools/veridant_parts.py": [inspect.getsource(P.palm_pit)],
         "Tools/veridant_materials.py": ['if p == "vr_palm_mulch":\n                from veridant_palm_mulch import write_materials\n                write_materials( out )\n                continue']}
-    protected = {p: sha(ROOT/p) for p in ("Assets/scenes/maps/Veridant/veridant.scene",
+    protected = {p: sha(ROOT/p) for p in ("Assets/maps/Veridant/veridant.scene",
         "Assets/models/maps/veridant/veridant_palm_pits.vmdl", "Assets/models/maps/veridant/veridant_palm_pits.mtl",
         "Assets/materials/veridant/vr_stone_light.vmat", "Assets/materials/veridant/vr_gravel_color.jpg",
         "Assets/materials/veridant/vr_gravel_normal.jpg", "Assets/materials/veridant/vr_gravel_rough.png")}

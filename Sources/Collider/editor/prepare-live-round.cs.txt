@@ -1,5 +1,5 @@
 if(Game.IsPlaying) throw new InvalidOperationException("Stop play before preparing the test");
-if(Editor.SceneEditorSession.Active?.Scene.Source?.ResourcePath?.Equals("scenes/maps/collider/collider.scene",StringComparison.OrdinalIgnoreCase)!=true)
+if(Editor.SceneEditorSession.Active?.Scene.Source?.ResourcePath?.Equals("maps/collider/collider.scene",StringComparison.OrdinalIgnoreCase)!=true)
     throw new InvalidOperationException("Activate Collider first");
 var root=Sandbox.Project.Current.GetRootPath();
 var previous=new { NoDamage=Facepunch.DevCommands.NoDamage,Mode=Facepunch.GameMode.ActivePath,

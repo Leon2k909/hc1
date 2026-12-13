@@ -2,10 +2,10 @@ from pathlib import Path
 import json,hashlib,sys,numpy as np
 ROOT=Path(__file__).resolve().parents[3];OUT=ROOT/'output/ares/bulkhead-lamp-native-v1';m=json.loads((OUT/'manifest.json').read_text());sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 for p,h in m['protected'].items():
- if p not in ('Assets/'+m['active_base'],'Assets/scenes/maps/Ares/ares.scene'):assert sha(ROOT/p)==h,p
+ if p not in ('Assets/'+m['active_base'],'Assets/maps/Ares/ares.scene'):assert sha(ROOT/p)==h,p
 raw=(OUT/'install-before/original-dressing.obj').read_text().splitlines(keepends=True);cut=set(m['cut']);assert len(cut)==24
 assert (ROOT/'Assets'/m['active_base']).read_text()==''.join(l for i,l in enumerate(raw) if i not in cut)
-before=json.loads((OUT/'install-before/ares.scene').read_text());scene=json.loads((ROOT/'Assets/scenes/maps/Ares/ares.scene').read_text());nodes=[n for n in scene['GameObjects'] if n.get('Name')=='Lower Hall Bulkhead Lamp'];assert len(nodes)==1
+before=json.loads((OUT/'install-before/ares.scene').read_text());scene=json.loads((ROOT/'Assets/maps/Ares/ares.scene').read_text());nodes=[n for n in scene['GameObjects'] if n.get('Name')=='Lower Hall Bulkhead Lamp'];assert len(nodes)==1
 scene['GameObjects'].remove(nodes[0]);assert scene==before,'Unexpected scene changes'
 folder=ROOT/'Assets/models/props/ares/bulkhead_lamp_native_v1';counts=[]
 for name in ('lamp.obj','lamp_lod1.obj','lamp_lod2.obj'):

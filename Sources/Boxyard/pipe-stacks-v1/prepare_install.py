@@ -9,7 +9,7 @@ def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def put(rel,text):
  p=STAGE/rel;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(text,encoding='utf-8',newline='')
 base='Assets/models/maps/boxyard/boxyard_props';tool='Tools/boxyard_map.py'
-inputs=[tool,*[base+'.'+ext for ext in ('obj','mtl','vmdl')],'Assets/scenes/maps/Boxyard/boxyard.scene']
+inputs=[tool,*[base+'.'+ext for ext in ('obj','mtl','vmdl')],'Assets/maps/Boxyard/boxyard.scene']
 inputs += [p.relative_to(ROOT).as_posix() for p in (ROOT/'Assets/models/maps/boxyard').glob('*hulls*.obj')]
 guards={rel:sha(ROOT/rel) for rel in inputs};baseline='before-'+str(time.time_ns())
 for rel in inputs:

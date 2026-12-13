@@ -73,7 +73,7 @@ def main():
         'material_paths':sorted(set(new.material_overrides.values())),
         'triangles_per_instance':new.triangle_count(),'instances':2,'new_scene_objects':0,'new_collision_shapes':0,
         'all_triangles_have_area_and_outward_winding':True,'minimum_triangle_area':min(triangle_areas),
-        'scene_sha256_at_stage':sha(ROOT/'Assets/scenes/maps/Belltower/belltower.scene')}
+        'scene_sha256_at_stage':sha(ROOT/'Assets/maps/Belltower/belltower.scene')}
     (stage/'manifest.json').write_text(json.dumps(result,indent=2)+'\n')
     (OUT/'import-request.json').write_text(json.dumps({'stage':stage.name})+'\n')
     (OUT/'compile.json').write_text(json.dumps({'calls':[

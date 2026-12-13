@@ -73,7 +73,7 @@ def main():
         expected=original.replace(f'filename = "models/maps/forestbase/fir/fir_{variant}_lod2.obj"',
                                   f'filename = "models/maps/forestbase/fir/fir_{variant}_horizon.obj"')
         assert (STAGE/relative).read_text()==expected,'Unexpected regular fir ModelDoc change'
-    before=json.loads((OUT/'forest-before/Assets/scenes/maps/ForestBase/forestbase.scene').read_text())
+    before=json.loads((OUT/'forest-before/Assets/maps/ForestBase/forestbase.scene').read_text())
     after=json.loads((STAGE/'forestbase.scene').read_text())
     old,new=nodes(before),nodes(after);changed=[]
     assert old.keys()<=new.keys(),'Existing object removed'

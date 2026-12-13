@@ -7,7 +7,7 @@ var gameId = Game.ActiveScene?.Id; var playing = Game.IsPlaying;
 var scene = Scene.CreateEditorScene();
 var flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic;
 try {
-    var data = System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(root,"Assets/scenes/maps/Veridant/veridant.scene"))).AsObject();
+    var data = System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(root,"Assets/maps/Veridant/veridant.scene"))).AsObject();
     var visual = new System.Collections.Generic.HashSet<string>(StringComparer.OrdinalIgnoreCase) { "Sun","Sky","Fog","Look","Veridant","Lights","Reflection Probes","Volumetric Fog" };
     var objects = new System.Text.Json.Nodes.JsonArray();
     foreach (var obj in data["GameObjects"].AsArray()) if(visual.Contains(obj["Name"]?.GetValue<string>() ?? "")) objects.Add(obj.DeepClone());

@@ -774,7 +774,7 @@ def game_object( ids, name, key, position=( 0, 0, 0 ), rotation="0,0,0,1", compo
 
 def asset_file( path ):
     """ An asset's file by its resource path, whose case can differ from the file's on a case-sensitive file system
-    (s&box's paths are lower case: scenes/maps/defusemap_01/game_setup.prefab is DefuseMap_01/Game_setup.prefab). """
+    (s&box's paths are lower case: maps/defusemap_01/game_setup.prefab is DefuseMap_01/Game_setup.prefab). """
     exact = ASSETS / path
     if exact.exists():
         return exact

@@ -131,7 +131,7 @@ def main():
             if full not in files:protected[full]=sha(ROOT/full)
         models[side]={'document':relative,'trial':trial_path,'parts':parts,'removed_triangles':sum(wanted.values()),
             'new_triangles':new_model.triangle_count(),'physics_suffix_exact':True}
-    protected['Assets/scenes/maps/Belltower/belltower.scene']=sha(ROOT/'Assets/scenes/maps/Belltower/belltower.scene')
+    protected['Assets/maps/Belltower/belltower.scene']=sha(ROOT/'Assets/maps/Belltower/belltower.scene')
     protected['Assets/materials/belltower/furniture_wood.vmat']=sha(ROOT/'Assets/materials/belltower/furniture_wood.vmat')
     sources=['Tools/belltower_wheelbarrow.py','Tools/belltower_stage_wheelbarrow.py','Tools/belltower_gardens.py',
         'Tools/belltower_furniture.py','Tools/map_kit.py','Tools/riverdale_parts.py',previous.relative_to(ROOT).as_posix()]

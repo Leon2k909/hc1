@@ -133,7 +133,7 @@ def main():
                 found.append(row['affected_triangles'])
         assert len(found)==3 and {'ashlar':10,'plaque_7':2} in found and {'ashlar':10} in found and {'plaque_7':2} in found
         protected.update([vmdl,canonical.with_suffix('.mtl'),*all_refs])
-    protected.add(ROOT/'Assets/scenes/maps/Belltower/belltower.scene')
+    protected.add(ROOT/'Assets/maps/Belltower/belltower.scene')
     for path in sorted(protected):
         if path.relative_to(ROOT).as_posix() not in result['files']:
             result['protected_sha256'][path.relative_to(ROOT).as_posix()] = sha(path)

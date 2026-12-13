@@ -2,7 +2,7 @@
 var selected=Editor.SceneEditorSession.Active;
 var playing=Game.IsPlaying;
 var session=Editor.SceneEditorSession.All.Single(s=>s.Scene.IsEditor &&
-    s.Scene.Source?.ResourcePath?.Equals("scenes/maps/belltower/belltower.scene",StringComparison.OrdinalIgnoreCase)==true);
+    s.Scene.Source?.ResourcePath?.Equals("maps/belltower/belltower.scene",StringComparison.OrdinalIgnoreCase)==true);
 var root=Sandbox.Project.Current.GetRootPath();
 var shrubs=session.Scene.GetAllComponents<ModelRenderer>()
     .Where(r=>r.Model?.ResourcePath?.Equals("models/sbox_props/shrubs/beech/beech_bush_small.vmdl",StringComparison.OrdinalIgnoreCase)==true)

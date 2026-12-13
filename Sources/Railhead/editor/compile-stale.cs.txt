@@ -34,7 +34,7 @@ if (only is null || only == "models")
         var sources = System.IO.Directory.GetFiles(System.IO.Path.GetDirectoryName(vmdl), stem + "*.obj").Append(vmdl);
         if (force || Newest(sources) > Compiled(vmdl)) stale.Add(vmdl);
     }
-var scenePath = System.IO.Path.Combine(assets, "scenes/maps/Railhead/railhead.scene");
+var scenePath = System.IO.Path.Combine(assets, "maps/Railhead/railhead.scene");
 if ((only is null || only == "scene") && (force || Newest(new[] { scenePath }) > Compiled(scenePath))) stale.Add(scenePath);
 var results = new System.Collections.Generic.List<object>();
 foreach (var file in stale.Take(limit))

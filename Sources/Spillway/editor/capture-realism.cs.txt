@@ -4,7 +4,7 @@ var config=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(Syst
 var destination=System.IO.Path.Combine(root,"output/spillway",config["directory"].GetValue<string>());
 System.IO.Directory.CreateDirectory(destination);
 var selected=Editor.SceneEditorSession.Active;
-var session=Editor.SceneEditorSession.All.Single(s=>s.Scene.IsEditor && s.Scene.Source?.ResourcePath?.Equals("scenes/maps/spillway/spillway.scene",StringComparison.OrdinalIgnoreCase)==true);
+var session=Editor.SceneEditorSession.All.Single(s=>s.Scene.IsEditor && s.Scene.Source?.ResourcePath?.Equals("maps/spillway/spillway.scene",StringComparison.OrdinalIgnoreCase)==true);
 var scene=session.Scene;
 var gameId=Game.ActiveScene?.Id;var playing=Game.IsPlaying;var dirty=session.HasUnsavedChanges;
 var camera=scene.GetAllComponents<CameraComponent>().Single(c=>c.GameObject.Name=="editor_camera" && c.GameObject.Flags.HasFlag(GameObjectFlags.EditorOnly));

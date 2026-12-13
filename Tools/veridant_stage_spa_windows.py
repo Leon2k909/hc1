@@ -31,7 +31,7 @@ def main():
     imports=re.findall(r'filename\s*=\s*"([^"]+\.obj)"',render)
     first='spa-windows-v2/' not in render
     base=Path('Assets')/next(p for p in imports if p.endswith('veridant_buildings-base.obj'))
-    protected={p:Patch.sha(ROOT/p) for p in ('Assets/scenes/maps/Veridant/veridant.scene',
+    protected={p:Patch.sha(ROOT/p) for p in ('Assets/maps/Veridant/veridant.scene',
           'Assets/models/maps/veridant/veridant_buildings.obj','Assets/models/maps/veridant/veridant_glass.vmdl')}
     for path in imports:
         p='Assets/'+path

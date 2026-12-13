@@ -21,7 +21,7 @@ sys.path.insert(0, str(ROOT / 'Tools'))
 OUT = ROOT / 'output/riverside/utility-pole-v1'
 DRESSING = ROOT / 'Assets/models/maps/riverside/riverside_dressing.obj'
 DRESSING_VMDL = ROOT / 'Assets/models/maps/riverside/riverside_dressing.vmdl'
-SCENE = ROOT / 'Assets/scenes/maps/Riverside/riverside.scene'
+SCENE = ROOT / 'Assets/maps/Riverside/riverside.scene'
 LEGACY = OUT / 'legacy_poles.obj'
 EXPECT = 1116
 

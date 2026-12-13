@@ -13,7 +13,7 @@ RES='models/maps/riverside/drinks-fridge-v1';MAT='materials/riverside/drinks-fri
 MODEL=STAGE/'Assets'/RES;MATERIAL=STAGE/'Assets'/MAT
 MODEL.mkdir(parents=True,exist_ok=True);MATERIAL.mkdir(parents=True,exist_ok=True)
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
-paths=list((ROOT/'Assets/models/maps/riverside').rglob('*'))+list((ROOT/'Assets/materials/riverside').rglob('*'))+[ROOT/'Assets/scenes/maps/Riverside/riverside.scene',ROOT/'Tools/riverside_map.py',ROOT/'Tools/riverside_parts.py']
+paths=list((ROOT/'Assets/models/maps/riverside').rglob('*'))+list((ROOT/'Assets/materials/riverside').rglob('*'))+[ROOT/'Assets/maps/Riverside/riverside.scene',ROOT/'Tools/riverside_map.py',ROOT/'Tools/riverside_parts.py']
 guard={str(p.relative_to(ROOT)).replace('\\','/'):sha(p) for p in paths if p.is_file() and p.suffix!='.meta' and not p.name.endswith('_c') and 'drinks-fridge-v1' not in p.parts}
 if not (OUT/'source-guard.json').exists():(OUT/'source-guard.json').write_text(json.dumps(guard,indent=2))
 colours=[('enamel',(.63,.62,.54),.54,.05),('liner',(.76,.79,.77),.56,0.),('frame',(.050,.057,.057),.52,.18),('steel',(.47,.51,.52),.31,.85),('red',(.54,.037,.027),.4,.15),('blue',(.035,.13,.37),.4,.15),('green',(.06,.26,.095),.34,.04),('label',(.82,.78,.65),.62,0.)]

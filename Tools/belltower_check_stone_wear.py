@@ -77,7 +77,7 @@ def main():
               'publication_receipts':[f'output/belltower/edge-realism-v1/import-{stage}/run_csharp.json' for stage in ('props-syntax-v7','props-chips-v8','props-chips-v9')],
               'native_write_types':['.obj','.mtl','.vmdl'],
               'scene_not_written_by_importers':True,
-              'external_saved_scene_revision_observed':manifests[0]['protected_sha256']['Assets/scenes/maps/Belltower/belltower.scene'] != final['protected_sha256']['Assets/scenes/maps/Belltower/belltower.scene'],
+              'external_saved_scene_revision_observed':manifests[0]['protected_sha256']['Assets/maps/Belltower/belltower.scene'] != final['protected_sha256']['Assets/maps/Belltower/belltower.scene'],
               'trough_water_recess_inches':2.7,'capture_gpu_exposure_measurement_claimed':False,
               'visual_review':'Inspect the eight recorded native images before accepting this report.'}
     (S.OUT/'validation.json').write_text(json.dumps(report,indent=2)+'\n')

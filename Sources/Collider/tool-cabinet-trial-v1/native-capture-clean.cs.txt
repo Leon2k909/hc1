@@ -90,7 +90,7 @@ finally
     if(holder.IsValid())holder.Destroy();
 }
 var result=new {NativeEngineCapture=true,RuntimeScene=true,Playing=Game.IsPlaying,SceneName=scene.Name,
-    EditorScenePath="scenes/maps/Collider/collider.scene",SourceCameraPositionUnchanged=source.WorldPosition==oldPosition,
+    EditorScenePath="maps/Collider/collider.scene",SourceCameraPositionUnchanged=source.WorldPosition==oldPosition,
     SourceCameraRotationUnchanged=source.WorldRotation==oldRotation,TemporaryCameraDestroyed=!holder.IsValid(),PostProcessCopies=copies,
     Original=new {original.Name,Position=original.WorldPosition.ToString(),Scale=original.WorldScale.ToString(),Model=renderers[0].Model.ResourcePath},
     Proposed=new {proposed.Name,Position=proposed.WorldPosition.ToString(),Scale=proposed.WorldScale.ToString(),Model=renderers[1].Model.ResourcePath},

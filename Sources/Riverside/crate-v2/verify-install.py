@@ -10,7 +10,7 @@ ROOT = Path(sys.argv[1]).resolve()
 OUT = ROOT / "output/asset-improvement-20261030/riverside-crate/installed"
 BACKUP = OUT / "before-install"
 plan = json.loads((OUT / "placements.json").read_text())
-scene = json.loads((ROOT / "Assets/scenes/maps/Riverside/riverside.scene").read_text())
+scene = json.loads((ROOT / "Assets/maps/Riverside/riverside.scene").read_text())
 before = json.loads((BACKUP / "riverside.scene").read_text())
 group = next(g for g in scene["GameObjects"] if g.get("Name") == "Supply Crates")
 assert len(group["Children"]) == 12

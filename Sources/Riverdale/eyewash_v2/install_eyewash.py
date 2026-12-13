@@ -18,7 +18,7 @@ import map_kit as K  # noqa: E402
 import riverdale_eyewash as EYEWASHES  # noqa: E402
 
 BASE = os.path.join(ROOT, "Assets", "models", "maps", "riverdale")
-SCENE = os.path.join(ROOT, "Assets", "scenes", "maps", "Riverdale", "riverdale.scene")
+SCENE = os.path.join(ROOT, "Assets", "maps", "Riverdale", "riverdale.scene")
 IDS = K.SceneIds("5f1c9a72-8e34-4b6d-a2c7-91e0d4b36f85")  # riverdale_map's own, so a later rebuild makes the same objects.
 # Plan ( e, n ) on the wall's face, and the way the wall looks. riverdale_hall's side walls at n 560, north wall at e 962, south wall at e +-880.
 WALLS = (((-1000.0, 560.0), (1.0, 0.0)), ((1000.0, 560.0), (-1.0, 0.0)), ((962.0, 2000.0), (0.0, -1.0)), ((-880.0, -200.0), (0.0, 1.0)), ((880.0, -200.0), (0.0, 1.0)))

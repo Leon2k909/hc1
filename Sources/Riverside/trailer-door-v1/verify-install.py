@@ -3,7 +3,7 @@ from collections import Counter
 import hashlib,json,sys
 import numpy as np
 ROOT=Path(sys.argv[1]).resolve();OUT=ROOT/'output/riverside/trailer-door-v1/installed'
-plan=json.loads((OUT/'plan.json').read_text());before=json.loads((OUT/'before-install/riverside.scene').read_text());scene=json.loads((ROOT/'Assets/scenes/maps/Riverside/riverside.scene').read_text())
+plan=json.loads((OUT/'plan.json').read_text());before=json.loads((OUT/'before-install/riverside.scene').read_text());scene=json.loads((ROOT/'Assets/maps/Riverside/riverside.scene').read_text())
 groups=[g for g in scene['GameObjects'] if g.get('Name')=='Trailer Entry Doors'];assert len(groups)==1
 group=groups[0];assert len(group['Children'])==1
 a=group['Children'][0];b=plan['group']['Children'][0]

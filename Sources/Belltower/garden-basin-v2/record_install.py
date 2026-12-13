@@ -11,7 +11,7 @@ for e in (-459,-361):
         old=K.Model();new=K.Model();B._legacy_pier(old,(e,n),0,64);B.pier(new,(e,n),0,64)
         assert str(old.boxes)==str(new.boxes) and str(old.hulls)==str(new.hulls) and new.triangle_count()==0 and len(new.props)==1
 sys.path.insert(0,str(ROOT/'Sources/Belltower/terracotta-pot-v2'));import native;native.OUT=OUT
-verify='''var session=Editor.SceneEditorSession.All.Single(s=>s.Scene.IsEditor && s.Scene.Source?.ResourcePath=="scenes/maps/belltower/belltower.scene");
+verify='''var session=Editor.SceneEditorSession.All.Single(s=>s.Scene.IsEditor && s.Scene.Source?.ResourcePath=="maps/belltower/belltower.scene");
 var models=session.Scene.GetAllComponents<ModelRenderer>().Where(r=>r.Model?.ResourcePath=="models/maps/belltower/gate-pier-v2/gate_pier.vmdl").ToArray();
 if(models.Length!=8 || models.Any(r=>r.Model.IsError)||session.HasUnsavedChanges)throw new InvalidOperationException("Saved piers differ.");return new{SavedPiers=8,Loaded=true,SceneSaved=true};'''
 p=ROOT/'Sources/Belltower/gate-pier-v2/verify-installed.cs.txt';p.write_text(verify);print(native.script(p,'verify-installed'))

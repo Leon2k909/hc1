@@ -72,7 +72,7 @@ def light_object(side, e):
 
 
 def patch_scene():
-    scene = ASSETS / 'scenes/maps/Lowtide/lowtide.scene'
+    scene = ASSETS / 'maps/Lowtide/lowtide.scene'
     content = scene.read_text(encoding='utf-8')
     existing = json.loads(content)
     previous = {obj.get('Name') for obj in existing['GameObjects']}

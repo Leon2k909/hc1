@@ -23,7 +23,7 @@ import riverside_map as M  # noqa: E402
 import riverside_parts as P  # noqa: E402
 
 BASE = os.path.join(ROOT, "Assets", "models", "maps", "riverside")
-SCENE = os.path.join(ROOT, "Assets", "scenes", "maps", "Riverside", "riverside.scene")
+SCENE = os.path.join(ROOT, "Assets", "maps", "Riverside", "riverside.scene")
 ROLLBACK = os.path.join(ROOT, "output", "asset-improvement-20261030", "propane", "before-install")
 PAINTS = ("rs_propane", "rs_steel")
 REACH = {"100": (7.6, 50.05), "20": (6.15, 18.05)}  # The old cylinders' radius and height, a hair over.

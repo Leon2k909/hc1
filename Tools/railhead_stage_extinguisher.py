@@ -139,7 +139,7 @@ def main():
               'Tools/railhead_stage_extinguisher.py','Tools/map_kit.py',
               'Sources/Railhead/props/extinguisher-v2/legacy-railhead_dress_detail.py',
               'Sources/Railhead/props/extinguisher-v2/extinguisher-atlas-v1.png')}
-    protected = {p:sha(ROOT/p) for p in ('Assets/scenes/maps/Railhead/railhead.scene',
+    protected = {p:sha(ROOT/p) for p in ('Assets/maps/Railhead/railhead.scene',
                  'Assets/materials/railhead/plain_normal.png','Assets/materials/railhead/plain_rough.png')}
     def record(relative,path):
         relative = Path(relative).as_posix(); original = ROOT/relative

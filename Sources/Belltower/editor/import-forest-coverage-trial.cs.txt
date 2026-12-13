@@ -1,6 +1,6 @@
 // Import two unreferenced resources while preserving the selected document and game.
 // A hidden, saved Belltower document is sufficient; no editor handoff is needed.
-var document=Editor.SceneEditorSession.All.SingleOrDefault(s=>s.Scene.IsEditor && s.Scene.Source?.ResourcePath?.Equals("scenes/maps/belltower/belltower.scene",StringComparison.OrdinalIgnoreCase)==true);
+var document=Editor.SceneEditorSession.All.SingleOrDefault(s=>s.Scene.IsEditor && s.Scene.Source?.ResourcePath?.Equals("maps/belltower/belltower.scene",StringComparison.OrdinalIgnoreCase)==true);
 if(document is null || document.HasUnsavedChanges)
     throw new InvalidOperationException("The saved Belltower document must already be open for this comparison.");
 var root=Sandbox.Project.Current.GetRootPath();

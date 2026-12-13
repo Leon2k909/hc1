@@ -108,9 +108,9 @@ for p in sorted((STAGE/'Assets').rglob('*')):
     relative=p.relative_to(STAGE/'Assets').as_posix();original=ROOT/'Assets'/relative
     files.append({'relative':relative,'after':sha(p),'before':sha(original) if original.exists() else None,
                   'phase':'map' if relative.startswith('models/maps/') else 'resource'})
-scene=ROOT/'Assets/scenes/maps/Orion/orion.scene'
+scene=ROOT/'Assets/maps/Orion/orion.scene'
 manifest={'revision':'approved-reel-v1-and-clear-deck-stair','userApproved':True,'lodTriangles':lods,
-    'resource':RESOURCE+'/cable_reel.vmdl','files':files,'sceneSHA256':sha(scene),'sceneRelative':'scenes/maps/Orion/orion.scene',
+    'resource':RESOURCE+'/cable_reel.vmdl','files':files,'sceneSHA256':sha(scene),'sceneRelative':'maps/Orion/orion.scene',
     'originalMapTriangles':sum(l.startswith('f ') for l in lines),'remainingMapTriangles':sum(l.startswith('f ') for l in keep),
     'removedFaceLines':removed,'removedStairBox':m[0],'approvedPlacementWorld':[1320,-380,240],
     'retainedFirstCollider':True,'removedSecondCollider':True,'sourcePreviewGLBSHA256':report['sha256']}

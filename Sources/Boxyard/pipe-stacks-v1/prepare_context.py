@@ -4,7 +4,7 @@ ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
 text=(ROOT/'Sources/Spillway/trench-grates-v1/context.cs.txt').read_text()
 text=text.replace('spillway/trench-grates-v1','boxyard/pipe-stacks-v1').replace('maps/spillway/spillway.scene','maps/Boxyard/boxyard.scene').replace('"Spillway"','"Boxyard"')
 # Boxyard uses its map model roots directly; enumerate names from the saved scene.
-scene=json.loads((ROOT/'Assets/scenes/maps/Boxyard/boxyard.scene').read_text());print([g.get('Name','(prefab)') for g in scene['GameObjects']])
+scene=json.loads((ROOT/'Assets/maps/Boxyard/boxyard.scene').read_text());print([g.get('Name','(prefab)') for g in scene['GameObjects']])
 start=text.index('    var views = new[] {');end=text.index('    var wanted =',start)
 text=text[:start]+'''    var views = new[] {
         (Name: "pipes", Eye: new Vector3(760f,-700f,92f), Target: new Vector3(640f,-816f,13f), Fov: 57f),

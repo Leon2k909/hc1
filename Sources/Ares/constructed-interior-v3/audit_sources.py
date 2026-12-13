@@ -3,7 +3,7 @@ import json,sys
 from collections import Counter
 ROOT=Path(__file__).resolve().parents[3];sys.path.insert(0,str(ROOT/'Tools'))
 import riverdale_splice as S
-scene=json.loads((ROOT/'Assets/scenes/maps/Ares/ares.scene').read_text())
+scene=json.loads((ROOT/'Assets/maps/Ares/ares.scene').read_text())
 stack=list(scene['GameObjects']);models=[]
 while stack:
     g=stack.pop();stack.extend(g.get('Children',[]))

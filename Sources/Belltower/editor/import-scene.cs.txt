@@ -1,4 +1,4 @@
-const string relative = "scenes/maps/belltower/belltower.scene";
+const string relative = "maps/belltower/belltower.scene";
 if (Editor.SceneEditorSession.All.Any(s=>s.Scene.IsEditor && s.Scene.Source?.ResourcePath?.Equals(relative,StringComparison.OrdinalIgnoreCase)==true))
     throw new InvalidOperationException("Belltower is open; use the scene tools so unsaved work is preserved.");
 // A running Game scene is an instance, not an editor document. Save its source

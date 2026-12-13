@@ -31,7 +31,7 @@ import map_kit as K
 ROOT = Path( __file__ ).resolve().parent.parent
 OUT = ROOT / "output/cerroblanco/window-heads"
 MODELS = "models/maps/cerroblanco"
-SCENE = "scenes/maps/CerroBlanco/cerroblanco.scene"
+SCENE = "maps/CerroBlanco/cerroblanco.scene"
 
 
 def sha( path ):

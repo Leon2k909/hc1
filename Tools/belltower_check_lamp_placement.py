@@ -105,7 +105,7 @@ def main():
         folder=ROOT/'output/belltower/quality/lamp-placement-installed';name='square-'+side
         c=json.loads((folder/(name+'-camera.json')).read_text())
         assert c['GamePreserved'] and c['SelectedDocumentPreserved']
-        assert c['SourceSceneSha256']==manifest['protected_sha256']['Assets/scenes/maps/Belltower/belltower.scene']
+        assert c['SourceSceneSha256']==manifest['protected_sha256']['Assets/maps/Belltower/belltower.scene']
         assert (folder/(name+'.png')).is_file()
         captures[side]=(folder/(name+'.png')).relative_to(ROOT).as_posix()
     result={'revision':manifest['revision'],'lamps_moved':2,'collision_hulls_moved':4,

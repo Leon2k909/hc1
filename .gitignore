@@ -32,9 +32,9 @@ Libraries/*/.sbox/build/lock
 *.*_c
 !*.shader_c
 # Engine-baked warehouse probes have no uncompiled texture equivalent.
-!Assets/scenes/maps/[Ll]owtide/lowtide_scene_data/ddgi/warehouse-*-v3/*.vtex_c
-!Assets/scenes/maps/[Ll]owtide/lowtide_scene_data/ddgi/warehouse-*-v4/*.vtex_c
-!Assets/scenes/maps/[Ll]owtide/lowtide_scene_data/ddgi/warehouse-*-v5/*.vtex_c
+!Assets/maps/[Ll]owtide/lowtide_scene_data/ddgi/warehouse-*-v3/*.vtex_c
+!Assets/maps/[Ll]owtide/lowtide_scene_data/ddgi/warehouse-*-v4/*.vtex_c
+!Assets/maps/[Ll]owtide/lowtide_scene_data/ddgi/warehouse-*-v5/*.vtex_c
 # Engine lighting bakes have no uncompiled texture source.
 # Sewage's static cubes are compiled from native camera panoramas without the
 # driver's unstable runtime GGX filter; these ready-to-load copies ship with it.

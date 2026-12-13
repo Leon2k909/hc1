@@ -1,6 +1,6 @@
 var project = Sandbox.Project.Current.GetRootPath();
 var output = System.IO.Path.Combine(project, "output/asset-improvement-20261030/riverside-crate/installed");
-var root = System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(project, "Assets/scenes/maps/Riverside/riverside.scene"))).AsObject();
+var root = System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(project, "Assets/maps/Riverside/riverside.scene"))).AsObject();
 var keep = new System.Collections.Generic.HashSet<string>(new[] { "Moon", "Sky", "Fog", "Look", "Riverside", "Lights", "Supply Crates" });
 var roots = new System.Text.Json.Nodes.JsonArray();
 foreach (var item in root["GameObjects"].AsArray())

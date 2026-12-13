@@ -62,6 +62,6 @@ for i,k in fs:
  if want[k]:cut.add(i);want[k]-=1
 assert len(cut)==36 and not +want
 (MODEL/'store_without_steps.obj').write_text(''.join(l for i,l in enumerate(ls) if i not in cut).replace('mtllib '+source.with_suffix('.mtl').name,'mtllib store_without_steps.mtl'));(MODEL/'store_without_steps.mtl').write_bytes(source.with_suffix('.mtl').read_bytes());(MODEL/'store_without_steps.vmdl').write_text(vt.replace(source.relative_to(ROOT/'Assets').as_posix(),RES+'/store_without_steps.obj'))
-sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();protected=[source,vmdl,ROOT/'Assets/scenes/maps/Riverside/riverside.scene'];external={('Assets/'+v):sha(ROOT/'Assets'/v) for v in make(0).material_overrides.values()}
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();protected=[source,vmdl,ROOT/'Assets/maps/Riverside/riverside.scene'];external={('Assets/'+v):sha(ROOT/'Assets'/v) for v in make(0).material_overrides.values()}
 m=dict(preview_only=True,triangles=counts,position=K.to_world(origin).tolist(),yaw=0,removed_old_triangles=36,resource=RES+'/steps.vmdl',background=RES+'/store_without_steps.vmdl',protected={p.relative_to(ROOT).as_posix():sha(p) for p in protected},external_files=external,files={p.relative_to(STAGE).as_posix():sha(p) for p in MODEL.iterdir() if p.is_file()})
 (OUT/'manifest.json').write_text(json.dumps(m,indent=2));print(json.dumps({k:v for k,v in m.items() if k!='files'},indent=2))

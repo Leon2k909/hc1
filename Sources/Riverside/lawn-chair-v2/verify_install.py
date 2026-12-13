@@ -5,7 +5,7 @@ import sys
 
 ROOT = Path(sys.argv[1]).resolve()
 BACKUP = ROOT / "output/asset-improvement-20261030/lawn-chair/before-install"
-scene = json.loads((ROOT / "Assets/scenes/maps/Riverside/riverside.scene").read_text())
+scene = json.loads((ROOT / "Assets/maps/Riverside/riverside.scene").read_text())
 before = json.loads((BACKUP / "riverside.scene").read_text())
 group = next(g for g in scene["GameObjects"] if g.get("Name") == "Lawn Chairs")
 assert len(group["Children"]) == 4

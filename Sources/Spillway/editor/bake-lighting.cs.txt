@@ -12,7 +12,7 @@ var resourceDirectory = "lighting/spillway/"+revision;
 var nativeDirectory = System.IO.Path.Combine(root,"Assets",resourceDirectory);
 if (System.IO.Directory.Exists(nativeDirectory) && System.IO.Directory.EnumerateFiles(nativeDirectory).Any())
     throw new InvalidOperationException("This lighting revision already has output; inspect it instead of overwriting it");
-var session = Editor.SceneEditorSession.All.Single(s => s.Scene.IsEditor && s.Scene.Source?.ResourcePath?.Equals("scenes/maps/spillway/spillway.scene",StringComparison.OrdinalIgnoreCase)==true);
+var session = Editor.SceneEditorSession.All.Single(s => s.Scene.IsEditor && s.Scene.Source?.ResourcePath?.Equals("maps/spillway/spillway.scene",StringComparison.OrdinalIgnoreCase)==true);
 if (session.HasUnsavedChanges) throw new InvalidOperationException("Spillway has unsaved edits; inspect them before baking");
 var scene = session.Scene;
 var indirect = scene.GetAllComponents<IndirectLightVolume>().Single();
@@ -31,7 +31,7 @@ var inputs=System.IO.Directory.EnumerateFiles(System.IO.Path.Combine(root,"Asset
     .Concat(System.IO.Directory.EnumerateFiles(System.IO.Path.Combine(root,"Assets/materials/spillway"),"*",System.IO.SearchOption.AllDirectories))
     .Concat(System.IO.Directory.EnumerateFiles(System.IO.Path.Combine(root,"Assets/shaders"),"hc1_spillway*.shader"))
     .Where(p=>!p.EndsWith("_c") && !p.EndsWith(".meta") && !p.EndsWith(".spillway-import"))
-    .Append(System.IO.Path.Combine(root,"Assets/scenes/maps/Spillway/spillway.scene"))
+    .Append(System.IO.Path.Combine(root,"Assets/maps/Spillway/spillway.scene"))
     .ToDictionary(p=>p,p=>Hash(p));
 var flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic;
 var probesProperty = typeof(IndirectLightVolume).GetProperty("Probes",flags);
@@ -45,7 +45,7 @@ System.IO.Directory.CreateDirectory(destination);
 System.IO.Directory.CreateDirectory(nativeDirectory);
 System.IO.File.WriteAllText(System.IO.Path.Combine(destination,"input-assets.json"),System.Text.Json.JsonSerializer.Serialize(
     inputs.ToDictionary(p=>System.IO.Path.GetRelativePath(root,p.Key).Replace('\\','/'),p=>p.Value)));
-var sourcePath = System.IO.Path.Combine(root,"Assets/scenes/maps/Spillway/spillway.scene");
+var sourcePath = System.IO.Path.Combine(root,"Assets/maps/Spillway/spillway.scene");
 System.IO.File.Copy(sourcePath,System.IO.Path.Combine(destination,"visual-scene.json"),false);
 void Status(string value) => System.IO.File.WriteAllText(System.IO.Path.Combine(destination,"bake-status.txt"),value);
 using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);

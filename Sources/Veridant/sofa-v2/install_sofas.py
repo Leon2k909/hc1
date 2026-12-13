@@ -21,7 +21,7 @@ import map_kit as K  # noqa: E402
 import veridant_sofas as Sofas  # noqa: E402
 
 BASE = os.path.join(ROOT, "Assets/models/maps/veridant/lounger-v2/veridant_buildings-base.obj")
-SCENE = os.path.join(ROOT, "Assets/scenes/maps/Veridant/veridant.scene")
+SCENE = os.path.join(ROOT, "Assets/maps/Veridant/veridant.scene")
 BACKUP = os.path.join(ROOT, "output/asset-improvement-20261030/sofa/before-install")
 PAINTS = {"vr_sofa": 48, "vr_cushion": 36, "vr_black": 12}  # Triangles each old sofa has of each.
 L0, L1 = 0.0, 128.0

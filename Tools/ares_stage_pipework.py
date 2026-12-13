@@ -54,7 +54,7 @@ def main():
     mtllib=next(line.split(maxsplit=1)[1].decode() for line in original.splitlines() if line.startswith(b'mtllib '))
     live_mtl=(Path(active).parent/mtllib).as_posix()
     protected_paths=['Assets/models/maps/ares/ares_hall.obj','Assets/models/maps/ares/ares_hall.mtl',
-        'Assets/scenes/maps/Ares/ares.scene',live_mtl,
+        'Assets/maps/Ares/ares.scene',live_mtl,
         'Assets/models/maps/ares/ares_hall_hulls_default.obj','Assets/models/maps/ares/ares_hall_hulls_metal.obj']
     protected_paths += ['Assets/'+p for p in imports if 'Assets/'+p!=active]
     protected={p:Patch.sha(ROOT/p) for p in dict.fromkeys(protected_paths)}

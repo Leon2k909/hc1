@@ -55,7 +55,7 @@ for variant in ("blue", "red", "rust", "cold"):
     for tex in textures:
         check(os.path.exists(os.path.join(ASSETS, tex)), f"missing {tex}")
     check(("F_SELF_ILLUM" in vmat) == (variant != "cold"), f"{variant}: glow is the wrong way round")
-scene = json.loads(open(os.path.join(ASSETS, "scenes/maps/Riverside/riverside.scene"), encoding="utf-8").read())
+scene = json.loads(open(os.path.join(ASSETS, "maps/Riverside/riverside.scene"), encoding="utf-8").read())
 group = next((o for o in scene["GameObjects"] if o.get("Name") == "Burn Drums"), None)
 check(group is not None, "the scene has no Burn Drums group")
 placed = group["Children"] if group else []

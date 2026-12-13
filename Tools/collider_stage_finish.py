@@ -144,7 +144,7 @@ def build(stage,baseline=None,previous_stage=None):
     assert result.endswith(physics)
     (stage/'assets'/REL.with_suffix('.vmdl')).write_text(result,encoding='utf-8',newline='')
     protected=[
-        'scenes/maps/Collider/collider.scene','ui/Minimaps/minimap_collider.png',
+        'maps/Collider/collider.scene','ui/Minimaps/minimap_collider.png',
         'models/maps/collider/collider_structure_hulls_metal.obj',
         'models/maps/collider/collider_detail.obj','models/maps/collider/collider_detail.vmdl',
         'models/maps/collider/collider_machine.obj','models/maps/collider/collider_machine.vmdl',

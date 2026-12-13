@@ -36,7 +36,7 @@ background='models/props/riverside/entrance_gate_v1/review/pad_without_gate.vmdl
 {_class="RenderMeshList" children=[{_class="RenderMeshFile" name="background" filename="models/props/riverside/entrance_gate_v1/review/pad_without_gate.obj" import_translation=[0,0,0] import_rotation=[0,0,0] import_scale=1 align_origin_x_type="None" align_origin_y_type="None" align_origin_z_type="None" import_filter={exclude_by_default=false exception_list=[]}}]}
 ]}}
 '''.replace('%R%',','.join(remaps)))
-protected=[path,path.with_suffix('.vmdl'),ROOT/'Assets/scenes/maps/Riverside/riverside.scene']
+protected=[path,path.with_suffix('.vmdl'),ROOT/'Assets/maps/Riverside/riverside.scene']
 plan=dict(position=[M.PAD[2]+10,0,M.HIGH],old_triangles=len(removed),background=background,
     protected={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in protected})
 (OUT/'review.json').write_text(json.dumps(plan,indent=2));print(json.dumps(plan,indent=2))

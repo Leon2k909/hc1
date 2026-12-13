@@ -689,7 +689,7 @@ def scene_data():
             component("Facepunch.MinimapRenderer","minimap/renderer",CurrentMinimapPath="ui/minimaps/minimap_collider.png",Size=4200,ExportResolution="1024,1024")]),
         K.prefab_instance(IDS,"prefabs/game_modes/team_deathmatch.prefab"),
         K.prefab_instance(IDS,"prefabs/game_modes/bomb_defusal.prefab"),
-        K.prefab_instance(IDS,"scenes/maps/defusemap_01/game_setup.prefab")]
+        K.prefab_instance(IDS,"maps/defusemap_01/game_setup.prefab")]
     # Preserve the reviewed native bake when regenerating source geometry and mode setup.
     indirect=ROOT/"Sources/Collider/lighting/indirect-light.json"
     if indirect.is_file(): objects.append(json.loads(indirect.read_text()))

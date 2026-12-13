@@ -73,7 +73,7 @@ assert len(matches)==1,'Current console is different or already upgraded'
 relative,raw,cut=matches[0];(MODEL/'preview.obj').write_text(''.join(line for i,line in enumerate(raw) if i not in cut))
 for name in re.findall(r'^mtllib (.+)$',''.join(raw),re.M):shutil.copyfile((ROOT/'Assets'/relative).parent/name.strip(),MODEL/name.strip())
 (MODEL/'preview.vmdl').write_text(doc.replace(relative,f'{RES}/preview.obj'))
-protected=[docpath,ROOT/'Assets/scenes/maps/Ares/ares.scene',*[ROOT/'Assets'/p for p in imports],LEGACY/'control_console_after.obj',LEGACY/'control_console_after.mtl',LEGACY/'before.json',*set(texture_inputs)]
+protected=[docpath,ROOT/'Assets/maps/Ares/ares.scene',*[ROOT/'Assets'/p for p in imports],LEGACY/'control_console_after.obj',LEGACY/'control_console_after.mtl',LEGACY/'before.json',*set(texture_inputs)]
 manifest=dict(preview_only=True,reused_existing_candidate=str(LEGACY.relative_to(ROOT)).replace('\\','/'),triangles=triangles,lods=1,original_faces=40,active_base=relative,cut=sorted(cut),position_world=[-440.,-230.,0.],
  protected={p.relative_to(ROOT).as_posix():sha(p) for p in protected},files={p.relative_to(STAGE).as_posix():sha(p) for p in STAGE.rglob('*') if p.is_file()})
 (OUT/'manifest.json').write_text(json.dumps(manifest,indent=2));print(json.dumps({'reused_existing_candidate':True,'triangles':triangles,'materials':len(materials),'old_faces':40,'active_base':relative}))

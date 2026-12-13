@@ -12,7 +12,7 @@ def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def put(rel,text):
  p=STAGE/rel;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(text,encoding='utf-8',newline='');return p
 asset='Assets/models/maps/riverside/riverside_dressing.obj';doc='Assets/models/maps/riverside/riverside_dressing.vmdl';mtl='Assets/models/maps/riverside/riverside_dressing.mtl';tool='Tools/riverside_parts.py'
-protected=[ROOT/rel for rel in (asset,doc,mtl,tool,'Tools/riverside_pole_transformer.py','Assets/scenes/maps/riverside/riverside.scene')]
+protected=[ROOT/rel for rel in (asset,doc,mtl,tool,'Tools/riverside_pole_transformer.py','Assets/maps/riverside/riverside.scene')]
 protected += list((ROOT/'Assets/models/maps/riverside').glob('*hulls*.obj'))
 protected += list((ROOT/'Assets/models/maps/riverside').glob('*beam*'))
 protected += [ROOT/'Assets/materials/riverside/rs_lamp_search.vmat',ROOT/'Assets/materials/riverside/rs_beam.vmat']

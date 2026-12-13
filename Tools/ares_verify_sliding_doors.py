@@ -7,7 +7,7 @@ if (ROOT/'output/ares/sliding-pressure-leaf-20261031/installation.json').exists(
     import ares_verify_pressure_leaf
     sys.exit(0)
 OUT=ROOT/'output/ares/sliding-doors-20261031';receipt=json.loads((OUT/'installation.json').read_text())
-scene=json.loads((ROOT/'Assets/scenes/maps/Ares/ares.scene').read_text());before=json.loads((OUT/'before/Assets/scenes/maps/Ares/ares.scene').read_text())
+scene=json.loads((ROOT/'Assets/maps/Ares/ares.scene').read_text());before=json.loads((OUT/'before/Assets/maps/Ares/ares.scene').read_text())
 expected=D.scene_objects();assert scene['GameObjects'][-2:]==expected
 scene['GameObjects']=scene['GameObjects'][:-2];assert scene==before
 all_guids=[]
@@ -17,7 +17,7 @@ def visit(x):
         for v in x.values():visit(v)
     elif isinstance(x,list):
         for v in x:visit(v)
-visit(json.loads((ROOT/'Assets/scenes/maps/Ares/ares.scene').read_text()))
+visit(json.loads((ROOT/'Assets/maps/Ares/ares.scene').read_text()))
 assert len(all_guids)==len(set(all_guids))
 model=ROOT/'Assets'/D.MODEL;doc=model.read_text();meta=json.loads(model.with_suffix('.vmdl.meta').read_text())
 assert meta['guid']==receipt['assetGUID'] and 'dimensions = [ 112.8960, 8.0000, 172.0000 ]' in doc

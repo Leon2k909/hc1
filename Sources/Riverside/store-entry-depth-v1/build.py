@@ -39,7 +39,7 @@ R.configure(m);K.write_obj(DEST/'frame.obj',m,'frame');K.write_vmdl(DEST/'frame.
 ids=K.SceneIds('863cc5f2-31bf-4923-a429-e738e4a51288');leaf='models/props/veridant/reception_doors_v1/leaf.vmdl';key='store/open-glazed-entry'
 children=[K.game_object(ids,'Open Glazed Shop Door',f'{key}/{i}',(640,-e,20),rotation=K.yaw_rotation(-90),scale=K.vec((1,33.7/29.15,.74)),components=[K.component(ids,'Sandbox.ModelRenderer',f'{key}/{i}/renderer',Model=leaf,RenderType='On',Tint='1,1,1,1')]) for i,e in enumerate((201.2,268.8))]
 node=K.game_object(ids,'Lucky Stop Open Glazed Entry',key,components=[K.component(ids,'Sandbox.ModelRenderer',key+'/frame',Model=RES+'/frame.vmdl',RenderType='On',Tint='1,1,1,1')],children=children);(OUT/'node.json').write_text(json.dumps(node,indent=2))
-leafdoc=ROOT/'Assets'/leaf;protected=[docpath,ROOT/'Assets/scenes/maps/Riverside/riverside.scene',leafdoc,*[ROOT/'Assets'/p for p in re.findall(r'filename\s*=\s*"([^\"]+\.obj)"',doc+'\n'+leafdoc.read_text())]]
+leafdoc=ROOT/'Assets'/leaf;protected=[docpath,ROOT/'Assets/maps/Riverside/riverside.scene',leafdoc,*[ROOT/'Assets'/p for p in re.findall(r'filename\s*=\s*"([^\"]+\.obj)"',doc+'\n'+leafdoc.read_text())]]
 materials=set(m.material_overrides.values())|set(re.findall(r'to\s*=\s*"([^\"]+\.vmat)"',leafdoc.read_text()))
 for path in materials:
  p=ROOT/'Assets'/path;protected.append(p)

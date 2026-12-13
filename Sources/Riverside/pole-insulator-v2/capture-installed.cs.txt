@@ -1,7 +1,7 @@
 var project = Sandbox.Project.Current.GetRootPath();
 var output = System.IO.Path.Combine(project,"output/asset-improvement-20261030/riverside-pole-insulator/installed");
 var plan = System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(output,"plan.json")));
-var root = System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(project,"Assets/scenes/maps/Riverside/riverside.scene"))).AsObject();
+var root = System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(project,"Assets/maps/Riverside/riverside.scene"))).AsObject();
 var roots = new System.Text.Json.Nodes.JsonArray();
 foreach (var item in root["GameObjects"].AsArray())
 {

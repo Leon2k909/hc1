@@ -69,7 +69,7 @@ def main():
     (STAGE/'pots.json').write_text(json.dumps(group,indent=2))
     for p in ['Assets/materials/buildings/clay_pot.vmat','Tools/belltower_map.py','Tools/belltower_pots.py']:
         protected[p]=sha(ROOT/p)
-    report={'revision':'belltower-pot-v2-install','files':files,'protected':protected,'scene_before':sha(ROOT/'Assets/scenes/maps/Belltower/belltower.scene'),'positions_plan':positions,'group_sha256':sha(STAGE/'pots.json'),'pots':12,'old_triangles_removed':1680}
+    report={'revision':'belltower-pot-v2-install','files':files,'protected':protected,'scene_before':sha(ROOT/'Assets/maps/Belltower/belltower.scene'),'positions_plan':positions,'group_sha256':sha(STAGE/'pots.json'),'pots':12,'old_triangles_removed':1680}
     (STAGE/'manifest.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps({'targets':len(files),'pots':12,'old_triangles_removed':1680,'all_other_geometry_and_physics_preserved':True}))
 

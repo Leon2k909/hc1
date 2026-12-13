@@ -301,7 +301,7 @@ def main():
     for path in ('Tools/belltower_barrels_v3.py', 'Tools/belltower_stage_barrels_v3.py', 'Tools/belltower_barrels_v2.py',
                  'Tools/belltower_detail.py', 'Tools/belltower_furniture.py', 'Tools/map_kit.py'):
         manifest['source_sha256'][path] = sha(ROOT/path)
-    scene = 'Assets/scenes/maps/Belltower/belltower.scene'
+    scene = 'Assets/maps/Belltower/belltower.scene'
     manifest['protected_sha256'][scene] = sha(ROOT/scene)
     for path in V3.MATERIALS.values():
         if (ROOT/'Assets'/path).exists():

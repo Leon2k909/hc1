@@ -11,7 +11,7 @@ var aiType=typeof(Facepunch.ZombieAI);
 void Set(object target,string property,object value)=>target.GetType().GetProperty(property,flags).SetValue(target,value);
 var preRender=typeof(Scene).GetMethod("PreRender",flags,null,Type.EmptyTypes,null);
 var preCamera=typeof(Scene).GetMethod("PreCameraRender",flags,null,Type.EmptyTypes,null);
-var source=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(root,"Assets/scenes/maps/spillway/spillway.scene")));
+var source=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(root,"Assets/maps/spillway/spillway.scene")));
 var roots=new System.Text.Json.Nodes.JsonArray();
 foreach(var g in source["GameObjects"].AsArray())if(new[]{"Sun","Sky","Sky Fill","Look","Reflection Probes"}.Contains(g["Name"]?.GetValue<string>()??""))roots.Add(g.DeepClone());
 source["GameObjects"]=roots;source["SceneProperties"]["NavMesh"]["Enabled"]=false;source["SceneProperties"]["WantsSystemScene"]=false;

@@ -40,7 +40,7 @@ def main():
         assert S.sha(S.ROOT/p)==digest,('Geometry source changed',p)
     report['stage_revision']='r4'; report['files']={}; report['input_guards']={}
     report['source_sha256']['Tools/belltower_refresh_shed_corners.py']=S.sha(Path(__file__))
-    report['scene_sha256']=S.sha(S.ROOT/'Assets/scenes/maps/Belltower/belltower.scene')
+    report['scene_sha256']=S.sha(S.ROOT/'Assets/maps/Belltower/belltower.scene')
     removed=original_timber()
     assert sum(removed.values())==report['removed_triangles_per_half']==5280
     for side in ('west','east'):

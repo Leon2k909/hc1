@@ -68,7 +68,7 @@ for side,sign in [('east',1),('west',-1)]:
     original=public.read_text();assert original[original.index('_class = "PhysicsShapeList"'):]==vmdl[vmdl.index('_class = "PhysicsShapeList"'):]
     staged=STAGE/public.relative_to(ROOT);staged.parent.mkdir(parents=True,exist_ok=True);staged.write_text(vmdl)
     counts[side]=dict(removed=removed,new_triangles=tris)
-paths=list((ROOT/'Assets/models/maps/lowtide').rglob('*'))+list((ROOT/'Assets/materials/lowtide').rglob('*'))+[ROOT/'Assets/scenes/maps/Lowtide/lowtide.scene']
+paths=list((ROOT/'Assets/models/maps/lowtide').rglob('*'))+list((ROOT/'Assets/materials/lowtide').rglob('*'))+[ROOT/'Assets/maps/Lowtide/lowtide.scene']
 guard={str(p.relative_to(ROOT)).replace('\\','/'):sha(p) for p in paths if p.is_file() and p.suffix!='.meta' and not p.name.endswith('_c')}
 (OUT/'install-source-guard.json').write_text(json.dumps(guard,indent=2))
 files={str(p.relative_to(STAGE)).replace('\\','/'):sha(p) for p in STAGE.rglob('*') if p.is_file()}

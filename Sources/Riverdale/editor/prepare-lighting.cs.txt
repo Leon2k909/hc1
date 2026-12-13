@@ -17,7 +17,7 @@ var config = System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(Sy
 var revision = config["revision"].GetValue<string>();
 if(!System.Text.RegularExpressions.Regex.IsMatch(revision,"^daylight-v[0-9]+$")) throw new InvalidOperationException("Invalid lighting revision.");
 var session = Editor.SceneEditorSession.Active;
-if(session?.Scene?.Source?.ResourcePath?.Equals("scenes/maps/riverdale/riverdale.scene",StringComparison.OrdinalIgnoreCase)!=true)
+if(session?.Scene?.Source?.ResourcePath?.Equals("maps/riverdale/riverdale.scene",StringComparison.OrdinalIgnoreCase)!=true)
     throw new InvalidOperationException("Riverdale must own the editor window.");
 if(session.HasUnsavedChanges) throw new InvalidOperationException("Riverdale has unsaved edits; inspect them before preparing its lighting.");
 var scene = session.Scene;

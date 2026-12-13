@@ -50,7 +50,7 @@ def main():
                                'backup':backup.relative_to(ROOT).as_posix()}},
               'protected_sha256':protected,'source_sha256':sources,'required_source_snippets':snippets,
               'new_triangles':new.triangle_count(),'mounts':reports,**result,
-              'scene_sha256_at_staging':sha(ROOT/'Assets/scenes/maps/Ares/ares.scene'),
+              'scene_sha256_at_staging':sha(ROOT/'Assets/maps/Ares/ares.scene'),
               'scene_edited':False,'collision_changed':False,'materials_changed':False}
     (stage/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
     (OUT/'import-request.json').write_text(json.dumps({'stage':args.stage})+'\n')

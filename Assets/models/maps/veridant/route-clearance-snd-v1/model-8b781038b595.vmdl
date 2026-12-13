@@ -92,6 +92,13 @@
 							{ from = "vr_soffit.vmat" to = "materials/veridant/vr_soffit.vmat" },
 							{ from = "vr_soil.vmat" to = "materials/veridant/vr_soil.vmat" },
 							{ from = "vr_steel.vmat" to = "materials/veridant/vr_steel.vmat" },
+							{ from = "vr_cafe_pavers.vmat" to = "materials/veridant/garden-coffee-v1/pavers.vmat" },
+							{ from = "espresso.vmat" to = "materials/veridant/garden-coffee-v1/espresso.vmat" },
+							{ from = "steel.vmat" to = "materials/veridant/backbar-v2/steel.vmat" },
+							{ from = "ceramic.vmat" to = "materials/veridant/spa-windows-v2/ceramic.vmat" },
+							{ from = "sprigs.vmat" to = "materials/veridant/terrace-v1/sprigs.vmat" },
+							{ from = "porcelain.vmat" to = "materials/veridant/terrace-v1/porcelain.vmat" },
+							{ from = "celadon.vmat" to = "materials/veridant/terrace-v1/celadon.vmat" },
 							{ from = "vr_stone.vmat" to = "materials/veridant/vr_stone.vmat" },
 							{ from = "vr_stone_dark.vmat" to = "materials/veridant/vr_stone_dark.vmat" },
 							{ from = "vr_stone_light.vmat" to = "materials/veridant/vr_stone_light.vmat" },
@@ -164,7 +171,7 @@
 {
 						_class = "RenderMeshFile"
 						name = "veridant_authored_chairs_2"
-						filename = "models/maps/veridant/garden-without-pavilion/part_3.obj"
+						filename = "models/maps/veridant/garden-coffee-v1/south.obj"
 						import_translation = [ 0.0, 0.0, 0.0 ]
 						import_rotation = [ 0.0, 0.0, 0.0 ]
 						import_scale = 1.0
@@ -177,7 +184,7 @@
 {
 						_class = "RenderMeshFile"
 						name = "veridant_authored_chairs_3"
-						filename = "models/maps/veridant/chair-v5/chairs-3.obj"
+						filename = "models/maps/veridant/garden-coffee-v1/garden.obj"
 						import_translation = [ 0.0, 0.0, 0.0 ]
 						import_rotation = [ 0.0, 0.0, 0.0 ]
 						import_scale = 1.0
@@ -1423,7 +1430,7 @@
 						parent_bone = ""
 						surface_prop = "wood"
 						collision_tags = "solid"
-						origin = [ -1300.0000, 560.0000, 55.0000 ]
+						origin = [ -1344.0000, 560.0000, 55.0000 ]
 						angles = [ -0.0000, -90.0000, 0.0000 ]
 						dimensions = [ 8.0000, 8.0000, 110.0000 ]
 					},
@@ -1432,7 +1439,7 @@
 						parent_bone = ""
 						surface_prop = "wood"
 						collision_tags = "solid"
-						origin = [ -1180.0000, 560.0000, 55.0000 ]
+						origin = [ -1224.0000, 560.0000, 55.0000 ]
 						angles = [ -0.0000, -90.0000, 0.0000 ]
 						dimensions = [ 8.0000, 8.0000, 110.0000 ]
 					},
@@ -1441,7 +1448,7 @@
 						parent_bone = ""
 						surface_prop = "wood"
 						collision_tags = "solid"
-						origin = [ -1300.0000, 360.0000, 55.0000 ]
+						origin = [ -1344.0000, 360.0000, 55.0000 ]
 						angles = [ -0.0000, -90.0000, 0.0000 ]
 						dimensions = [ 8.0000, 8.0000, 110.0000 ]
 					},
@@ -1450,7 +1457,7 @@
 						parent_bone = ""
 						surface_prop = "wood"
 						collision_tags = "solid"
-						origin = [ -1180.0000, 360.0000, 55.0000 ]
+						origin = [ -1224.0000, 360.0000, 55.0000 ]
 						angles = [ -0.0000, -90.0000, 0.0000 ]
 						dimensions = [ 8.0000, 8.0000, 110.0000 ]
 					},
@@ -1459,7 +1466,7 @@
 						parent_bone = ""
 						surface_prop = "metal"
 						collision_tags = "solid"
-						origin = [ -1240.0000, 460.0000, 14.7500 ]
+						origin = [ -1284.0000, 444.0000, 15.1100 ]
 						angles = [ -0.0000, -90.0000, 0.0000 ]
 						dimensions = [ 24.0000, 24.0000, 29.5000 ]
 					},

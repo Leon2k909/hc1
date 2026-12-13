@@ -4,11 +4,11 @@ import hashlib,json,re
 import numpy as np
 ROOT=Path.cwd();OUT=ROOT/'output/orion-generator-installed-20261030'
 receipt=json.loads((OUT/'offline-install.json').read_text())
-shared={'models/maps/orion/orion_launch_deck.obj','scenes/maps/Orion/orion.scene'}
+shared={'models/maps/orion/orion_launch_deck.obj','maps/Orion/orion.scene'}
 files={p:h for p,h in receipt['installedFiles'].items() if p not in shared}
 assert all(hashlib.sha256((ROOT/'Assets'/p).read_bytes()).hexdigest()==h for p,h in files.items())
 instance=json.loads((ROOT/'Sources/Orion/generator-trial-v1/native-instance.json').read_text())
-scene=json.loads((ROOT/'Assets/scenes/maps/Orion/orion.scene').read_text())
+scene=json.loads((ROOT/'Assets/maps/Orion/orion.scene').read_text())
 parent=next(x for x in scene['GameObjects'] if x.get('Name')=='Orion')
 assert [x for x in parent['Children'] if x.get('Name')==instance['Name']]==[instance]
 assert parent['Position']=='0,0,0' and parent['Scale']=='1,1,1' and parent['Rotation']=='0,0,0,1'

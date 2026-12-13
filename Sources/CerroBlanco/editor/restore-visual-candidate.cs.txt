@@ -1,5 +1,5 @@
 if (Game.IsPlaying || Networking.IsActive) throw new InvalidOperationException("Stop the test before restoring assets");
-if (Editor.SceneEditorSession.Active?.Scene.Source?.ResourcePath?.Equals("scenes/maps/cerroblanco/cerroblanco.scene",StringComparison.OrdinalIgnoreCase)!=true)
+if (Editor.SceneEditorSession.Active?.Scene.Source?.ResourcePath?.Equals("maps/cerroblanco/cerroblanco.scene",StringComparison.OrdinalIgnoreCase)!=true)
     throw new InvalidOperationException("Cerro Blanco must own the editor window");
 var root=Sandbox.Project.Current.GetRootPath();
 var request=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(root,"output/cerroblanco/restore-candidate.json")));

@@ -123,7 +123,7 @@ public static class Hc1ForestBaseQa
 		var scene=new Scene();
 		try
 		{
-			var root=JsonNode.Parse(File.ReadAllText(Path.Combine(Project.Current.GetRootPath(),"Assets/scenes/maps/ForestBase/forestbase.scene"))).AsObject();
+			var root=JsonNode.Parse(File.ReadAllText(Path.Combine(Project.Current.GetRootPath(),"Assets/maps/ForestBase/forestbase.scene"))).AsObject();
 			var objects=new JsonArray();
 			foreach(var item in root["GameObjects"].AsArray())
 				if(new[]{"Military Outpost","Forest Backdrop","Cool Daylight","Sky","Forest Mist","Warm Military Lights","Reflections","Rain Reflections"}.Contains(item["Name"]?.GetValue<string>()))objects.Add(item.DeepClone());
@@ -290,7 +290,7 @@ public static class Hc1ForestBaseQa
 		var scene = new Scene();
 		try
 		{
-			var root = JsonNode.Parse( File.ReadAllText( Path.Combine( Project.Current.GetRootPath(), "Assets/scenes/maps/ForestBase/forestbase.scene" ) ) ).AsObject();
+			var root = JsonNode.Parse( File.ReadAllText( Path.Combine( Project.Current.GetRootPath(), "Assets/maps/ForestBase/forestbase.scene" ) ) ).AsObject();
 			var objects = new JsonArray();
 			foreach ( var item in root["GameObjects"].AsArray() )
 				if ( new[] { "Military Outpost", "Closed Player Boundary" }.Contains( item["Name"]?.GetValue<string>() ) ) objects.Add( item.DeepClone() );
@@ -402,7 +402,7 @@ public static class Hc1ForestBaseQa
 		var scene=new Scene();
 		try
 		{
-			var root=JsonNode.Parse(File.ReadAllText(Path.Combine(Project.Current.GetRootPath(),"Assets/scenes/maps/ForestBase/forestbase.scene"))).AsObject();
+			var root=JsonNode.Parse(File.ReadAllText(Path.Combine(Project.Current.GetRootPath(),"Assets/maps/ForestBase/forestbase.scene"))).AsObject();
 			var objects=new JsonArray();
 			foreach(var item in root["GameObjects"].AsArray())
 				if(new[]{"Military Outpost","Forest Backdrop","Cool Daylight","Sky","Forest Mist","Rain Reflections"}.Contains(item["Name"]?.GetValue<string>()))objects.Add(item.DeepClone());
@@ -456,7 +456,7 @@ public static class Hc1ForestBaseQa
 		var scene = new Scene();
 		try
 		{
-			var root = JsonNode.Parse( File.ReadAllText( Path.Combine( Project.Current.GetRootPath(), "Assets/scenes/maps/ForestBase/forestbase.scene" ) ) ).AsObject();
+			var root = JsonNode.Parse( File.ReadAllText( Path.Combine( Project.Current.GetRootPath(), "Assets/maps/ForestBase/forestbase.scene" ) ) ).AsObject();
 			var original = root["GameObjects"].AsArray();
 			var objects = new JsonArray();
 			foreach ( var item in original )

@@ -4,7 +4,7 @@ var root=Sandbox.Project.Current.GetRootPath();
 var stage=System.IO.Path.Combine(root,"output/belltower/scarecrow-v1/stage");
 var manifest=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(stage,"manifest.json")));
 var session=Editor.SceneEditorSession.Active;var playing=Game.IsPlaying;var dirty=session?.HasUnsavedChanges;
-var scenePath=System.IO.Path.Combine(root,"Assets/scenes/maps/Belltower/belltower.scene");
+var scenePath=System.IO.Path.Combine(root,"Assets/maps/Belltower/belltower.scene");
 string Hash(string path)
 {
     using var stream=System.IO.File.OpenRead(path);

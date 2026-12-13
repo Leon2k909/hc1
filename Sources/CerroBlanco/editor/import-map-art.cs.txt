@@ -1,5 +1,5 @@
 if(Game.IsPlaying)throw new InvalidOperationException("Stop play before publishing the map preview.");
-if(Editor.SceneEditorSession.Active?.Scene.Source?.ResourcePath?.Equals("scenes/maps/cerroblanco/cerroblanco.scene",StringComparison.OrdinalIgnoreCase)!=true)
+if(Editor.SceneEditorSession.Active?.Scene.Source?.ResourcePath?.Equals("maps/cerroblanco/cerroblanco.scene",StringComparison.OrdinalIgnoreCase)!=true)
     throw new InvalidOperationException("Cerro Blanco must own the editor window.");
 var root=Sandbox.Project.Current.GetRootPath();
 var source=System.IO.Path.Combine(root,"output/cerroblanco/final/courtyard.png");

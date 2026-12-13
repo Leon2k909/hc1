@@ -89,8 +89,8 @@ def main():
                 minimumDoubleTriangleArea=new['minimumDoubleArea'],sha256=sha(STAGE/RES/file))
         assert near['triangles']>med['triangles']>cache[(variant,'horizon')]['triangles']
 
-    scene=json.loads((ASSETS/'scenes/maps/ForestBase/forestbase.scene').read_text())
-    old_scene=json.loads((BEFORE/'Assets/scenes/maps/ForestBase/forestbase.scene').read_text());assert scene==old_scene
+    scene=json.loads((ASSETS/'maps/ForestBase/forestbase.scene').read_text())
+    old_scene=json.loads((BEFORE/'Assets/maps/ForestBase/forestbase.scene').read_text());assert scene==old_scene
     soil=[Soil(ASSETS/'models/maps/forestbase/vista.obj',p) for p in ('mud','forest_soil')]
     model_cache={};budgets={'before':dict(maximum=0,lod1=0),'after':dict(maximum=0,lod1=0)}
     root_errors=[];tree_count=0;fir_count=0

@@ -20,7 +20,7 @@ import map_kit as K  # noqa: E402
 import riverdale_hose_reels as REELS  # noqa: E402
 
 BASE = os.path.join(ROOT, "Assets", "models", "maps", "riverdale")
-SCENE = os.path.join(ROOT, "Assets", "scenes", "maps", "Riverdale", "riverdale.scene")
+SCENE = os.path.join(ROOT, "Assets", "maps", "Riverdale", "riverdale.scene")
 ROLLBACK = os.path.join(ROOT, "output", "asset-improvement-20261030", "hose-reel", "before-install")
 IDS = K.SceneIds("5f1c9a72-8e34-4b6d-a2c7-91e0d4b36f85")  # riverdale_map's own, so a later rebuild makes the same objects.
 W, H, DEEP = 33.0, 35.0, 2.4  # The old box and the handle on it.

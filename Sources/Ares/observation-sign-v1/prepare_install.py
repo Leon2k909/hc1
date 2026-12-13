@@ -12,7 +12,7 @@ old=public.read_bytes();text=old.decode('utf-8')
 assert 'observation-sign-v1' not in text,'Already installed: inspect before retrying'
 backup=OUT/'install-before';backup.mkdir(exist_ok=True)
 (backup/'ares_dressing.vmdl').write_bytes(old)
-paths=list((ROOT/'Assets/models/maps/ares').rglob('*'))+list((ROOT/'Assets/materials/ares').rglob('*'))+[ROOT/'Assets/scenes/maps/Ares/ares.scene']
+paths=list((ROOT/'Assets/models/maps/ares').rglob('*'))+list((ROOT/'Assets/materials/ares').rglob('*'))+[ROOT/'Assets/maps/Ares/ares.scene']
 guard={str(p.relative_to(ROOT)).replace('\\','/'):sha(p) for p in paths if p.is_file() and p.suffix!='.meta' and not p.name.endswith('_c')}
 (OUT/'install-source-guard.json').write_text(json.dumps(guard,indent=2))
 candidate=(ROOT/'Assets/models/maps/ares/observation-sign-v1/observation_sign.vmdl').read_text()

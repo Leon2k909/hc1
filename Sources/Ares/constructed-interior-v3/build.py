@@ -15,7 +15,7 @@ def put(path,text):
 guards={}
 for rel in ('Assets/models/maps/ares/ares_hall.vmdl','Assets/models/maps/ares/ares_reactor.vmdl',
             'Assets/models/maps/ares/ares_reactor.obj','Assets/models/maps/ares/pressure-doors-v2/hall_base.obj',
-            'Assets/scenes/maps/Ares/ares.scene','Tools/ares_interior.py','Tools/ares_map.py'):
+            'Assets/maps/Ares/ares.scene','Tools/ares_interior.py','Tools/ares_map.py'):
     p=ROOT/rel;guard=OUT/'before'/rel;guard.parent.mkdir(parents=True,exist_ok=True)
     if guard.exists():assert sha(p)==sha(guard),'Source changed: '+rel
     else:shutil.copy2(p,guard)

@@ -51,7 +51,7 @@ def main(prefix='cascade',audit_key='cascadeGraphics1080pRuntime'):
         viewportEvidence=f'{prefix}-1080-viewport-state.json',gpuEvidence=f'{prefix}-1080-runtime-gpu.json',
         imageEvidence=f'{prefix}-1080-runtime-yard.png',
         limitations=['One fixed yard view in the editor; not an unloaded multi-view standalone benchmark.','Local bots and one local player; no remote-client test.','Other GPU processes are recorded, not assumed absent.','The earlier two-visible-view diagnostic is excluded from this sample.'])
-    sources=[K.ROOT/'Assets/scenes/maps/ForestBase/forestbase.scene',K.ROOT/'Assets/materials/forestbase/waterfall_froth_v2.png']
+    sources=[K.ROOT/'Assets/maps/ForestBase/forestbase.scene',K.ROOT/'Assets/materials/forestbase/waterfall_froth_v2.png']
     sources += list((K.ROOT/'Assets/shaders').glob('forestbase_*.shader'))
     sources += list((K.ROOT/'Assets/models/maps/forestbase').glob('*.vmdl'))
     sources += list((K.ROOT/'Assets/models/maps/forestbase').glob('*.obj'))

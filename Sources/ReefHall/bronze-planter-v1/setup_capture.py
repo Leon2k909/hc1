@@ -8,7 +8,7 @@ s=s.replace('new Vector3(0,0,-12.2f)','new Vector3(0,0,-.2f)')
 s=s.replace('W(15,-50,85)','W(45,-65,100)').replace('W(18,-32,-8)','W(65,-95,80)').replace('W(0,0,-3)','W(0,0,36)').replace('FieldOfView=34','FieldOfView=40')
 (HERE/'capture.cs.txt').write_text(s)
 s=(ROOT/'Sources/Orion/yard-lamp-v1/context.cs.txt').read_text()
-s=s.replace('output/orion/yard-lamp-v1/context','Sources/ReefHall/bronze-planter-v1/review/context').replace('Assets/scenes/maps/Orion/orion.scene','Assets/scenes/maps/ReefHall/reefhall.scene')
+s=s.replace('output/orion/yard-lamp-v1/context','Sources/ReefHall/bronze-planter-v1/review/context').replace('Assets/maps/Orion/orion.scene','Assets/maps/ReefHall/reefhall.scene')
 s=s.replace('{"Sun","Sky","Fog","Look","Orion","Lights","Reflection Probes"}','{"Ambient","Fog","Aquarium","Lights","Reflection Probes"}')
 s=s.replace('scene.Deserialize(root);','''scene.Deserialize(root);
         foreach(var renderer in scene.GetAllComponents<ModelRenderer>().Where(r=>r.Model?.ResourcePath=="models/maps/reefhall/reefhall_lobby.vmdl")) {

@@ -6,7 +6,7 @@ if (!System.IO.Path.GetFullPath(root).TrimEnd('\\','/').Equals(@"C:\sbox-project
 var directory = System.IO.Path.Combine(root,"output/belltower/barrels-v2/r5");
 var manifest = System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(directory,"stage/manifest.json")));
 var session = Editor.SceneEditorSession.Active;
-if (Game.IsPlaying || session is null || session.Scene.Source?.ResourcePath?.Equals("scenes/maps/belltower/belltower.scene",StringComparison.OrdinalIgnoreCase)!=true)
+if (Game.IsPlaying || session is null || session.Scene.Source?.ResourcePath?.Equals("maps/belltower/belltower.scene",StringComparison.OrdinalIgnoreCase)!=true)
     throw new InvalidOperationException("Requires the existing stopped Belltower document.");
 var dirty=session.HasUnsavedChanges;
 var game = Game.ActiveScene?.Id;

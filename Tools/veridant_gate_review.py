@@ -47,7 +47,7 @@ def main():
     position,angles,fov=VIEWS[args.view]
     config={'directory':'gates-v1-'+args.phase,'name':args.view,'width':1600,'height':1100,
         'position':position,'angles':angles,'fov':fov,'exposure':2.2,'settle_ms':3000,
-        'expected_scene_sha256':hashlib.sha256((ROOT/'Assets/scenes/maps/Veridant/veridant.scene').read_bytes()).hexdigest()}
+        'expected_scene_sha256':hashlib.sha256((ROOT/'Assets/maps/Veridant/veridant.scene').read_bytes()).hexdigest()}
     (OUT/'capture-request.json').write_text(json.dumps(config,indent=2)+'\n')
     print(json.dumps(config))
 

@@ -5,7 +5,7 @@ Belltower rendered offline in Cycles, to judge its textures, colours and shapes 
         [--samples 64] [--out <dir>] [--cpu] [--threads N] [--no-trees] [--no-vista] [--texture-limit 2048] [--exposure 2.0]
         [--view name,e,n,z,te,tn,tz,fov ...]
 
-It reads Assets/scenes/maps/Belltower/belltower.scene as the game does:
+It reads Assets/maps/Belltower/belltower.scene as the game does:
 - Every ModelRenderer. The map's own models come from their OBJs and their vmdls' remaps. The cloud oaks and beech
   bushes come from the local cloud cache (.sbox/cloud), exported once with Source2Viewer-CLI (VRF_CLI, or
   D:/tmp/hc1-mw22-tools/vrf) into the cache folder.
@@ -48,7 +48,7 @@ from mathutils import Matrix, Quaternion, Vector
 ROOT = Path( __file__ ).resolve().parent.parent
 ASSETS = ROOT / "Assets"
 CLOUD = ROOT / ".sbox" / "cloud"
-SCENE = ASSETS / "scenes/maps/Belltower/belltower.scene"
+SCENE = ASSETS / "maps/Belltower/belltower.scene"
 TEMP = Path( tempfile.gettempdir() ) / "hc1_belltower_render"
 CACHE = TEMP / "cache"
 VRF_CLI = Path( os.environ.get( "VRF_CLI", "D:/tmp/hc1-mw22-tools/vrf/Source2Viewer-CLI.exe" ) )

@@ -15,7 +15,7 @@ namespace=dict(vars(B));exec((OUT/'install-stage/legacy-sacks.py.txt').read_text
 old=K.Model();new=K.Model();namespace['sacks'](old,(-1215,730),0,7);B.sacks(new,(-1215,730),0,7)
 assert str(old.boxes)==str(new.boxes) and str(old.hulls)==str(new.hulls)
 assert len(new.props)==1 and new.triangle_count()==0
-verify='''var session=Editor.SceneEditorSession.All.Single(s=>s.Scene.IsEditor && s.Scene.Source?.ResourcePath=="scenes/maps/belltower/belltower.scene");
+verify='''var session=Editor.SceneEditorSession.All.Single(s=>s.Scene.IsEditor && s.Scene.Source?.ResourcePath=="maps/belltower/belltower.scene");
 var piles=session.Scene.GetAllComponents<ModelRenderer>().Where(r=>r.Model?.ResourcePath?.StartsWith("models/maps/belltower/sack-pile-v2/sack_pile")==true).ToArray();
 if(piles.Length!=2 || piles.Any(r=>r.Model.IsError) || session.HasUnsavedChanges)throw new InvalidOperationException("Saved piles differ.");
 return new{SavedPiles=2,TotalSacks=14,ModelsLoaded=true,SceneSaved=true};'''

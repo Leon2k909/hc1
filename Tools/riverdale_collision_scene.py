@@ -15,7 +15,7 @@ import riverdale_backdrop as BD
 def main():
     from riverdale_map import P, H
     root = K.ROOT
-    original = root / "Assets/scenes/maps/Riverdale/riverdale.scene"
+    original = root / "Assets/maps/Riverdale/riverdale.scene"
     output = root / "output/riverdale/aaa/collision-scene.scene"
     # Expensive far-field mountains and forests are independent of all player-facing colliders.
     BD.build = lambda: (K.Model(), K.Model())

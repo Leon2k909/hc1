@@ -1,9 +1,9 @@
 // Export the saved, reviewed editor document and its lighting to the reproducible stage.
 if(Game.IsPlaying) throw new InvalidOperationException("Stop play before exporting");
 var root=Sandbox.Project.Current.GetRootPath();
-var session=Editor.SceneEditorSession.All.Single(s=>s.Scene.Source?.ResourcePath?.Equals("scenes/maps/collider/collider.scene",StringComparison.OrdinalIgnoreCase)==true);
+var session=Editor.SceneEditorSession.All.Single(s=>s.Scene.Source?.ResourcePath?.Equals("maps/collider/collider.scene",StringComparison.OrdinalIgnoreCase)==true);
 if(session.HasUnsavedChanges) throw new InvalidOperationException("Save Collider before exporting");
-var source=System.IO.Path.Combine(root,"Assets/scenes/maps/Collider/collider.scene");
+var source=System.IO.Path.Combine(root,"Assets/maps/Collider/collider.scene");
 var stage=System.IO.Path.Combine(root,"output/collider/stage");
 System.IO.File.Copy(source,System.IO.Path.Combine(stage,"collider.scene.json"),true);
 var data=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(source));

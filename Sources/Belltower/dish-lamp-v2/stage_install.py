@@ -31,5 +31,5 @@ for name in ('west_baseline.vmdl','west_without_lantern.vmdl','base_iron_black.o
         if not p.exists():continue
         relative=p.relative_to(ROOT).as_posix();backup=STAGE/'deleted-backups'/relative;backup.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(p,backup);deleted[relative]={'before':sha(p),'backup':str(backup)}
 (STAGE/'lamps.json').write_text(json.dumps(Lamps.group(B.ids,placements),indent=2))
-m={'revision':'belltower-dish-lamp-v2-install','files':files,'protected':protected,'deleted':deleted,'compile_models':C.DOCUMENTS,'scene_before':sha(ROOT/'Assets/scenes/maps/Belltower/belltower.scene'),'group_sha256':sha(STAGE/'lamps.json'),'lamps':10,'old_triangles_removed':3560,'placements':placements}
+m={'revision':'belltower-dish-lamp-v2-install','files':files,'protected':protected,'deleted':deleted,'compile_models':C.DOCUMENTS,'scene_before':sha(ROOT/'Assets/maps/Belltower/belltower.scene'),'group_sha256':sha(STAGE/'lamps.json'),'lamps':10,'old_triangles_removed':3560,'placements':placements}
 (STAGE/'manifest.json').write_text(json.dumps(m,indent=2));print(json.dumps({'lamps':10,'targets':len(files),'old_triangles':3560,'retired_files':len(deleted)}))

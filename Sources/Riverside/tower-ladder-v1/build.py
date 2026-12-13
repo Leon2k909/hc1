@@ -104,7 +104,7 @@ assert len(cut)==450 and not +wanted
 (MODEL/'dressing_without_ladder.mtl').write_bytes(source.with_suffix('.mtl').read_bytes())
 (MODEL/'dressing_without_ladder.vmdl').write_text(vt.replace(source.relative_to(ROOT/'Assets').as_posix(),RES+'/dressing_without_ladder.obj'))
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
-protected=[source,vmdl,ROOT/'Assets/scenes/maps/Riverside/riverside.scene']
+protected=[source,vmdl,ROOT/'Assets/maps/Riverside/riverside.scene']
 external={str((ROOT/'Assets'/s).relative_to(ROOT)).replace('\\','/'):sha(ROOT/'Assets'/s) for s in set(make(2).material_overrides.values())}
 m=dict(preview_only=True,reused_approved_design='Tools/lowtide_quay_ladders.py',reused_recipe_sha=sha(ROOT/'Tools/lowtide_quay_ladders.py'),triangles=counts,position=K.to_world(origin).tolist(),plan_position=origin.tolist(),yaw=yaw,removed_old_triangles=450,
        resource=RES+'/ladder.vmdl',background=RES+'/dressing_without_ladder.vmdl',protected={p.relative_to(ROOT).as_posix():sha(p) for p in protected},external_files=external,

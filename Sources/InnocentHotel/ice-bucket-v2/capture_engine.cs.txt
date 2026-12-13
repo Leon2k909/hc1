@@ -1,5 +1,5 @@
 var projectRoot = Sandbox.Project.Current.GetRootPath();
-var root = System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(projectRoot, "Assets/scenes/maps/InnocentHotel/innocent_hotel.scene"))).AsObject();
+var root = System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(projectRoot, "Assets/maps/InnocentHotel/innocent_hotel.scene"))).AsObject();
 var objects = new System.Text.Json.Nodes.JsonArray();
 foreach (var item in root["GameObjects"].AsArray())
     if ((item["Name"]?.GetValue<string>() ?? "") == "Map") objects.Add(item.DeepClone());

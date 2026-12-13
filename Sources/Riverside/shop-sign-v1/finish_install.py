@@ -10,7 +10,7 @@ assert [meshes[f'shop_sign_lod{i}']['Triangles'] for i in range(3)]==[9016,5548,
 assert [meshes[f'shop_sign_lod{i}']['LodMask'] for i in range(3)]==[7,56,64]
 marker='_class = "PhysicsShapeList"';a=(OUT/'install-before/riverside_store.vmdl').read_text();b=(ROOT/'Assets/models/maps/riverside/riverside_store.vmdl').read_text();assert a[a.index(marker):]==b[b.index(marker):]
 cleanup=json.loads((OUT/'cleanup-plan.json').read_text());assert all(sha(ROOT/p)==h for p,h in cleanup['files'].items()) and not any((ROOT/p).exists() for p in cleanup['delete'])
-scene=json.loads((ROOT/'Assets/scenes/maps/Riverside/riverside.scene').read_text());queue=[scene];light=[]
+scene=json.loads((ROOT/'Assets/maps/Riverside/riverside.scene').read_text());queue=[scene];light=[]
 while queue:
     obj=queue.pop()
     if isinstance(obj,dict):

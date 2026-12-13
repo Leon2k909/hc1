@@ -5,7 +5,7 @@ ROOT=Path(__file__).absolute().parents[3];OUT=ROOT/'output/reefhall/display-pede
 proof=json.loads((OUT/'installed-verification.json').read_text());assert proof['installed'] and proof['physics_identical']
 for p,h in plan['files'].items():assert sha(ROOT/'Assets'/p)==h and sha(OUT/'stage/Assets'/p)==h,p
 folder=ROOT/'Assets/models/props/reefhall/display_pedestal_v1'
-scene=json.loads((ROOT/'Assets/scenes/maps/ReefHall/reefhall.scene').read_text());aquarium=next(x for x in scene['GameObjects'] if x.get('Name')=='Aquarium');nodes=[x for x in aquarium['Children'] if x.get('Name')=='Rotunda Display Pedestal'];assert len(nodes)==1
+scene=json.loads((ROOT/'Assets/maps/ReefHall/reefhall.scene').read_text());aquarium=next(x for x in scene['GameObjects'] if x.get('Name')=='Aquarium');nodes=[x for x in aquarium['Children'] if x.get('Name')=='Rotunda Display Pedestal'];assert len(nodes)==1
 assert nodes[0]['Components'][0]['Model']=='models/props/reefhall/display_pedestal_v1/pedestal.vmdl' and len(nodes[0]['Components'])==1
 assert not (folder/'preview.vmdl').exists()
 results=[]

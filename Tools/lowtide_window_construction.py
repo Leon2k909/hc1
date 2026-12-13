@@ -266,7 +266,7 @@ def stage(out):
         records = collect(L)
         cache.write_text(json.dumps({'map_source_sha256': source_hash, 'models': records}, indent=2) + '\n')
     protected = {}
-    for folder in ('Assets/models/maps/lowtide', 'Assets/materials/lowtide', 'Assets/scenes/maps/Lowtide'):
+    for folder in ('Assets/models/maps/lowtide', 'Assets/materials/lowtide', 'Assets/maps/Lowtide'):
         for path in (K.ROOT / folder).rglob('*'):
             if path.is_file() and not path.name.endswith('_c'):
                 protected[path.relative_to(K.ROOT).as_posix()] = sha(path)

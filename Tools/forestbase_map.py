@@ -15,7 +15,7 @@ import forestbase_materials as M
 
 OUT=K.ASSETS/'models/maps/forestbase'
 RES='models/maps/forestbase'
-SCENE=K.ASSETS/'scenes/maps/ForestBase/forestbase.scene'
+SCENE=K.ASSETS/'maps/ForestBase/forestbase.scene'
 IDS=K.SceneIds('5ff10d4f-93c2-4a2a-bd86-48eab6181c6a')
 LIMIT=(-1550,1550,-1450,1450)
 LIGHTS=[]
@@ -1564,7 +1564,7 @@ def write_scene(models):
             retakes.append(spawn(f'{letter} {role} {k}',f'retakes/{letter}/{k}',p,team,f'retakes,{letter},{role}'))
     sceneobjects.append(mode('Retakes','retakes',['Retakes'],retakes))
     sceneobjects.append(go('Minimap','minimap',(0,0,1700),comps=[component('Facepunch.MinimapRenderer','minimap/renderer',CurrentMinimapPath='ui/minimaps/minimap_forestbase.png',ExportResolution='1024,1024',Size=3500)]))
-    for path in ['prefabs/game_modes/team_deathmatch.prefab','prefabs/game_modes/bomb_defusal.prefab','scenes/maps/defusemap_01/game_setup.prefab']:
+    for path in ['prefabs/game_modes/team_deathmatch.prefab','prefabs/game_modes/bomb_defusal.prefab','maps/defusemap_01/game_setup.prefab']:
         sceneobjects.append(K.prefab_instance(IDS,path))
     data={'__guid':IDS('scene'),'GameObjects':sceneobjects,'SceneProperties':{'NetworkInterpolation':True,'PhysicsMode':'Physics3D','TimeScale':1,'WantsSystemScene':True,
           'Metadata':{'Title':'Forest Base','Image':'ui/maps/forestbase.png','IsVisibleInMenu':'True','GameModes':'prefabs/game_modes/team_deathmatch.prefab, prefabs/game_modes/bomb_defusal.prefab'},

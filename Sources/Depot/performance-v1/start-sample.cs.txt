@@ -1,4 +1,4 @@
-if (!Game.IsPlaying || Game.ActiveScene?.Source?.ResourcePath != "scenes/maps/depot/depot.scene") throw new Exception("Expected running Depot.");
+if (!Game.IsPlaying || Game.ActiveScene?.Source?.ResourcePath != "maps/depot/depot.scene") throw new Exception("Expected running Depot.");
 if (Screen.Size != new Vector2(1920,1080)) throw new Exception("Expected an actual 1920x1080 game view.");
 if (Facepunch.UI.ClassSelect.IsAnyOpen) throw new Exception("Close the class picker before sampling gameplay.");
 if (Facepunch.GameUtils.IsCombatFrozen) throw new Exception("Wait for active gameplay before sampling.");

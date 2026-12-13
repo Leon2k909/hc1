@@ -16,7 +16,7 @@ map's own. Writes (under output/orion/v2/ with --stage, so a running editor isn'
   and the fuel lines), the yard's props, the spawn courts, the glass, the pad (the rocket, its mount and service towers,
   the lattice masts and floodlights, the pad's machinery; drawn only) and the vista (Tools/orion_backdrop.py: the
   hills, the town, the radome, the mountains; drawn only);
-- the scene, Assets/scenes/maps/Orion/orion.scene, rewritten whole on every run (change the layout here, not in the
+- the scene, Assets/maps/Orion/orion.scene, rewritten whole on every run (change the layout here, not in the
   editor);
 - the radar picture, ui/minimaps/minimap_orion.png.
 
@@ -1486,7 +1486,7 @@ def write_scene( written, light_list, path ):
         mode_group( "Cash Grab", "cash", ( "Cash Grab", ), cash ),
         K.prefab_instance( ids, "prefabs/game_modes/team_deathmatch.prefab" ),
         K.prefab_instance( ids, "prefabs/game_modes/bomb_defusal.prefab" ),
-        K.prefab_instance( ids, "scenes/maps/defusemap_01/game_setup.prefab" ),
+        K.prefab_instance( ids, "maps/defusemap_01/game_setup.prefab" ),
     ]
     from orion_undercroft_facade import scene_object as undercroft_facade_object
     objects.append(undercroft_facade_object(ids))
@@ -1656,7 +1656,7 @@ def main():
         if not install_reflection_texture():
             print( "no compiled sky cube yet: compile materials/orion/sky/oa_sky.vmat in the editor, then run again" )
         write_minimap( solid, root / MINIMAP_PATH if args.stage else K.asset_file( "ui/minimaps" ) / "minimap_orion.png" )
-        write_scene( written, light_list, root / "scenes/maps/Orion/orion.scene" )
+        write_scene( written, light_list, root / "maps/Orion/orion.scene" )
     if out:
         preview_setup()
         everything = list( models.values() )

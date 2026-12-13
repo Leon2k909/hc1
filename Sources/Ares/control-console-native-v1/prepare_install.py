@@ -12,5 +12,5 @@ stage=OUT/'install-stage';stage.mkdir(exist_ok=True)
 (stage/'node.json').write_text(json.dumps(C.scene_object(K.SceneIds('4e8a1c37-92d5-4b6f-a0e3-7c15d9b2f846'))))
 files={p.relative_to(STAGE).as_posix():sha(p) for p in STAGE.rglob('*') if p.is_file()}
 old['files']=files;old['lods']=3;old['lod_triangles']=json.loads((OUT/'lods.json').read_text())['triangles'];(OUT/'manifest.json').write_text(json.dumps(old,indent=2))
-plan=dict(active_base=old['active_base'],protected=old['protected'],base_hash=sha(base),scene_hash=sha(ROOT/'Assets/scenes/maps/Ares/ares.scene'),cut=old['cut'],files={p.name:sha(p) for p in stage.iterdir() if p.is_file()})
+plan=dict(active_base=old['active_base'],protected=old['protected'],base_hash=sha(base),scene_hash=sha(ROOT/'Assets/maps/Ares/ares.scene'),cut=old['cut'],files={p.name:sha(p) for p in stage.iterdir() if p.is_file()})
 (OUT/'install-plan.json').write_text(json.dumps(plan,indent=2));print({'stage_ready':True,'lod_triangles':old['lod_triangles']})

@@ -14,7 +14,7 @@ Run Tools/veridant_materials.py and Tools/veridant_sky.py first. Writes:
 - the models, to Assets/models/maps/veridant/: the ground, the buildings, the dressing, the foliage, the glass, the
   pool's water, the sea and the backdrop (Tools/veridant_backdrop.py: the headland, village, town, yacht, boats and
   the hillside; drawn only);
-- the scene, Assets/scenes/maps/Veridant/veridant.scene, rewritten whole on every run (change the layout here, not in
+- the scene, Assets/maps/Veridant/veridant.scene, rewritten whole on every run (change the layout here, not in
   the editor);
 - the radar picture, ui/minimaps/minimap_veridant.png, and with --art a stand-in menu picture, ui/maps/veridant.png.
 
@@ -54,7 +54,7 @@ STONE, METAL, WOOD, PLASTIC, GLASS, FABRIC = "default", "metal", "wood", "plasti
 TITLE = "Veridant"
 OUT_DIR = K.ASSETS / "models/maps/veridant"
 RESOURCE_DIR = "models/maps/veridant"
-SCENE_FILE = K.ASSETS / "scenes/maps/Veridant/veridant.scene"
+SCENE_FILE = K.ASSETS / "maps/Veridant/veridant.scene"
 MINIMAP_PATH = "ui/minimaps/minimap_veridant.png"
 MINIMAP_FILE = K.asset_file( "ui/minimaps" ) / "minimap_veridant.png"
 MAP_ART_PATH = "ui/maps/veridant.png"
@@ -1336,7 +1336,7 @@ def write_scene( written, light_list, probe_list, hedge_props=() ):
         mode_group( "Cash Grab", "cash", ( "Cash Grab", ), cash ),
         K.prefab_instance( ids, "prefabs/game_modes/team_deathmatch.prefab" ),
         K.prefab_instance( ids, "prefabs/game_modes/bomb_defusal.prefab" ),
-        K.prefab_instance( ids, "scenes/maps/defusemap_01/game_setup.prefab" ),
+        K.prefab_instance( ids, "maps/defusemap_01/game_setup.prefab" ),
     ]
     scene = {
         "__guid": ids( "scene" ),

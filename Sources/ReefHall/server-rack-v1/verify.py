@@ -25,7 +25,7 @@ folder = OUT/'runtime-review'
 capture = json.loads((folder/'checked.json').read_text())
 camera = json.loads((folder/'camera.json').read_text())
 assert {'PhotographicResponse', 'Tonemapping'} <= set(camera['Effects'])
-assert capture['ActualPlayMode'] and capture['ActiveRuntimeMap'] == 'scenes/maps/reefhall/reefhall.scene'
+assert capture['ActualPlayMode'] and capture['ActiveRuntimeMap'] == 'maps/reefhall/reefhall.scene'
 assert capture['PlayerCount'] > 0 and not capture['ErrorModels']
 assert capture['CandidateServiceLights'] == 4
 restored = json.loads((OUT/'play-state-restored.json').read_text())

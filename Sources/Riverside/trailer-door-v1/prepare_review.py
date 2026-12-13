@@ -46,7 +46,7 @@ background='models/props/riverside/trailer_door_v1/review/low_without_door.vmdl'
 ]}}
 '''.replace('%R%',','.join(remaps)))
 base=K.to_world(P.local_to_world(foot,(*origin,0),yaw));out=K.to_world(np.cross(right,P.UP));heading=math.degrees(math.atan2(out[1],out[0]))+yaw
-protected=[path,path.with_suffix('.vmdl'),ROOT/'Assets/scenes/maps/Riverside/riverside.scene',ROOT/'Assets/models/maps/riverside/riverside_pad.obj']
+protected=[path,path.with_suffix('.vmdl'),ROOT/'Assets/maps/Riverside/riverside.scene',ROOT/'Assets/models/maps/riverside/riverside_pad.obj']
 plan=dict(position=base.tolist(),yaw=heading,old_triangles=len(cut),background=background,original_door_parameters={k:v for k,v in args.items()},
     protected={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in protected})
 (OUT/'review.json').write_text(json.dumps(plan,indent=2));print(json.dumps(plan,indent=2))

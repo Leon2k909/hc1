@@ -18,7 +18,7 @@ ROOT = Path(__file__).absolute().parents[3]
 OUT = ROOT / 'output/riverside/watch-deck-v1'
 PAD = ROOT / 'Assets/models/maps/riverside/riverside_pad.obj'
 PAD_VMDL = ROOT / 'Assets/models/maps/riverside/riverside_pad.vmdl'
-SCENE = ROOT / 'Assets/scenes/maps/Riverside/riverside.scene'
+SCENE = ROOT / 'Assets/maps/Riverside/riverside.scene'
 LEGACY = OUT / 'legacy_deck_3bec244c.obj'
 EXPECT = 812
 

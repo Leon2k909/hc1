@@ -58,7 +58,7 @@ def main():
                   'Tools/riverdale_parts.py','Tools/map_kit.py',
                   'Sources/Veridant/cases-v4/previous-generator.py')
     sources={p:sha(ROOT/p) for p in source_paths}
-    protected={'Assets/scenes/maps/Veridant/veridant.scene':sha(ROOT/'Assets/scenes/maps/Veridant/veridant.scene')}
+    protected={'Assets/maps/Veridant/veridant.scene':sha(ROOT/'Assets/maps/Veridant/veridant.scene')}
     spec=importlib.util.spec_from_file_location('previous_case_generator',ROOT/'Sources/Veridant/cases-v4/previous-generator.py')
     previous=importlib.util.module_from_spec(spec);spec.loader.exec_module(previous)
     reuse=None

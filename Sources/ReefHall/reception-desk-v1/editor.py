@@ -15,7 +15,7 @@ LOCK = ROOT / 'output/editor-lock'
 OWNER = 'reefhall-model'
 OUT = ROOT / 'output/model-trial-20261106/reefhall'
 SCENE_NAME = 'reefhall'
-SCENE_PATH = 'scenes/maps/ReefHall/reefhall.scene'
+SCENE_PATH = 'maps/ReefHall/reefhall.scene'
 
 
 def call(tool, arguments=None, timeout=240):

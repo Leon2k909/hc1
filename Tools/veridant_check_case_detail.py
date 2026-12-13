@@ -66,7 +66,7 @@ def main():
     protected_changes=[p for p,h in manifest['protected_sha256'].items() if sha(ROOT/p)!=h]
     own_sources=('Tools/veridant_case_detail.py','Tools/veridant_stage_case_detail.py','Tools/veridant_transport_case.py')
     assert all(sha(ROOT/p)==manifest['source_sha256'][p] for p in own_sources)
-    scene='Assets/scenes/maps/Veridant/veridant.scene'
+    scene='Assets/maps/Veridant/veridant.scene'
     # Other chats can save the shared scene between operations. Each native
     # operation proves it preserved the scene; never revert a concurrent save.
     assert scene not in manifest['files']

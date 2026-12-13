@@ -7,7 +7,7 @@ text=(base/'import.cs.txt').read_text().replace('output/railhead/help-point-v1',
 (HERE/'import.cs.txt').write_text(text);print(native.script(HERE/'import.cs.txt'))
 print(native.call('asset_compile',dict(path='materials/orion/undercroft_facade_v1/label.vmat')))
 for name in ('facade','preview'):print(native.call('asset_compile',dict(path=f'models/props/orion/undercroft_facade_v1/{name}.vmdl')))
-text=(base/'capture.cs.txt').read_text().replace('output/railhead/help-point-v1/native','output/orion/undercroft-facade-v1/native').replace('Assets/scenes/maps/Railhead/railhead.scene','Assets/scenes/maps/Orion/orion.scene')
+text=(base/'capture.cs.txt').read_text().replace('output/railhead/help-point-v1/native','output/orion/undercroft-facade-v1/native').replace('Assets/maps/Railhead/railhead.scene','Assets/maps/Orion/orion.scene')
 start=text.index('var names=');end=text.index('\nvar roots=',start)
 text=text[:start]+'var names=new[]{"Sun","Sky","Fog","Look","Orion","Lights","Volumetric Fog","Reflection Probes","Operator Chair","Orion Launch Vehicle"}.ToHashSet(StringComparer.OrdinalIgnoreCase);'+text[end:]
 text=text.replace('models/maps/railhead/railhead_dress_west.vmdl','models/maps/orion/orion_launch_deck.vmdl').replace('models/props/railhead/help_point_v1/preview.vmdl','models/props/orion/undercroft_facade_v1/preview.vmdl').replace('models/props/railhead/help_point_v1/help_point.vmdl','models/props/orion/undercroft_facade_v1/facade.vmdl')

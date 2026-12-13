@@ -7,7 +7,7 @@ var sourceRevision=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllT
 var revalidation=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(root,"output/belltower/well-v1/source-revalidation.json")));
 var session=Editor.SceneEditorSession.Active;
 if(Game.IsPlaying || session is null || session.HasUnsavedChanges ||
-    !session.Scene.Source.ResourcePath.Equals("scenes/maps/belltower/belltower.scene",StringComparison.OrdinalIgnoreCase))
+    !session.Scene.Source.ResourcePath.Equals("maps/belltower/belltower.scene",StringComparison.OrdinalIgnoreCase))
     throw new InvalidOperationException("Requires active, stopped, saved Belltower during an available editor slot.");
 string Hash(string p)=>Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.IO.File.ReadAllBytes(p))).ToLowerInvariant();
 foreach(var section in new[]{"source_sha256","texture_sha256"})
@@ -44,7 +44,7 @@ foreach(var entry in entries)
     }
     plan.Add((entry.Path,source,target,backup,before,after));
 }
-var scenePath=System.IO.Path.Combine(root,"Assets/scenes/maps/Belltower/belltower.scene");
+var scenePath=System.IO.Path.Combine(root,"Assets/maps/Belltower/belltower.scene");
 var sceneHash=Hash(scenePath);var game=Game.ActiveScene?.Id;
 int imported=0;
 foreach(var item in plan.OrderBy(p=>p.Relative.EndsWith(".vmdl")?2:0))

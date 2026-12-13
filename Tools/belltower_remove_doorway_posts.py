@@ -81,7 +81,7 @@ def main():
     STAGE.mkdir(parents=True,exist_ok=False)
     model=K.Model();B.lamp_post(model,(-1870,450))
     result={'revision':'belltower-doorway-post-removal-v1','lamps_removed':2,'plan_centres':[[-1870,450],[1870,450]],'files':{},'protected_sha256':{},'source_sha256':{}}
-    protected=['Assets/scenes/maps/Belltower/belltower.scene']
+    protected=['Assets/maps/Belltower/belltower.scene']
     for side,m in [('west',model),('east',model.mirrored())]:
         wanted=geometry(m)
         canonical=ROOT/f'Assets/models/maps/belltower/belltower_{side}.obj'

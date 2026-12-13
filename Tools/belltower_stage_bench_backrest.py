@@ -139,7 +139,7 @@ def main():
     assert not old.boxes and not new.boxes and not old.props and not new.props
     result = {'revision':'bench-backrest-v3','stage_revision':args.revision,'benches':18,'rear_supports':36,
               'clearance':check_clearance(),'only_rear_supports_changed':True,'collision_unchanged':True,
-              'scene_sha256':sha(ROOT/'Assets/scenes/maps/Belltower/belltower.scene'),
+              'scene_sha256':sha(ROOT/'Assets/maps/Belltower/belltower.scene'),
               'files':{},'models':{},'source_sha256':{},'vmdl_guards':{}}
     for name in ('Tools/belltower_furniture.py','Tools/belltower_stage_bench_backrest.py','Tools/map_kit.py'):
         result['source_sha256'][name] = sha(ROOT/name)

@@ -15,7 +15,7 @@ for name, expected in plan["files"].items():
     assert sha((ROOT / name).read_bytes()) == expected, f"Installed file differs: {name}"
 mesh_name = "Assets/models/maps/riverside/drinks-fridge-v1/drinks_fridge.obj"
 doc_name = "Assets/models/maps/riverside/riverside_store.vmdl"
-scene_name = "Assets/scenes/maps/Riverside/riverside.scene"
+scene_name = "Assets/maps/Riverside/riverside.scene"
 before_mesh = (OUT / "before-files" / mesh_name).read_bytes().splitlines()
 after_mesh = (ROOT / mesh_name).read_bytes().splitlines()
 assert len(before_mesh) == len(after_mesh)

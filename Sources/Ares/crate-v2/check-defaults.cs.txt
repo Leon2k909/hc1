@@ -14,7 +14,7 @@ try
             go.Components.Create<Sandbox.WorldPanel>()};
         result=components.Select(c=>c.Serialize()).ToArray();
         var blank=scene.Serialize();
-        var old=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(folder,"stage-v5/before/Assets/scenes/maps/Ares/ares.scene")));
+        var old=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(folder,"stage-v5/before/Assets/maps/Ares/ares.scene")));
         var probes=old["GameObjects"][8]["Children"].AsArray().Select(node=>{
             var copy=new GameObject(false,"probe serialization audit");copy.Deserialize(node.AsObject());
             return copy.Components.Get<Sandbox.EnvmapProbe>().Serialize();

@@ -12,7 +12,7 @@ import riverdale_parts as P
 import ares_pressure_formed as F
 OUT=ROOT/'output/ares/sliding-pressure-leaf-20261031';OUT.mkdir(parents=True,exist_ok=True)
 target=ROOT/'Assets/models/maps/ares/sliding-doors-v1/ares_sliding_leaf.obj'
-doc=target.with_suffix('.vmdl');mtl=target.with_suffix('.mtl');scene=ROOT/'Assets/scenes/maps/Ares/ares.scene'
+doc=target.with_suffix('.vmdl');mtl=target.with_suffix('.mtl');scene=ROOT/'Assets/maps/Ares/ares.scene'
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 initial={p:sha(p) for p in (target,doc,mtl,scene,ROOT/'Code/World/AutomaticSlidingDoor.cs',ROOT/'Tools/ares_pressure_formed.py')}
 vmdl=doc.read_bytes().decode();oldmtl=mtl.read_bytes().decode()

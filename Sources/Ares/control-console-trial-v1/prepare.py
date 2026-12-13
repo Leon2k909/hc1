@@ -32,7 +32,7 @@ for line in source.open():
 count=sum(map(len,groups.values()));assert count==40,(count,{k:len(v) for k,v in groups.items()})
 assert set(groups)=={'ar_steel','ar_gunmetal','ar_led_cyan','ar_screens','ar_bezel'},set(groups)
 (HERE/'before.json').write_text(json.dumps(groups,indent=2))
-scene=ROOT/'Assets/scenes/maps/Ares/ares.scene';assert 'models/maps/ares/ares_dressing.vmdl' in scene.read_text()
+scene=ROOT/'Assets/maps/Ares/ares.scene';assert 'models/maps/ares/ares_dressing.vmdl' in scene.read_text()
 protected=[scene,doc,source,source.with_suffix('.mtl')]+sorted((ROOT/'Assets/materials/ares').glob('*'))
 protected += sorted((ROOT/'Sources/Ares/bulkhead-lamp-trial-v1').rglob('*'))
 protected=[p for p in protected if p.is_file() and '__pycache__' not in p.parts]

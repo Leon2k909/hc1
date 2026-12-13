@@ -69,7 +69,7 @@ def main():
             backup.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(q,backup)
             deleted[relative]={'before':sha(q),'backup':str(backup)}
     group=Chairs.group(B.ids,placements);(STAGE/'chairs.json').write_text(json.dumps(group,indent=2))
-    report={'revision':'belltower-bistro-chair-v2-install','files':files,'protected':protected,'deleted':deleted,'compile_models':DOCUMENTS,'scene_before':sha(ROOT/'Assets/scenes/maps/Belltower/belltower.scene'),'group_sha256':sha(STAGE/'chairs.json'),'chairs':21,'old_triangles_removed':8064,'placements':placements}
+    report={'revision':'belltower-bistro-chair-v2-install','files':files,'protected':protected,'deleted':deleted,'compile_models':DOCUMENTS,'scene_before':sha(ROOT/'Assets/maps/Belltower/belltower.scene'),'group_sha256':sha(STAGE/'chairs.json'),'chairs':21,'old_triangles_removed':8064,'placements':placements}
     (STAGE/'manifest.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps({'chairs':21,'west':12,'east':9,'targets':len(files),'old_triangles_removed':8064,'retired_review_files':len(deleted),'other_geometry_and_physics_preserved':True}))
 

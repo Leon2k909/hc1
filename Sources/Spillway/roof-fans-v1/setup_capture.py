@@ -9,7 +9,7 @@ s=s.replace('W(45,-65,100)','W(30,-65,140)')
 s=s.replace('1000,1150','1200,900').replace('FieldOfView=45','FieldOfView=34')
 (HERE/'capture.cs.txt').write_text(s)
 s=(ROOT/'Sources/Orion/yard-lamp-v1/context.cs.txt').read_text()
-s=s.replace('output/orion/yard-lamp-v1/context','Sources/Spillway/roof-fans-v1/review/context').replace('Assets/scenes/maps/Orion/orion.scene','Assets/scenes/maps/Spillway/spillway.scene')
+s=s.replace('output/orion/yard-lamp-v1/context','Sources/Spillway/roof-fans-v1/review/context').replace('Assets/maps/Orion/orion.scene','Assets/maps/Spillway/spillway.scene')
 s=s.replace('{"Sun","Sky","Fog","Look","Orion","Lights","Reflection Probes"}','{"Sun","Sky","Fog","Look","Spillway","Lights","Reflection Probes","Sky Fill","Spillway indirect light"}')
 s=s.replace('scene.Deserialize(root);','''scene.Deserialize(root);
         var swapped=0;

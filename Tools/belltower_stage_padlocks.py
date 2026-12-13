@@ -65,7 +65,7 @@ def main():
     old,new=models()
     manifest={'revision':'shed-padlock-v1','locks':6,'removed_triangles_per_half':264,
               'added_triangles_per_half':new.triangle_count(),'files':{},'models':{},
-              'scene_sha256':sha(ROOT/'Assets/scenes/maps/Belltower/belltower.scene'),
+              'scene_sha256':sha(ROOT/'Assets/maps/Belltower/belltower.scene'),
               'source_sha256':{p:sha(ROOT/p) for p in ('Tools/belltower_padlock.py','Tools/belltower_stage_padlocks.py',
                     'Tools/belltower_gardens.py','Tools/belltower_furniture.py','Tools/map_kit.py','Tools/belltower_detail.py')},
               'collision_unchanged':True,'all_other_mesh_bytes_preserved':True}

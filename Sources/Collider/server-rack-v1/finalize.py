@@ -69,7 +69,7 @@ for entry in manifest['files']:
 record={'Revision':manifest['revision'],'CheckedAt':datetime.now(timezone.utc).isoformat(),
     'Installed':{e['relative']:e['after'] for e in manifest['files']},'Position':manifest['newRackPosition'],
     'Size':manifest['newSize'],'PrimaryStageSynced':synced,'OtherPhysicsPreserved':True,
-    'SceneSHA256':manifest['protected']['scenes/maps/Collider/collider.scene'],
+    'SceneSHA256':manifest['protected']['maps/Collider/collider.scene'],
     'NativeCompileSucceeded':True,'StairWidthChecksPassed':40,'StairRoutesPassed':4,'MapPositionsPassed':68,
     'SourceSHA256':{p:sha(ROOT/p) for p in ('Tools/collider_server_rack.py','Sources/Collider/server-rack-v1/stage.py')},
     'Screenshots':{p.name:sha(p) for p in (OUT/'after').glob('*.png')},

@@ -147,7 +147,7 @@ def main():
     staged_vmdl = stage/vmdl.relative_to(ROOT); staged_vmdl.write_bytes(updated.encode())
     for name, material in W.glass_materials().items():
         p = stage/f'Assets/materials/belltower/church-windows-v1/{name}.vmat'; p.parent.mkdir(parents=True, exist_ok=True); p.write_text(material)
-    for p in [ROOT/'Assets/scenes/maps/Belltower/belltower.scene', mtl]:
+    for p in [ROOT/'Assets/maps/Belltower/belltower.scene', mtl]:
         if p != mtl: protected[p.relative_to(ROOT).as_posix()] = sha(p)
     manifest = {'revision': 'church-windows-v1', 'stage_revision': args.revision, 'windows': 3,
         'old_triangles': old.triangle_count(), 'new_triangles': new.triangle_count(),

@@ -14,7 +14,7 @@ fa,fb=faces(a),faces(b);assert not fb-fa;assert sum((len(pts)-2)*c for (p,pts),c
 assert str(a.boxes)==str(b.boxes) and str(a.hulls)==str(b.hulls) and lights==P.LIGHTS
 assert len(P.INTERIOR_FRIDGES)==3 and len(R.interior_fridge_objects())==3 and all(i[2]==-90 for i in P.INTERIOR_FRIDGES)
 (OUT/'generator-check.json').write_text(json.dumps(dict(OnlyOriginalFridgesRemoved=True,CollisionPreserved=True,PointLightsPreserved=True,Instances=3),indent=2))
-before=json.loads((OUT/'install-before/riverside.scene').read_text());after=json.loads((ROOT/'Assets/scenes/maps/Riverside/riverside.scene').read_text());ids={g['__guid'] for g in before['GameObjects']};trim=dict(after);trim['GameObjects']=[g for g in after['GameObjects'] if g['__guid'] in ids];assert trim==before
+before=json.loads((OUT/'install-before/riverside.scene').read_text());after=json.loads((ROOT/'Assets/maps/Riverside/riverside.scene').read_text());ids={g['__guid'] for g in before['GameObjects']};trim=dict(after);trim['GameObjects']=[g for g in after['GameObjects'] if g['__guid'] in ids];assert trim==before
 group=next(g for g in after['GameObjects'] if g.get('Name')=='Interior Drinks Fridges');assert len(group['Children'])==3
 for k,item in enumerate(group['Children']):
  assert item['Name']==f'Interior Drinks Fridge {k+1}' and len(item['Components'])==1

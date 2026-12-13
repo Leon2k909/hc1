@@ -6,7 +6,7 @@ var manifest=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(Sy
 string Hash(string p)=>Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.IO.File.ReadAllBytes(p))).ToLowerInvariant();
 var editor=Editor.SceneEditorSession.Active;
 var before=new { Scene=editor.Scene.Id,Runtime=Game.ActiveScene?.Id,Game.IsPlaying,Dirty=editor.HasUnsavedChanges };
-var scenePath=System.IO.Path.Combine(root,"Assets/scenes/maps/Ares/ares.scene");
+var scenePath=System.IO.Path.Combine(root,"Assets/maps/Ares/ares.scene");
 var sceneHash=Hash(scenePath);
 // Every target and stage is checked before any write. Retrying an already
 // completed identical transaction is harmless; mixed states must be inspected.

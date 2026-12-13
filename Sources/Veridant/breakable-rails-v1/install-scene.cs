@@ -9,7 +9,7 @@ var invalid=plan["models"].AsArray().Select(n=>n.GetValue<string>()).Where(p=>Mo
 if(invalid.Length>0) throw new Exception("Invalid models: "+string.Join(",",invalid));
 var backup=System.IO.Path.Combine(root,"output/veridant/breakable-rails-v1/install-before");
 System.IO.Directory.CreateDirectory(backup);
-System.IO.File.Copy(System.IO.Path.Combine(root,"Assets/scenes/maps/veridant/veridant.scene"),System.IO.Path.Combine(backup,"veridant.scene"),true);
+System.IO.File.Copy(System.IO.Path.Combine(root,"Assets/maps/veridant/veridant.scene"),System.IO.Path.Combine(backup,"veridant.scene"),true);
 using(session.Scene.Push()) {
     if(session.Scene.GetAllObjects(true).Any(g=>g.Name=="Breakable Railing Glass")) throw new Exception("Already installed");
     var group=new GameObject(false,"Breakable Railing Glass");

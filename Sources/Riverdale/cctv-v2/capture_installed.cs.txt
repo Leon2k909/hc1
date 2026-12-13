@@ -3,7 +3,7 @@ var rootPath=Sandbox.Project.Current.GetRootPath();
 var folder=System.IO.Path.Combine(rootPath,"output/riverdale/cctv-v2");
 var editor=Editor.SceneEditorSession.Active;
 var before=new { Scene=editor.Scene.Id, Runtime=Game.ActiveScene?.Id, Game.IsPlaying };
-var data=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(rootPath,"Assets/scenes/maps/riverdale/riverdale.scene"))).AsObject();
+var data=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(rootPath,"Assets/maps/riverdale/riverdale.scene"))).AsObject();
 var visual=new System.Collections.Generic.HashSet<string>(StringComparer.OrdinalIgnoreCase) {
  "Sun","Sky","Fog","Look","Riverdale","Lights","Reflection Probes","Volumetric Fog","Indirect Light"
 };

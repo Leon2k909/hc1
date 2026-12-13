@@ -53,7 +53,7 @@ views = [
     dict(name="pair_20m", eye=world(53, -1107, 64), target=at(mid, 0, 25), fov=24),
     dict(name="pair_35m", eye=world(303, -1643, 64), target=at(mid, 0, 25), fov=18),
 ]
-config = dict(scene="Assets/scenes/maps/ReefHall/reefhall.scene", visual=["Ambient", "Fog", "Aquarium", "Lights", "Reflection Probes"], exposure=1.0,
+config = dict(scene="Assets/maps/ReefHall/reefhall.scene", visual=["Ambient", "Fog", "Aquarium", "Lights", "Reflection Probes"], exposure=1.0,
               out=f"output/asset-improvement-20261030/info-stand/engine/{OUT}", width=1280, height=800, stream_frames=120, settle_frames=8, models=[MODEL], extras=extras, views=views, rays=[])
 json.dump(config, open(os.path.join(FOLDER, "config.json"), "w", encoding="utf-8"), indent=1)
 print(len(views), "views", extras)

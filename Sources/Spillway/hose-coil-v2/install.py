@@ -16,7 +16,7 @@ ROOT = Path(__file__).absolute().parents[3]
 WORK = ROOT / 'output/asset-improvement-20261030/spillway-hose'
 MODEL = 'models/maps/spillway/hose_coil_v2/hose_coil.vmdl'
 mesh = ROOT / 'Assets/models/maps/spillway/spillway_cargo.obj'
-scene = ROOT / 'Assets/scenes/maps/spillway/spillway.scene'
+scene = ROOT / 'Assets/maps/spillway/spillway.scene'
 generator = ROOT / 'Tools/spillway_map.py'
 manifest = json.loads((WORK / 'review_manifest.json').read_text())
 for path, expected in manifest['unchanged'].items():

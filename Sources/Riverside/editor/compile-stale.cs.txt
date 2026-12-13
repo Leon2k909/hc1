@@ -21,7 +21,7 @@ foreach (var vmdl in System.IO.Directory.GetFiles(System.IO.Path.Combine(assets,
     var objs = System.IO.Directory.GetFiles(System.IO.Path.GetDirectoryName(vmdl), stem + "*.obj");
     if (Newest(objs.Append(vmdl).ToArray()) > Compiled(vmdl)) stale.Add(vmdl);
 }
-var scenePath = System.IO.Path.Combine(assets, "scenes/maps/Riverside/riverside.scene");
+var scenePath = System.IO.Path.Combine(assets, "maps/Riverside/riverside.scene");
 if (Newest(scenePath) > Compiled(scenePath)) stale.Add(scenePath);
 var limit = 40;
 var results = new System.Collections.Generic.List<object>();

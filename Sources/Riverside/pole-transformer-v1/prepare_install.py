@@ -12,7 +12,7 @@ def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def put(rel,text):
  p=STAGE/rel;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(text,encoding='utf-8',newline='');return p
 asset='Assets/models/maps/riverside/riverside_dressing.obj';doc='Assets/models/maps/riverside/riverside_dressing.vmdl';mtl='Assets/models/maps/riverside/riverside_dressing.mtl';tool='Tools/riverside_parts.py'
-protected=[ROOT/tool,ROOT/asset,ROOT/doc,ROOT/mtl,ROOT/'Assets/scenes/maps/riverside/riverside.scene',*sorted((ROOT/'Assets/models/maps/riverside').glob('*hulls*.obj'))]
+protected=[ROOT/tool,ROOT/asset,ROOT/doc,ROOT/mtl,ROOT/'Assets/maps/riverside/riverside.scene',*sorted((ROOT/'Assets/models/maps/riverside').glob('*hulls*.obj'))]
 guards={p.relative_to(ROOT).as_posix():sha(p) for p in protected}
 baseline='before-'+str(time.time_ns()) if '--rebase' in sys.argv else 'before'
 for rel in (asset,doc,mtl,tool):

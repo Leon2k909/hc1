@@ -118,7 +118,7 @@ def main():
         for protected in sorted((ROOT / "Assets/models/maps/veridant").glob(model_name + "*")):
             if protected.suffix in (".obj", ".vmdl", ".mtl") and protected != ROOT / relative:
                 manifest["protected"][protected.relative_to(ROOT).as_posix()] = sha(protected.read_bytes())
-    scene = ROOT / "Assets/scenes/maps/Veridant/veridant.scene"
+    scene = ROOT / "Assets/maps/Veridant/veridant.scene"
     manifest["protected"][scene.relative_to(ROOT).as_posix()] = sha(scene.read_bytes())
     for source in ("Tools/veridant_parts.py", "Tools/veridant_map.py"):
         manifest["protected"][source] = sha((ROOT / source).read_bytes())

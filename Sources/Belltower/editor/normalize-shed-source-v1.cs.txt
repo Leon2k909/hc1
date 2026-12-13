@@ -21,7 +21,7 @@ foreach (var side in new[] { "west", "east" })
 var selected = Editor.SceneEditorSession.Active;
 var unsaved = selected?.HasUnsavedChanges;
 var playing = Game.IsPlaying; var gameId = Game.ActiveScene?.Id;
-var scenePath = System.IO.Path.Combine(root,"Assets/scenes/maps/Belltower/belltower.scene");
+var scenePath = System.IO.Path.Combine(root,"Assets/maps/Belltower/belltower.scene");
 var sceneHash = Hash(scenePath);
 var plan = new System.Collections.Generic.List<(string Source,string Target,string Backup,string Before,string After)>();
 foreach (var pair in manifest["files"].AsObject())

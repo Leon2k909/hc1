@@ -7,7 +7,7 @@ import map_kit as K,riverdale_splice as S,reefhall_map as R
 import whale as G
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 base='Assets/models/maps/reefhall/reefhall_lobby'
-inputs=['Tools/reefhall_map.py','Assets/scenes/maps/ReefHall/reefhall.scene']+[base+'.'+e for e in ('obj','mtl','vmdl')]
+inputs=['Tools/reefhall_map.py','Assets/maps/ReefHall/reefhall.scene']+[base+'.'+e for e in ('obj','mtl','vmdl')]
 inputs += [p.relative_to(ROOT).as_posix() for p in (ROOT/'Assets/models/maps/reefhall').glob('reefhall_lobby*hulls*.obj')]
 guards={k:sha(ROOT/k) for k in inputs}
 for rel in inputs:

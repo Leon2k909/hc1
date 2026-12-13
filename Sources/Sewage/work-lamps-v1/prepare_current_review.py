@@ -16,7 +16,7 @@ assert Counter(base)==Counter(old)-Counter(removed),'Base loses unrelated geomet
 old_doc=original.with_suffix('.vmdl').read_text()
 new_doc=(ROOT/'Assets/models/maps/sewage/work-lamps-v1/base_details.vmdl').read_text()
 assert old_doc[old_doc.index('_class = "PhysicsShapeList"'):]==new_doc[new_doc.index('_class = "PhysicsShapeList"'):]
-scene=ROOT/'Assets/scenes/maps/sewage/sewage.scene'
+scene=ROOT/'Assets/maps/sewage/sewage.scene'
 scene_bytes=scene.read_bytes()
 scene_data=json.loads(scene_bytes)
 assert not any(g.get('Name')=='Waterworks caged work lamps' for g in scene_data['GameObjects']),'Already installed; use verify_installed.py'

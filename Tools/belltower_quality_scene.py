@@ -13,7 +13,7 @@ def reflections_object():
 
 
 def main():
-    source = ROOT/"Assets/scenes/maps/Belltower/belltower.scene"
+    source = ROOT/"Assets/maps/Belltower/belltower.scene"
     original = source.read_bytes()
     scene = json.loads(original)
     settings = json.loads((DIRECTORY/"capture-config.json").read_text())

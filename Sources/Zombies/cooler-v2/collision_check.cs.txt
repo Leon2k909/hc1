@@ -1,7 +1,7 @@
 // Riverside's cooler and a burn drum: is the collision still there now their faces are gone from the zone models? Rays against the map's compiled
 // models, in an isolated editor scene. Run with sbox-cli --call run_csharp. Changes nothing and needs no play session.
 var projectRoot = Sandbox.Project.Current.GetRootPath();
-var root = System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(projectRoot, "Assets/scenes/maps/Riverside/riverside.scene"))).AsObject();
+var root = System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(projectRoot, "Assets/maps/Riverside/riverside.scene"))).AsObject();
 var objects = new System.Text.Json.Nodes.JsonArray();
 foreach (var item in root["GameObjects"].AsArray())
     if ((item["Name"]?.GetValue<string>() ?? "") == "Riverside") objects.Add(item.DeepClone());

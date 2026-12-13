@@ -5,7 +5,7 @@ var projectRoot = Sandbox.Project.Current.GetRootPath();
 var destination = System.IO.Path.Combine(projectRoot, "output/asset-improvement-20261030/cerroblanco-parasol/engine");
 System.IO.Directory.CreateDirectory(destination);
 var keep = new System.Collections.Generic.HashSet<string>(new[] { "Sun", "Sky", "Fog", "Look", "Cerro Blanco", "Trees", "Lights", "Art Lights", "Reflection Probes", "Museum indirect light", "Cerro Blanco construction details" }, StringComparer.OrdinalIgnoreCase);
-var root = System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(projectRoot, "Assets/scenes/maps/CerroBlanco/cerroblanco.scene"))).AsObject();
+var root = System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(projectRoot, "Assets/maps/CerroBlanco/cerroblanco.scene"))).AsObject();
 var objects = new System.Text.Json.Nodes.JsonArray();
 foreach (var item in root["GameObjects"].AsArray())
     if (keep.Contains(item["Name"]?.GetValue<string>() ?? "")) objects.Add(item.DeepClone());

@@ -1,7 +1,7 @@
 // Verify the saved native transforms and all editor object identities after grounding.
 var session=Editor.SceneEditorSession.Active;
 if (Game.IsPlaying || session is null || session.HasUnsavedChanges ||
-    !session.Scene.Source.ResourcePath.Equals("scenes/maps/belltower/belltower.scene",StringComparison.OrdinalIgnoreCase))
+    !session.Scene.Source.ResourcePath.Equals("maps/belltower/belltower.scene",StringComparison.OrdinalIgnoreCase))
     throw new InvalidOperationException("Requires active, stopped, saved Belltower.");
 var directory=System.IO.Path.Combine(Sandbox.Project.Current.GetRootPath(),"output/belltower/bush-grounding");
 var plan=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(directory,"plan.json")));

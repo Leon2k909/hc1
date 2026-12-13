@@ -33,7 +33,7 @@ def main():
     assert render.count('filename = "models/maps/ares/ares_hall.obj"')==1
     assert 'pressure-doors-v2' not in render
     protected={p:Patch.sha(ROOT/p) for p in (original,'Assets/models/maps/ares/ares_hall.mtl',
-        'Assets/scenes/maps/Ares/ares.scene','Assets/models/maps/ares/ares_hall_hulls_metal.obj',
+        'Assets/maps/Ares/ares.scene','Assets/models/maps/ares/ares_hall_hulls_metal.obj',
         'Assets/models/maps/ares/ares_hall_hulls_default.obj')}
     files={};details=[];old=K.Model();pieces=[]
     legacy_spec=importlib.util.spec_from_file_location('ares_pressure_legacy',ROOT/'Sources/Ares/pressure-doors-v2/previous-airlock.py')

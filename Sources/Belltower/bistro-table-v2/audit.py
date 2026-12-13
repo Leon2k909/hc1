@@ -38,7 +38,7 @@ chair=Path(tempfile.gettempdir())/'belltower-bistro-chair-v2/install-stage'
 manifest=json.loads((chair/'manifest.json').read_text())
 assert all(sha(ROOT/p)==data['after'] for p,data in manifest['files'].items())
 assert all(not (ROOT/p).exists() for p in manifest['deleted'])
-scene=json.loads((ROOT/'Assets/scenes/maps/Belltower/belltower.scene').read_text())
+scene=json.loads((ROOT/'Assets/maps/Belltower/belltower.scene').read_text())
 def walk(value):
     if isinstance(value,dict):
         yield value

@@ -21,7 +21,7 @@ backup=OUT/'before-install/Assets/models/maps/riverdale/riverdale_hall.obj'
 before=Counter(S.read_obj(backup)[1]);removed=buoys+(old-new);added=new-old
 unrelated_preserved=(have-added==before-removed)
 assert unrelated_preserved or source.relative_to(ROOT).as_posix() in changed
-scene=json.loads((ROOT/'Assets/scenes/maps/Riverdale/riverdale.scene').read_text())
+scene=json.loads((ROOT/'Assets/maps/Riverdale/riverdale.scene').read_text())
 world=next(o for o in scene['GameObjects'] if o.get('Name')=='Riverdale');groups=[g for g in world['Children'] if g.get('Name')=='Lifebuoys'];assert len(groups)==1
 assert groups[0]['Children']==plan['placements']
 solids=next(o for o in scene['GameObjects'] if o.get('Name')=='Pipe Solids')

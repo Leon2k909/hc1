@@ -6,7 +6,7 @@ from mathutils import Vector
 ROOT=Path(__file__).resolve().parents[3];sys.path.insert(0,str(ROOT/'Tools'))
 import railhead_render as R
 OUT=ROOT/'output/asset-improvement-20261030/column-base/location-review';OUT.mkdir(parents=True,exist_ok=True)
-R.SCENE=ROOT/'Assets/scenes/maps/Collider/collider.scene'
+R.SCENE=ROOT/'Assets/maps/Collider/collider.scene'
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 paths=[R.SCENE]+[ROOT/'Assets/models/maps/collider'/('collider_'+n+ext)
     for n in ('structure','detail','glass') for ext in ('.obj','.mtl','.vmdl')]

@@ -24,7 +24,7 @@ elif sys.argv[1]=='stage':
  m=json.loads((OUT/'manifest.json').read_text())
  for p,h in m['protected'].items():assert sha(ROOT/p)==h,p
  stage=OUT/'install-stage';stage.mkdir(exist_ok=True);before=OUT/'install-before';before.mkdir(exist_ok=True)
- base=ROOT/'Assets'/m['active_base'];shutil.copyfile(base,before/'original-dressing.obj');shutil.copyfile(ROOT/'Assets/scenes/maps/Ares/ares.scene',before/'ares.scene')
+ base=ROOT/'Assets'/m['active_base'];shutil.copyfile(base,before/'original-dressing.obj');shutil.copyfile(ROOT/'Assets/maps/Ares/ares.scene',before/'ares.scene')
  shutil.copyfile(OUT/'stage/Assets/models/props/ares/bulkhead_lamp_native_v1/preview.obj',stage/'dressing_without_lamp.obj')
  (stage/'node.json').write_text(json.dumps(L.scene_object(K.SceneIds('5b97f85a-1ceb-4fe2-96b2-49eb7e582cb9'))))
  plan=dict(active_base=m['active_base'],protected=m['protected'],files={p.name:sha(p) for p in stage.iterdir() if p.is_file()})

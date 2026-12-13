@@ -1,5 +1,5 @@
 if(Game.IsPlaying) throw new InvalidOperationException("Stop play before preparing the test");
-if(Editor.SceneEditorSession.Active?.Scene.Source?.ResourcePath?.Equals("scenes/maps/spillway/spillway.scene",StringComparison.OrdinalIgnoreCase)!=true)
+if(Editor.SceneEditorSession.Active?.Scene.Source?.ResourcePath?.Equals("maps/spillway/spillway.scene",StringComparison.OrdinalIgnoreCase)!=true)
     throw new InvalidOperationException("Activate Spillway first");
 var root=Sandbox.Project.Current.GetRootPath();
 var previous=new { EditorLobby=Facepunch.GameNetworkManager.EditorLobby,NoDamage=Facepunch.DevCommands.NoDamage,Mode=Facepunch.GameMode.ActivePath,

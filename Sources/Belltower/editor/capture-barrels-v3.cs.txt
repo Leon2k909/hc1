@@ -18,7 +18,7 @@ var before = new { Game.IsPlaying, Scene = source?.Name, SceneId = source?.Id, G
 var visual = new System.Collections.Generic.HashSet<string>(StringComparer.OrdinalIgnoreCase) {
     "Sun", "Sky", "Fog", "Look", "Town", "Trees and planting", "Lights", "Reflections", "Indirect Light"
 };
-var scenePath = configuration["scene"]?.GetValue<string>() ?? "Assets/scenes/maps/Belltower/belltower.scene";
+var scenePath = configuration["scene"]?.GetValue<string>() ?? "Assets/maps/Belltower/belltower.scene";
 var root = System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(projectRoot, scenePath))).AsObject();
 var objects = new System.Text.Json.Nodes.JsonArray();
 foreach (var item in root["GameObjects"].AsArray())

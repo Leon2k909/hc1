@@ -134,7 +134,7 @@ def main():
               'grip_outer_edges_flush_with_slat_ends':True,
               'all_seats_backs_legs_braces_and_bolts_exact':True,
               'collision_unchanged':True, 'new_scene_objects':0,
-              'scene_sha256':sha(ROOT/'Assets/scenes/maps/Belltower/belltower.scene'),
+              'scene_sha256':sha(ROOT/'Assets/maps/Belltower/belltower.scene'),
               'files':{}, 'models':{}, 'source_sha256':{}, 'vmdl_guards':{}}
     for p in ('Tools/belltower_furniture.py','Tools/belltower_stage_bench_arms.py','Tools/map_kit.py'):
         result['source_sha256'][p] = sha(ROOT/p)

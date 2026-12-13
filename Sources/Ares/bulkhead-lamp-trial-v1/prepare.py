@@ -15,7 +15,7 @@ OUT=ROOT/'output/asset-improvement-20261030/bulkhead-lamp'
 OUT.mkdir(parents=True,exist_ok=True)
 TEX=HERE/'textures';TEX.mkdir(exist_ok=True)
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
-scene=ROOT/'Assets/scenes/maps/Ares/ares.scene'
+scene=ROOT/'Assets/maps/Ares/ares.scene'
 doc=ROOT/'Assets/models/maps/ares/ares_dressing.vmdl'
 imports=re.findall(r'filename = "([^"]+\.obj)"',doc.read_text())
 assert 'models/maps/ares/crate-v2/dressing-base.obj' in imports, imports
@@ -51,7 +51,7 @@ protected+=sorted((ROOT/'Assets/materials/ares').glob('*'))
 protected=[p for p in protected if p.is_file()]
 guard={p.relative_to(ROOT).as_posix():sha(p) for p in protected}
 (HERE/'source-guard.json').write_text(json.dumps(guard,indent=2))
-record={'asset':'Ares lower-hall wall bulkhead lamp','nativeScene':'scenes/maps/Ares/ares.scene',
+record={'asset':'Ares lower-hall wall bulkhead lamp','nativeScene':'maps/Ares/ares.scene',
     'modelDoc':doc.relative_to(ROOT).as_posix(),'actualImportedMesh':source.relative_to(ROOT).as_posix(),
     'sourceSHA256':sha(source),'planOrigin':origin.tolist(),'worldOrigin':[-300,1100,120],
     'beforeTriangles':count,'beforeMaterials':refs,'copiedSavedGeometryUVsNormals':True,

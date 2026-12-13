@@ -10,7 +10,7 @@ import fan as G
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 def write(path,text):path.parent.mkdir(parents=True,exist_ok=True);path.write_text(text,encoding='utf-8',newline='')
 OUT.mkdir(parents=True,exist_ok=True)
-inputs=['Tools/spillway_map.py','Assets/scenes/maps/Spillway/spillway.scene']
+inputs=['Tools/spillway_map.py','Assets/maps/Spillway/spillway.scene']
 for name in G.PLACEMENTS:
  inputs += [f'Assets/models/maps/spillway/{name}.{ext}' for ext in ('obj','mtl','vmdl')]
  inputs += [p.relative_to(ROOT).as_posix() for p in (ROOT/'Assets/models/maps/spillway').glob(name+'*hulls*.obj')]

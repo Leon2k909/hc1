@@ -25,7 +25,7 @@ import map_kit as K
 ROOT = Path( __file__ ).resolve().parent.parent
 OBJ = ROOT / "Assets/models/maps/cerroblanco/quality-v1/cerroblanco_dressing_v2.obj"
 MTL = OBJ.with_suffix( ".mtl" )
-SCENE = ROOT / "Assets/scenes/maps/CerroBlanco/cerroblanco.scene"
+SCENE = ROOT / "Assets/maps/CerroBlanco/cerroblanco.scene"
 WORK = ROOT / "output/cerroblanco/tree-pits"
 STAGED = WORK / "stage" / OBJ.name
 FRESH = WORK / "new_pits.obj"

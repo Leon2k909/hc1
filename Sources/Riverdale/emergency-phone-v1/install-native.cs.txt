@@ -1,12 +1,12 @@
 var root=Sandbox.Project.Current.GetRootPath();
 if(!System.IO.Path.GetFullPath(root).TrimEnd('\\','/').Equals(@"C:\sbox-projects\hc1\forked-shooter-main",StringComparison.OrdinalIgnoreCase))throw new InvalidOperationException("Wrong project");
 var session=Editor.SceneEditorSession.Active;var scene=session?.Scene;
-if(Game.IsPlaying||scene?.Source?.ResourcePath!="scenes/maps/riverdale/riverdale.scene")throw new InvalidOperationException("Riverdale must be the active edit scene");
+if(Game.IsPlaying||scene?.Source?.ResourcePath!="maps/riverdale/riverdale.scene")throw new InvalidOperationException("Riverdale must be the active edit scene");
 if(session.HasUnsavedChanges)throw new InvalidOperationException("Scene has unsaved changes; inspect before installation");
 var folder=System.IO.Path.Combine(root,"output/riverdale-emergency-phone-installed-20261031");
 var plan=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(folder,"plan.json")));
 string Hash(string path)=>Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.IO.File.ReadAllBytes(path))).ToLowerInvariant();
-var sceneFile=System.IO.Path.Combine(root,"Assets/scenes/maps/Riverdale/riverdale.scene");
+var sceneFile=System.IO.Path.Combine(root,"Assets/maps/Riverdale/riverdale.scene");
 if(Hash(sceneFile)!=plan["sceneSHA256"].GetValue<string>())throw new InvalidOperationException("Saved scene changed; refresh the installation plan");
 var disk=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(sceneFile));
 var nativeIds=scene.GetAllObjects(true).Select(o=>o.Id).ToHashSet();

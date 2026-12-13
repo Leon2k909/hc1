@@ -36,7 +36,7 @@ for name in ("riverdale_hall_detail", "riverdale_hall_fine"):
         time.sleep(10)
     print(name, f"recompiled, waited {time.time() - started:.0f}s", flush=True)
 
-scene = json.loads(open(os.path.join(ROOT, "Assets", "scenes", "maps", "Riverdale", "riverdale.scene"), encoding="utf-8").read())
+scene = json.loads(open(os.path.join(ROOT, "Assets", "maps", "Riverdale", "riverdale.scene"), encoding="utf-8").read())
 world = next(o for o in scene["GameObjects"] if o.get("Name") == "Riverdale")
 group = next(c for c in world["Children"] if c.get("Name") == "Notice Boards")
 shots = []
@@ -61,7 +61,7 @@ TEMPLATE = r'''
 var projectRoot = Sandbox.Project.Current.GetRootPath();
 var destination = System.IO.Path.Combine(projectRoot, "%OUT%");
 var visual = new System.Collections.Generic.HashSet<string>(new[] { "Sun", "Sky", "Fog", "Look", "Riverdale", "Lights", "Reflection Probes", "Indirect Light" }, StringComparer.OrdinalIgnoreCase);
-var root = System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(projectRoot, "Assets/scenes/maps/Riverdale/riverdale.scene"))).AsObject();
+var root = System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(projectRoot, "Assets/maps/Riverdale/riverdale.scene"))).AsObject();
 var objects = new System.Text.Json.Nodes.JsonArray();
 foreach (var item in root["GameObjects"].AsArray())
     if (visual.Contains(item["Name"]?.GetValue<string>() ?? "")) objects.Add(item.DeepClone());

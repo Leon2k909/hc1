@@ -16,7 +16,7 @@ var previous = Editor.SceneEditorSession.Active;
 var gameId = Game.ActiveScene?.Id;
 var playing = Game.IsPlaying;
 var session = Editor.SceneEditorSession.All.Single(s => s.Scene.IsEditor &&
-    s.Scene.Source?.ResourcePath?.Equals("scenes/maps/collider/collider.scene",StringComparison.OrdinalIgnoreCase)==true);
+    s.Scene.Source?.ResourcePath?.Equals("maps/collider/collider.scene",StringComparison.OrdinalIgnoreCase)==true);
 var scene = session.Scene;
 var flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic;
 var camera = scene.GetAllComponents<CameraComponent>().Single(c =>
@@ -128,7 +128,7 @@ if(inputFiles.Any(p=>AssetHash(System.IO.Path.Combine(root,"Assets",p))!=inputHa
 var result = new { Captures=captures, SourceScene=scene.Source?.ResourcePath, AssetSourcesSHA256=inputHashes,
     CheckedAt=DateTime.UtcNow, SavedSceneCurrent=!unsaved,
     SavedSceneSha256=Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.IO.File.ReadAllBytes(
-        System.IO.Path.Combine(root,"Assets/scenes/maps/Collider/collider.scene")))).ToLowerInvariant(),
+        System.IO.Path.Combine(root,"Assets/maps/Collider/collider.scene")))).ToLowerInvariant(),
     NativeEngineCapture=true, FullTextureCapture=true, RenderWidth=renderWidth, RenderHeight=renderHeight, OutputWidth=outputWidth, OutputHeight=outputHeight, Supersampling=scale, SceneDirtyStatePreserved=session.HasUnsavedChanges==unsaved,
     GamePreserved=Game.ActiveScene?.Id==gameId && Game.IsPlaying==playing,
     SelectedDocumentPreserved=ReferenceEquals(previous,Editor.SceneEditorSession.Active) };

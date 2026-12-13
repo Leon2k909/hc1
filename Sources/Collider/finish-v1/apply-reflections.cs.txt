@@ -1,7 +1,7 @@
 if(Game.IsPlaying)throw new InvalidOperationException("Stop play before assigning reflections");
 var root=Project.Current.GetRootPath();
 var session=Editor.SceneEditorSession.Active;
-if(session.Scene.Source?.ResourcePath!="scenes/maps/collider/collider.scene" || session.HasUnsavedChanges)
+if(session.Scene.Source?.ResourcePath!="maps/collider/collider.scene" || session.HasUnsavedChanges)
     throw new InvalidOperationException("Expected saved Collider document");
 var scene=session.Scene;var beforeGame=Game.ActiveScene?.Id;
 var directory=System.IO.Path.Combine(root,"Assets/materials/collider/finish-v1/reflections");

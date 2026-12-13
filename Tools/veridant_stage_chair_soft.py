@@ -60,7 +60,7 @@ def main():
     assert all(imports.count(p)==1 for p in old_imports),'Inspect the current chair imports'
     protected_paths=[ROOT/'Assets'/p for p in imports if '/chair-v4/' not in p]
     protected_paths += [ROOT/'Assets/models/maps/veridant/veridant_dress.obj',
-                        ROOT/'Assets/scenes/maps/Veridant/veridant.scene',
+                        ROOT/'Assets/maps/Veridant/veridant.scene',
                         ROOT/'Tools/veridant_chair_soft.py',ROOT/'Tools/veridant_chair.py']
     protected={p.relative_to(ROOT).as_posix():sha(p) for p in protected_paths}
     paths=[]; chunks=[]; triangle_counts=[]; geometry=[]

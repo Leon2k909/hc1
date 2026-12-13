@@ -31,7 +31,7 @@ public static class Hc1LpgCanisterQa
 				"sounds/world/lpg/leak.sound", "sounds/world/lpg/jet.sound" } )
 				Report( AssetSystem.FindByPath( resource )?.Compile( forceCompile ) == true, $"Compiled {resource}", report );
 			await Task.Delay( 1500 );
-			var root = JsonNode.Parse( File.ReadAllText( Path.Combine( Project.Current.GetRootPath(), "Assets/scenes/maps/Lowtide/lowtide.scene" ) ) ).AsObject();
+			var root = JsonNode.Parse( File.ReadAllText( Path.Combine( Project.Current.GetRootPath(), "Assets/maps/Lowtide/lowtide.scene" ) ) ).AsObject();
 			var objects = new JsonArray();
 			foreach ( var item in root["GameObjects"].AsArray() )
 			{

@@ -7,9 +7,9 @@ if(!System.Text.RegularExpressions.Regex.IsMatch(phase,"^[a-z0-9-]+$")||!System.
 var destination=System.IO.Path.Combine(root,"output/belltower/quality","terracotta-v1-"+phase);System.IO.Directory.CreateDirectory(destination);
 if(System.IO.File.Exists(System.IO.Path.Combine(destination,name+".png")))throw new InvalidOperationException("Preserve existing image evidence.");
 var previous=Editor.SceneEditorSession.Active;var playing=Game.IsPlaying;var game=Game.ActiveScene?.Id;
-var session=Editor.SceneEditorSession.All.Single(s=>s.Scene.IsEditor&&s.Scene.Source?.ResourcePath?.Equals("scenes/maps/belltower/belltower.scene",StringComparison.OrdinalIgnoreCase)==true);
+var session=Editor.SceneEditorSession.All.Single(s=>s.Scene.IsEditor&&s.Scene.Source?.ResourcePath?.Equals("maps/belltower/belltower.scene",StringComparison.OrdinalIgnoreCase)==true);
 var scene=session.Scene;var dirty=session.HasUnsavedChanges;
-var source=System.IO.Path.Combine(root,"Assets/scenes/maps/Belltower/belltower.scene");
+var source=System.IO.Path.Combine(root,"Assets/maps/Belltower/belltower.scene");
 string Hash(string p)=>Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.IO.File.ReadAllBytes(p))).ToLowerInvariant();
 var sourceHash=Hash(source);
 using(scene.Push())

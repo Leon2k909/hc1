@@ -26,7 +26,7 @@ folder = OUT/'runtime-review'
 capture = json.loads((folder/'checked.json').read_text())
 camera = json.loads((folder/'camera.json').read_text())
 assert {'PhotographicResponse', 'Tonemapping'} <= set(camera['Effects'])
-assert capture['ActualPlayMode'] and capture['ActiveRuntimeMap'] == 'scenes/maps/riverside/riverside.scene'
+assert capture['ActualPlayMode'] and capture['ActiveRuntimeMap'] == 'maps/riverside/riverside.scene'
 assert capture['PlayerCount'] > 0 and not capture['ErrorModels']
 restored = json.loads((OUT/'play-state-restored.json').read_text())
 assert restored['restored']

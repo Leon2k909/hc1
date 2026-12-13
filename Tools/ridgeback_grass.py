@@ -3,7 +3,7 @@ Grass for Ridgeback's terrain: clumps of geometry blades (no alpha cards), with 
 blades and the materials that draw them with shaders/hc1grass.shader (a breeze of its own, and sinking into the
 ground towards the edge of the scattered area). Two clutters scatter them over the meadow and dry grass ground:
 
-- The grass (scenes/maps/Ridgeback/ridgeback_grass.clutter, the scene's "Grass"): thick, out to about 37 m (FADE).
+- The grass (maps/Ridgeback/ridgeback_grass.clutter, the scene's "Grass"): thick, out to about 37 m (FADE).
 - The far grass (ridgeback_grass_far.clutter, "Far Grass"): about a sixth as many clumps of wider blades, which rise
   out of the ground where the grass sinks and go on to about 127 m (FAR_FADE). Past that the ground itself is painted
   the grass's colour (ground_colour, which Tools/terrain_textures.py uses), so the field doesn't turn dark where the
@@ -80,7 +80,7 @@ LODS = [ ( 1, 1.0, 4, 0.0 ), ( 2, 1.7, 3, 10.0 ), ( 4, 2.8, 2, 25.0 ) ]
 
 # The clutter: which clumps (with their weights) grow on which of the terrain's materials (Tools/terrain_textures.py).
 # Dirt, gravel, rock and scree get none.
-CLUTTER = ROOT / "Assets/scenes/maps/Ridgeback/ridgeback_grass.clutter"
+CLUTTER = ROOT / "Assets/maps/Ridgeback/ridgeback_grass.clutter"
 ENTRIES = [ ( "grass_meadow_a", 3.0 ), ( "grass_meadow_b", 4.0 ), ( "grass_dry_a", 4.0 ), ( "grass_tuft", 2.0 ) ]
 GROWS_ON = { "meadow": [ 0, 1, 3 ], "meadow_dry": [ 2, 3 ] }
 DENSITY = 26.0                       # the scatterer's density: clumps per 10 square metres
@@ -102,7 +102,7 @@ FAR_CLUMPS = {
                            droop=( 20, 75 ), columns=[ ( c, 1.0 ) for c in DRY ] + [ ( 8, 0.8 ), ( 7, 0.6 ) ] ),
 }
 FAR_LODS = [ ( 1, 1.0, 2, 0.0 ), ( 2, 1.4, 1, 110.0 ), ( 3, 1.8, 1, 170.0 ) ]
-FAR_CLUTTER = ROOT / "Assets/scenes/maps/Ridgeback/ridgeback_grass_far.clutter"
+FAR_CLUTTER = ROOT / "Assets/maps/Ridgeback/ridgeback_grass_far.clutter"
 FAR_ENTRIES = [ ( "grass_far_meadow", 3.0 ), ( "grass_far_short", 3.0 ), ( "grass_far_dry", 4.0 ) ]
 FAR_GROWS_ON = { "meadow": [ 0, 1 ], "meadow_dry": [ 2, 1 ] }
 FAR_DENSITY = 4.0                    # a clump every 1.6 m or so: seen from the side at these distances that closes up

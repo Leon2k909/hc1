@@ -5,7 +5,7 @@ Railhead rendered offline in Cycles, to judge its shapes, materials and light ag
         [--samples 64] [--out <dir>] [--cpu] [--threads N] [--no-trees] [--texture-limit 2048] [--exposure 2.0]
         [--haze 0.00004] [--bloom 0.6] [--view name,e,n,z,te,tn,tz,fov ...]
 
-It reads Assets/scenes/maps/Railhead/railhead.scene as the game does:
+It reads Assets/maps/Railhead/railhead.scene as the game does:
 - Every ModelRenderer. The map's own models come from their OBJs and their vmdls' remaps. The cloud oaks and beech
   bushes come from the local cloud cache (.sbox/cloud), exported once with Source2Viewer-CLI (VRF_CLI, or
   D:/tmp/hc1-mw22-tools/vrf) into the cache folder. Belltower's renderer exports the same three models, so its cache
@@ -52,7 +52,7 @@ from mathutils import Matrix, Quaternion, Vector
 ROOT = Path( __file__ ).resolve().parent.parent
 ASSETS = ROOT / "Assets"
 CLOUD = ROOT / ".sbox" / "cloud"
-SCENE = ASSETS / "scenes/maps/Railhead/railhead.scene"
+SCENE = ASSETS / "maps/Railhead/railhead.scene"
 # --stage DIR: a folder laid out as Assets (railhead_map.py --stage, railhead_materials.py --out DIR/materials/railhead)
 # whose files are read before Assets' own.
 STAGE = None
@@ -960,8 +960,8 @@ def main():
     global STAGE, SCENE
     if args.stage:
         STAGE = Path( args.stage ).resolve()
-        if ( STAGE / "scenes/maps/Railhead/railhead.scene" ).is_file():
-            SCENE = STAGE / "scenes/maps/Railhead/railhead.scene"
+        if ( STAGE / "maps/Railhead/railhead.scene" ).is_file():
+            SCENE = STAGE / "maps/Railhead/railhead.scene"
         print( f"staged build: {STAGE}" )
     started = time.time()
     views = { v[0]: v for v in literal( ROOT / "Tools/railhead_preview.py", "VIEWS" ) + REFERENCE_VIEWS }

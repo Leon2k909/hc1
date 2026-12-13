@@ -201,7 +201,7 @@ for line in absolute_text.splitlines(keepends=True):
 (MODEL/'backdrop_without_tank.mtl').write_bytes(source.with_suffix('.mtl').read_bytes())
 (MODEL/'backdrop_without_tank.vmdl').write_text(vt.replace(source.relative_to(ROOT/'Assets').as_posix(),RES+'/backdrop_without_tank.obj'))
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
-protected=[source,vmdl,ROOT/'Assets/scenes/maps/Riverside/riverside.scene']
+protected=[source,vmdl,ROOT/'Assets/maps/Riverside/riverside.scene']
 m=dict(preview_only=True,triangles=counts,position=K.to_world(origin).tolist(),plan_position=origin.tolist(),removed_old_triangles=len(cut),resource=RES+'/tank.vmdl',background=RES+'/backdrop_without_tank.vmdl',
        protected={p.relative_to(ROOT).as_posix():sha(p) for p in protected},files={p.relative_to(STAGE).as_posix():sha(p) for d in (MODEL,MATERIAL) for p in d.iterdir() if p.is_file()})
 (OUT/'manifest.json').write_text(json.dumps(m,indent=2));print(json.dumps({k:v for k,v in m.items() if k!='files'},indent=2))

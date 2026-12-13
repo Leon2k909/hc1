@@ -8,7 +8,7 @@ mode=sys.argv[1]
 with Editor() as e:
  status=e.call('editor_status');assert Path(status['Paths']['ProjectRoot']).resolve()==ROOT.resolve();assert not status['IsCompiling'] and status['LastCompileSucceeded']
  if mode=='import':
-  m=json.loads((OUT/'manifest.json').read_text());sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();scene='Assets/scenes/maps/Riverdale/riverdale.scene'
+  m=json.loads((OUT/'manifest.json').read_text());sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();scene='Assets/maps/Riverdale/riverdale.scene'
   assert all(sha(ROOT/p)==h for p,h in m['protected'].items() if p!=scene)
   m['protected'][scene]=sha(ROOT/scene);(OUT/'manifest.json').write_text(json.dumps(m,indent=2))
   r=e.script((HERE/'import.cs.txt').read_text(),'import-interior-fridges.cs');(OUT/'native-import.json').write_text(json.dumps(r,indent=2));print(json.dumps(r),flush=True)

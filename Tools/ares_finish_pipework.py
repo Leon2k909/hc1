@@ -76,7 +76,7 @@ def main():
             'source':(stage/relative).relative_to(ROOT).as_posix(),
             'backup':backup.relative_to(ROOT).as_posix() if before else None}
     protected_paths=['Assets/models/maps/ares/ares_hall.obj','Assets/models/maps/ares/ares_hall.mtl',
-        'Assets/scenes/maps/Ares/ares.scene','Assets/models/maps/ares/ares_hall_hulls_default.obj',
+        'Assets/maps/Ares/ares.scene','Assets/models/maps/ares/ares_hall_hulls_default.obj',
         'Assets/models/maps/ares/ares_hall_hulls_metal.obj']+['Assets/'+p for p in imports if 'Assets/'+p!=active]
     protected={p:Patch.sha(ROOT/p) for p in dict.fromkeys(protected_paths)}
     source_paths=['Tools/ares_pipework.py','Tools/ares_pipework_materials.py','Tools/ares_finish_pipework.py',

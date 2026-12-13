@@ -2,7 +2,7 @@
 // Those paths fault envmap_filtering_cs on this workstation's Vulkan driver.
 if(Game.IsPlaying) throw new InvalidOperationException("Stop play before capturing reflections");
 var root=Sandbox.Project.Current.GetRootPath();
-var session=Editor.SceneEditorSession.All.Single(s=>s.Scene.Source?.ResourcePath?.Equals("scenes/maps/collider/collider.scene",StringComparison.OrdinalIgnoreCase)==true);
+var session=Editor.SceneEditorSession.All.Single(s=>s.Scene.Source?.ResourcePath?.Equals("maps/collider/collider.scene",StringComparison.OrdinalIgnoreCase)==true);
 var scene=session.Scene;
 var beforeGame=Game.ActiveScene?.Id;
 var beforeSelected=Editor.SceneEditorSession.Active;

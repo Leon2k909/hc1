@@ -33,6 +33,6 @@ foreach ( var item in plan )
 	System.IO.File.Move( incoming, item.Target, true );
 }
 foreach ( var name in new[] { "models/maps/belltower/belltower_west_hulls_wood.obj", "models/maps/belltower/belltower_east_hulls_wood.obj",
-	"models/maps/belltower/belltower_west.vmdl", "models/maps/belltower/belltower_east.vmdl", "scenes/maps/Belltower/belltower.scene" } )
+	"models/maps/belltower/belltower_west.vmdl", "models/maps/belltower/belltower_east.vmdl", "maps/Belltower/belltower.scene" } )
 	Editor.AssetSystem.RegisterFile( System.IO.Path.Combine( assets, name ) );
 return new { Imported = plan.Count, Files = plan.Select( p => System.IO.Path.GetFileName( p.Target ) ), Open = open, Game.IsPlaying };

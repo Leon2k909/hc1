@@ -4,7 +4,7 @@ var flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingF
 var previous = Editor.SceneEditorSession.Active;
 var gameId = Game.ActiveScene?.Id;
 var playing = Game.IsPlaying;
-var session = Editor.SceneEditorSession.All.SingleOrDefault(s => s.Scene.IsEditor && s.Scene.Source?.ResourcePath?.Equals("scenes/maps/belltower/belltower.scene", StringComparison.OrdinalIgnoreCase) == true);
+var session = Editor.SceneEditorSession.All.SingleOrDefault(s => s.Scene.IsEditor && s.Scene.Source?.ResourcePath?.Equals("maps/belltower/belltower.scene", StringComparison.OrdinalIgnoreCase) == true);
 object ReadCamera(CameraComponent camera)
 {
     if (!camera.IsValid()) return null;

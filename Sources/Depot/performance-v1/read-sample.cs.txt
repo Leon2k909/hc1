@@ -1,4 +1,4 @@
-if (!Game.IsPlaying || Game.ActiveScene?.Source?.ResourcePath != "scenes/maps/depot/depot.scene") throw new Exception("Expected running Depot.");
+if (!Game.IsPlaying || Game.ActiveScene?.Source?.ResourcePath != "maps/depot/depot.scene") throw new Exception("Expected running Depot.");
 var system=Facepunch.BotSystem.Current;
 var flags=System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance;
 object Read(string key)=>typeof(Facepunch.BotSystem).GetField(key,flags).GetValue(system);

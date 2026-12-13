@@ -47,7 +47,7 @@ public static class RidgebackRiverTools
             AssetSystem.RegisterFile( file );
         foreach ( var file in Directory.GetFiles( folder, "*.vmdl" ) )
             AssetSystem.RegisterFile( file )?.Compile( true );
-        AssetSystem.RegisterFile( Path.Combine( root, "Assets/scenes/maps/Ridgeback/ridgeback.scene" ) )?.Compile( true );
+        AssetSystem.RegisterFile( Path.Combine( root, "Assets/maps/Ridgeback/ridgeback.scene" ) )?.Compile( true );
         Log.Info( "RIVER: requested compilation of river models and Ridgeback scene" );
     }
 

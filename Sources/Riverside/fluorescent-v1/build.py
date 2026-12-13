@@ -141,7 +141,7 @@ assert len(cut)==14 and not +wanted
 (MODEL/'store_without_fixture.mtl').write_bytes(source.with_suffix('.mtl').read_bytes())
 (MODEL/'store_without_fixture.vmdl').write_text(vt.replace(source.relative_to(ROOT/'Assets').as_posix(),RES+'/store_without_fixture.obj'))
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
-protected=[source,vmdl,ROOT/'Assets/scenes/maps/Riverside/riverside.scene']
+protected=[source,vmdl,ROOT/'Assets/maps/Riverside/riverside.scene']
 m=dict(preview_only=True,triangles=counts,position=K.to_world(origin).tolist(),removed_old_triangles=14,resource=RES+'/fixture.vmdl',background=RES+'/store_without_fixture.vmdl',
        protected={p.relative_to(ROOT).as_posix():sha(p) for p in protected},files={p.relative_to(STAGE).as_posix():sha(p) for d in (MODEL,MATERIAL) for p in d.iterdir() if p.is_file()})
 (OUT/'manifest.json').write_text(json.dumps(m,indent=2));print(json.dumps({k:v for k,v in m.items() if k!='files'},indent=2))

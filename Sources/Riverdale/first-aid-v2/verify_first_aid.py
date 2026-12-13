@@ -38,7 +38,7 @@ for rel in re.findall(r'"([^"]+\.png)"', vmat):
     if not os.path.exists(os.path.join(ASSETS, rel)):
         failures.append(f"missing {rel}")
 
-scene = json.loads(open(os.path.join(ASSETS, "scenes/maps/Riverdale/riverdale.scene"), encoding="utf-8").read())
+scene = json.loads(open(os.path.join(ASSETS, "maps/Riverdale/riverdale.scene"), encoding="utf-8").read())
 world = next(o for o in scene["GameObjects"] if o.get("Name") == "Riverdale")
 group = next((c for c in world["Children"] if c.get("Name") == "First Aid Cabinets"), None)
 report["placed"] = [c["Position"] for c in group["Children"]] if group else []

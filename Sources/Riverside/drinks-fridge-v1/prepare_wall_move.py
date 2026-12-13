@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[3]
 OUT = ROOT / "output/riverside/fridge-wall-placement-20261104"
 MESH = "Assets/models/maps/riverside/drinks-fridge-v1/drinks_fridge.obj"
 DOC = "Assets/models/maps/riverside/riverside_store.vmdl"
-SCENE = "Assets/scenes/maps/Riverside/riverside.scene"
+SCENE = "Assets/maps/Riverside/riverside.scene"
 sha = lambda data: hashlib.sha256(data).hexdigest()
 OUT.mkdir(parents=True, exist_ok=True)
 before = {p: (ROOT / p).read_bytes() for p in (MESH, DOC, SCENE)}

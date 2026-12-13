@@ -1,5 +1,5 @@
-var session=Editor.SceneEditorSession.All.Single(s=>s.Scene.IsEditor && s.Scene.Source?.ResourcePath?.Equals("scenes/maps/spillway/spillway.scene",StringComparison.OrdinalIgnoreCase)==true);
-if(session?.Scene?.Source?.ResourcePath?.Equals("scenes/maps/spillway/spillway.scene",StringComparison.OrdinalIgnoreCase)!=true || session.HasUnsavedChanges)
+var session=Editor.SceneEditorSession.All.Single(s=>s.Scene.IsEditor && s.Scene.Source?.ResourcePath?.Equals("maps/spillway/spillway.scene",StringComparison.OrdinalIgnoreCase)==true);
+if(session?.Scene?.Source?.ResourcePath?.Equals("maps/spillway/spillway.scene",StringComparison.OrdinalIgnoreCase)!=true || session.HasUnsavedChanges)
     throw new InvalidOperationException("Spillway must be active and saved");
 var volume=session.Scene.GetAllComponents<IndirectLightVolume>().Single();
 if(new[]{volume.IrradianceTexture,volume.DistanceTexture,volume.RelocationTexture}.Any(t=>t is null||t.IsError))throw new InvalidOperationException("Invalid saved lighting");

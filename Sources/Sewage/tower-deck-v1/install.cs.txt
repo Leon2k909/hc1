@@ -20,5 +20,5 @@ using(session.Scene.Push())
     holder.Enabled=true;
 }
 session.HasUnsavedChanges=true;session.Save(false);
-var disk=System.IO.File.ReadAllText(System.IO.Path.Combine(root,"Assets/scenes/maps/sewage/sewage.scene"));
+var disk=System.IO.File.ReadAllText(System.IO.Path.Combine(root,"Assets/maps/sewage/sewage.scene"));
 return new{Saved=!session.HasUnsavedChanges,OnDisk=disk.Contains("Waterworks tower open grating")&&disk.Contains("models/maps/sewage/tower-deck-v1/base_tower.vmdl"),OldAssetRetained=System.IO.File.Exists(path),ActiveScene=Editor.SceneEditorSession.Active.Scene.Name};

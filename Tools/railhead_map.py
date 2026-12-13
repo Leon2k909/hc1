@@ -14,7 +14,7 @@ Built from four scripts, as Belltower's and Reef Hall's are built from theirs:
 - Tools/railhead_materials.py: the rw_ paints and their atlases (signs, displays, posters, shop signs, lettering).
 This script puts them together, dresses the station (where every train, sign, bench and lamp goes), and writes:
 - the models, to Assets/models/maps/railhead/;
-- the scene, Assets/scenes/maps/Railhead/railhead.scene, rewritten whole on every run (change the layout here, not
+- the scene, Assets/maps/Railhead/railhead.scene, rewritten whole on every run (change the layout here, not
   in the editor);
 - the radar picture, ui/minimaps/minimap_railhead.png, and with --preview and --art a stand-in menu picture,
   ui/maps/railhead.png, from the aerial preview.
@@ -59,7 +59,7 @@ import railhead_station as S
 TITLE = "Railhead"
 OUT_DIR = K.ASSETS / "models/maps/railhead"
 RESOURCE_DIR = "models/maps/railhead"
-SCENE_FILE = K.ASSETS / "scenes/maps/Railhead/railhead.scene"
+SCENE_FILE = K.ASSETS / "maps/Railhead/railhead.scene"
 MINIMAP_PATH = "ui/minimaps/minimap_railhead.png"
 MINIMAP_FILE = K.ASSETS / MINIMAP_PATH
 MAP_ART_PATH = "ui/maps/railhead.png"
@@ -2352,7 +2352,7 @@ def write_scene( written, light_list, props ):
         mode_group( "Cash Grab", "cash", ( "Cash Grab", ), cash ),
         K.prefab_instance( ids, "prefabs/game_modes/team_deathmatch.prefab" ),
         K.prefab_instance( ids, "prefabs/game_modes/bomb_defusal.prefab" ),
-        K.prefab_instance( ids, "scenes/maps/defusemap_01/game_setup.prefab" ),
+        K.prefab_instance( ids, "maps/defusemap_01/game_setup.prefab" ),
     ]
     import railhead_quality_lighting
     indirect = railhead_quality_lighting.load_object()
@@ -2471,7 +2471,7 @@ def main():
     global OUT_DIR, SCENE_FILE, MINIMAP_FILE
     if args.stage:
         OUT_DIR = Path( args.stage ).resolve() / "models/maps/railhead"
-        SCENE_FILE = Path( args.stage ).resolve() / "scenes/maps/Railhead/railhead.scene"
+        SCENE_FILE = Path( args.stage ).resolve() / "maps/Railhead/railhead.scene"
         MINIMAP_FILE = Path( args.stage ).resolve() / MINIMAP_PATH
 
     kiosk_art = optional( "railhead_kiosk_art" )

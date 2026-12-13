@@ -5,11 +5,11 @@ var request=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(Sys
 var stage=request["stage"].GetValue<string>();
 var manifest=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(folder,stage,"manifest.json")));
 var session=Editor.SceneEditorSession.Active;var scene=session.Scene;
-if(Game.IsPlaying||session.HasUnsavedChanges||!scene.Source.ResourcePath.Equals("scenes/maps/veridant/veridant.scene",StringComparison.OrdinalIgnoreCase))throw new InvalidOperationException("Inspect changed editor state.");
-var path=System.IO.Path.Combine(root,"Assets/scenes/maps/Veridant/veridant.scene");
+if(Game.IsPlaying||session.HasUnsavedChanges||!scene.Source.ResourcePath.Equals("maps/veridant/veridant.scene",StringComparison.OrdinalIgnoreCase))throw new InvalidOperationException("Inspect changed editor state.");
+var path=System.IO.Path.Combine(root,"Assets/maps/Veridant/veridant.scene");
 string Hash(string p)=>Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.IO.File.ReadAllBytes(p))).ToLowerInvariant();
 var hash=Hash(path);
-if(hash!=manifest["protected_sha256"]["Assets/scenes/maps/Veridant/veridant.scene"].GetValue<string>())throw new InvalidOperationException("Saved scene changed.");
+if(hash!=manifest["protected_sha256"]["Assets/maps/Veridant/veridant.scene"].GetValue<string>())throw new InvalidOperationException("Saved scene changed.");
 if(scene.GetAllObjects(true).Any(o=>o.Name=="Veridant Backbar practical lights"))throw new InvalidOperationException("Already installed; inspect receipt before retrying.");
 var probes=scene.GetAllComponents<EnvmapProbe>().Where(p=>p.GameObject.Name is "Probe Cafe" or "Probe Lounge Down").ToArray();
 if(probes.Length!=2)throw new InvalidOperationException("Room probes changed.");

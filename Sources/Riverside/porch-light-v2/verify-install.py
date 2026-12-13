@@ -5,7 +5,7 @@ import numpy as np
 ROOT=Path(sys.argv[1]).resolve();OUT=ROOT/'output/asset-improvement-20261030/riverside-porch-light/installed'
 plan=json.loads((OUT/'plan.json').read_text())
 current_only='--current' in sys.argv[2:]
-scene=json.loads((ROOT/'Assets/scenes/maps/Riverside/riverside.scene').read_text());before=json.loads((OUT/'before-install/riverside.scene').read_text())
+scene=json.loads((ROOT/'Assets/maps/Riverside/riverside.scene').read_text());before=json.loads((OUT/'before-install/riverside.scene').read_text())
 group=next(g for g in scene['GameObjects'] if g.get('Name')=='Porch Lights')
 assert len(group['Children'])==26
 def vec(v):return [float(x) for x in v.split(',')] if isinstance(v,str) else v

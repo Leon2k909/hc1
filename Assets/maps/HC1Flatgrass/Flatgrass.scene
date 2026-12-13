@@ -1,0 +1,1359 @@
+{
+  "__guid": "a36a9044-87ae-49f3-9583-e26fd871ae5e",
+  "GameObjects": [
+    {
+      "__guid": "b08a57ff-1cb3-4a8d-9f5c-503920a01001",
+      "__version": 2,
+      "Flags": 0,
+      "Name": "Scene Information",
+      "Position": "0,0,0",
+      "Rotation": "0,0,0,1",
+      "Scale": "1,1,1",
+      "Tags": "",
+      "Enabled": true,
+      "NetworkMode": 2,
+      "NetworkFlags": 0,
+      "NetworkOrphaned": 0,
+      "NetworkTransmit": true,
+      "OwnerTransfer": 1,
+      "Components": [
+        {
+          "__type": "Sandbox.SceneInformation",
+          "__guid": "b08a57ff-1cb3-4a8d-9f5c-503920a01002",
+          "__enabled": true,
+          "Flags": 0,
+          "Author": null,
+          "Changes": "",
+          "Description": "",
+          "Group": null,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "SceneTags": "",
+          "Title": "Flatgrass",
+          "Version": null
+        },
+        {
+          "__type": "Facepunch.MapInformation",
+          "__guid": "b08a57ff-1cb3-4a8d-9f5c-503920a01003",
+          "__enabled": true,
+          "Flags": 0,
+          "Image": "",
+          "IsVisibleInMenu": true,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null
+        },
+        {
+          "__type": "Facepunch.MinimapRenderer",
+          "__guid": "a2b3c4d5-e6f7-8901-2345-abcdefabcdef",
+          "__enabled": true,
+          "Flags": 0,
+          "CurrentMinimapPath": "",
+          "ExportResolution": "2048,2048",
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "Size": 8000
+        }
+      ],
+      "Children": []
+    },
+    {
+      "__guid": "b08a57ff-1cb3-4a8d-9f5c-503920a02001",
+      "__version": 2,
+      "Flags": 0,
+      "Name": "Map",
+      "Position": "0,0,0",
+      "Rotation": "0,0,0,1",
+      "Scale": "1,1,1",
+      "Tags": "",
+      "Enabled": true,
+      "NetworkMode": 2,
+      "NetworkFlags": 0,
+      "NetworkOrphaned": 0,
+      "NetworkTransmit": true,
+      "OwnerTransfer": 1,
+      "Components": [
+        {
+          "__type": "Sandbox.MapInstance",
+          "__guid": "b08a57ff-1cb3-4a8d-9f5c-503920a02002",
+          "__enabled": true,
+          "Flags": 0,
+          "__version": 1,
+          "EnableCollision": true,
+          "MapName": "facepunch.flatgrass",
+          "NoOrigin": true,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OnMapLoaded": null,
+          "OnMapUnloaded": null,
+          "UseMapFromLaunch": false
+        }
+      ],
+      "Children": []
+    },
+    {
+      "__guid": "b08a57ff-1cb3-4a8d-9f5c-503920a03001",
+      "__version": 2,
+      "Flags": 0,
+      "Name": "Flatgrass Spawn Points",
+      "Position": "0,0,0",
+      "Rotation": "0,0,0,1",
+      "Scale": "1,1,1",
+      "Tags": "",
+      "Enabled": true,
+      "NetworkMode": 2,
+      "NetworkFlags": 0,
+      "NetworkOrphaned": 0,
+      "NetworkTransmit": true,
+      "OwnerTransfer": 1,
+      "Components": [],
+      "Children": [
+        {
+          "__guid": "b08a57ff-1cb3-4a8d-9f5c-503920a03101",
+          "__version": 2,
+          "Flags": 0,
+          "Name": "CT Spawn 1",
+          "Position": "-3600,-2800,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Tags": "",
+          "Enabled": true,
+          "NetworkMode": 2,
+          "NetworkFlags": 0,
+          "NetworkOrphaned": 0,
+          "NetworkTransmit": true,
+          "OwnerTransfer": 1,
+          "Components": [
+            {
+              "__type": "TeamSpawnPoint",
+              "__guid": "b08a57ff-1cb3-4a8d-9f5c-503920a03102",
+              "__enabled": true,
+              "Flags": 0,
+              "OnComponentDestroy": null,
+              "OnComponentDisabled": null,
+              "OnComponentEnabled": null,
+              "OnComponentFixedUpdate": null,
+              "OnComponentStart": null,
+              "OnComponentUpdate": null,
+              "Team": "CounterTerrorist"
+            }
+          ],
+          "Children": []
+        },
+        {
+          "__guid": "b08a57ff-1cb3-4a8d-9f5c-503920a03201",
+          "__version": 2,
+          "Flags": 0,
+          "Name": "CT Spawn 2",
+          "Position": "-4000,-2200,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Tags": "",
+          "Enabled": true,
+          "NetworkMode": 2,
+          "NetworkFlags": 0,
+          "NetworkOrphaned": 0,
+          "NetworkTransmit": true,
+          "OwnerTransfer": 1,
+          "Components": [
+            {
+              "__type": "TeamSpawnPoint",
+              "__guid": "b08a57ff-1cb3-4a8d-9f5c-503920a03202",
+              "__enabled": true,
+              "Flags": 0,
+              "OnComponentDestroy": null,
+              "OnComponentDisabled": null,
+              "OnComponentEnabled": null,
+              "OnComponentFixedUpdate": null,
+              "OnComponentStart": null,
+              "OnComponentUpdate": null,
+              "Team": "CounterTerrorist"
+            }
+          ],
+          "Children": []
+        },
+        {
+          "__guid": "b08a57ff-1cb3-4a8d-9f5c-503920a03301",
+          "__version": 2,
+          "Flags": 0,
+          "Name": "CT Spawn 3",
+          "Position": "-4400,-1600,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Tags": "",
+          "Enabled": true,
+          "NetworkMode": 2,
+          "NetworkFlags": 0,
+          "NetworkOrphaned": 0,
+          "NetworkTransmit": true,
+          "OwnerTransfer": 1,
+          "Components": [
+            {
+              "__type": "TeamSpawnPoint",
+              "__guid": "b08a57ff-1cb3-4a8d-9f5c-503920a03302",
+              "__enabled": true,
+              "Flags": 0,
+              "OnComponentDestroy": null,
+              "OnComponentDisabled": null,
+              "OnComponentEnabled": null,
+              "OnComponentFixedUpdate": null,
+              "OnComponentStart": null,
+              "OnComponentUpdate": null,
+              "Team": "CounterTerrorist"
+            }
+          ],
+          "Children": []
+        },
+        {
+          "__guid": "b08a57ff-1cb3-4a8d-9f5c-503920a03401",
+          "__version": 2,
+          "Flags": 0,
+          "Name": "CT Spawn 4",
+          "Position": "-3200,-1600,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Tags": "",
+          "Enabled": true,
+          "NetworkMode": 2,
+          "NetworkFlags": 0,
+          "NetworkOrphaned": 0,
+          "NetworkTransmit": true,
+          "OwnerTransfer": 1,
+          "Components": [
+            {
+              "__type": "TeamSpawnPoint",
+              "__guid": "b08a57ff-1cb3-4a8d-9f5c-503920a03402",
+              "__enabled": true,
+              "Flags": 0,
+              "OnComponentDestroy": null,
+              "OnComponentDisabled": null,
+              "OnComponentEnabled": null,
+              "OnComponentFixedUpdate": null,
+              "OnComponentStart": null,
+              "OnComponentUpdate": null,
+              "Team": "CounterTerrorist"
+            }
+          ],
+          "Children": []
+        },
+        {
+          "__guid": "b08a57ff-1cb3-4a8d-9f5c-503920a03501",
+          "__version": 2,
+          "Flags": 0,
+          "Name": "CT Spawn 5",
+          "Position": "-2800,-2200,0",
+          "Rotation": "0,0,0,1",
+          "Scale": "1,1,1",
+          "Tags": "",
+          "Enabled": true,
+          "NetworkMode": 2,
+          "NetworkFlags": 0,
+          "NetworkOrphaned": 0,
+          "NetworkTransmit": true,
+          "OwnerTransfer": 1,
+          "Components": [
+            {
+              "__type": "TeamSpawnPoint",
+              "__guid": "b08a57ff-1cb3-4a8d-9f5c-503920a03502",
+              "__enabled": true,
+              "Flags": 0,
+              "OnComponentDestroy": null,
+              "OnComponentDisabled": null,
+              "OnComponentEnabled": null,
+              "OnComponentFixedUpdate": null,
+              "OnComponentStart": null,
+              "OnComponentUpdate": null,
+              "Team": "CounterTerrorist"
+            }
+          ],
+          "Children": []
+        },
+        {
+          "__guid": "b08a57ff-1cb3-4a8d-9f5c-503920a03601",
+          "__version": 2,
+          "Flags": 0,
+          "Name": "T Spawn 1",
+          "Position": "3600,2800,0",
+          "Rotation": "0,0,1,0",
+          "Scale": "1,1,1",
+          "Tags": "",
+          "Enabled": true,
+          "NetworkMode": 2,
+          "NetworkFlags": 0,
+          "NetworkOrphaned": 0,
+          "NetworkTransmit": true,
+          "OwnerTransfer": 1,
+          "Components": [
+            {
+              "__type": "TeamSpawnPoint",
+              "__guid": "b08a57ff-1cb3-4a8d-9f5c-503920a03602",
+              "__enabled": true,
+              "Flags": 0,
+              "OnComponentDestroy": null,
+              "OnComponentDisabled": null,
+              "OnComponentEnabled": null,
+              "OnComponentFixedUpdate": null,
+              "OnComponentStart": null,
+              "OnComponentUpdate": null,
+              "Team": "Terrorist"
+            }
+          ],
+          "Children": []
+        },
+        {
+          "__guid": "b08a57ff-1cb3-4a8d-9f5c-503920a03701",
+          "__version": 2,
+          "Flags": 0,
+          "Name": "T Spawn 2",
+          "Position": "4000,2200,0",
+          "Rotation": "0,0,1,0",
+          "Scale": "1,1,1",
+          "Tags": "",
+          "Enabled": true,
+          "NetworkMode": 2,
+          "NetworkFlags": 0,
+          "NetworkOrphaned": 0,
+          "NetworkTransmit": true,
+          "OwnerTransfer": 1,
+          "Components": [
+            {
+              "__type": "TeamSpawnPoint",
+              "__guid": "b08a57ff-1cb3-4a8d-9f5c-503920a03702",
+              "__enabled": true,
+              "Flags": 0,
+              "OnComponentDestroy": null,
+              "OnComponentDisabled": null,
+              "OnComponentEnabled": null,
+              "OnComponentFixedUpdate": null,
+              "OnComponentStart": null,
+              "OnComponentUpdate": null,
+              "Team": "Terrorist"
+            }
+          ],
+          "Children": []
+        },
+        {
+          "__guid": "b08a57ff-1cb3-4a8d-9f5c-503920a03801",
+          "__version": 2,
+          "Flags": 0,
+          "Name": "T Spawn 3",
+          "Position": "4400,1600,0",
+          "Rotation": "0,0,1,0",
+          "Scale": "1,1,1",
+          "Tags": "",
+          "Enabled": true,
+          "NetworkMode": 2,
+          "NetworkFlags": 0,
+          "NetworkOrphaned": 0,
+          "NetworkTransmit": true,
+          "OwnerTransfer": 1,
+          "Components": [
+            {
+              "__type": "TeamSpawnPoint",
+              "__guid": "b08a57ff-1cb3-4a8d-9f5c-503920a03802",
+              "__enabled": true,
+              "Flags": 0,
+              "OnComponentDestroy": null,
+              "OnComponentDisabled": null,
+              "OnComponentEnabled": null,
+              "OnComponentFixedUpdate": null,
+              "OnComponentStart": null,
+              "OnComponentUpdate": null,
+              "Team": "Terrorist"
+            }
+          ],
+          "Children": []
+        },
+        {
+          "__guid": "b08a57ff-1cb3-4a8d-9f5c-503920a03901",
+          "__version": 2,
+          "Flags": 0,
+          "Name": "T Spawn 4",
+          "Position": "3200,1600,0",
+          "Rotation": "0,0,1,0",
+          "Scale": "1,1,1",
+          "Tags": "",
+          "Enabled": true,
+          "NetworkMode": 2,
+          "NetworkFlags": 0,
+          "NetworkOrphaned": 0,
+          "NetworkTransmit": true,
+          "OwnerTransfer": 1,
+          "Components": [
+            {
+              "__type": "TeamSpawnPoint",
+              "__guid": "b08a57ff-1cb3-4a8d-9f5c-503920a03902",
+              "__enabled": true,
+              "Flags": 0,
+              "OnComponentDestroy": null,
+              "OnComponentDisabled": null,
+              "OnComponentEnabled": null,
+              "OnComponentFixedUpdate": null,
+              "OnComponentStart": null,
+              "OnComponentUpdate": null,
+              "Team": "Terrorist"
+            }
+          ],
+          "Children": []
+        },
+        {
+          "__guid": "b08a57ff-1cb3-4a8d-9f5c-503920a04001",
+          "__version": 2,
+          "Flags": 0,
+          "Name": "T Spawn 5",
+          "Position": "2800,2200,0",
+          "Rotation": "0,0,1,0",
+          "Scale": "1,1,1",
+          "Tags": "",
+          "Enabled": true,
+          "NetworkMode": 2,
+          "NetworkFlags": 0,
+          "NetworkOrphaned": 0,
+          "NetworkTransmit": true,
+          "OwnerTransfer": 1,
+          "Components": [
+            {
+              "__type": "TeamSpawnPoint",
+              "__guid": "b08a57ff-1cb3-4a8d-9f5c-503920a04002",
+              "__enabled": true,
+              "Flags": 0,
+              "OnComponentDestroy": null,
+              "OnComponentDisabled": null,
+              "OnComponentEnabled": null,
+              "OnComponentFixedUpdate": null,
+              "OnComponentStart": null,
+              "OnComponentUpdate": null,
+              "Team": "Terrorist"
+            }
+          ],
+          "Children": []
+        }
+      ]
+    },
+    {
+      "__guid": "055876fe-440f-4fec-ac9f-e5fd08ded91b",
+      "__version": 2,
+      "__Prefab": {
+        "Id": "ee813720-722c-4ee9-89c2-d1907b232008",
+        "Path": "maps/defusemap_01/game_setup.prefab"
+      },
+      "__PrefabInstancePatch": {
+        "AddedObjects": [],
+        "RemovedObjects": [],
+        "PropertyOverrides": [
+          {
+            "Target": {
+              "Type": "GameObject",
+              "IdValue": "89e9bfbf-5479-448a-be07-24914e1c82c3"
+            },
+            "Property": "Position",
+            "Value": "40377.3438,60740.1484,-66675.6016"
+          },
+          {
+            "Target": {
+              "Type": "GameObject",
+              "IdValue": "89e9bfbf-5479-448a-be07-24914e1c82c3"
+            },
+            "Property": "Rotation",
+            "Value": "-0.504010856,-0.490797907,0.509168565,-0.495820403"
+          }
+        ],
+        "MovedObjects": []
+      },
+      "__PrefabIdToInstanceId": {
+        "d0c8d522-0524-4dbb-92a9-04b45bf7d1c7": "055876fe-440f-4fec-ac9f-e5fd08ded91b",
+        "69d5003a-44d7-41fe-a620-32f6bf0c4cd0": "a452b840-d597-471e-9725-b38ff1711161",
+        "20c78d91-5ca6-442a-a6b5-ab8b1602e80f": "1d343892-5a9c-41c5-beb5-fcffc937ea4c",
+        "1fbe1885-c54f-4870-916f-05a56271e8fd": "b36d729f-ed8a-4d13-991c-fc810498cec0",
+        "89e9bfbf-5479-448a-be07-24914e1c82c3": "d5202328-cb52-4b17-a6ce-ee37e4508247",
+        "95a4c168-2c12-41b9-8496-7737babe56ef": "4b40fff3-a875-4654-8681-7140bb2754e7",
+        "12c896c3-9c7f-432c-b611-5235bc0b256d": "518fc87a-e667-415a-abfb-a0da8e59cef9",
+        "3951a691-bb25-49f8-9a58-e276f08222cf": "cd27d261-917d-47b6-ba9c-72e1eb85438c",
+        "50de49ef-0287-435d-b570-e48047718014": "629ad348-2c06-4cdc-bb04-7b42e1e5e392",
+        "49ccfd38-c5e1-45fd-aa44-5efbadaa0577": "83fdf8f8-a743-42bc-b556-e4b18f5936ba",
+        "d5595acd-b863-410f-8172-dd5551b1e049": "da3d9644-d9f2-43f5-8b24-97ac2cb6c857",
+        "6a983fb1-0d55-435e-8fcb-732b1ea27724": "a6227893-5603-49d7-8953-9a1a435a4c07",
+        "1812ebb9-9d7f-42c7-9a1b-cc7e3cc08b66": "9799806b-3c4b-444e-baa2-52f28b9ae87f",
+        "58807d92-54d1-46b8-8cb5-b611520f2ede": "ba483119-4342-4fd6-af98-170be870c229",
+        "a90ee9f3-b357-4eb5-9dd4-415402592b57": "3bb25f5c-1455-48f1-849a-5f29b882b14c",
+        "843ab22f-5541-4fb8-bc8c-759f41e35140": "ffebe928-a709-49d6-9c7d-52f4d0f30120",
+        "05ddf668-2a23-425d-80a9-2fbd99aebd3c": "0d3feda0-5df4-4572-b5b6-4630160b4933",
+        "71b39898-e489-4c21-85a1-7d37b7aeec54": "8a17b906-627b-4917-9aae-d117b5b22b85",
+        "705ab2e0-5402-4947-8a33-bcf05f4e4048": "15f0a7a8-75b7-4f43-ba38-2905167876f8",
+        "5a78ef35-8400-4326-bd0e-e5073d2bcba3": "109f4e27-2bfd-4517-8eaf-cb368741ee8b",
+        "9a4ca0dc-a7e9-466c-8bd6-ad5fab460ce9": "f24bae07-fa19-42c1-bedd-d605f64b76c2",
+        "7a4dcb57-1bdf-41df-8ae3-2089c598fdef": "b8f2c998-83c1-4f86-ab09-ade472535b93",
+        "197c4584-e218-4ca6-bf89-c681d85dde64": "210d8427-d0b0-436b-8d74-5a821538720f",
+        "181fcfdf-894c-4f8d-909c-198a6ce025ab": "43a89a4f-16f2-4f35-bb38-86227ffbfc36",
+        "ab3d0a25-9952-4038-af53-1686d287eb5d": "87f75b0c-d225-4017-892c-4acf16f695dd",
+        "0c0279e4-5ed6-474c-bd2a-7884a4d68b4b": "65df0bd9-c205-4282-8169-4e749a17159c",
+        "277c324d-4d24-4dcf-9d9c-5f7dc9051932": "fae06f11-9dac-44df-8763-b09ffb7379c7",
+        "a0ca5a0f-4af9-416f-8308-bb7fa5dfb8f7": "9e7b6732-e580-4db0-a2c8-bc25b780ba12",
+        "62e7124f-7d96-4d4a-b3ba-4c0ef58f6b4a": "096cf322-d03b-4058-bc17-78f416e6c8a8",
+        "932f5e2c-242a-8101-95e4-a2a78a7da717": "162ff36d-9c00-84e7-b8d9-e89802b5257e",
+        "91d5d71c-7576-48cb-8996-eb3c468aaf59": "1c26cba7-071f-4280-aed6-54951f98721d",
+        "b4ca6d36-f647-49b3-9151-8ef4c63aeddd": "be24a04e-cc2b-4ac3-98ed-90f97fbf5844",
+        "4dc414cd-ed6d-4fcd-bd26-0c4c340b5301": "0fa9bf9f-bc7b-40e2-9804-fbb2ab2c4e1c"
+      }
+    },
+    {
+      "__guid": "b08a57ff-1cb3-4a8d-9f5c-503920a05001",
+      "__version": 2,
+      "__Prefab": {
+        "Id": "2511d0e8-bd1b-426e-b0c1-27b2b2dc3797",
+        "Path": "prefabs/game_modes/team_deathmatch.prefab"
+      },
+      "__PrefabInstancePatch": {
+        "AddedObjects": [
+          {
+            "Id": {
+              "Type": "Component",
+              "IdValue": "430cb113-7e32-4004-8f39-a7ab031172d7"
+            },
+            "Parent": {
+              "Type": "GameObject",
+              "IdValue": "f7c25223-1ca5-4076-9d06-aa3c3c46f4a1"
+            },
+            "PreviousElement": null,
+            "ContainerProperty": "Components",
+            "IsContainerArray": true,
+            "Data": {
+              "__type": "Facepunch.ScorestreakManager",
+              "__guid": "430cb113-7e32-4004-8f39-a7ab031172d7",
+              "__enabled": true,
+              "Flags": 0,
+              "OnComponentDestroy": null,
+              "OnComponentDisabled": null,
+              "OnComponentEnabled": null,
+              "OnComponentFixedUpdate": null,
+              "OnComponentStart": null,
+              "OnComponentUpdate": null
+            }
+          }
+        ],
+        "RemovedObjects": [],
+        "PropertyOverrides": [
+          {
+            "Target": {
+              "Type": "GameObject",
+              "IdValue": "f7c25223-1ca5-4076-9d06-aa3c3c46f4a1"
+            },
+            "Property": "Name",
+            "Value": "Team Deathmatch"
+          },
+          {
+            "Target": {
+              "Type": "Component",
+              "IdValue": "5b253708-de7c-4c86-8893-b86fb4822642"
+            },
+            "Property": "Hardcore",
+            "Value": true
+          },
+          {
+            "Target": {
+              "Type": "Component",
+              "IdValue": "e3523077-dc7e-4d0a-a45f-e8598919832a"
+            },
+            "Property": "CurrentState",
+            "Value": {
+              "_type": "component",
+              "component_id": "188025de-1b23-4cc9-a89f-dcbc112f8a8a",
+              "go": "4c82737a-111e-4745-aa9f-7e36ff9cbb36",
+              "component_type": "StateComponent"
+            }
+          },
+          {
+            "Target": {
+              "Type": "GameObject",
+              "IdValue": "9d66ab60-1204-429a-9ac6-5a2af9b6c4b9"
+            },
+            "Property": "Enabled",
+            "Value": false
+          },
+          {
+            "Target": {
+              "Type": "Component",
+              "IdValue": "100d9f09-2c5b-41ea-a4d6-e73e2e7a7474"
+            },
+            "Property": "__enabled",
+            "Value": false
+          },
+          {
+            "Target": {
+              "Type": "GameObject",
+              "IdValue": "1d13bb54-0bc7-486f-ba05-50fc059aab8a"
+            },
+            "Property": "Enabled",
+            "Value": false
+          },
+          {
+            "Target": {
+              "Type": "Component",
+              "IdValue": "bdd00ce5-fc14-432b-9f34-eb55f85aca40"
+            },
+            "Property": "__enabled",
+            "Value": false
+          },
+          {
+            "Target": {
+              "Type": "GameObject",
+              "IdValue": "22f62d20-a0d2-4ab3-b282-aac29691fc99"
+            },
+            "Property": "Enabled",
+            "Value": false
+          },
+          {
+            "Target": {
+              "Type": "Component",
+              "IdValue": "1fd1898f-a9bb-42d0-9e1c-3bf36e9a98ef"
+            },
+            "Property": "__enabled",
+            "Value": false
+          },
+          {
+            "Target": {
+              "Type": "GameObject",
+              "IdValue": "1ef5a15e-79c1-4571-bcf3-4d923760cc0e"
+            },
+            "Property": "Enabled",
+            "Value": false
+          },
+          {
+            "Target": {
+              "Type": "Component",
+              "IdValue": "cc2b3a78-7da1-44f0-8e8b-e5581f8096e9"
+            },
+            "Property": "__enabled",
+            "Value": false
+          },
+          {
+            "Target": {
+              "Type": "GameObject",
+              "IdValue": "2a579962-863e-419a-92a3-bffcbdeac43c"
+            },
+            "Property": "Enabled",
+            "Value": false
+          },
+          {
+            "Target": {
+              "Type": "Component",
+              "IdValue": "871b8e76-31c0-437f-a365-b9e7032abbd2"
+            },
+            "Property": "__enabled",
+            "Value": false
+          },
+          {
+            "Target": {
+              "Type": "GameObject",
+              "IdValue": "c8e58e7e-5e12-4067-8053-4f7bd98fb9f3"
+            },
+            "Property": "Enabled",
+            "Value": false
+          },
+          {
+            "Target": {
+              "Type": "Component",
+              "IdValue": "0b8d88b7-2fa4-4405-8896-36a411363e3a"
+            },
+            "Property": "__enabled",
+            "Value": false
+          },
+          {
+            "Target": {
+              "Type": "GameObject",
+              "IdValue": "41dcf6fc-64e0-406a-badf-6b879c370c0b"
+            },
+            "Property": "Enabled",
+            "Value": false
+          },
+          {
+            "Target": {
+              "Type": "Component",
+              "IdValue": "fa9131b6-22be-4312-ae77-e3e7da7a7cf9"
+            },
+            "Property": "__enabled",
+            "Value": false
+          },
+          {
+            "Target": {
+              "Type": "GameObject",
+              "IdValue": "e202fa43-68f7-4d19-8046-f39ed2edd444"
+            },
+            "Property": "Enabled",
+            "Value": false
+          },
+          {
+            "Target": {
+              "Type": "Component",
+              "IdValue": "45d2f9c1-e34d-4756-807d-b5197dfc0e92"
+            },
+            "Property": "__enabled",
+            "Value": false
+          }
+        ],
+        "MovedObjects": [
+          {
+            "Id": {
+              "Type": "Component",
+              "IdValue": "5b253708-de7c-4c86-8893-b86fb4822642"
+            },
+            "NewParent": {
+              "Type": "GameObject",
+              "IdValue": "f7c25223-1ca5-4076-9d06-aa3c3c46f4a1"
+            },
+            "NewContainerProperty": "Components",
+            "IsNewContainerArray": true,
+            "NewPreviousElement": {
+              "Type": "Component",
+              "IdValue": "430cb113-7e32-4004-8f39-a7ab031172d7"
+            }
+          }
+        ]
+      },
+      "__PrefabIdToInstanceId": {
+        "f7c25223-1ca5-4076-9d06-aa3c3c46f4a1": "b08a57ff-1cb3-4a8d-9f5c-503920a05001",
+        "fec41e74-67b6-4ce4-9d93-31e46c97da45": "1fe998c0-853a-8ba3-b4e6-c35b2119dfb8",
+        "9d66ab60-1204-429a-9ac6-5a2af9b6c4b9": "71099dea-14c1-8ea0-90d6-5900dfa767f0",
+        "1d13bb54-0bc7-486f-ba05-50fc059aab8a": "91af13b3-8a6e-89ce-8132-f82c6cd6ceea",
+        "4c82737a-111e-4745-aa9f-7e36ff9cbb36": "c5979002-af9d-87e0-892c-189fa9e0f739",
+        "22f62d20-a0d2-4ab3-b282-aac29691fc99": "c8d7151d-4363-86b1-abcf-3c28dd6a1b14",
+        "1ef5a15e-79c1-4571-bcf3-4d923760cc0e": "aac2deaa-71af-8570-b138-c34d5d5ba899",
+        "2a579962-863e-419a-92a3-bffcbdeac43c": "27fbfd27-bfa9-838c-8282-50526ba0c940",
+        "c8e58e7e-5e12-4067-8053-4f7bd98fb9f3": "6d8fb7d0-6ed1-834c-b8e4-bdb84f32efe4",
+        "41dcf6fc-64e0-406a-badf-6b879c370c0b": "4764d838-c08a-8726-900b-1b03a6905b4d",
+        "e202fa43-68f7-4d19-8046-f39ed2edd444": "7b68833f-f2ee-8fa8-86a6-21b9205a38b1",
+        "5b253708-de7c-4c86-8893-b86fb4822642": "5a2552c0-7f4b-84ab-8415-1c6b53f58dc4",
+        "c167e62e-6407-4edf-9ac5-dffe5f0688c1": "b19ac604-0ff6-857a-b85b-8a7c92ac1b70",
+        "49109783-18b2-44e7-8f29-0dcddd0a6da9": "e8a48d0d-48bd-8484-b521-fab8d98261a0",
+        "b1260496-0fea-43a7-a741-411cdc0108bc": "e39637c7-1c6a-8ed0-947e-1eeecaa42db6",
+        "c82d52b1-a9e2-4e71-9bbe-496694888959": "7ae39d2c-1189-8e5b-8ff1-a553af0a03e0",
+        "83a62c25-6c75-4ee0-abb7-7d7f1d033fe6": "49bc1a54-2fc3-8673-bbc3-74814a9c1239",
+        "c041252e-1262-42a4-b630-c032cce27ace": "5dd08146-efa2-8114-b2cb-e31911baa353",
+        "2d5f9694-5062-485f-9ea2-0ca6c18d167d": "0b98b171-4ba9-8050-967f-1ec169f7a97c",
+        "18c6af28-d7f2-4ee1-9369-b6e74775b935": "690ac4f5-68ed-8b58-98fe-d2e1950c0dc5",
+        "91ab47da-c178-479c-8af6-c7515eba5759": "c3574f2f-f42c-8273-97b2-52943c420cd7",
+        "7e1e5a0a-7cef-4388-aa2f-44ac5088662e": "c2692014-dc92-8345-a121-232bfacf24da",
+        "49fc0437-6e51-4ea0-9057-09e41e1b1c77": "ab2c534d-2b79-81ff-8f86-662b38f9ef43",
+        "a09d63a2-ff22-4a58-b9d1-b8b7d34d0483": "e0e1f3c9-00d7-8276-9889-ac170e2af251",
+        "e3523077-dc7e-4d0a-a45f-e8598919832a": "7530372e-2fc9-8562-bd73-59f744a77e65",
+        "100d9f09-2c5b-41ea-a4d6-e73e2e7a7474": "310a3b53-8785-87e8-9533-e134f884c7b5",
+        "19d65ae4-28c5-47b5-80fc-8240b0d78368": "240708c2-1724-884c-acbb-25a32134987b",
+        "b4e7cb1e-f2aa-4667-aec1-945f77b57a25": "f40592e4-9f9d-8204-af3f-dd8a5f2a9c70",
+        "45305a9c-ebba-480b-b65c-a573a56843ae": "72423c13-079f-8882-a9bd-c393f9c9f18b",
+        "ea635d1f-635b-48d4-9e6b-92c52aa96a0b": "d4b0dc77-e91c-8fc2-b22f-894fad01a6ba",
+        "eb59db6f-2e1b-4290-8ea3-98f00b7ad4bc": "940ce7fe-fd0c-8f4c-8191-462614d9de1d",
+        "6f8c1e1b-00f3-4ad6-a2d3-f73657da9d04": "1397011b-f62d-807d-ab34-35640361f351",
+        "bdd00ce5-fc14-432b-9f34-eb55f85aca40": "98c3fade-c25b-8e32-9235-10a5d28fa89c",
+        "9b3f9359-1a40-46a8-8c1f-52dfbf3e0150": "dcf1f194-3e2f-8682-974a-08fdacf06528",
+        "ea6ec2aa-0c1b-44ba-bce1-5529320cd815": "aa46b433-8496-837f-859a-442f625b7858",
+        "503695f8-ae28-4816-b3ed-c37017a9b847": "2a20444a-229a-8b96-87fa-2c2e286367ab",
+        "97a813f1-1d8c-4c6e-8ab9-3c8221ac7dbd": "7fdb9bce-de64-8bd4-b259-f115e1b0e07c",
+        "188025de-1b23-4cc9-a89f-dcbc112f8a8a": "c04688dc-d310-8109-84d7-61b5b9e594bb",
+        "46d6ff07-4596-4f6f-9f01-51568736df65": "e606e3c6-5d8a-847b-91a7-095791caefda",
+        "e49a0ef0-42e0-4da2-86bd-97f062161e3d": "8b4ce13f-c9d9-8af3-9cd9-7de3c7da7602",
+        "c8b726ed-51d8-42ef-a8a5-973fb6eecd55": "d67780a3-6769-8b3f-9b8d-ff871f5cdac1",
+        "3b615d8e-5bb8-4652-8f25-6441adb0d684": "577551a5-b97b-8b8d-b00d-2e35631e062c",
+        "73c32974-c759-440d-80bb-eb65411f3508": "05709b88-1f14-8b4e-bca1-27229221e566",
+        "39bfe2ad-98a5-4fc8-aab8-cbc29f1ffd05": "209586bb-8d16-815c-b5fa-4b2edb730054",
+        "196af5b3-533e-47f7-b9ce-3fbfcd6860cb": "1df929b3-7075-8289-be31-d33b0d4de4ce",
+        "eb15b2f6-b2a6-48a1-8439-b3383fefc746": "325b30b0-75e6-857f-aba2-ed6f5e6acf3b",
+        "879c4006-f472-4c34-972d-7778361d9b3e": "f5915dcb-0738-81d5-88c5-b8abb1cc4b89",
+        "020a8d1e-fc64-4a6a-b8ab-9797113f26a2": "f8cb6da9-af86-8ce9-b012-73523d7a4673",
+        "51495847-64a3-463e-8145-a8992dae1ec2": "4c3db1a0-563d-89ac-9470-da3d2b63eb13",
+        "1fd1898f-a9bb-42d0-9e1c-3bf36e9a98ef": "165a7eb7-7c63-8d22-b63a-36d4c2ab2c89",
+        "8e4fef47-033e-4a13-a3c8-7d2e4f18365f": "4cb3fdad-019d-80b7-8f2f-3311955330e4",
+        "cc2b3a78-7da1-44f0-8e8b-e5581f8096e9": "92adaaa0-9608-8da7-98d5-2f80f2fcd1d2",
+        "8ec842f2-cfc7-41de-81a1-9b2dfe5302f4": "b1b0b5f7-7bc7-84b8-847b-946a2e42e8af",
+        "5c407fa4-4734-428b-8317-26d0efc269bd": "01553ed6-930b-8166-958e-1dab987fd8d4",
+        "871b8e76-31c0-437f-a365-b9e7032abbd2": "5024c908-9ce8-8ad8-92eb-6b786fb1f513",
+        "afed815e-6a51-4e66-b94c-3bda199ea631": "1bbb5179-af42-824a-833e-2fa3b4791431",
+        "a611e014-1844-472b-b1b2-d35d21b56eef": "4af79777-3fb7-84db-b536-d44472ebd307",
+        "ea1adeea-9fa1-4666-ab56-e0e0c00e58cb": "50015e7f-6466-8de4-81c6-68601962b830",
+        "0b8d88b7-2fa4-4405-8896-36a411363e3a": "7c997da8-4b79-8886-b276-1e5eb01b89a7",
+        "00d323b8-6637-4615-bf9c-4acefc31c448": "2f87afe0-8608-8005-8a78-60babe09a589",
+        "4d013707-b969-48aa-9b32-3ec46ecb8977": "cd6ef5ef-edcd-8d7f-9491-0e1124b64d54",
+        "5356112e-1fb8-47aa-820f-0dbbf60caeed": "48ff5308-721a-80c1-907f-593cde571a9a",
+        "45a9b96f-c3ca-4120-81cc-909eb2aa4111": "8ed8c7c3-6096-8f66-8e8c-7782619be9d3",
+        "04dbb62e-024d-49a5-8406-a82525261799": "6125dd57-9b0e-8f98-9ae1-1d681fd24821",
+        "307b4c84-f018-4384-87e3-0c43ed3659e7": "db5153d3-f909-88ae-828a-232caf5cd759",
+        "fa9131b6-22be-4312-ae77-e3e7da7a7cf9": "36219829-ed5d-858d-9128-0ce3a3c78e23",
+        "a3c71da9-fdac-4273-85cb-06f10444a501": "23b2f6a4-eb00-8e9f-9be0-6f0cc7577535",
+        "1b9c9d4a-e513-4025-8ba4-8975bf498b6f": "42304af0-cc94-869d-aced-a6f0f76d611c",
+        "470a668e-f7be-471b-adb7-b92686430ad2": "589499d1-6ee3-8eda-9958-e592546db851",
+        "ef00cd8e-0e42-45d1-99d3-9db06a912677": "b9c70875-0827-8df5-867c-686e60666fbc",
+        "dd670bdb-d28d-4c3a-860d-51bdba991934": "1f057017-4b46-8fc1-9fc5-7d9c6edbd1db",
+        "9b9b18a7-d286-40d8-b3af-8e957af2b900": "589a15f5-f147-8749-9d12-ab6e941b0101",
+        "45d2f9c1-e34d-4756-807d-b5197dfc0e92": "2d2f1d1d-d671-879d-9079-9f4f4e59cb42",
+        "35f22135-8476-417b-b33c-fea8b2524a75": "3268b1ef-effd-8467-ab56-05bdb1cbab8c",
+        "ec32f16b-5053-4522-8948-4eaef65a809a": "37977d18-de4f-888c-967a-97c9d6e29bd8",
+        "33ec8a16-8bcb-4da0-977a-f0ee8fb58c26": "22df617a-b05c-8e8a-b22e-e44106dc2433"
+      }
+    },
+    {
+      "__guid": "d1b82c41-5f3a-4e7b-9c0d-1234567890ab",
+      "__version": 2,
+      "__Prefab": {
+        "Id": "af50feff-a263-4c20-997f-58b4bb560e1f",
+        "Path": "prefabs/game_modes/bomb_defusal.prefab"
+      },
+      "__PrefabInstancePatch": {
+        "AddedObjects": [],
+        "RemovedObjects": [],
+        "PropertyOverrides": [
+          {
+            "Target": {
+              "Type": "GameObject",
+              "IdValue": "f4fe73a9-6aa7-4002-8b52-a120444c3473"
+            },
+            "Property": "Enabled",
+            "Value": false
+          }
+        ],
+        "MovedObjects": []
+      },
+      "__PrefabIdToInstanceId": {
+        "f4fe73a9-6aa7-4002-8b52-a120444c3473": "d1b82c41-5f3a-4e7b-9c0d-1234567890ab",
+        "b6b85172-89e8-451f-9238-354ca3680f2d": "91e2db93-ff92-8ee5-b87f-cb76b8e26265",
+        "e804d5d6-339a-49c8-8aac-c8092d86e483": "08f8315a-7d44-837f-b99e-9e3fbbb9f04d",
+        "a89eed29-39eb-408d-9eac-bab4cf475c86": "ee1c51ea-16bf-8d11-82a7-4b29f7813aed",
+        "dbc1901b-5f09-4268-aaba-1030d02e6a49": "30fc0b53-f529-858c-b281-dfb806659957",
+        "9040f7cb-6fbb-4756-9849-1303d6e71b82": "279515c7-38b9-883f-86d0-431a9b349c0e",
+        "3092e09d-2b87-48a4-bd44-e77deca7778b": "46e00781-14a7-8bc6-b328-026811a52986",
+        "f051c22c-30ad-417a-b1d5-92058c9b2d21": "9e7c6fbb-3feb-8ef6-b8fc-3ffe62f718a2",
+        "5fbad405-d206-4094-be63-ad939c75f830": "c3c10b07-c1c0-868b-adc7-b43617931b62",
+        "4403ed17-c00e-44a3-bb43-c2002a17f7dd": "03a72846-7036-85cc-9d6f-f7387efae0d3",
+        "7f2bada1-c911-467f-8648-feca0748483f": "b5fef9ef-b6e7-8347-be90-26201fc3f824",
+        "e2155f6e-7202-4fde-9e9f-972fb87dac92": "1ae86eb3-8f8b-811d-b108-22a1ff5a630f",
+        "e6a53ace-1071-45c4-b4fd-8db2c437262c": "cb8c370e-7026-8c7a-90ff-23912a8419e5",
+        "23e64397-5b55-4997-9f69-dcc8adc02cd5": "db9b371e-b492-8278-986f-dbd6a85d1a6f",
+        "bd4a6f9a-e3ee-46f8-80cb-d4f55e7905b1": "e80a2bf6-3ca5-8df3-9249-c690cc15748e",
+        "128dd230-e63e-465b-95ba-15018638e31f": "563514a0-95c9-8b12-b28d-72dfee14035c",
+        "c4175b34-32ea-4bd7-8ab4-9464ecc9f906": "13fc669d-d0bf-8862-934a-62c699f64200",
+        "fd005496-e87a-4ba9-b8cf-349050d2c97a": "15c4b06d-6473-83af-be67-7a25d42ae92d",
+        "c8ec8313-d118-49cf-9480-6b2e7ef80ae8": "1e448cc7-223d-8c6d-9ade-f53b12f89e0a",
+        "5ab96d95-505a-48b6-bb43-524d45893aaf": "7bcc5613-c6d7-8185-bc21-1767f9c3299c",
+        "e876e4bc-4c3c-470e-9786-6a750381c4c6": "746cd310-be64-88a8-803d-a10ce6773329",
+        "83b2287d-8fa6-40d2-8fc3-89d593b38ae6": "125f8277-361f-81c3-9e10-dde27666e565",
+        "17dbb5a8-4d87-4040-9536-8ed42df16c01": "a2a3d5d6-653d-877e-b236-7101ed23bfc8",
+        "7b6daed5-5d86-4294-b269-65868fd14bdc": "7a880bb0-fd44-8b4e-953d-a290a6ba70c6",
+        "de5f436b-72ea-4ae9-bcb9-99dbda4f990c": "94c86f34-5cfa-805a-897f-9d776e3fd0ce",
+        "8482d1fc-90f5-44f8-b33f-fca078658077": "e67dfcea-21ec-869b-975a-ddbae3373ed7",
+        "3d316172-22ea-48e3-b3c5-244ef04d8ba8": "2fd6fa30-97cc-8ab1-ac57-ae0fc1b60f86",
+        "f57b65e7-8078-403a-9e17-e6de2aadd336": "29b3045d-e19a-8597-af0e-0db18bbdcb86",
+        "a1dc363e-9102-428a-ad8e-fd84c4735d95": "1b3618fe-3a43-8489-9561-41594df02394",
+        "0bcf0905-c31b-4fd3-9e30-ca45eab602ef": "f463a745-2718-8017-bd51-7da4ee718556",
+        "fe095be3-3702-44db-9d46-fd191f054ea3": "c59a52ea-6a3f-8f66-a466-011cd7f5c1d2",
+        "3047e6e9-5b10-4f00-8c15-b5071a95ec49": "479c30e3-c5fd-84c9-ac63-216cb1e75d9c",
+        "353eec32-ccda-493e-a835-b9a50afa4b45": "c8373a7a-e5d2-899c-8023-380fa8901e49",
+        "e1fc0b81-cf76-4a3a-802a-c7569b4c8ba4": "ec0015ad-cbbe-8c40-bc72-09447b1b4607",
+        "e8ecb68b-0016-4b18-9649-4a5fb9b6efd3": "13ef25ac-ef80-8a8e-bbd0-a6d343ca0017",
+        "8f2a629c-0d39-4eb1-a17a-03df62cfcc4b": "4f148ea3-752b-8d19-b6b3-a33ba5024969",
+        "a1b2c3d4-e5f6-7890-abcd-ef1234567890": "4ea1f412-130e-8ec1-bb5f-d22e7b45719a",
+        "800e6b75-595b-4b94-b521-2ed8b44a6460": "0574b00b-a4a2-8138-843b-7f31cd7c4b85",
+        "1494f78e-d3de-409d-aff7-ed68ad849e40": "e713987d-6d91-8fd1-9a9c-104fc993511f",
+        "aeb1687b-2368-4edc-ba2a-939a2f8eac8f": "ca9207ef-0a14-8218-9f97-dab006a5f36f",
+        "2cb1d53c-1e80-4518-9ce8-fa5dc765c5e6": "2bbd2389-596e-830f-9932-5f1eed1fb74e",
+        "edbe1e51-c4ca-4673-b67a-5674096a8220": "0106174d-d654-8ffe-8f74-fae4d0080f8e",
+        "49a0734b-7af2-4771-81c2-876a43fa7a61": "6eef4bbb-d6e9-8aa1-bb13-0b41f075cee1",
+        "7e92a240-73c1-4860-9025-6e4f64c27b4f": "6d7c959e-3240-808e-8547-936f4c4a6f9f",
+        "025a017a-a04a-48e7-80b0-20aa407a69b8": "228fc238-b1bb-88f4-9799-30a998744c4c",
+        "d56b1c52-df76-49c0-a972-d08c080ba023": "7558d8bc-e973-82e5-ab20-0483bb44586c",
+        "84ff0616-05f1-4774-a390-ce9525baab9a": "ba18efdd-35c1-8936-a1c1-5acd7f46dd7f",
+        "941f07d5-e38a-4836-8162-85dcc2038650": "64c154b2-6a7e-8a22-818f-51ba78d19656",
+        "f9e53ea8-60fc-44a6-a844-0ad36bd116cd": "934dd212-0ab9-8fa2-bc0b-1d12bb1a9fe4",
+        "508d63c0-db97-4539-aaa6-5b4095e7ab82": "d7773353-e789-8c09-9cbc-50f973ec7549",
+        "b593cc58-e030-4625-abcf-236e7e7b6384": "15d1d050-114f-832a-8ddd-5b5138092aea",
+        "d1112904-6e20-4e1e-9ad3-a20de1f1a1a6": "9b2cf222-6b38-87f7-ab78-307a1ade8d71",
+        "a2c66f8c-58fb-476f-8a2a-b7bdc1c2c9f4": "29244841-2c42-8a6b-9134-a8d24d6f3afd",
+        "b4ac207d-d982-44eb-af14-9dc91e6ffe81": "d22e098f-52d0-871c-87cd-4d330ac571af",
+        "9dabf43b-2795-4877-a135-327a1630d0ce": "950b9c45-ec6b-852e-ad3b-cc3409a70e3e",
+        "36deea8a-f5b4-4a7b-b9c0-9d2b21f7e032": "a6464515-42ea-8efa-95c7-749c070fd10c",
+        "8869030b-e87b-4e23-af06-8447c49c2510": "0a9fc79e-d781-8015-ab72-8229bcc88d81",
+        "ac41427a-b724-477d-9538-6b6dd052ea51": "0cfd4f5a-3eaa-81ff-844f-7b1e5942d210",
+        "dbaa1631-46a7-4019-accc-de8a0445800b": "badde08b-090b-8aa7-b359-409dc8088683",
+        "dd0d2444-b755-4db1-8074-3067912a6e62": "e5f34d05-d270-8e08-8365-2b3e1bc798d6",
+        "07759ff2-f643-4a09-859c-579af117267d": "e53692ad-0966-8a11-a435-3a60af18c02c",
+        "a76e74fc-8847-4d49-a181-37eec6506e55": "eb298b2e-adb0-88b7-a10f-d3c414762a32",
+        "32d8bb65-e088-4d19-b2c6-d42e646bbc4d": "42bd0841-0fa1-8843-a360-e8d793537d38",
+        "4d547204-8240-4e3c-9a86-05be1381fde1": "6b3c5aef-1c04-8337-a73d-d3e742b628bd",
+        "25968e4f-e4ca-4e63-b1cc-d677d1213541": "76711e11-d84c-81ac-aff0-b746644a3aca",
+        "b1e935ca-df43-44a4-83ae-3af7bee18dd9": "d553cb9f-3f0c-8be9-bce8-32033cd5f657",
+        "9269103b-219e-4886-89b9-efcfce1f1ee1": "0c21c6dd-b93c-88a9-b570-90706960e189",
+        "7c1720b4-9c06-4399-9ad9-dc8c9236680e": "d0cd34fa-3234-8ec0-a901-2e81b6c1b9d7",
+        "d5c89b98-a4e2-4148-9890-4c6dcb56d60a": "e9ac022e-26ba-8076-9a86-c915f09d17db",
+        "d56b939f-aca3-4c38-87fe-71cca36f462d": "bdb7956e-ad09-899b-814d-bc83fed707a9",
+        "597af6de-1ecc-43f1-9f3e-dd11ee0c0036": "4bec0635-ca67-81d9-a3e9-cc19eeb45cda",
+        "a205b96a-8a6b-48cf-86b7-11a98c3170e0": "c52699cd-b23f-87bd-88ef-3ff27542529a",
+        "1b1b0c27-e7c8-42c3-b0dd-25a7529129f5": "3df9184f-f404-8ade-855b-b64b0b14036c",
+        "fa1b2714-75f6-4567-9c19-912127850841": "ecd74790-3c45-80eb-a6c5-fc5b981e8a28",
+        "38e754d5-a42e-4ffd-adcf-545b2f90a92a": "db81a975-f142-8bb9-b419-d9c9b6d6b2b0",
+        "4147f4b3-7d06-4393-8a66-78d9d1a166f1": "c46c17f1-354f-83f2-80f6-5744d5f38eec",
+        "cb568ad0-a5ea-471e-8a1c-186b7a6e4a17": "c81ccab3-0001-847d-8424-63dcdc9ef47b",
+        "e2ddbaad-7772-4437-8e93-be2b6896ed0c": "00e71bd1-26f8-8502-9b1e-ef4cb221e545",
+        "7f496705-e715-4463-8b37-2ea16b08e703": "81eab11d-c473-8b00-825c-5d77bd3d948a",
+        "3cddef63-18fe-4ba1-9005-b76e10d8199e": "54ad48de-61c8-8c75-a317-45a41e891089",
+        "6277f054-b587-4141-8e1b-2c62c118e49a": "d244b9a0-dbc3-8208-b915-25c13ec8b93e",
+        "fff5d192-d6a7-4392-b17c-1fec9b2437dc": "b347538e-2b68-8c0d-b64c-3d748ed8de97",
+        "208d0f2e-a3de-4cbf-a808-70f7182bb2c3": "a40c1d05-d273-8079-90ac-73bbcbb5ba07",
+        "8fa8c162-65eb-40b3-918f-144e17e90978": "06f2563f-a3f9-87ab-8e2e-8bffe5ac65fe",
+        "3bfa5bfa-222c-4b88-92b4-58c8b097c492": "610139cc-8e6f-8fa5-af69-d27a380432b4",
+        "35583140-7654-4aba-a8e3-84e829282f6d": "b9337b6d-e650-8e06-8faf-e7b05209a208",
+        "369890a1-3d7f-431c-94d8-ae9367587cf1": "d13878d0-5ff4-8539-8c9b-48722bbe49a6",
+        "02986e9a-2563-489f-b028-1d284b6f7ffe": "51336b44-43d1-82c6-a828-ee848857647a",
+        "c9c2faf2-0ea5-48d5-9fef-e501a9fcf3d5": "2871c8ea-dec1-81d8-aafd-07036f4594bf",
+        "47d83a15-5ecb-4246-a531-7b03df7c3eb7": "39de6e19-25e0-8ab8-899e-90b084086d9e",
+        "ffa72673-9c28-4bf8-a0f2-b8eb3e73944b": "de007d1a-812a-8eb2-b136-5ce0a3388eae",
+        "218ad0e2-5183-47a4-90b5-3911c286884f": "258b4408-54bb-83cd-8fcf-a51edc1066d4",
+        "5f88a79a-af54-48f6-8e73-578a10f5b982": "fbfa2135-050a-81ce-bef2-aca39cb3d32f",
+        "1745a8a5-d0cb-4502-aa59-f93105f316cc": "f571c8b7-a34a-804d-8c22-8c1e6d01c052",
+        "d0a63684-f740-460e-aa80-687424d55ec0": "60f6c486-b325-8c9b-a6b1-83197b6484c5",
+        "77404e61-6aab-4f31-b216-2752c7c767c0": "923970a3-90a4-8980-9560-4f90064b1f3a",
+        "89a4b468-7aa5-4741-ac9b-4998eb0cefed": "00664d5c-bf16-8960-80fa-8385756f9b36",
+        "385d9bf9-8adc-4b89-88af-dda216c9d38e": "840af8f6-e0e5-8a42-b4ad-e88f4f43ad5f",
+        "438e2d35-d858-4a8b-967d-ddda466e9e92": "10b116ec-be6a-8d4d-b2a1-10e00b959cf2",
+        "1a8d535e-eb43-4044-9bb4-55666c89a752": "09412e7c-02b6-85dd-bb87-7ae98b3149fe",
+        "6be94b5a-91f5-4576-b07a-ca143773d035": "22a2063f-1248-8135-b51a-644d594e8dad",
+        "1d2befa3-ad2f-4cc5-8a3d-2b6a6e9d5d74": "e95a78cd-8209-87aa-81c5-8629d2497912",
+        "f2651786-cf22-4cf7-92f8-0379f1d456d0": "160ace99-3018-874e-9463-98dd968073db",
+        "f4254054-0124-4bb0-a795-d7dd6187b665": "6d6a279d-be1c-876d-954a-bcabcae7375a",
+        "d1721277-8f52-43e6-8706-6e58084a2d40": "11de3ba9-968e-8857-9d59-dbc03d489061",
+        "346f5964-c987-4952-a09f-8e25298daba2": "93c2dbba-0515-847c-91da-3d1ddd0b695f",
+        "0b470ea5-433f-4e86-954b-6eaf4e5daf35": "e49dcb87-9363-86b6-9b35-946b9cbf7341",
+        "17770cec-1343-4b87-bf5e-41eb641c70c3": "19d8c315-5030-83da-8bb5-d809ef9e89ad",
+        "0081680c-818f-4289-8c45-95be3a423250": "c4c2f65b-729a-8f9c-b69d-f2dc2fb613ee",
+        "e8744fa0-b90b-4d9a-9d31-f905725c82ec": "abba0706-0656-8a53-864c-f344071fcc36",
+        "c7630538-0160-4d93-8c3a-6643524d8b39": "3863dd57-7d01-897f-83de-98dca6e79114",
+        "fed1922f-4144-4ee2-a296-a3910253a101": "0ef3a5e4-282e-8049-8394-390f5820b02e",
+        "e782b3b5-7699-4fc2-baca-11cc0ccfe3b5": "72487983-48a3-8c9e-b40a-e5f9b62e2d59",
+        "2b78331a-868e-4f99-b3fa-1fc8ff2034c1": "68d70c3e-efba-878b-a390-864b23a9bf88",
+        "76cc6aa2-74e6-4a75-bcae-1ed029d6179e": "660a12b7-a07e-8127-8a28-8bc9aa79ea03",
+        "0c7baf15-3ff9-4f84-899f-9804bc7b5226": "b2dd581d-5762-89f5-b906-afd6e8ff55ce",
+        "8dbbbafb-a7ec-4140-88ae-29cf800f2bd7": "46f547ed-3101-8915-af24-6b58273e09c5",
+        "20fa6051-a73b-4087-9a12-2f45bb6fcbcc": "e21aabe6-07a4-885a-909c-36f114dd2eba",
+        "e443653c-eae6-4e45-aac1-dad13ac2ad35": "e9b352c3-3cda-8c03-972e-bee63d01f963",
+        "75ef5955-5346-4233-a002-367e1dca71c1": "075b1ec2-7336-8d1a-98b4-d4b8b4e63347",
+        "3c4a1d80-3d92-41bf-9051-c1abd609227a": "1c1bb1db-a252-8c6b-a589-78948ac8296d",
+        "372309d2-b21e-49c5-91d5-b8087cd7a743": "4a043f15-c4eb-806f-b43a-b815169f4fe4",
+        "af98f2ea-530a-45d7-a125-bb8e22014429": "6d4dc981-79a4-8d40-a3d9-bf9fd0901c75",
+        "f633c914-8fc0-4fa9-9bf3-14afc7b55c78": "c389f461-58fd-826e-bac2-7ee6595d3356",
+        "f77a6dfc-d833-47b5-8b7d-a67b1303f961": "4e054b04-8cfa-835a-ae31-590f00f73eaf",
+        "38c146d2-4976-497a-8575-2d676c9779fc": "67bb2930-bc03-8159-9f8a-1ab7250208f0",
+        "63ac63f8-cd20-401f-8d73-4a13d738a793": "f8423815-c3a7-8f3a-b46a-dca9e72f94d1",
+        "f8643bca-89bc-44f8-b645-9da4e855fde3": "086209dc-464c-8f8e-b9db-7d62bc204e4a",
+        "81da66d0-027a-43f8-9306-88dfafa3a3f8": "1ca61f7f-9739-80d9-bc8d-6c72fdd243cd",
+        "05e1ae65-18c1-4b93-907e-d0d9cfbf3588": "62f7d158-c90a-87b6-80b0-24b77fe67aa7",
+        "75be0391-97e4-4f45-8049-37e04e249881": "29c51e78-4d02-85c6-80df-084cac44cbd8",
+        "a9dafd0c-3d57-4cc5-b8ac-c7ff621d935f": "e1319b98-9527-8992-99b7-9b83c248492f",
+        "8b5b2b41-64b4-4718-ad43-d9d10ac391cf": "05966886-ea4f-869f-b00a-69f670195f38",
+        "a389eb52-11f7-43a1-a605-82ff84f08afb": "4e760eae-f3ef-8c9e-b24d-ccc5a5499dde",
+        "3a8b06e0-1c8f-4f76-af80-47d0f1d072cb": "c828d811-ee10-8da5-8fa1-bab44c5e12c6",
+        "540328b1-bdd9-4c32-b515-3824c42c2227": "185604d6-e18a-8e64-83aa-e6c4647319b1",
+        "2c48ca2b-1924-47fb-ace4-2180e88ebc34": "146c5707-5f3e-86de-a880-4d8e53230776",
+        "f9e6010f-47d4-4ed7-8b24-ecfd9853c9e7": "683ff692-db64-8377-9925-8e91504ed9fb",
+        "93420f8a-c6a8-419a-9164-07e17e4f0710": "c9dac2cb-cc9f-8ed6-a2f0-63e27d2aa69f",
+        "f7709a3f-19cb-4c2b-97a9-4102ac11a02e": "a8340b92-2aa0-80c3-996a-4f4fe0e3cadf",
+        "c3de11f5-491e-48e8-92f2-0ca9778bf18b": "f2750cab-9592-8651-b082-2b230bb6828e",
+        "50a9dca5-4f8b-492d-b4d4-dbd144427728": "2287d27d-640d-8058-a915-70ff77546f75",
+        "19ab3b1a-2121-4023-8723-bf7e84a3ad0d": "f46be505-4d4b-843b-9d06-08d486815147",
+        "5dfb1386-aad1-4901-b24a-293d3cfac60f": "af85f3de-8ee3-8d94-8db7-ca1b91c63b64",
+        "5e9023d6-f4e5-435b-a805-1481593acfd2": "19c1bc35-94cc-8d71-bdf2-9c92bd77b0ca",
+        "eac01b1a-8031-4a2d-92f6-b82c1d0e0ff5": "8fe0fc8a-675e-8d1b-8c71-35472e1eaa5a",
+        "7fb24345-0d07-464c-9e13-968831fe9f9e": "976e8eb3-8be3-8955-98b9-e4f0efc1a651",
+        "f95406f8-4f3c-4332-84c0-207e89a85c38": "1d05a033-85d4-864b-bfe0-aa0666d06a55",
+        "c3b437df-9396-434e-90be-11b99ef6f0c5": "35fd968e-1d18-8715-b955-a1e921a2a253",
+        "01e48aeb-9352-4716-ad31-3833d2f5ccef": "56f13486-35eb-848c-a107-ad7e96f6bea8",
+        "a3a74cfa-fb01-442b-830c-1b445a6b5109": "f0779327-947f-82bc-9c7c-37c2954543ec",
+        "e74c96b0-39ac-42c6-b8d2-2c776c65f093": "b9fd5b03-512d-85cf-a1e2-874ae6cd2f92"
+      }
+    },
+    {
+      "__guid": "c7d3c652-3333-4000-8000-ccdd22222222",
+      "__version": 2,
+      "__Prefab": {
+        "Id": "3e94b1f0-3d88-4f48-aabf-7a1fd3035304",
+        "Path": "prefabs/game_modes/deathmatch.prefab"
+      },
+      "__PrefabInstancePatch": {
+        "AddedObjects": [],
+        "RemovedObjects": [],
+        "PropertyOverrides": [
+          {
+            "Target": {
+              "Type": "GameObject",
+              "IdValue": "f7c25223-1ca5-4076-9d06-aa3c3c46f4a1"
+            },
+            "Property": "Enabled",
+            "Value": false
+          }
+        ],
+        "MovedObjects": []
+      },
+      "__PrefabIdToInstanceId": {
+        "f7c25223-1ca5-4076-9d06-aa3c3c46f4a1": "c7d3c652-3333-4000-8000-ccdd22222222",
+        "fec41e74-67b6-4ce4-9d93-31e46c97da45": "73a0aee2-7e9f-8ffd-a8fa-815057a7c255",
+        "9d66ab60-1204-429a-9ac6-5a2af9b6c4b9": "c28e0e32-a75a-81b9-9a2e-7568fa8f75d2",
+        "1d13bb54-0bc7-486f-ba05-50fc059aab8a": "215df5a9-2698-8c7f-9774-10d963d7c603",
+        "4c82737a-111e-4745-aa9f-7e36ff9cbb36": "306035e1-0537-8900-a6c6-081882651da6",
+        "22f62d20-a0d2-4ab3-b282-aac29691fc99": "0c95900f-afaa-8adb-a4be-d2975eb0b9b8",
+        "1ef5a15e-79c1-4571-bcf3-4d923760cc0e": "7d2338fb-90cb-8061-883e-927675263388",
+        "e202fa43-68f7-4d19-8046-f39ed2edd444": "d3faa113-2199-87be-9675-6ef98a987b9a",
+        "5b253708-de7c-4c86-8893-b86fb4822642": "7a30f2b0-d21b-8f54-a7b8-ee4c3ad3df85",
+        "b1260496-0fea-43a7-a741-411cdc0108bc": "f7bbc134-6218-8799-b560-54102dd7760e",
+        "83a62c25-6c75-4ee0-abb7-7d7f1d033fe6": "d303fe14-b865-8763-bd78-091516e0fa14",
+        "c041252e-1262-42a4-b630-c032cce27ace": "2ede7245-6442-81fb-9c44-372268df413b",
+        "2d5f9694-5062-485f-9ea2-0ca6c18d167d": "bead2fd5-16ab-8485-a0d2-ea838ee45dc3",
+        "18c6af28-d7f2-4ee1-9369-b6e74775b935": "cd7b4b50-4307-81b6-bf45-f4a718e4dbcb",
+        "91ab47da-c178-479c-8af6-c7515eba5759": "581e6451-7718-877e-a58b-466454e829f0",
+        "7e1e5a0a-7cef-4388-aa2f-44ac5088662e": "4716bbf5-1151-8ac3-a02e-7b41521a36f8",
+        "e20a2bcd-6b16-48d6-b902-50943cfac8a8": "b6fcaf25-011c-89d9-b20f-b0fff51c3989",
+        "36da6733-0e6d-4a81-8faa-594f42e99b12": "8f509e6a-4d8c-8fcc-aded-ac916877019c",
+        "e3523077-dc7e-4d0a-a45f-e8598919832a": "4e0c57a3-a284-8706-969f-c0ad931d4a29",
+        "100d9f09-2c5b-41ea-a4d6-e73e2e7a7474": "b42dcc2f-cc1a-8ac8-97d2-3db9b9b9892a",
+        "19d65ae4-28c5-47b5-80fc-8240b0d78368": "fe21fe98-8a6b-8091-be86-5bb5b1cbfa4b",
+        "b4e7cb1e-f2aa-4667-aec1-945f77b57a25": "7b2a9ce8-eba0-888a-9775-eb657b5fc54a",
+        "45305a9c-ebba-480b-b65c-a573a56843ae": "adec0faf-5244-8fe0-b6c4-3e78b2eac1c5",
+        "ea635d1f-635b-48d4-9e6b-92c52aa96a0b": "6d501bd8-0ef9-8333-8e02-c69c7f1934b7",
+        "eb59db6f-2e1b-4290-8ea3-98f00b7ad4bc": "f6e96855-0f40-8adc-8cdd-e1b0d320eb02",
+        "6f8c1e1b-00f3-4ad6-a2d3-f73657da9d04": "1961fd6b-a892-836a-9cfe-30a141b84611",
+        "bdd00ce5-fc14-432b-9f34-eb55f85aca40": "e56f6c15-2563-87a1-9c23-9e7e5a654467",
+        "9b3f9359-1a40-46a8-8c1f-52dfbf3e0150": "96a2e7d9-64bd-85fb-8cc4-542001aedc9d",
+        "ea6ec2aa-0c1b-44ba-bce1-5529320cd815": "7f017a3e-6b75-8bcb-8c5f-7bd161664e4b",
+        "503695f8-ae28-4816-b3ed-c37017a9b847": "c92d0fbc-142a-82a7-b642-b98408a722b1",
+        "97a813f1-1d8c-4c6e-8ab9-3c8221ac7dbd": "953a0899-4592-8e17-a36d-2961ee31ec32",
+        "188025de-1b23-4cc9-a89f-dcbc112f8a8a": "920a171e-ff24-863d-abe0-eb61a657f481",
+        "46d6ff07-4596-4f6f-9f01-51568736df65": "a098dcd6-ffa2-834b-871f-371b4cbf6aea",
+        "e49a0ef0-42e0-4da2-86bd-97f062161e3d": "e19cb55b-c1ac-83b0-ae6d-6260c19863e3",
+        "c8b726ed-51d8-42ef-a8a5-973fb6eecd55": "93d9c3fd-2da3-8716-9e34-4956f67ad2d7",
+        "3b615d8e-5bb8-4652-8f25-6441adb0d684": "f380436c-1b01-887d-9b0c-beb1dccc9965",
+        "73c32974-c759-440d-80bb-eb65411f3508": "0e238ad8-b28e-8d7a-8299-558b109fcb1a",
+        "39bfe2ad-98a5-4fc8-aab8-cbc29f1ffd05": "8b544353-4074-8ebc-9ce3-ed63d0bf115a",
+        "196af5b3-533e-47f7-b9ce-3fbfcd6860cb": "2512f1e2-0106-8241-a474-755d38ba6814",
+        "879c4006-f472-4c34-972d-7778361d9b3e": "2347815b-bcc2-8b2d-ad0b-bc6d929afac7",
+        "020a8d1e-fc64-4a6a-b8ab-9797113f26a2": "6ca9ef82-7da4-8818-99fd-61a6f27b597b",
+        "1fd1898f-a9bb-42d0-9e1c-3bf36e9a98ef": "e93e6016-3ee7-89b6-ad59-e720e8fed208",
+        "8e4fef47-033e-4a13-a3c8-7d2e4f18365f": "ebce51d0-1e69-8e96-866a-8de47287ee5e",
+        "cc2b3a78-7da1-44f0-8e8b-e5581f8096e9": "37f6b11e-4163-8d16-9df8-6a8ca5670b61",
+        "8ec842f2-cfc7-41de-81a1-9b2dfe5302f4": "13cb81be-1251-8a21-bede-6f001bf77fff",
+        "5c407fa4-4734-428b-8317-26d0efc269bd": "9487adad-ecb2-8b4b-9102-35d56ccf167e",
+        "45d2f9c1-e34d-4756-807d-b5197dfc0e92": "1332d063-de57-8e4d-8b81-9b9b0178aa17",
+        "35f22135-8476-417b-b33c-fea8b2524a75": "00403b49-c7dd-8225-81e1-22a6e59635c3",
+        "ec32f16b-5053-4522-8948-4eaef65a809a": "80b2ae6d-09b1-8a86-9a87-6597ce6d1892",
+        "81774e69-a747-4bbd-802f-2fcbb34c23ac": "f28b6cce-4543-8c79-bec7-459fd328cee2"
+      }
+    },
+    {
+      "__guid": "d4e5f6a7-b8c9-4000-8000-112233445567",
+      "__version": 2,
+      "__Prefab": {
+        "Id": "e747d0d2-cf94-4cd5-9e0c-f8d498402914",
+        "Path": "prefabs/game_modes/gun_game.prefab"
+      },
+      "__PrefabInstancePatch": {
+        "AddedObjects": [],
+        "RemovedObjects": [],
+        "PropertyOverrides": [
+          {
+            "Target": {
+              "Type": "GameObject",
+              "IdValue": "a1b2c3d4-e5f6-7890-abcd-ef1234567891"
+            },
+            "Property": "Enabled",
+            "Value": false
+          }
+        ],
+        "MovedObjects": []
+      },
+      "__PrefabIdToInstanceId": {
+        "a1b2c3d4-e5f6-7890-abcd-ef1234567891": "d4e5f6a7-b8c9-4000-8000-112233445567",
+        "a1b2c3d4-e5f6-7890-abcd-ef123456789c": "1bfebb37-f7d6-805e-9d06-f5fa8b348cc5",
+        "a1b2c3d4-e5f6-7890-abcd-ef12345678a1": "41c49ef9-c263-8513-8308-8b33d2b7c0da",
+        "a1b2c3d4-e5f6-7890-abcd-ef12345678b1": "643970b0-9401-89cb-b152-b5675476f11c",
+        "a1b2c3d4-e5f6-7890-abcd-ef12345678c1": "ff7e7ba4-2806-8df5-b970-7cf82b140d4c",
+        "a1b2c3d4-e5f6-7890-abcd-ef12345678e1": "44d11323-ef00-82e7-9b3a-ecb6759212bc",
+        "a1b2c3d4-e5f6-7890-abcd-ef1234567892": "76308312-f3b0-8de5-9cb2-ad212cef1032",
+        "a1b2c3d4-e5f6-7890-abcd-ef1234567893": "b96bf531-8249-85b5-b262-b76a6226eedf",
+        "a1b2c3d4-e5f6-7890-abcd-ef1234567894": "71133c96-bd1e-80ee-bf6e-36bd7e0c12c1",
+        "a1b2c3d4-e5f6-7890-abcd-ef1234567895": "3ac44fcb-6a7d-87f9-96ca-3db52d1ac1c2",
+        "a1b2c3d4-e5f6-7890-abcd-ef1234567896": "cc480b22-2b59-8138-89d7-19318fc40c9d",
+        "a1b2c3d4-e5f6-7890-abcd-ef1234567897": "b71355b3-83cf-8d22-ba27-ce0f54513c97",
+        "a1b2c3d4-e5f6-7890-abcd-ef1234567898": "93c2059e-f929-8878-bf54-42d902d54297",
+        "a1b2c3d4-e5f6-7890-abcd-ef1234567899": "8edd242b-a767-8190-852b-765dc7252a55",
+        "a1b2c3d4-e5f6-7890-abcd-ef123456789a": "2ca261f1-6bad-8cf2-bb67-b6f09ec8ebae",
+        "a1b2c3d4-e5f6-7890-abcd-ef123456789b": "3941e9cc-abfa-81a9-95ee-88a57315332c",
+        "a1b2c3d4-e5f6-7890-abcd-ef123456789d": "10672eef-2c81-847d-8d03-cb6e1f814860",
+        "a1b2c3d4-e5f6-7890-abcd-ef12345678a0": "b3c904c4-c9b8-8249-a591-af1eee006af5",
+        "a1b2c3d4-e5f6-7890-abcd-ef12345678a2": "21b29366-950d-8b3d-8b27-a80c03e82f2a",
+        "a1b2c3d4-e5f6-7890-abcd-ef12345678a3": "d4b534be-e7c4-8ff0-b069-930f26ed4835",
+        "a1b2c3d4-e5f6-7890-abcd-ef12345678a4": "5acf54c0-616d-8e13-8dff-462ff7644298",
+        "a1b2c3d4-e5f6-7890-abcd-ef12345678a5": "b1480553-8e30-89fa-81d6-cbb3d38cb345",
+        "a1b2c3d4-e5f6-7890-abcd-ef12345678b0": "b5859b92-fa4b-8a0f-aae4-ea7bff496497",
+        "a1b2c3d4-e5f6-7890-abcd-ef12345678b2": "240ba059-354c-853e-b09e-cd4c80d3db19",
+        "a1b2c3d4-e5f6-7890-abcd-ef12345678b3": "4d7ebf16-96e2-8cc9-9195-29c2dcacb89a",
+        "a1b2c3d4-e5f6-7890-abcd-ef12345678b4": "3e89304d-00f4-83ef-b2df-6c0093f59660",
+        "a1b2c3d4-e5f6-7890-abcd-ef12345678b5": "280de757-2734-8e40-867c-8273f91a28d5",
+        "a1b2c3d4-e5f6-7890-abcd-ef12345678c0": "167d3473-af0f-86c9-87e5-cd6db8109a41",
+        "a1b2c3d4-e5f6-7890-abcd-ef12345678c2": "0864b8c1-b329-8f5a-bc3e-ac0451d1034a",
+        "a1b2c3d4-e5f6-7890-abcd-ef12345678c3": "6c278e8c-cd42-8528-8586-4c9df96821a6",
+        "a1b2c3d4-e5f6-7890-abcd-ef12345678c4": "c3110c12-25c9-8d0b-96d3-e20cd5d1f4bc",
+        "a1b2c3d4-e5f6-7890-abcd-ef12345678c5": "df79c987-a910-8c9d-85ae-99371c4ffc83",
+        "a1b2c3d4-e5f6-7890-abcd-ef12345678c6": "0ae72950-2a1c-8472-91d4-cacedc2feb21",
+        "a1b2c3d4-e5f6-7890-abcd-ef12345678c7": "35e3d285-bd31-85b7-a282-c915ed245646",
+        "a1b2c3d4-e5f6-7890-abcd-ef12345678c8": "7e856bbf-de14-894e-86ad-5f254b7a918d",
+        "a1b2c3d4-e5f6-7890-abcd-ef12345678c9": "7acc1495-7e91-8769-af1f-467a522a2eae",
+        "a1b2c3d4-e5f6-7890-abcd-ef12345678e0": "cd29dd88-2110-85dc-b9cc-2ade9c709efa",
+        "a1b2c3d4-e5f6-7890-abcd-ef12345678e2": "59c2a540-5665-8198-aa12-82c5b9a13926",
+        "a1b2c3d4-e5f6-7890-abcd-ef12345678e3": "19f86fdf-612f-897b-a8a1-2f4ceb9dccb4",
+        "a1b2c3d4-e5f6-7890-abcd-ef12345678e4": "4703b97a-b80c-87d0-a5ab-c087ae47cd3a",
+        "7bf3984a-6288-4149-b724-5c2803a44eae": "6d7e77b0-ddd3-86d5-9df9-4dacc485ae82"
+      }
+    },
+    {
+      "__guid": "a1b2c3d4-e5f6-7890-abcd-ef1234567812",
+      "__version": 2,
+      "Flags": 0,
+      "Name": "Bomb Site A",
+      "Position": "500,500,10",
+      "Rotation": "0,0,0,1",
+      "Scale": "1,1,1",
+      "Tags": "zone",
+      "Enabled": true,
+      "NetworkMode": 1,
+      "NetworkFlags": 0,
+      "NetworkOrphaned": 0,
+      "NetworkTransmit": true,
+      "OwnerTransfer": 1,
+      "Components": [
+        {
+          "__type": "BombSite",
+          "__guid": "a1b2c3d4-e5f6-7890-abcd-ef1234567813",
+          "__enabled": true,
+          "Flags": 0,
+          "DamageFalloffDistance": 1750,
+          "Index": 0,
+          "MaxBombDamage": 500,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null
+        },
+        {
+          "__type": "Zone",
+          "__guid": "a1b2c3d4-e5f6-7890-abcd-ef1234567814",
+          "__enabled": true,
+          "Flags": 0,
+          "Color": "1,0,0,1",
+          "DisplayName": "Bomb Site A",
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null
+        },
+        {
+          "__type": "Sandbox.BoxCollider",
+          "__guid": "a1b2c3d4-e5f6-7890-abcd-ef1234567815",
+          "__enabled": true,
+          "Flags": 0,
+          "Center": "0,0,0",
+          "ColliderFlags": 0,
+          "Elasticity": null,
+          "Friction": null,
+          "IsTrigger": true,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OnObjectTriggerEnter": null,
+          "OnObjectTriggerExit": null,
+          "OnTriggerEnter": null,
+          "OnTriggerExit": null,
+          "RollingResistance": null,
+          "Scale": "600,600,600",
+          "Static": false,
+          "Surface": null,
+          "SurfaceVelocity": "0,0,0"
+        }
+      ],
+      "Children": []
+    },
+    {
+      "__guid": "a1b2c3d4-e5f6-7890-abcd-ef1234567816",
+      "__version": 2,
+      "Flags": 0,
+      "Name": "Bomb Site B",
+      "Position": "-500,-500,10",
+      "Rotation": "0,0,0,1",
+      "Scale": "1,1,1",
+      "Tags": "zone",
+      "Enabled": true,
+      "NetworkMode": 1,
+      "NetworkFlags": 0,
+      "NetworkOrphaned": 0,
+      "NetworkTransmit": true,
+      "OwnerTransfer": 1,
+      "Components": [
+        {
+          "__type": "BombSite",
+          "__guid": "a1b2c3d4-e5f6-7890-abcd-ef1234567817",
+          "__enabled": true,
+          "Flags": 0,
+          "DamageFalloffDistance": 1750,
+          "Index": 1,
+          "MaxBombDamage": 500,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null
+        },
+        {
+          "__type": "Zone",
+          "__guid": "a1b2c3d4-e5f6-7890-abcd-ef1234567818",
+          "__enabled": true,
+          "Flags": 0,
+          "Color": "1,0,0,1",
+          "DisplayName": "Bomb Site B",
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null
+        },
+        {
+          "__type": "Sandbox.BoxCollider",
+          "__guid": "a1b2c3d4-e5f6-7890-abcd-ef1234567819",
+          "__enabled": true,
+          "Flags": 0,
+          "Center": "0,0,0",
+          "ColliderFlags": 0,
+          "Elasticity": null,
+          "Friction": null,
+          "IsTrigger": true,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null,
+          "OnObjectTriggerEnter": null,
+          "OnObjectTriggerExit": null,
+          "OnTriggerEnter": null,
+          "OnTriggerExit": null,
+          "RollingResistance": null,
+          "Scale": "600,600,600",
+          "Static": false,
+          "Surface": null,
+          "SurfaceVelocity": "0,0,0"
+        }
+      ],
+      "Children": []
+    },
+    {
+      "__guid": "3d3a42ba-643d-4dc3-b653-30be7f750854",
+      "__version": 2,
+      "Flags": 0,
+      "Name": "Lightweight Bot Manager",
+      "Position": "0,0,0",
+      "Rotation": "0,0,0,1",
+      "Scale": "1,1,1",
+      "Tags": "",
+      "Enabled": true,
+      "NetworkMode": 2,
+      "NetworkFlags": 0,
+      "NetworkOrphaned": 0,
+      "NetworkTransmit": true,
+      "OwnerTransfer": 1,
+      "Components": [
+        {
+          "__type": "Facepunch.LightweightBotManager",
+          "__guid": "787b44b9-902a-431c-b12a-2fdf54410d0b",
+          "__enabled": true,
+          "Flags": 0,
+          "BotPrefabPath": "prefabs/bots/hc1_combat_bot.prefab",
+          "MapSpawnChance": 0.35,
+          "MapSpawnMinPlayerDistance": 500,
+          "MinSpawnDistanceFromBots": 800,
+          "MinSpawnDistanceFromPlayers": 900,
+          "OnComponentDestroy": null,
+          "OnComponentDisabled": null,
+          "OnComponentEnabled": null,
+          "OnComponentFixedUpdate": null,
+          "OnComponentStart": null,
+          "OnComponentUpdate": null
+        }
+      ],
+      "Children": []
+    }
+  ],
+  "SceneProperties": {
+    "NetworkInterpolation": true,
+    "PhysicsMode": "Physics3D",
+    "TimeScale": 1,
+    "WantsSystemScene": true,
+    "Metadata": {
+      "Title": "Flatgrass",
+      "Image": "",
+      "IsVisibleInMenu": "True",
+      "GameModes": "prefabs/game_modes/team_deathmatch.prefab, prefabs/game_modes/bomb_defusal.prefab, prefabs/game_modes/deathmatch.prefab, prefabs/game_modes/gun_game.prefab"
+    },
+    "NavMesh": {
+      "Enabled": true,
+      "IncludeStaticBodies": true,
+      "IncludeKeyframedBodies": true,
+      "EditorAutoUpdate": true,
+      "AgentHeight": 64,
+      "AgentRadius": 16,
+      "AgentStepSize": 18,
+      "AgentMaxSlope": 40,
+      "ExcludedBodies": "",
+      "IncludedBodies": "",
+      "DeferGeneration": false,
+      "CustomBounds": false
+    },
+    "GameObjectSystems": {
+      "Sandbox.Clutter.ClutterGridSystem": {
+        "Storage": {
+          "$blob": "64db792e-5935-8fbc-8cfa-050cd49fa7fd",
+          "$refs": []
+        }
+      },
+      "Sandbox.SelectionSetsSystem": {
+        "Data": {
+          "SelectionSets": []
+        }
+      }
+    }
+  },
+  "ResourceVersion": 3,
+  "Title": "Flatgrass",
+  "Description": null,
+  "__references": [
+    "facepunch.v_first_person_arms_human#142949",
+    "facepunch.w_m4a1#60166",
+    "facepunch.w_m9bayonet#59685",
+    "facepunch.w_usp#17493"
+  ],
+  "__version": 3
+}

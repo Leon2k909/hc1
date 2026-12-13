@@ -41,7 +41,7 @@ for paint in m.polygons:
  m.material_overrides[paint]='materials/ares/ar_screens.vmat' if paint=='ar_screens' else f'materials/collider/monitor-trial-v1/{paint}.vmat'
  m.tile_overrides[paint]=32
 K.write_obj(DEST/'display.obj',m,'ares-control-room-display');K.write_vmdl(DEST/'display.vmdl',RES,'display',m)
-protected=[docpath,ROOT/'Assets/scenes/maps/Ares/ares.scene',ROOT/'Assets/models/maps/ares/ares_dressing.vmdl',source,*[ROOT/'Assets'/p for p in imports]]
+protected=[docpath,ROOT/'Assets/maps/Ares/ares.scene',ROOT/'Assets/models/maps/ares/ares_dressing.vmdl',source,*[ROOT/'Assets'/p for p in imports]]
 protected.extend((ROOT/'Assets/materials/collider/monitor-trial-v1').glob('*.*'));protected.extend((ROOT/'Assets/materials/ares').glob('ar_screens*'))
 manifest=dict(preview_only=True,reused_approved_collider_monitor=True,original_faces=2,triangles=m.triangle_count(),artwork_uv_unchanged=True,added_lights=0,added_collision=0,active_base=rel,cut=cut,protected={p.relative_to(ROOT).as_posix():sha(p) for p in protected if p.is_file()},files={p.relative_to(STAGE).as_posix():sha(p) for p in STAGE.rglob('*') if p.is_file()})
 (OUT/'manifest.json').write_text(json.dumps(manifest,indent=2));print(json.dumps({k:v for k,v in manifest.items() if k not in ('protected','files','cut')}))

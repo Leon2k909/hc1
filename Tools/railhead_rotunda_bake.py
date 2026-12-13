@@ -17,8 +17,8 @@ OUT = R.ASSETS
 if "--stage" in argv:
     R.STAGE = Path(argv[argv.index("--stage") + 1]).resolve()
     OUT = R.STAGE
-    if (R.STAGE / "scenes/maps/Railhead/railhead.scene").is_file():
-        R.SCENE = R.STAGE / "scenes/maps/Railhead/railhead.scene"
+    if (R.STAGE / "maps/Railhead/railhead.scene").is_file():
+        R.SCENE = R.STAGE / "maps/Railhead/railhead.scene"
 SAMPLES = int(argv[argv.index("--samples") + 1]) if "--samples" in argv else 128
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene

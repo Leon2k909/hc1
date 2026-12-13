@@ -35,7 +35,7 @@ def main():
     config={'directory':'pressure-door-v2-'+args.phase,'name':args.view,'width':1600,'height':1100,
             'position':','.join(f'{x:.6f}' for x in position),'angles':f'{pitch:.6f},{yaw:.6f},0',
             'fov':fov,'exposure':2.4,'settle_ms':0,
-            'expected_scene_sha256':hashlib.sha256((ROOT/'Assets/scenes/maps/Ares/ares.scene').read_bytes()).hexdigest()}
+            'expected_scene_sha256':hashlib.sha256((ROOT/'Assets/maps/Ares/ares.scene').read_bytes()).hexdigest()}
     OUT.mkdir(exist_ok=True,parents=True);(OUT/'capture-request.json').write_text(json.dumps(config,indent=2)+'\n')
     print(json.dumps(config))
 

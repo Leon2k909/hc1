@@ -19,7 +19,7 @@ from mathutils import Matrix,Quaternion,Vector
 ROOT=Path(__file__).resolve().parents[1];ASSETS=ROOT/'Assets';OUT=ROOT/'output/forestbase'
 sys.path.insert(0,str(ROOT/'Tools'))
 parser=argparse.ArgumentParser()
-parser.add_argument('--scene',default=str(ASSETS/'scenes/maps/ForestBase/forestbase.scene'))
+parser.add_argument('--scene',default=str(ASSETS/'maps/ForestBase/forestbase.scene'))
 parser.add_argument('--name',default='overview-current')
 parser.add_argument('--asset-overlay',type=Path)
 parser.add_argument('--samples',type=int,default=24)

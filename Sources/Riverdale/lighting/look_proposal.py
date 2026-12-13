@@ -24,7 +24,7 @@ from pathlib import Path
 HERE = Path( __file__ ).resolve().parent
 ROOT = HERE.parents[2]
 OUT = ROOT / "output/riverdale/aaa/lighting"
-SCENE = ROOT / "Assets/scenes/maps/Riverdale/riverdale.scene"
+SCENE = ROOT / "Assets/maps/Riverdale/riverdale.scene"
 
 DOWN = "0,0.7071068,0,0.7071068"          # Rotation.From( 90, 0, 0 ): a light's forward (+x) pointing straight down
 

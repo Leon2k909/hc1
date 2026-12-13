@@ -119,7 +119,7 @@ def main():
         'triangles':model.triangle_count(),'material_count':len(model.polygons),'new_colliders':0,
         'town_models_rebuilt':False,'model_path':RESOURCE+'/shop_displays.vmdl','files':files,
         'source_sha256':source_hashes,'town_model_sha256':town_hashes,
-        'staging_scene_sha256':sha(ROOT/'Assets/scenes/maps/Belltower/belltower.scene'),
+        'staging_scene_sha256':sha(ROOT/'Assets/maps/Belltower/belltower.scene'),
         'integration':'One visual-only ModelRenderer on existing identity-transform Town, replacing any older supplemental display model; clear glass replaces the three photo materials.',
         'independent_east_dressing':True,
         'native_compilation_verified':False,'native_visual_validation':False,

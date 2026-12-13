@@ -8,7 +8,7 @@ if sys.argv[1]=='stage':
  m=json.loads((OUT/'manifest.json').read_text())
  for p,h in m['protected'].items():assert sha(ROOT/p)==h,p
  stage=OUT/'install-stage';stage.mkdir(exist_ok=True);before=OUT/'install-before';before.mkdir(exist_ok=True)
- shutil.copyfile(ROOT/'Assets'/m['active_base'],before/'original-hall.obj');shutil.copyfile(ROOT/'Assets/scenes/maps/Ares/ares.scene',before/'ares.scene')
+ shutil.copyfile(ROOT/'Assets'/m['active_base'],before/'original-hall.obj');shutil.copyfile(ROOT/'Assets/maps/Ares/ares.scene',before/'ares.scene')
  shutil.copyfile(OUT/'stage/Assets/models/props/ares/control_room_display_v1/preview.obj',stage/'hall_without_display.obj')
  (stage/'node.json').write_text(json.dumps(D.scene_object(K.SceneIds('3efea5ac-9403-4371-9a19-9547a94ca369'))))
  (OUT/'install-plan.json').write_text(json.dumps(dict(active_base=m['active_base'],protected=m['protected'],files={p.name:sha(p) for p in stage.iterdir() if p.is_file()}),indent=2))

@@ -3,7 +3,7 @@ import json,hashlib,sys
 ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
 OUT=ROOT/'output/sewage/work-lamps-v1/current-review'
 before=json.loads((OUT/'scene-before.json').read_text())
-after=json.loads((ROOT/'Assets/scenes/maps/sewage/sewage.scene').read_text())
+after=json.loads((ROOT/'Assets/maps/sewage/sewage.scene').read_text())
 def components(node,types):
     result={}
     def walk(value):

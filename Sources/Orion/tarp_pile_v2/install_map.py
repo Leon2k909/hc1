@@ -32,10 +32,10 @@ CRATES_IN = {"orion_props": 1}
 B.STAGE = SCRATCH
 models = SCRATCH / "Assets" / B.RESOURCE_DIR
 models.mkdir(parents=True, exist_ok=True)
-(SCRATCH / "Assets/scenes/maps/Orion").mkdir(parents=True, exist_ok=True)
+(SCRATCH / "Assets/maps/Orion").mkdir(parents=True, exist_ok=True)
 (SCRATCH / "Assets" / B.MINIMAP_PATH).parent.mkdir(parents=True, exist_ok=True)
-live_models, live_scene = B.ASSETS / B.RESOURCE_DIR, B.ASSETS / "scenes/maps/Orion/orion.scene"
-made_scene = SCRATCH / "Assets/scenes/maps/Orion/orion.scene"
+live_models, live_scene = B.ASSETS / B.RESOURCE_DIR, B.ASSETS / "maps/Orion/orion.scene"
+made_scene = SCRATCH / "Assets/maps/Orion/orion.scene"
 sys.argv = ["orion_map", "--stage"]
 B.main()
 

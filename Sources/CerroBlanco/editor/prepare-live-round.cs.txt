@@ -1,5 +1,5 @@
 if(Game.IsPlaying || Networking.IsActive) throw new InvalidOperationException("A test is already running");
-if(Editor.SceneEditorSession.Active?.Scene.Source?.ResourcePath?.Equals("scenes/maps/cerroblanco/cerroblanco.scene",StringComparison.OrdinalIgnoreCase)!=true)
+if(Editor.SceneEditorSession.Active?.Scene.Source?.ResourcePath?.Equals("maps/cerroblanco/cerroblanco.scene",StringComparison.OrdinalIgnoreCase)!=true)
     throw new InvalidOperationException("Select Cerro Blanco before the live test");
 var path=System.IO.Path.Combine(Sandbox.Project.Current.GetRootPath(),"output/cerroblanco/test-state.json");
 if(System.IO.File.Exists(path))

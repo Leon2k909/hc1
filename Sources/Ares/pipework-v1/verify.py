@@ -18,7 +18,7 @@ for path,value in manifest['source_sha256'].items():assert sha(ROOT/path)==value
 for path,parts in manifest['required_source_snippets'].items():
     text=(ROOT/path).read_text().replace('\r\n','\n')
     assert all(part.replace('\r\n','\n') in text for part in parts),path
-scene='Assets/scenes/maps/Ares/ares.scene'
+scene='Assets/maps/Ares/ares.scene'
 for path,value in manifest['protected_sha256'].items():
     if path!=scene:assert sha(ROOT/path)==value,path
 

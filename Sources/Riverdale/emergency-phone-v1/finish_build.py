@@ -51,7 +51,7 @@ for name in ('riverdale_hall_detail','riverdale_hall_fine'):
 assert not original-current,'Original phone changed; re-extract the actual baseline'
 assert normal_error<.0015,normal_error
 guards={p.relative_to(ROOT).as_posix():sha(p) for folder in ('Assets/models/maps/riverdale','Assets/materials/riverdale') for p in (ROOT/folder).rglob('*') if p.is_file() and p.suffix in ('.obj','.mtl','.vmdl','.png','.vmat')}
-scene=ROOT/'Assets/scenes/maps/Riverdale/riverdale.scene';guards[scene.relative_to(ROOT).as_posix()]=sha(scene)
+scene=ROOT/'Assets/maps/Riverdale/riverdale.scene';guards[scene.relative_to(ROOT).as_posix()]=sha(scene)
 for paint in ('ep_yellow','ep_black','ep_metal','ep_dark','ep_red'):
     for channel in ('color','normal','rough','metal'):
         with Image.open(MD/f'{paint}_{channel}.png') as im:assert im.size==(2048,2048)

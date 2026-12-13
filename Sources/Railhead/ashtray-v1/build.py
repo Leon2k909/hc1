@@ -9,7 +9,7 @@ import railhead_dress_detail as D
 import riverdale_parts as G
 OUT=ROOT/'output/railhead/ashtray-v1';STAGE=OUT/'stage';RES='models/maps/railhead/ashtray-v1';MODEL=STAGE/'Assets'/RES
 MODEL.mkdir(parents=True,exist_ok=True);sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
-paths=list((ROOT/'Assets/models/maps/railhead').rglob('*'))+list((ROOT/'Assets/materials/railhead').rglob('*'))+[ROOT/'Assets/scenes/maps/Railhead/railhead.scene',ROOT/'Tools/railhead_map.py',ROOT/'Tools/railhead_dress_detail.py']
+paths=list((ROOT/'Assets/models/maps/railhead').rglob('*'))+list((ROOT/'Assets/materials/railhead').rglob('*'))+[ROOT/'Assets/maps/Railhead/railhead.scene',ROOT/'Tools/railhead_map.py',ROOT/'Tools/railhead_dress_detail.py']
 if not (OUT/'source-guard.json').exists():
  guard={str(p.relative_to(ROOT)).replace('\\','/'):sha(p) for p in paths if p.is_file() and p.suffix!='.meta' and not p.name.endswith('_c') and 'ashtray-v1' not in p.parts};(OUT/'source-guard.json').write_text(json.dumps(guard,indent=2))
 m=K.Model();X,Y,Z=np.eye(3);O=np.array((601.,-891.,0.))

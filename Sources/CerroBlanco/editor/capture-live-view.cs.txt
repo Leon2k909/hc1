@@ -1,4 +1,4 @@
-if (!Game.IsPlaying || Game.ActiveScene?.Source?.ResourcePath?.Equals("scenes/maps/cerroblanco/cerroblanco.scene", StringComparison.OrdinalIgnoreCase) != true)
+if (!Game.IsPlaying || Game.ActiveScene?.Source?.ResourcePath?.Equals("maps/cerroblanco/cerroblanco.scene", StringComparison.OrdinalIgnoreCase) != true)
     throw new InvalidOperationException("The Cerro Blanco test must be running");
 var root = Sandbox.Project.Current.GetRootPath();
 var view = System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(root, "output/cerroblanco/live-view.json")));

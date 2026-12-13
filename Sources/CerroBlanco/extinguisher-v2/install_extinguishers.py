@@ -25,7 +25,7 @@ import cerroblanco_fitout as F  # noqa: E402
 import cerroblanco_parts as P  # noqa: E402
 
 VMDL = "Assets/models/maps/cerroblanco/cerroblanco_fitout_fine.vmdl"
-SCENE = "Assets/scenes/maps/CerroBlanco/cerroblanco.scene"
+SCENE = "Assets/maps/CerroBlanco/cerroblanco.scene"
 WORK = os.path.join(ROOT, "output/asset-improvement-20261030/cerroblanco-extinguisher")
 BACKUP = os.path.join(WORK, "before-install")
 NAMESPACE = "7d2e9b41-3c58-4a6f-b1e0-5f93c8a2d714"  # Tools/cerroblanco_map.py's ids.

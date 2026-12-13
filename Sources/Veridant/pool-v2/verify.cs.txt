@@ -10,7 +10,7 @@ var before=System.IO.File.ReadAllText(System.IO.Path.Combine(root,"output/verida
 var marker="_class = \"PhysicsShapeList\"";
 var physicsExact=before.Substring(before.IndexOf(marker,StringComparison.Ordinal))==document.Substring(document.IndexOf(marker,StringComparison.Ordinal));
 var renderer=session.Scene.GetAllComponents<ModelRenderer>().Single(r=>r.Model?.ResourcePath=="models/maps/veridant/veridant_water.vmdl");
-var saved=System.IO.File.ReadAllBytes(System.IO.Path.Combine(root,"Assets/scenes/maps/Veridant/veridant.scene"));
+var saved=System.IO.File.ReadAllBytes(System.IO.Path.Combine(root,"Assets/maps/Veridant/veridant.scene"));
 var sceneHash=Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(saved)).ToLowerInvariant();
 var result=new{Materials=materials,ModelError=model.IsError,WaterModelError=water.IsError,
     WaterMaterialSlots=renderer.Materials.Count,PoolImportPresent=document.Contains("models/maps/veridant/pool-v2/pool.obj"),

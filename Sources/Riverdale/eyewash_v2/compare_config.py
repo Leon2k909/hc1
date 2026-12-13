@@ -32,7 +32,7 @@ views = [
     dict(name="pair_6m", eye=[mid + 60, WALL - 230, 64], target=[mid, WALL - 4, 32], fov=34),
     dict(name="pair_12m", eye=[mid + 160, WALL - 440, 64], target=[mid, WALL - 4, 32], fov=22),
 ]
-config = dict(scene="Assets/scenes/maps/Riverdale/riverdale.scene", visual=["Sun", "Sky", "Fog", "Look", "Riverdale", "Lights", "Reflection Probes"], exposure=6.0,
+config = dict(scene="Assets/maps/Riverdale/riverdale.scene", visual=["Sun", "Sky", "Fog", "Look", "Riverdale", "Lights", "Reflection Probes"], exposure=6.0,
               out=f"output/asset-improvement-20261030/eyewash/engine/{OUT}", width=1280, height=800, stream_frames=120, settle_frames=8, models=[MODEL], extras=extras, views=views, rays=[])
 json.dump(config, open(os.path.join(FOLDER, "config.json"), "w", encoding="utf-8"), indent=1)
 print(len(views), "views")

@@ -11,7 +11,7 @@ RES='models/maps/riverside/lantern-v1';MAT='materials/riverside/lantern-v1'
 MODEL=STAGE/'Assets'/RES;MATERIAL=STAGE/'Assets'/MAT
 MODEL.mkdir(parents=True,exist_ok=True);MATERIAL.mkdir(parents=True,exist_ok=True)
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
-paths=list((ROOT/'Assets/models/maps/riverside').rglob('*'))+list((ROOT/'Assets/materials/riverside').rglob('*'))+[ROOT/'Assets/scenes/maps/Riverside/riverside.scene',ROOT/'Tools/riverside_map.py']
+paths=list((ROOT/'Assets/models/maps/riverside').rglob('*'))+list((ROOT/'Assets/materials/riverside').rglob('*'))+[ROOT/'Assets/maps/Riverside/riverside.scene',ROOT/'Tools/riverside_map.py']
 guard={str(p.relative_to(ROOT)).replace('\\','/'):sha(p) for p in paths if p.is_file() and p.suffix!='.meta' and not p.name.endswith('_c') and 'lantern-v1' not in p.parts}
 if not (OUT/'source-guard.json').exists():(OUT/'source-guard.json').write_text(json.dumps(guard,indent=2))
 for name,colour,rough,metal in [('enamel',(.16,.24,.18),.43,.15),('metal',(.42,.45,.43),.3,.8),('rubber',(.035,.042,.037),.78,0.)]:

@@ -1,10 +1,10 @@
 var editor=Editor.SceneEditorSession.Active;
-if(!Game.IsPlaying||Game.ActiveScene?.Source?.ResourcePath!="scenes/maps/reefhall/reefhall.scene"||Networking.IsActive||Facepunch.GameNetworkManager.EditorLobby)
+if(!Game.IsPlaying||Game.ActiveScene?.Source?.ResourcePath!="maps/reefhall/reefhall.scene"||Networking.IsActive||Facepunch.GameNetworkManager.EditorLobby)
  throw new InvalidOperationException("Runtime check requires offline Reef Hall play, with editor lobby disabled");
 var editId=editor.Scene.Id;var dirty=editor.HasUnsavedChanges;
 var runtimeScene=Game.ActiveScene;
 var original=ResourceLibrary.Get<SceneFile>("scenes/menu.scene");
-var map=ResourceLibrary.Get<SceneFile>("scenes/maps/reefhall/reefhall.scene");
+var map=ResourceLibrary.Get<SceneFile>("maps/reefhall/reefhall.scene");
 var folder=System.IO.Path.Combine(Sandbox.Project.Current.GetRootPath(),"output/reefhall/server-rack-v1/runtime-review");
 System.IO.Directory.CreateDirectory(folder);
 var written=new System.Collections.Generic.List<string>();

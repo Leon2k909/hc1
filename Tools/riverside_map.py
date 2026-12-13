@@ -12,7 +12,7 @@ sign and slogan are the map's own. Writes:
   ramps, the retaining walls of railroad ties, the river and the woods' floor), the lowland's trailers, the levee's
   trailers, the store, the pad's dressing, the park's dressing (signs, poles and wires, drums, props), the
   fence, the trees, and the backdrop (the far woods and the water tower; drawn only);
-- the scene, Assets/scenes/maps/Riverside/riverside.scene, rewritten whole on every run (change the layout here, not in
+- the scene, Assets/maps/Riverside/riverside.scene, rewritten whole on every run (change the layout here, not in
   the editor). It lists only the Zombies mode and is marked ZombiesOnly (MapInformation), so the Zombies picker offers
   it and the multiplayer playlists, Quick Play, Ranked and the map vote don't;
 - the radar picture, ui/minimaps/minimap_riverside.png, and with --art a stand-in menu picture, ui/maps/riverside.png.
@@ -57,7 +57,7 @@ from riverdale_parts import v, card, box, obox, rod, UP  # noqa: E402
 TITLE = "Riverside"
 OUT_DIR = K.ASSETS / "models/maps/riverside"
 RESOURCE_DIR = "models/maps/riverside"
-SCENE_FILE = K.ASSETS / "scenes/maps/Riverside/riverside.scene"
+SCENE_FILE = K.ASSETS / "maps/Riverside/riverside.scene"
 MINIMAP_PATH = "ui/minimaps/minimap_riverside.png"
 MINIMAP_FILE = K.asset_file( "ui/minimaps" ) / "minimap_riverside.png"
 MAP_ART_PATH = "ui/maps/riverside.png"
@@ -1464,7 +1464,7 @@ def write_scene( written ):
         K.game_object( ids, "Player Clips", "clips", children=clip_objects ),
         catch,
         K.prefab_instance( ids, ZOMBIES_MODE ),
-        K.prefab_instance( ids, "scenes/maps/defusemap_01/game_setup.prefab" ),
+        K.prefab_instance( ids, "maps/defusemap_01/game_setup.prefab" ),
     ]
     from riverside_storefront_depth import scene_object as glazed_storefront_object
     objects.append(glazed_storefront_object())

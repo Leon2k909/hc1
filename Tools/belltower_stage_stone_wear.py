@@ -233,7 +233,7 @@ def main():
                      'Tools/belltower_detail.py','Tools/map_kit.py'):
         sources[relative]=sha(ROOT/relative)
     protected={}
-    scene_relative='Assets/scenes/maps/Belltower/belltower.scene'
+    scene_relative='Assets/maps/Belltower/belltower.scene'
     protected[scene_relative]=sha(ROOT/scene_relative)
     for material in W.MATERIALS.values(): protected['Assets/'+material]=sha(ROOT/'Assets'/material)
     for p in (ROOT/'Sources/Belltower/props/fountain-ornaments-v2').glob('lion-*.npz'):

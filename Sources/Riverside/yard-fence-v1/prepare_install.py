@@ -25,7 +25,7 @@ for i,k in faces:
 assert len(cut)==1044 and not +wanted
 before=OUT/'install-before';before.mkdir(exist_ok=True)
 assert not (before/'source.obj').exists(),'Installation already prepared; inspect before retrying.'
-for src,name in ((source,'source.obj'),(vmdl,'dressing.vmdl'),(ROOT/'Assets/scenes/maps/Riverside/riverside.scene','riverside.scene'),(ROOT/'Tools/riverside_map.py','riverside_map.py'),(ROOT/'Tools/riverside_parts.py','riverside_parts.py')):
+for src,name in ((source,'source.obj'),(vmdl,'dressing.vmdl'),(ROOT/'Assets/maps/Riverside/riverside.scene','riverside.scene'),(ROOT/'Tools/riverside_map.py','riverside_map.py'),(ROOT/'Tools/riverside_parts.py','riverside_parts.py')):
     (before/name).write_bytes(src.read_bytes())
 stage=OUT/'install-stage/dressing.obj';stage.parent.mkdir(exist_ok=True);stage.write_text(''.join(l for i,l in enumerate(lines) if i not in cut))
 plan=dict(source=source.relative_to(ROOT).as_posix(),source_before=sha(source),source_after=sha(stage),staged=stage.relative_to(ROOT).as_posix(),

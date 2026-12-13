@@ -274,7 +274,7 @@ def ensure_remaps():
 
 def patch_lights():
     import lowtide_map as M
-    path = K.ASSETS / "scenes/maps/Lowtide/lowtide.scene"
+    path = K.ASSETS / "maps/Lowtide/lowtide.scene"
     original = path.read_text()
     root = json.loads(original)
     group = next(o for o in root["GameObjects"] if o.get("Name") == "Lights")

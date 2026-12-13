@@ -24,7 +24,7 @@ def main():
     assert published['Updated']==18 and published['GamePreserved'] and published['SelectedDocumentPreserved']
     manifest=json.loads((STAGE/'publish-manifest.json').read_text())
     assert len(manifest['assets'])==18
-    scene_relative='Assets/scenes/maps/Belltower/belltower.scene'
+    scene_relative='Assets/maps/Belltower/belltower.scene'
     scene=json.loads((ROOT/scene_relative).read_text())
     expected_scene=json.loads((STAGE/'belltower.scene').read_text())
     daylight_changes=apply_profile(expected_scene)
@@ -57,7 +57,7 @@ def main():
     model_refs=[child['Components'][0]['Model'] for child in roots['Distant woodland']['Children']]
     assert all(x.startswith('models/maps/belltower/forest/parcel-v4/') for x in model_refs)
     assert all((ROOT/'Assets'/(x+'_c')).is_file() for x in model_refs)
-    before_scene=json.loads((STAGE/'before-publication/Assets/scenes/maps/Belltower/belltower.scene').read_text())
+    before_scene=json.loads((STAGE/'before-publication/Assets/maps/Belltower/belltower.scene').read_text())
     apply_profile(before_scene)
     other=lambda data:[obj for obj in data['GameObjects'] if obj.get('Name') not in roots]
     assert other(scene)==other(before_scene), 'Unrelated scene roots changed'

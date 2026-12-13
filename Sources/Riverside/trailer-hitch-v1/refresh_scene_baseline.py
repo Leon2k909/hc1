@@ -2,7 +2,7 @@
 from pathlib import Path
 import json,hashlib
 ROOT=Path(__file__).absolute().parents[3];OUT=ROOT/'output/riverside/trailer-hitch-v1'
-scene=ROOT/'Assets/scenes/maps/Riverside/riverside.scene';data=scene.read_bytes();current=json.loads(data)
+scene=ROOT/'Assets/maps/Riverside/riverside.scene';data=scene.read_bytes();current=json.loads(data)
 original=json.loads((ROOT/'output/riverside/tv-aerial-v1/install-before/riverside.scene').read_text())
 group=next(g for g in current['GameObjects'] if g.get('Name')=='Roof TV Aerials')
 assert len(group['Children'])==1 and group['Children'][0]['Name']=='T2 Rooftop TV Aerial'

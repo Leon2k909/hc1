@@ -92,7 +92,7 @@ def main():
     for number, start in enumerate(range(0, len(points) - 1, 70)):
         s = slice(start, min(start + 71, len(points)))
         children.append(write_model(f"river_{number:02}", points[s], distance[s], normals[s], surface[s]))
-    scene_path = ROOT / "Assets/scenes/maps/Ridgeback/ridgeback.scene"
+    scene_path = ROOT / "Assets/maps/Ridgeback/ridgeback.scene"
     original = scene_path.read_bytes()
     scene = json.loads(original)
     group = R.game_object("River", "river", children=children, tags="water")

@@ -1,4 +1,4 @@
-if(!Game.IsPlaying || Game.ActiveScene?.Source?.ResourcePath!="scenes/maps/riverside/riverside.scene" || Networking.IsActive)throw new Exception("Requires offline Riverside play");
+if(!Game.IsPlaying || Game.ActiveScene?.Source?.ResourcePath!="maps/riverside/riverside.scene" || Networking.IsActive)throw new Exception("Requires offline Riverside play");
 var scene=Game.ActiveScene;var editor=Editor.SceneEditorSession.Active;var dirty=editor.HasUnsavedChanges;
 var store=scene.GetAllComponents<ModelRenderer>().Single(r=>r.Model?.ResourcePath=="models/maps/riverside/riverside_store.vmdl");var original=store.Model;
 var without=Model.Load("models/maps/riverside/shop-sign-v1/store_without_shop_sign.vmdl");

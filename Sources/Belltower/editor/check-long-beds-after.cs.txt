@@ -1,6 +1,6 @@
 var session=Editor.SceneEditorSession.Active;
 if(Game.IsPlaying || session is null || session.HasUnsavedChanges ||
-    !session.Scene.Source.ResourcePath.Equals("scenes/maps/belltower/belltower.scene",StringComparison.OrdinalIgnoreCase))
+    !session.Scene.Source.ResourcePath.Equals("maps/belltower/belltower.scene",StringComparison.OrdinalIgnoreCase))
     throw new InvalidOperationException("Requires active, stopped, saved Belltower.");
 var root=Sandbox.Project.Current.GetRootPath();var directory=System.IO.Path.Combine(root,"output/belltower/long-bed");
 var plan=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(directory,"plant-plan.json")));

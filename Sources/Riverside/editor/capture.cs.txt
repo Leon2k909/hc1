@@ -1,5 +1,5 @@
 // Riverside's offscreen views: run with the native s&box MCP's run_csharp (sbox-cli --call run_csharp '{"path":...}').
-// Loads Assets/scenes/maps/Riverside/riverside.scene's visual roots into an isolated editor scene, renders the views
+// Loads Assets/maps/Riverside/riverside.scene's visual roots into an isolated editor scene, renders the views
 // listed in output/riverside/captures/config.json (all when it has none) to PNGs there, then destroys that scene. The
 // user's open scene and play state are never touched. Config keys: views, width, height, settle_frames (frames rendered
 // before each view is kept: the fires and the exposure need a few), stream_frames, hide (object names to leave out).
@@ -15,7 +15,7 @@ var before = new { Game.IsPlaying, Scene = source?.Name, SceneId = source?.Id, G
 var visual = new System.Collections.Generic.HashSet<string>(StringComparer.OrdinalIgnoreCase) {
     "Moon", "Sky", "Fog", "Look", "Wind", "Riverside", "Lights", "Fires", "Reflection Probes", "Volumetric Fog"
 };
-var root = System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(projectRoot, "Assets/scenes/maps/Riverside/riverside.scene"))).AsObject();
+var root = System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(projectRoot, "Assets/maps/Riverside/riverside.scene"))).AsObject();
 var objects = new System.Text.Json.Nodes.JsonArray();
 foreach (var item in root["GameObjects"].AsArray())
     if (visual.Contains(item["Name"]?.GetValue<string>() ?? "")) objects.Add(item.DeepClone());

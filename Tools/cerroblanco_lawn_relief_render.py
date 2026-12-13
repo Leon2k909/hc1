@@ -8,7 +8,7 @@ sys.path.insert(0, str(ROOT/'Tools'))
 import railhead_render as R
 
 OUT = ROOT/'output/cerroblanco/lawn-relief-v1'
-R.SCENE = ROOT/'Assets/scenes/maps/CerroBlanco/cerroblanco.scene'
+R.SCENE = ROOT/'Assets/maps/CerroBlanco/cerroblanco.scene'
 R.STAGE = OUT/'stage'
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene

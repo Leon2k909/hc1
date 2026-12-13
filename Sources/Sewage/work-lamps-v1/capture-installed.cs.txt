@@ -2,7 +2,7 @@ var project=Sandbox.Project.Current.GetRootPath();
 var output=System.IO.Path.Combine(project,"output/sewage/work-lamps-v1/current-review");
 var editor=Editor.SceneEditorSession.Active;
 var before=new{Scene=editor.Scene.Id,Runtime=Game.ActiveScene?.Id,Game.IsPlaying,Dirty=editor.HasUnsavedChanges};
-var data=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(project,"Assets/scenes/maps/sewage/sewage.scene"))).AsObject();
+var data=System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(project,"Assets/maps/sewage/sewage.scene"))).AsObject();
 var objects=data["GameObjects"].AsArray();
 foreach(var go in objects.ToArray()) {
  var name=go["Name"]?.GetValue<string>()??"";

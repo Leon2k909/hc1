@@ -64,7 +64,7 @@ def main():
         drift=float(np.abs(images[0][30:150,20:180]-images[1][30:150,20:180]).mean())
         assert drift<.1,(view,drift)
         comparison[view]={'matched_inputs':True,'restoration_verified':True,'unchanged_stone_mean_rgb8':drift}
-    assert sha(ROOT/'Assets/scenes/maps/Belltower/belltower.scene')==manifest['scene_sha256']
+    assert sha(ROOT/'Assets/maps/Belltower/belltower.scene')==manifest['scene_sha256']
     report={'revision':'round-clock-v1','clock_faces':checks,'other_obj_lines_byte_identical':True,
             'model_resource_and_physics_byte_identical':True,'original_texture_bytes_unchanged':True,
             'new_materials':0,'new_game_objects':0,'new_colliders':0,'native_comparisons':comparison,

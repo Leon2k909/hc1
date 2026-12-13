@@ -11,7 +11,7 @@ RES='models/maps/reefhall/server-rack-v1';MAT='materials/reefhall/server-rack-v1
 MODEL=STAGE/'Assets'/RES;MATERIAL=STAGE/'Assets'/MAT
 MODEL.mkdir(parents=True,exist_ok=True);MATERIAL.mkdir(parents=True,exist_ok=True)
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
-paths=list((ROOT/'Assets/models/maps/reefhall').rglob('*'))+list((ROOT/'Assets/materials/reefhall').rglob('*'))+[ROOT/'Assets/scenes/maps/ReefHall/reefhall.scene',ROOT/'Tools/reefhall_map.py']
+paths=list((ROOT/'Assets/models/maps/reefhall').rglob('*'))+list((ROOT/'Assets/materials/reefhall').rglob('*'))+[ROOT/'Assets/maps/ReefHall/reefhall.scene',ROOT/'Tools/reefhall_map.py']
 guard={str(p.relative_to(ROOT)).replace('\\','/'):sha(p) for p in paths if p.is_file() and p.suffix!='.meta' and not p.name.endswith('_c') and 'server-rack-v1' not in p.parts}
 if not (OUT/'source-guard.json').exists():(OUT/'source-guard.json').write_text(json.dumps(guard,indent=2))
 for name,colour,rough,metal in [('frame',(.105,.125,.14),.5,.25),('panel',(.18,.20,.22),.46,.35),('rail',(.39,.43,.45),.34,.8),('black',(.025,.031,.036),.73,0.),('port',(.28,.31,.33),.42,.6)]:

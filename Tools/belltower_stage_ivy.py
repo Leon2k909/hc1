@@ -136,7 +136,7 @@ def main():
     assert not (STAGE/'manifest.json').exists(), 'Choose a new revision instead of replacing evidence.'
     STAGE.mkdir(parents=True,exist_ok=True)
     manifest={'revision':'branching-ivy-3d-v1','files':{},'models':{},
-        'scene_sha256_at_stage':sha(ROOT/'Assets/scenes/maps/Belltower/belltower.scene'),
+        'scene_sha256_at_stage':sha(ROOT/'Assets/maps/Belltower/belltower.scene'),
         'scene_not_modified':True,'collision_not_modified':True,'new_scene_objects':0,
         'source_sha256':{str(p):sha(ROOT/p) for p in [Path('Tools/belltower_ivy.py'),Path('Tools/belltower_stage_ivy.py')]}}
     groups={}; stats=[]

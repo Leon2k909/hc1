@@ -19,7 +19,7 @@ foreach(var pair in manifest["protected"].AsObject())
     var actual=Hash(System.IO.Path.Combine(root,"Assets",pair.Key));
     if(actual==pair.Value.GetValue<string>()) continue;
     if(pair.Key!="models/maps/collider/collider_machine.mtl" && pair.Key!="models/maps/collider/collider_machine.vmdl" &&
-        pair.Key!="scenes/maps/Collider/collider.scene")
+        pair.Key!="maps/Collider/collider.scene")
     { concurrent.Add(pair.Key);continue; }
         throw new InvalidOperationException("Protected asset changed: "+pair.Key);
 }
@@ -45,7 +45,7 @@ if(!source["success"].GetValue<bool>() || audit["overlaps"].AsArray().Count!=0 |
     capture["AssetSourcesSHA256"][relative].GetValue<string>()!=after ||
     !capture["SceneDirtyStatePreserved"].GetValue<bool>() || !capture["SelectedDocumentPreserved"].GetValue<bool>() ||
     !capture["GamePreserved"].GetValue<bool>()) throw new InvalidOperationException("Acceptance evidence failed");
-var sceneHash=Hash(System.IO.Path.Combine(root,"Assets/scenes/maps/Collider/collider.scene"));
+var sceneHash=Hash(System.IO.Path.Combine(root,"Assets/maps/Collider/collider.scene"));
 if(sceneHash!=capture["SavedSceneSha256"].GetValue<string>() || sceneHash!=validation["SceneSha256"].GetValue<string>())
     throw new InvalidOperationException("Scene changed since verification");
 var selected=Editor.SceneEditorSession.Active;var selectedDirty=selected?.HasUnsavedChanges;

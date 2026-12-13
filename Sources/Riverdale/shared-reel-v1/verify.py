@@ -28,7 +28,7 @@ original=(ROOT/'Assets/models/maps/riverdale/riverdale_yard_props.vmdl').read_te
 stage=preview.with_suffix('.vmdl').read_text()
 assert stage.replace('models/maps/riverdale/shared-reel-v1/yard_without_reel.obj','models/maps/riverdale/riverdale_yard_props.obj')==original
 folder=OUT/'runtime-review';capture=json.loads((folder/'checked.json').read_text());camera=json.loads((folder/'camera.json').read_text())
-assert capture['ActualPlayMode'] and capture['ActiveRuntimeMap']=='scenes/maps/riverdale/riverdale.scene'
+assert capture['ActualPlayMode'] and capture['ActiveRuntimeMap']=='maps/riverdale/riverdale.scene'
 assert capture['PlayerCount']>0 and not capture['ErrorModels']
 assert {'Tonemapping','PhotographicResponse'}<=set(camera['Effects'])
 restored=json.loads((OUT/'play-state-restored.json').read_text());assert restored['restored']

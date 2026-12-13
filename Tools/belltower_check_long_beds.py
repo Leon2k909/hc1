@@ -19,7 +19,7 @@ def sha(path):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--scene', type=Path, default=ROOT / 'Assets/scenes/maps/Belltower/belltower.scene')
+    parser.add_argument('--scene', type=Path, default=ROOT / 'Assets/maps/Belltower/belltower.scene')
     args = parser.parse_args()
     manifest = json.loads((OUT / 'stage/manifest.json').read_text())
     shared_assets = json.loads((OUT / 'shared-asset-revision.json').read_text())
@@ -49,7 +49,7 @@ def main():
                 assert bed_loop(reference.decode()) == bed_loop((ROOT / relative).read_text())
                 continue
             assert sha(ROOT / relative) == current_guards.get(relative, expected), relative
-    before_path = OUT / 'before/Assets/scenes/maps/Belltower/belltower.scene'
+    before_path = OUT / 'before/Assets/maps/Belltower/belltower.scene'
     assert sha(before_path) == manifest['scene_sha256']
     before = json.loads(before_path.read_text())
     expected = copy.deepcopy(before)

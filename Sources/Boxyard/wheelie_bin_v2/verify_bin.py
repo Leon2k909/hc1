@@ -55,7 +55,7 @@ for colour in ("green", "grey", "blue"):
     for rel in re.findall(r'"([^"]+\.png)"', vmat):
         check(os.path.exists(os.path.join(NEW, os.path.basename(rel))), f"{colour}: missing {rel}")
 
-scene = open(os.path.join(ROOT, "Assets/scenes/maps/Boxyard/boxyard.scene"), encoding="utf-8").read()
+scene = open(os.path.join(ROOT, "Assets/maps/Boxyard/boxyard.scene"), encoding="utf-8").read()
 if "installed" in sys.argv[3:]:
     check(scene.count("wheelie_bin_v2") == 3, "Boxyard doesn't place all three")
 else:

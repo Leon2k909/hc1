@@ -24,5 +24,5 @@ script=script.replace('        cancellationToken.ThrowIfCancellationRequested();
         for (var frame''')
 (HERE/'demonstration.cs.txt').write_text(script)
 (OUT/'config.json').write_text(json.dumps(dict(phase='view',width=1920,height=1200,settle_frames=35,stream_frames=40),indent=2))
-protected=['Assets/scenes/maps/sewage/sewage.scene','Assets/models/maps/sewage/sewage_details.obj','Assets/models/maps/sewage/sewage_details.vmdl']
+protected=['Assets/maps/sewage/sewage.scene','Assets/models/maps/sewage/sewage_details.obj','Assets/models/maps/sewage/sewage_details.vmdl']
 (OUT/'protected-hashes.json').write_text(json.dumps({p:hashlib.sha256((ROOT/p).read_bytes()).hexdigest() for p in protected},indent=2))

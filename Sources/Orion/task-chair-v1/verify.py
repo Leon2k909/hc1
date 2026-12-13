@@ -6,7 +6,7 @@ ROOT=Path(__file__).absolute().parents[3];OUT=ROOT/'output/orion/task-chair-reus
 for path,digest in plan['reused'].items():assert sha(ROOT/path)==digest
 for path,digest in plan['protected'].items():
     if path.endswith('.vmdl'):assert sha(ROOT/path)==digest
-scene=json.loads((ROOT/'Assets/scenes/maps/Orion/orion.scene').read_text());nodes=[n for n in scene['GameObjects'] if n.get('Name')=='Operator Chair'];assert len(nodes)==6
+scene=json.loads((ROOT/'Assets/maps/Orion/orion.scene').read_text());nodes=[n for n in scene['GameObjects'] if n.get('Name')=='Operator Chair'];assert len(nodes)==6
 for node,placement in zip(nodes,plan['placements']):
     assert len(node['Components'])==1 and node['Components'][0]['__type']=='Sandbox.ModelRenderer'
     resource=node['Components'][0]['Model'];assert (resource.get('Path') if isinstance(resource,dict) else resource)==plan['resource']

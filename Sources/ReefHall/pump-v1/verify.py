@@ -15,7 +15,7 @@ original=(ROOT/'Assets/models/maps/reefhall/reefhall_filter.vmdl').read_text();p
 assert original[original.index('_class = "PhysicsShapeList"'):]==preview[preview.index('_class = "PhysicsShapeList"'):]
 folder=OUT/'runtime-review';capture=json.loads((folder/'checked.json').read_text())
 camera=json.loads((folder/'camera.json').read_text());assert 'PhotographicResponse' in camera['Effects'] and 'Tonemapping' in camera['Effects']
-assert capture['ActualPlayMode'] and capture['ActiveRuntimeMap']=='scenes/maps/reefhall/reefhall.scene' and capture['PlayerCount']>0 and not capture['ErrorModels']
+assert capture['ActualPlayMode'] and capture['ActiveRuntimeMap']=='maps/reefhall/reefhall.scene' and capture['PlayerCount']>0 and not capture['ErrorModels']
 restored=json.loads((folder/'restored.json').read_text());assert restored['MenuRestored'] and restored['IsPlaying']
 status=call('editor_status');assert status['ActiveScenePath']=='scenes/menu.scene' and status['IsPlaying'] and not status['SceneHasUnsavedChanges'] and status['LastCompileSucceeded'] and status['LastCompileErrors']==0
 font=ImageFont.truetype(str(ROOT/'Assets/fonts/Dinish-Bold.ttf'),38);small=ImageFont.truetype(str(ROOT/'Assets/fonts/Dinish-Bold.ttf'),24)

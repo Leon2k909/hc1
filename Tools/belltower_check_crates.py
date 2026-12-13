@@ -53,7 +53,7 @@ def main():
     manifest=json.loads((STAGE/'manifest.json').read_text())
     installed=json.loads((OUT/'local-install.json').read_text())
     for p,r in manifest['files'].items():assert sha(ROOT/p)==r['after'],p
-    assert sha(ROOT/'Assets/scenes/maps/Belltower/belltower.scene')==installed['scene_sha256']
+    assert sha(ROOT/'Assets/maps/Belltower/belltower.scene')==installed['scene_sha256']
     models={name:inspect(name,r,manifest['added_triangles_per_half']) for name,r in manifest['models'].items()}
     result={'revision':'crate-joinery-v2','crates':2*manifest['crates_per_half'],'models':models,
             'scene_unchanged':True,'new_colliders':0,'new_scene_objects':0,'texture_pixels_changed':False,

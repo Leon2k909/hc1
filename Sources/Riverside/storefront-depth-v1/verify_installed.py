@@ -3,8 +3,8 @@ import json,hashlib,sys
 ROOT=Path(__file__).resolve().parents[3];OUT=ROOT/'output/riverside/storefront-depth-v1';sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();m=json.loads((OUT/'manifest.json').read_text())
 old=(OUT/'install-before/original-store.obj').read_text().splitlines(keepends=True);new=(ROOT/'Assets'/m['active_base']).read_text();cut=set(m['cut']);assert len(cut)==20 and new==''.join(l for i,l in enumerate(old) if i not in cut)
 for p,h in m['protected'].items():
- if p not in ('Assets/'+m['active_base'],'Assets/scenes/maps/Riverside/riverside.scene'):assert sha(ROOT/p)==h,p
-before=json.loads((OUT/'install-stage/live-before.json').read_text(encoding='utf-8'));after=json.loads((ROOT/'Assets/scenes/maps/Riverside/riverside.scene').read_text(encoding='utf-8'));nodes=[n for n in after['GameObjects'] if n.get('Name')=='Lucky Stop Glazed Windows'];assert len(nodes)==1
+ if p not in ('Assets/'+m['active_base'],'Assets/maps/Riverside/riverside.scene'):assert sha(ROOT/p)==h,p
+before=json.loads((OUT/'install-stage/live-before.json').read_text(encoding='utf-8'));after=json.loads((ROOT/'Assets/maps/Riverside/riverside.scene').read_text(encoding='utf-8'));nodes=[n for n in after['GameObjects'] if n.get('Name')=='Lucky Stop Glazed Windows'];assert len(nodes)==1
 after['GameObjects']=[n for n in after['GameObjects'] if n not in nodes]
 def normalize(n):
  if isinstance(n,dict):

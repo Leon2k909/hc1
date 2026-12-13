@@ -27,7 +27,7 @@ def main():
             assert sha(ROOT/row['source'])==row['after']
             if row['backup']:assert sha(ROOT/row['backup'])==row['before']
     for path,digest in publication['source_sha256'].items():assert sha(ROOT/path)==digest,path
-    assert sha(ROOT/'Assets/scenes/maps/Belltower/belltower.scene')==publication['scene_sha256']
+    assert sha(ROOT/'Assets/maps/Belltower/belltower.scene')==publication['scene_sha256']
     for side in ('west','east'):
         model=publication['models'][side]
         assert model['all_non_ivy_obj_bytes_preserved'] and model['collision_exact'] and model['all_non_ivy_imports_exact']

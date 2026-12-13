@@ -2,7 +2,7 @@
 // Loads only the rotunda's and tunnel's room objects and the stands from reefhall.scene into an isolated editor scene. The rooms must no longer use the old screen's material, which says they
 // compiled from the cut OBJs and not mid-copy, and rays must stop on each stand's post box, with nothing of the post above it.
 var projectRoot = Sandbox.Project.Current.GetRootPath();
-var root = System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(projectRoot, "Assets/scenes/maps/ReefHall/reefhall.scene"))).AsObject();
+var root = System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(projectRoot, "Assets/maps/ReefHall/reefhall.scene"))).AsObject();
 var keep = new[] { "Rotunda", "Tunnel", "Rotunda Stand 1", "Rotunda Stand 2", "Tunnel Stand 1" };
 var objects = new System.Text.Json.Nodes.JsonArray();
 foreach (var item in root["GameObjects"].AsArray())

@@ -1,5 +1,5 @@
 // Cerro Blanco's offscreen views without touching the open scene or the play state: run with the native s&box MCP's
-// run_csharp. Loads the scene file's visual roots (Assets/scenes/maps/CerroBlanco/cerroblanco.scene, or "scene" in the
+// run_csharp. Loads the scene file's visual roots (Assets/maps/CerroBlanco/cerroblanco.scene, or "scene" in the
 // config) into an isolated editor scene, renders the views in output/cerroblanco/captures-v2/config.json to PNGs there,
 // then destroys that scene.
 // - The reflection probes keep their saved custom textures: no realtime probes and no cubemap filtering on this
@@ -25,7 +25,7 @@ var visual = new System.Collections.Generic.HashSet<string>(StringComparer.Ordin
     "Sun", "Sky", "Fog", "Look", "Cerro Blanco", "Trees", "Lights", "Reflection Probes", "Museum indirect light",
     "Cerro Blanco construction details"
 };
-var scenePath = configuration["scene"]?.GetValue<string>() ?? "Assets/scenes/maps/CerroBlanco/cerroblanco.scene";
+var scenePath = configuration["scene"]?.GetValue<string>() ?? "Assets/maps/CerroBlanco/cerroblanco.scene";
 var root = System.Text.Json.Nodes.JsonNode.Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(projectRoot, scenePath))).AsObject();
 var objects = new System.Text.Json.Nodes.JsonArray();
 foreach (var item in root["GameObjects"].AsArray())

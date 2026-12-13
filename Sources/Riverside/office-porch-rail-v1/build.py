@@ -77,6 +77,6 @@ K.write_vmdl(ASSET/'rail.vmdl',RES,'rail_lod0',make(0));t=(ASSET/'rail.vmdl').re
 files=','.join('{_class="RenderMeshFile" name="lod%d" filename="%s/rail_lod%d.obj" import_scale=1 align_origin_x_type="None" align_origin_y_type="None" align_origin_z_type="None" import_filter={exclude_by_default=false exception_list=[]}}'%(i,RES,i) for i in range(3))
 groups=','.join('{_class="LODGroup" switch_threshold=%d meshes=["lod%d"]}'%(d,i) for i,d in enumerate((0,18,45)))
 (ASSET/'rail.vmdl').write_text(t[:a]+'{_class="RenderMeshList" children=['+files+']},{_class="LODGroupList" children=['+groups+']},'+t[b:])
-position=K.to_world((c[0]+info['door'][0],c[1]+140,M.HIGH+z)).tolist();protected=[source,source.with_suffix('.vmdl'),ROOT/'Assets/scenes/maps/Riverside/riverside.scene']+[ROOT/'Assets'/v for v in make(0).material_overrides.values()]
+position=K.to_world((c[0]+info['door'][0],c[1]+140,M.HIGH+z)).tolist();protected=[source,source.with_suffix('.vmdl'),ROOT/'Assets/maps/Riverside/riverside.scene']+[ROOT/'Assets'/v for v in make(0).material_overrides.values()]
 report=dict(position=position,yaw=0,triangles=counts,old_triangles=total,background=RES+'/review/pad_without_rail.vmdl',protected={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in protected},installed=False,new_materials=0,new_textures=0)
 (OUT/'review.json').write_text(json.dumps(report,indent=2));print(json.dumps(report,indent=2))

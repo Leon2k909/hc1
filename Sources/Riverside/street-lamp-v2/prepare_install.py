@@ -34,7 +34,7 @@ for line in original.decode().splitlines(keepends=True):
 assert counts==[14]*4,counts
 stage=OUT/'dressing-without-old-heads.obj';stage.write_bytes(''.join(kept).encode())
 backup=OUT/'before-install';backup.mkdir(exist_ok=True)
-for p in (path,path.with_suffix('.vmdl'),ROOT/'Assets/scenes/maps/Riverside/riverside.scene'):
+for p in (path,path.with_suffix('.vmdl'),ROOT/'Assets/maps/Riverside/riverside.scene'):
     q=backup/p.name
     if q.exists():assert q.read_bytes()==p.read_bytes(),'Existing baseline differs'
     else:q.write_bytes(p.read_bytes())

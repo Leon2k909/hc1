@@ -16,7 +16,7 @@ sys.path.insert(0, os.path.join(ROOT, "Tools"))
 import orion_map as B  # noqa: E402
 
 OBJ = os.path.join(ROOT, "Assets", "models", "maps", "orion", "orion_fuel.obj")
-SCENE = os.path.join(ROOT, "Assets", "scenes", "maps", "Orion", "orion.scene")
+SCENE = os.path.join(ROOT, "Assets", "maps", "Orion", "orion.scene")
 ROLLBACK = os.path.join(ROOT, "output", "asset-improvement-20261030", "whiteboard", "before-install")
 
 

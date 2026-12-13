@@ -84,7 +84,7 @@ def build():
         backup.parent.mkdir(parents=True,exist_ok=True);backup.write_bytes(expected)
         files.append({'relative':rel,'before':sha(target),'after':sha(staged)})
     # Deliberately exclude the independently edited structure/machine assets.
-    protected=['scenes/maps/Collider/collider.scene','models/maps/collider/collider_detail.mtl',
+    protected=['maps/Collider/collider.scene','models/maps/collider/collider_detail.mtl',
         'models/maps/collider/collider_detail_hulls_metal.obj','models/maps/collider/collider_glass.obj','models/maps/collider/collider_glass.vmdl']
     manifest={'revision':'collider-east-server-rack-v1','files':files,'oldRackPosition':[430,80,0],
         'newRackPosition':[430,-60,0],'newSize':R.SIZE,'removedTriangles':len(removed),'addedTriangles':added,

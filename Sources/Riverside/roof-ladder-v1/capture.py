@@ -1,10 +1,10 @@
 from pathlib import Path
 import json,hashlib
 from native import call,script,OUT,ROOT
-HERE=Path(__file__).parent;target='scenes/maps/riverside/riverside.scene';status=call('editor_status')
+HERE=Path(__file__).parent;target='maps/riverside/riverside.scene';status=call('editor_status')
 assert not status['SceneHasUnsavedChanges'],'Preserve unsaved scene edits'
 existing=status['IsPlaying'];assert not existing or status['ActiveScenePath']==target,'Preserve play in another map'
-scene_file=ROOT/'Assets/scenes/maps/Riverside/riverside.scene';before=hashlib.sha256(scene_file.read_bytes()).hexdigest();changed=False
+scene_file=ROOT/'Assets/maps/Riverside/riverside.scene';before=hashlib.sha256(scene_file.read_bytes()).hexdigest();changed=False
 try:
     if not existing:
         call('open_scene',dict(path=target));changed=True;call('play_start')

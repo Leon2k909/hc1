@@ -35,7 +35,7 @@ import_translation = [0,0,0] import_rotation = [0,0,0] import_scale = 1
 align_origin_x_type = "None" align_origin_y_type = "None" align_origin_z_type = "None"
 import_filter = { exclude_by_default = false exception_list = [] } } ] } ] } }
 '''.replace('%REMAPS%',','.join(remaps)))
-protected=[path,path.with_suffix('.vmdl'),ROOT/'Assets/scenes/maps/Riverside/riverside.scene']
+protected=[path,path.with_suffix('.vmdl'),ROOT/'Assets/maps/Riverside/riverside.scene']
 manifest=dict(position=base.tolist(),yaw=yaw,old_triangles=14,background=background,
               protected={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in protected})
 (OUT/'review.json').write_text(json.dumps(manifest,indent=2));print(json.dumps(manifest,indent=2))

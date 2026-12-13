@@ -9,7 +9,7 @@ if sys.argv[1]=='stage':
  for p,h in m['protected'].items():assert sha(ROOT/p)==h,p
  for p,h in m['files'].items():assert sha(ROOT/'Assets'/p)==h,p
  stage=OUT/'install-stage';stage.mkdir(exist_ok=True);before=OUT/'install-before';before.mkdir(exist_ok=True)
- for src,dest in ((ROOT/'Assets'/m['active_base'],before/'original-west.obj'),(ROOT/'Assets/scenes/maps/Railhead/railhead.scene',before/'railhead.scene')):
+ for src,dest in ((ROOT/'Assets'/m['active_base'],before/'original-west.obj'),(ROOT/'Assets/maps/Railhead/railhead.scene',before/'railhead.scene')):
   assert not dest.exists(),'Already staged; inspect installation';shutil.copyfile(src,dest)
  shutil.copyfile(ROOT/'Assets/models/props/railhead/help_point_v1/preview.obj',stage/'west_without_help_point.obj')
  (stage/'node.json').write_text(json.dumps(D.scene_object(K.SceneIds('b2be9919-67d8-4c95-af73-c78223aa9c50'))))

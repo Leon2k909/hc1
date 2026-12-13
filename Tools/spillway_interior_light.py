@@ -2,14 +2,14 @@
 
 python Tools/spillway_interior_light.py
 
-Edits Assets/scenes/maps/spillway/spillway.scene in place (run once; re-running is a no-op).
+Edits Assets/maps/spillway/spillway.scene in place (run once; re-running is a no-op).
 Plan coords are (east, north, up); scene position = (north, -east, up).
 """
 import json
 import uuid
 from pathlib import Path
 
-SCENE = Path(__file__).resolve().parents[1] / "Assets/scenes/maps/spillway/spillway.scene"
+SCENE = Path(__file__).resolve().parents[1] / "Assets/maps/spillway/spillway.scene"
 NS = uuid.UUID("93bdfe49-6e09-4daa-bba9-8d142274bf3e")
 CEILING = ("Turbine interior", "Pumps interior", "A1 lower", "Control upper")
 WALL = ("Turbine east", "Red shelter", "B2 shelter", "Stair core entrance")

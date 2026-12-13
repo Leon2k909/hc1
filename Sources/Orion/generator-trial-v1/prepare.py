@@ -27,7 +27,7 @@ for line in source.open():
             groups[paint].append({'vertices':pts.tolist(),'uv':[uv[t] for v,t,n in ids],'normals':[ns[n] for v,t,n in ids]})
 assert sum(map(len,groups.values()))==12 and set(groups)=={'oa_dark','oa_steel'}, {k:len(v) for k,v in groups.items()}
 (HERE/'before.json').write_text(json.dumps(groups,indent=2))
-scene=ROOT/'Assets/scenes/maps/Orion/orion.scene';data=json.loads(scene.read_text())
+scene=ROOT/'Assets/maps/Orion/orion.scene';data=json.loads(scene.read_text())
 def walk(go,enabled=True):
     enabled=enabled and go.get('Enabled',True)
     if enabled:

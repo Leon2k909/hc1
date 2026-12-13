@@ -49,7 +49,7 @@ SHOTS = {
 
 
 def compile_all():
-    for rel in ("materials/spillway/control_desk_v2/cd_glow.vmat", "materials/spillway/control_desk_v2/cd_panel.vmat", "materials/spillway/control_desk_v2/cd_body.vmat", "models/props/spillway/control_desk_v2/control_desk.vmdl", "models/maps/spillway/spillway_control.vmdl", "scenes/maps/spillway/spillway.scene"):
+    for rel in ("materials/spillway/control_desk_v2/cd_glow.vmat", "materials/spillway/control_desk_v2/cd_panel.vmat", "materials/spillway/control_desk_v2/cd_body.vmat", "models/props/spillway/control_desk_v2/control_desk.vmdl", "models/maps/spillway/spillway_control.vmdl", "maps/spillway/spillway.scene"):
         started = time.time()
         out = call("asset_compile", {"path": rel}, 170)
         # An old _c alone counts for nothing: the CLI exits cleanly with no editor running. The editor can leave a _c older than its source when the contents haven't changed.

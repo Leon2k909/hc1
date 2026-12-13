@@ -65,5 +65,5 @@ assert len(cut)==48 and not sum(expected.values()),(len(cut),sum(expected.values
 (REVIEW/'pad_without_steps.obj').write_bytes(''.join(kept).encode());shutil.copy2(source.with_suffix('.mtl'),REVIEW/'riverside_pad.mtl');(REVIEW/'pad_without_steps.vmdl').write_text(source.with_suffix('.vmdl').read_text().replace('models/maps/riverside/riverside_pad.obj',RES+'/review/pad_without_steps.obj'))
 # Canonical steps climb engine+X; original office steps climb plan-E => engine+Y.
 position=K.to_world(P.local_to_world(foot,(c[0],c[1],M.HIGH),yaw)).tolist()
-protected=[source,source.with_suffix('.vmdl'),ROOT/'Assets/scenes/maps/Riverside/riverside.scene']+[ROOT/'Assets'/v for v in make(0).material_overrides.values()]
+protected=[source,source.with_suffix('.vmdl'),ROOT/'Assets/maps/Riverside/riverside.scene']+[ROOT/'Assets'/v for v in make(0).material_overrides.values()]
 r=dict(position=position,yaw=90,triangles=counts,old_triangles=48,background=RES+'/review/pad_without_steps.vmdl',width=34,height=28,run=40,risers=4,rise=7,installed=False,new_materials=0,new_textures=0,protected={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in protected});(OUT/'review.json').write_text(json.dumps(r,indent=2));print(json.dumps(r,indent=2))

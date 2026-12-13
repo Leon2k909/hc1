@@ -35,7 +35,7 @@ def capture(name,candidate,position=(-258,550,33),target=(-218,628,17),fov=44,ex
     x,y,z=[b-a for a,b in zip(position,target)]
     angles=(math.degrees(math.atan2(-z,math.hypot(x,y))),math.degrees(math.atan2(y,x)),0)
     manifest=json.loads((OUT/'manifest.json').read_text())
-    config={'directory':'review','name':name,'position':','.join(map(str,position)),'angles':','.join(map(str,angles)),'width':1280,'height':1024,'fov':fov,'exposure':exposure,'settle_ms':0,'candidate':candidate,'review_fill':fill,'expected_scene_sha256':manifest['guards']['Assets/scenes/maps/Belltower/belltower.scene']}
+    config={'directory':'review','name':name,'position':','.join(map(str,position)),'angles':','.join(map(str,angles)),'width':1280,'height':1024,'fov':fov,'exposure':exposure,'settle_ms':0,'candidate':candidate,'review_fill':fill,'expected_scene_sha256':manifest['guards']['Assets/maps/Belltower/belltower.scene']}
     (OUT/'capture.json').write_text(json.dumps(config))
     return native.script(helper(),name)
 
@@ -54,9 +54,9 @@ if __name__=='__main__':
                 print('Compile:',name,json.dumps(result),flush=True)
                 if not result['Success']:raise RuntimeError('Native compilation failed: '+name)
             status=native.call('editor_status');scenes=native.call('list_scenes')['Scenes']
-            if not any(s['ResourcePath']=='scenes/maps/belltower/belltower.scene' for s in scenes):
+            if not any(s['ResourcePath']=='maps/belltower/belltower.scene' for s in scenes):
                 if status['IsPlaying']:raise RuntimeError('Belltower document closed during another map play session.')
-                native.call('open_scene',{'path':'scenes/maps/belltower/belltower.scene'})
+                native.call('open_scene',{'path':'maps/belltower/belltower.scene'})
                 native.call('switch_scene',{'scene':status['ActiveScenePath']})
             print('Before:',json.dumps(capture('before',False)),flush=True)
             print('After:',json.dumps(capture('after',True)),flush=True)
